@@ -45,6 +45,13 @@ npm run design:sync -- [themePath]   # default: ../ecom2-m2-magento/app/design/f
 
 The sync only reads the theme. It fails when a value quoted in DESIGN.md's prose no longer matches the theme, or when the stylesheet stops compiling.
 
+Left out of DESIGN.md on purpose, after checking the StyleGuide module, `tailwind.cheatsheet.md`, `tailwind.dev.rules.md`, `tailwind.spacing.md`, `tokens.css` and the component CSS:
+
+- **Font sizes `text-6.5` and `text-7.5` to `text-15`**, and **`aspect-11/5`**: the cheatsheet lists them, but `tokens.css` doesn't define them, so they don't compile.
+- **PageBuilder and content-type styles** and **module skins** (Amasty, Mirasvit, Fancybox, Swiper, the bamboo decking calculator): out of scope; their colours are covered as tokens.
+- **Image utilities** (`bg-right-arrow`, `bg-close`, `bg-search`, the `content-chevron` family): they point at theme image files a prototype can't load.
+- **New tokens:** the dev rules allow one only after agreement with the DEV/FED lead, recorded in the cheatsheet.
+
 ## Evaluations
 
 [evals/tuinmaximaal-design.md](evals/tuinmaximaal-design.md): fixed prompts per output and the results of each run. Rerun them after a change to the skill.

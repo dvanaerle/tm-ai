@@ -3,9 +3,9 @@
  * The browser checks for a built HTML file or a live URL, in one run: full-page screenshots per variant
  * and width, console errors, axe-core with every disclosure open, and placement.js on the given selectors.
  * A prototype's variants come from its registry (?variant=KEY); any other file or URL is one page.
- * Look at every screenshot afterwards: the script measures, it doesn't judge.
+ * Look at the screenshots afterwards (the output's reference says which): the script measures, it doesn't judge.
  *
- * Usage: node shoot.mjs <file.html | url> [--out <dir>] [--widths 390,1024,1440] [--placement "<selector>" ...]
+ * Usage: node shoot.mjs <file.html | url> [--out <dir>] [--widths 375,768,1024,1280] [--placement "<selector>" ...]
  * Needs Playwright with Chromium, resolved from the current directory or the environment.
  */
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -18,13 +18,13 @@ const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: {
         out: { type: 'string' },
-        widths: { type: 'string', default: '390,1024,1440' },
+        widths: { type: 'string', default: '375,768,1024,1280' },
         placement: { type: 'string', multiple: true, default: [] },
     },
 });
 const [input] = positionals;
 if (!input) {
-    console.error('Usage: node shoot.mjs <file.html | url> [--out <dir>] [--widths 390,1024,1440] [--placement "<selector>" ...]');
+    console.error('Usage: node shoot.mjs <file.html | url> [--out <dir>] [--widths 375,768,1024,1280] [--placement "<selector>" ...]');
     process.exit(1);
 }
 const live = /^https?:\/\//.test(input);

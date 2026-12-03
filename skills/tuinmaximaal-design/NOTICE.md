@@ -19,5 +19,6 @@ Our changes:
 - Added the Tuinmaximaal design-system checks, long DE/FR strings in the harden step, and a CRO lens (CTA visibility, trust signals, friction).
 - Added craft-floor items of our own: the border rule, one big moment per page, the logo-swap test, 16:9 for product media only, and generic card grids under Structure; later the container width, the beige intro, borders on coloured boxes, and eyebrow labels as their own Headings item.
 - The nested-cards rule allows one level of nesting when the inner box changes surface, and flags one wrapper around everything.
+- Craft-floor targets that DESIGN.md already sets (contrast ratios, spacing, type measure, motion) are replaced by pointers to it, and the composition items keep their flag lines with the DESIGN.md section that holds the rule.
 
 The build job in [references/web/build.md](references/web/build.md) is adapted from the UI branch of the `prototype` skill and contains no Impeccable content.

@@ -13,9 +13,9 @@ Emails are built in MJML (the `tm-mjml` repo, or the `.phtml` templates in Magen
 
 ## Content
 
-- Header, footer, company details and address blocks follow the live site's footer and the existing templates; a new layout keeps every element the current email has (iterate.md → live baseline). The company details are never dropped.
+- Header, footer, company details and address blocks follow the live site's footer and the existing templates; a new layout keeps every element the current email has (web/build.md → Shape → Live baseline). The company details are never dropped.
 - Repeated blocks (address, order line, totals) keep one position for each part on every instance, as on the website (web/build.md → Placement).
-- Text comes from the existing template or the user. Copy rewrites go through the house writing guide; without one, the old text stays.
+- Text comes from the existing template or the user. Copy rewrites go through `tuinmaximaal-copy`; without it, the old text stays.
 
 ## Prototype
 
