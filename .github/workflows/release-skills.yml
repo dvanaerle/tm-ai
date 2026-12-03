@@ -1,0 +1,85 @@
+# On every change to skills/ on main: check the skills, give the change a version number
+# (vYYYY.MM.DD, with .2, .3 … for further releases that day) and publish a GitHub release
+# with one zip per skill. The zip names never change, so
+# https://github.com/<owner>/<repo>/releases/latest/download/<skill>.zip always gives the newest.
+name: Release skills
+
+on:
+  push:
+    branches: [main]
+    paths: ['skills/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release-skills
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the skills
+        run: node tools/check-skills.mjs
+
+      - name: Pick the version
+        id: version
+        run: |
+          base="v$(date -u +%Y.%m.%d)"
+          tag="$base"; n=1
+          while git rev-parse -q --verify "refs/tags/$tag" >/dev/null; do n=$((n + 1)); tag="$base.$n"; done
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "previous=$(git tag --list 'v*' --sort=-v:refname | head -n 1)" >> "$GITHUB_OUTPUT"
+
+      - name: Build the zips
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          mkdir dist
+          cd skills
+          for skill in */; do
+            skill="${skill%/}"
+            printf '%s\n' "$TAG" > "$skill/VERSION"
+            zip -qr "../dist/$skill.zip" "$skill"
+          done
+
+      - name: Write the release notes
+        env:
+          PREVIOUS: ${{ steps.version.outputs.previous }}
+        run: |
+          {
+            echo "## Upload again"
+            echo
+            if [ -n "$PREVIOUS" ]; then
+              changed=$(git diff --name-only "$PREVIOUS" HEAD -- skills | cut -d/ -f2 | sort -u)
+            else
+              changed=$(ls skills)
+            fi
+            for skill in $changed; do
+              if [ -d "skills/$skill" ]; then echo "- \`$skill.zip\`"; fi
+            done
+            echo
+            echo "In claude.ai: Organization settings → Plugins & skills → open the skill → Upload new version."
+            echo
+            echo "## Changes"
+            echo
+            if [ -n "$PREVIOUS" ]; then
+              git log --format='- %s' "$PREVIOUS..HEAD" -- skills
+            else
+              echo "- First release"
+            fi
+          } > notes.md
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: gh release create "$TAG" dist/*.zip --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md

@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "design:sync": "node tools/design-sync/sync.mjs",
+    "skills:check": "node tools/check-skills.mjs",
     "skills:install": "node tools/install.mjs"
   },
   "devDependencies": {

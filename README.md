@@ -11,13 +11,27 @@ Agent skills for Tuinmaximaal and Gumax®, the tools that keep them in step with
 | [tuinmaximaal-translator](skills/tuinmaximaal-translator/SKILL.md) | Brand-sensitive translation (EN, FR, NL, DE) |
 | [tuinmaximaal-asset-path](skills/tuinmaximaal-asset-path/SKILL.md) | Upload paths and filenames for CMS assets |
 
-Install them as links, so the agent always runs this repo's copy:
+## Install
+
+Every change to a skill on `main` publishes a [release](https://github.com/dvanaerle/tm-ai/releases/latest) with a version number (`vYYYY.MM.DD`) and one zip per skill. Its notes list the zips that changed.
+
+**Organization owner (Team plan):** in claude.ai, go to **Organization settings → Plugins & skills**.
+
+- New skill: **Add → Upload a skill**, and pick the zip. Everyone in the organization gets it in claude.ai, the desktop app and Claude Code.
+- Update: open the skill in **Inventory** → **Upload new version**, and pick the new zip. **Version history** on the same page rolls back to an earlier version.
+
+**Team members:** nothing to install. The skills appear under **Customize → Skills**, and Claude uses them when a task fits.
+
+**Working on the skills (Claude Code):** link them, so the agent runs this repo's copy:
 
 ```
 npm install
 npm run skills:install                      # into $CLAUDE_CONFIG_DIR/skills or ~/.claude/skills
 npm run skills:install -- <skills-dir> ...  # or into the given folders
+npm run skills:check                        # the upload rules the release checks too
 ```
+
+The organization's copies load in Claude Code as well, next to your links. To keep only the links, set `"syncClaudeAiSkills": false` in `~/.claude/settings.json`.
 
 ## Design system sync
 
