@@ -21,6 +21,8 @@ Order confirmations, receipts and invoices are rendered to PDF by dompdf (2.x) i
 
 Render the real PDF with dompdf and review it in a viewer page that shows the actual pages (pdf.js), switched with `?variant=` and the arrow keys. A browser render of the HTML is not the PDF: what dompdf draws is the design.
 
+Without PHP and dompdf, deliver the A4 pages as HTML written within the limits above (tables, values, white pages), one page box per page, as the template draft for the developer. Open the hand-over with "Browser preview: a developer renders the real PDF with dompdf", and list the page checks below as not checked.
+
 ## Check
 
 - Every page of every variant: no overflow past the content width or the page, no row split across a page break, page numbers right.

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environment probe</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.10/babel.min.js"></script>
+<style type="text/tailwindcss">
+    @theme { --color-probe: #809700; }
+</style>
+<style>
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 24px; color: #003017; }
+    td, th { padding: 4px 12px 4px 0; text-align: left; vertical-align: top; }
+    .pass { color: #0a7a2f; font-weight: 700; }
+    .fail { color: #c62828; font-weight: 700; }
+    textarea { width: 100%; height: 9em; font: 13px ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<h1>Environment probe</h1>
+<p>Wait two seconds, then copy the text box at the bottom into the chat or the checklist.</p>
+<table>
+    <thead><tr><th>Check</th><th>Result</th><th>Expected</th></tr></thead>
+    <tbody id="results"></tbody>
+</table>
+<div hidden>
+    <p id="tw" class="bg-probe">Tailwind</p>
+    <div id="react"></div>
+    <img id="datauri" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjODA5NzAwIi8+PC9zdmc+">
+    <img id="external" alt="" src="https://www.tuinmaximaal.nl/favicon.ico">
+</div>
+<p><textarea id="copy" readonly></textarea></p>
+<script type="text/plain" id="filler">{{FILLER}}</script>
+<script type="text/babel">
+    ReactDOM.createRoot(document.getElementById('react')).render(<b id="react-ok">ok</b>);
+</script>
+<script>
+    const expectedHash = '{{HASH}}';
+    const fnv = (text) => {
+        let hash = 0x811c9dc5;
+        for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193) >>> 0;
+        return hash.toString(16);
+    };
+    const loaded = (img) => img.complete && img.naturalWidth > 0;
+    setTimeout(() => {
+        const checks = [
+            ['File intact (not retyped)', fnv(document.getElementById('filler').textContent) === expectedHash, 'PASS'],
+            ['Tailwind v4 from jsDelivr npm', getComputedStyle(document.getElementById('tw')).backgroundColor === 'rgb(128, 151, 0)', 'PASS'],
+            ['React 18 + Babel from unpkg', !!document.getElementById('react-ok'), 'PASS'],
+            ['Data-URI image', loaded(document.getElementById('datauri')), 'PASS'],
+            ['External image (tuinmaximaal.nl)', loaded(document.getElementById('external')), 'FAIL (blocked) in an artifact'],
+        ];
+        document.getElementById('results').innerHTML = checks
+            .map(([name, ok, expected]) => `<tr><td>${name}</td><td class="${ok ? 'pass' : 'fail'}">${ok ? 'PASS' : 'FAIL'}</td><td>${expected}</td></tr>`)
+            .join('');
+        document.getElementById('copy').value = [`origin: ${location.origin}`, ...checks.map(([name, ok]) => `${name}: ${ok ? 'PASS' : 'FAIL'}`)].join('\n');
+    }, 2000);
+</script>
+</body>
+</html>

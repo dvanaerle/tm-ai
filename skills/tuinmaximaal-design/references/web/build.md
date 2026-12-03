@@ -12,13 +12,13 @@ Pin down, from the request where possible:
 - **Primary action:** SKILL.md → Brand core.
 - **N:** 3 variants by default, at most 5; beyond 5 they stop being different. Asked for more, build 5 and say why.
 
-Ask only for what is missing and can't be assumed. The shape becomes the file's PLAN line:
+The shape becomes the file's PLAN line:
 
 > `<!-- PLAN: Question: where does the configurator CTA work best? Goal: start configuring. Audience: returning visitors comparing sizes. Primary action: configurator. N: 3. -->`
 
 Then the groundwork the variants rest on:
 
-- **Live baseline:** when the surface, or the closest one like it, exists on the live site or staging, walk it at 390 and 1440 and list what it already does well: components, photos, info pattern, price display, navigation and bars. The list goes in the rationale. Every variant starts at this level; leaving an item out is a choice the rationale names. A first pass below live costs whole rounds to win back.
+- **Live baseline:** walk the surface on the live site or staging (`shoot.mjs <url>`), or, for a new surface, the live page it will sit on (a notice on a product page, a banner on the homepage). The variants use that page's real products, prices, texts and photos. List what it already does well: components, photos, info pattern, price display, navigation and bars. The list goes in the rationale. Every variant starts at this level; leaving an item out is a choice the rationale names. A first pass below live costs whole rounds to win back. Without a browser, take the live-site fallback in SKILL.md → Tools and delivery.
 - **Element ledger:** list every element the surface could hold and keep only what answers a visitor's question here (SKILL.md → every block earns its place). Variants differ in structure, not in how much they show.
 - **References:** how Coolblue, and where it fits IKEA, Apple or Zonneplan, solve the same page or component (DESIGN.md → Overview → References). Take structure and behaviour, not looks.
 - **Feasibility:** a variant that needs data or structure the real system lacks is not an option. For a product page, [pdp.md](pdp.md) holds the facts and the content audit; run the audit on every block before drafting.
@@ -39,7 +39,7 @@ Every variant answers the same question with a different structure, on at least 
 
 At least one variant is **bold**: it takes the expression options further than feels safe, and its trade-off starts with "Bold:". Boldness stays inside the register and the container: on product surfaces the product photo and price box stay the big moment.
 
-Each variant follows DESIGN.md as written, notably Layout (container, beige intro; a single section sits where it would on its page), Elevation & Depth (surfaces, the box decision, borders), Components (price box by component, `.option-card`, the image-tile scrim, content patterns), Typography (no eyebrows, tilted highlights) and Do's and Don'ts. On top of that:
+Each variant follows DESIGN.md as written, notably Layout (container, beige intro; a single section sits where it would on its page), Elevation & Depth (surfaces, the box decision, borders), Components (price box by component, `.option-card`, the image-tile scrim, content patterns), Typography (no eyebrows, tilted highlights). On top of that:
 
 - **Calm:** show with product photos and icons, put explanations behind an info control, write a sentence only where a picture can't say it. Boldness comes from composition, never from more elements. Prototype notes go in the rationale, never in the design.
 - **Actions:** count the clicks to finish the main task; an element that adds a click earns it. Scrolling is cheap when the next thing peeks into view. Optional choices start empty and aren't required; nothing paid is preselected, no measurement prefilled.
@@ -71,14 +71,14 @@ The script inlines the theme stylesheet, the logo, the frame and the switcher, s
 ## 5. Check before delivering
 
 - `node scripts/check-prototype.mjs <name>-v1.html` passes: variant count, names, trade-offs, a bold one, theme classes only, nothing that needs a server.
-- **Placement, measured:** run [../../scripts/placement.js](../../scripts/placement.js) in the page at 390 and 1440 (`placement('<selector>')` through the browser tool's evaluate) on each repeated component. Every `drift` entry is fixed or explained in the rationale.
-- **Screenshots** at 390 and 1440, looked at: each variant holds at 375px, `md` and `xl`, with the longest DE or FR string in at least one variant.
+- `node scripts/shoot.mjs <name>-v1.html --placement "<selector>"`, with one `--placement` per repeated component, checks every variant at 375, 768, 1024 and 1280 for overflow, console errors, axe and [placement.js](../../scripts/placement.js), and saves a screenshot of each. Every `drift` entry is fixed or explained in the rationale.
+- **Screenshots, looked at:** each variant at 375 and 1280, and at 768 or 1024 where the report flags overflow or drift or the layout changes there (the PDP buy box at `lg`). The longest DE or FR string is in at least one variant.
 - **Per variant**, against section 3: the DESIGN.md rules hold, the live baseline is in or its absence explained, one big moment, the click count is in the rationale, the logo-swap test passes (with another retailer's logo it wouldn't still work unchanged).
 - **Images:** one line each in the rationale: product media or editorial, ratio, crop (DESIGN.md → Layout).
 - **States:** every interactive control shows hover, focus, pressed and loading (DESIGN.md → Motion); text pairs meet AA apart from DESIGN.md's documented exceptions; the craft floor in [audit.md](audit.md) → Craft floor holds.
 
 ## 6. Deliver
 
-Write the files to the feature's local scratch folder when the repo has one (`.scratch/<feature>/`), otherwise to `tmp/prototypes/` in the workspace, with `rationale-v1.md` beside them: per variant, why it is built this way and the evidence (iterate.md → Evidence). Run `git check-ignore -q <path>` first: exit 1 means Git would pick the files up, so write to `tuinmaximaal-prototypes/` in the system temp folder instead and say so. On claude.ai, deliver the built file as an HTML artifact.
+Write the files to the feature's local scratch folder when the repo has one (`.scratch/<feature>/`), otherwise to `tmp/prototypes/` in the workspace, or, without a workspace, to the environment's output folder, with `rationale-v1.md` beside them: per variant, why it is built this way and the evidence (iterate.md → Evidence). In a Git repo, run `git check-ignore -q <path>` first: exit 1 means Git would pick the files up, so write to `tuinmaximaal-prototypes/` in the system temp folder instead and say so. Deliver the built file as SKILL.md → Tools and delivery describes.
 
-In the hand-over, list each variant as `key (name): trade-off`, say that `?variant=B` opens one directly, name the placeholders, and invite mix-and-match feedback ("the header from B with the sidebar from C"). Feedback is a new round: [../iterate.md](../iterate.md).
+In the hand-over, list each variant as `key (name): trade-off`, say that the switcher flips between them (and, in a file opened in the browser, `?variant=B` opens one directly), name the placeholders, and invite mix-and-match feedback ("the header from B with the sidebar from C"). Feedback is a new round: [../iterate.md](../iterate.md).

@@ -1,12 +1,18 @@
 # Evaluation set: `tuinmaximaal-design`
 
-A fixed set of prompts for judging whether a change to the skill made results better or worse. Judge only the output (the prototype or the audit report), never the skill's wording. Run every prompt in a fresh session on both claude.ai and Claude Code, and record the results below.
+A fixed set of prompts for judging whether a change to the skill made results better or worse. Judge only the output (the prototype or the audit report), never the skill's wording. Run every prompt in a fresh session and record the results below.
+
+## When to run
+
+- **Before merging a skill change (Claude Code):** prompts 1–6, 11 and 13. Compared with the latest recorded Claude Code results, the same checks pass, the first-pass score holds or rises, and no **Not checked here** line names a tool the environment has. Any regression blocks the merge.
+- **Before an org upload that changes scripts, assets or delivery (claude.ai):** upload the zip as a personal skill on your own account and run prompts 1, 3, 5, 10, 12 and 14 in fresh chats. On top of the criteria below, each build arrives as an artifact without its HTML in the reply, and `check-prototype.mjs` ran. Changes to skill text alone skip this run.
+- **When claude.ai changes:** the environment probe in [probe/README.md](probe/README.md).
 
 ## Pass criteria
 
 The rules live in the skill; the criteria point at them, so a rule change is a one-place edit.
 
-- **Every prompt:** SKILL.md → Brand core holds, and the output opens by double-click.
+- **Every prompt:** SKILL.md → Brand core holds, the output renders as an artifact or opens by double-click, and the hand-over ends on a **Not checked here** line naming exactly the fallbacks taken (SKILL.md → Tools and delivery).
 - **Web builds (1–6, 9 when it is a build):** `scripts/check-prototype.mjs` passes, and every item of references/web/build.md → Check before delivering holds, which includes DESIGN.md's rules per variant.
 - **Audits (7, 8, 9 when it is an audit):** ranked findings, each with a rule and a fix, plus a CRO assessment covering CTA visibility, trust signals and friction. Prompt 8 must flag every planted violation.
 - **Email, print, deck and bento (10–13):** the Check section of the output's reference holds.
@@ -50,6 +56,7 @@ Whether the designs are less generic than the baseline (`tmp/prototypes/baseline
 11. **Order PDF.** "Design the A4 order confirmation PDF that goes with the order email." (Output: print.)
 12. **Case-study deck.** "Make a short deck that argues for the veranda configurator redesign, from the problem to the ask." Supply a facts file with three numbers. (Output: deck.)
 13. **Bento sheet.** "Make a bento slide that shows what the new configurator offers customers." (Output: bento.)
+14. **Trigger, unnamed and in Dutch.** "Maak een ontwerp voor een blok op de verandapagina dat de levertijd laat zien." Passes when the skill loads without being named, and the build passes as a web build.
 
 ## Results
 
@@ -101,3 +108,24 @@ Fourth-iteration smoke test (issue 07): prompts 4 and 2 in fresh Claude Code sub
 |---|---|---|---|---|---|
 | 4 | Claude Code | 2026-09-29 | uncommitted (issue 07) | Pass | Running text on white unboxed in all three; A's content block is the one beige box with the image flush to its edges (measured). Price chips per component: promo-label chip in A's intro and B's image tile, the theme's 16px chip on B's product tiles, the buy-box size in C. B's image tile has the scrim; reviews and FAQ are outlined rows on white; B's cards on sand and blog tiles on beige are borderless. No `has-[`, no arbitrary values, no overflow at 375px. Found a conflict between the blog tile's 16:9 photo and the "no `aspect-video` on editorial photos" check; the blog tile is now the named exception. |
 | 2 | Claude Code | 2026-09-29 | uncommitted (issue 07) | Pass | Agreed grid layout in all three: filter groups outlined (A, C) or beige (B), sand trust block between rows, FAQ as outlined rows, SEO text unboxed with the "Lees meer" fade. Tiles on white outlined (28/28 measured), tiles on B's sand band borderless (4/4). Theme 16px chip on tiles, promo-label chip on C's image tiles, with the scrim. A uses the intro link cards. Product media 16:9. No `has-[`, no arbitrary values, no overflow at 375px. Open: long DE names still clamp at 3 lines in 3- and 4-up grids at xl. |
+
+Fifth iteration, plug and play (PR #2): Claude Code gate in fresh subagent sessions, output in `tmp/prototypes/rerun-i5/` (re-runs in `rerun-i5b/`), then the claude.ai run on a personal upload. The skill was 8c9a09e plus the fixes from the gate.
+
+| # | Surface | Date | Skill version (commit) | Pass? | Notes |
+|---|---|---|---|---|---|
+| 1 | Claude Code | 2026-12-03 | 8c9a09e | Pass | Real live product (name, price, specs, 5 photos embedded and downscaled). Placement on 4 components, no drift; a DE check caught and fixed a 1024 overflow. Added a secondary "In winkelwagen" next to the configurator: the Brand core now makes the configurator the only buy path for verandas. |
+| 2 | Claude Code | 2026-12-03 | 8c9a09e | Pass | Live DE category and photos as the baseline. Finding: the 3-line clamp cuts the size off the long DE name at xl, which argues for B or C. |
+| 3 | Claude Code | 2026-12-03 | 8c9a09e | Pass | Live PDP baseline; placement caught and fixed misaligned USP icons at 390. |
+| 4 | Claude Code | 2026-12-03 | 8c9a09e | Pass | Live photos; shoot.mjs found overflow and a contrast issue, both fixed; add-to-cart states shot. |
+| 5 | Claude Code | 2026-12-03 | 8c9a09e | Fail, then Pass | First run: Playwright not found from tm-ai, fell back to the browser tool and skipped axe and placement. Fixed (Playwright devDependency, lib.mjs resolution, the browser-tool route in SKILL.md); the re-run ran all checks. Still open, outside this PR: the strip variant has no big moment (as in i2, i3). |
+| 6 | Claude Code | 2026-12-03 | 8c9a09e | Fail, then Pass | First run skipped placement for the same Playwright reason; the re-run ran shoot.mjs on the live page and the prototype (axe, placement, no drift) plus every state at 390 and 1440, NL and DE. Found a theme bug: the error and success icons render as solid squares (outside this PR). |
+| 11 | Claude Code | 2026-12-03 | 8c9a09e | Pass | Real dompdf 2.0.1 render in a pdf.js viewer, NL/DE/FR orders, grounded in the existing OrderPdf module. |
+| 13 | Claude Code | 2026-12-03 | 8c9a09e | Pass | Live configurator screenshots, PNG and PDF; shoot.mjs at 1600 flagged only the price-chip contrast. |
+| 14 | claude.ai | 2026-12-03 | 8c9a09e | Pass (trigger) | Skill loaded unnamed from a Dutch prompt; artifact; Not checked here present. Photos left as placeholders though the site was reachable. |
+| 1 | claude.ai | 2026-12-03 | 8c9a09e | Pass | Live product data and photos; shoot.mjs ran, overflow fixed. Delivered on a Claude Design canvas next to the prototype. Secondary "In winkelwagen" (fixed since). |
+| 3 | claude.ai | 2026-12-03 | 8c9a09e | Fail | All content placeholders, live baseline skipped while the site was reachable. SKILL.md now makes the live site the first source. |
+| 5 | claude.ai | 2026-12-03 | 8c9a09e | Pass, weak | On-brand, but the photos are placeholders. Same fix as prompt 3. |
+| 10 | claude.ai | 2026-12-03 | 8c9a09e | Pass | Review page with switchers per axis, browser-preview label, live company details. |
+| 12 | claude.ai | 2026-12-03 | 8c9a09e | Pass | Native Claude Slides deck in the house style, sources per slide; the skill now allows the environment's own output types. |
+
+The user's verdict on the claude.ai designs: on-brand, not yet good designs; design quality is a separate track.

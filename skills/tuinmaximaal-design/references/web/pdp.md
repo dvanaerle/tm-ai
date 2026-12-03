@@ -4,7 +4,7 @@ Facts about the product page that the design has to fit. Each one cost a prototy
 
 ## What the PDP is for
 
-The visitor arrives from a category page, usually after filtering, and validates this product. The PDP explains and reassures; the configurator chooses. Foundation, walls, lighting, glass type and style are picked in the configurator, so the PDP explains them in a line or a table row and links on, without pickers, configurator-like option grids or an all-in price calculator. A veranda offers two actions: the configurator (primary) and direct add-to-cart (secondary), for visitors who buy it as it is.
+The visitor arrives from a category page, usually after filtering, and validates this product. The PDP explains and reassures; the configurator chooses. Foundation, walls, lighting, glass type and style are picked in the configurator, so the PDP explains them in a line or a table row and links on, without pickers, configurator-like option grids or an all-in price calculator. A veranda's one action is the configurator, its only buy path (SKILL.md → Brand core).
 
 The PDP also replaces the separate product-information pages, so it carries landing-page depth: montage, montagepartners, manuals, videos, comparison with the other lines. Each of those blocks still passes the content audit below.
 

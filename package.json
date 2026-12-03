@@ -4,11 +4,13 @@
   "type": "module",
   "scripts": {
     "design:sync": "node tools/design-sync/sync.mjs",
+    "skills:check": "node tools/check-skills.mjs",
     "skills:install": "node tools/install.mjs"
   },
   "devDependencies": {
     "@google/design.md": "0.4.0",
     "@tailwindcss/forms": "^0.5.10",
+    "playwright": "^1.65.2",
     "tailwindcss": "^4.3.5"
   }
 }

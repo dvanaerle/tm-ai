@@ -4,7 +4,7 @@ import { readdirSync, writeFileSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
-import { playwright } from './lib.mjs';
+import { playwright } from '../lib.mjs';
 
 const [folderArg, prefix = '', outArg = 'contact-sheet.png'] = process.argv.slice(2);
 const folder = resolve(folderArg);
