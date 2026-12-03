@@ -1,0 +1,6 @@
+@layer components {
+    /* components/filter-drawer.html: a box for the open drawer on the sheet only. Below md the theme's .block-filter is
+       position: fixed over the whole viewport; `contain: paint` makes this box its containing block, so the drawer shows
+       at a phone's height instead of covering the page. From md the drawer is the sidebar, at a sidebar's width. */
+    .filter-drawer-demo { @apply relative h-160 md:h-auto md:max-w-80; contain: layout paint; }
+}

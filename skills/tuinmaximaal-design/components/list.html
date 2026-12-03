@@ -1,0 +1,34 @@
+<!-- SHEET: list
+     Use: DESIGN.md → Components → Lists.
+     Theme classes: list-usps, list-base, list-text.
+     Prototype-only classes (tools/design-sync/components/list.css): list-points, list-points-plus, list-points-minus.
+     Source: the theme's list styles (ul.list-usps, ul.list-base in typography); markers are the theme's ::before, never an inline icon.
+     Theme wins over the p3 delivery notice, which put an inline check SVG in each .list-usps item next to the theme's own marker.
+     Copy a COMPONENT block whole, keep its marker, and swap the placeholders for sourced content. -->
+
+<!-- COMPONENT: list-usps
+     USPs and selling points: a #809700 check-circle marker, gap-2, 14px. -->
+<ul class="list-usps">
+    <li><span class="list-text">[PLACEHOLDER: USP]</span></li>
+    <li><span class="list-text">[PLACEHOLDER: USP]</span></li>
+    <li><span class="list-text">[PLACEHOLDER: USP]</span></li>
+</ul>
+
+<!-- COMPONENT: list-base
+     What is included ("Altijd meegeleverd"): dash markers, gap-1, 14px. -->
+<div class="flex flex-col gap-2">
+    <h3 class="text-4 font-semibold">Altijd meegeleverd</h3>
+    <ul class="list-base">
+        <li><span class="list-text">[PLACEHOLDER: included part]</span></li>
+        <li><span class="list-text">[PLACEHOLDER: included part]</span></li>
+        <li><span class="list-text">[PLACEHOLDER: included part]</span></li>
+    </ul>
+</div>
+
+<!-- COMPONENT: list-plus-minus
+     Plus and minus points: a "+" and a "−" icon, not a check. Pluses first, in one list or two side by side. -->
+<ul class="list-points">
+    <li class="list-points-plus"><span class="sr-only">Pluspunt: </span><span class="list-text">[PLACEHOLDER: plus point]</span></li>
+    <li class="list-points-plus"><span class="sr-only">Pluspunt: </span><span class="list-text">[PLACEHOLDER: plus point]</span></li>
+    <li class="list-points-minus"><span class="sr-only">Minpunt: </span><span class="list-text">[PLACEHOLDER: minus point]</span></li>
+</ul>

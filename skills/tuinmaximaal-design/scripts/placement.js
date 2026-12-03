@@ -1,6 +1,6 @@
 // Placement check for a repeated component (option cards, product tiles, rows).
 // Run in the page (Playwright `page.evaluate`, Chrome DevTools `evaluate_script`) with the component's selector:
-//   placement('label.option-card')
+//   placement('label.olc-card')
 // For every part of the component (a text block or a form control, keyed by its class path inside the instance and
 // its occurrence), it compares the part's left edge across all visible instances, and, for parts on the first text line,
 // their vertical offset from that line.

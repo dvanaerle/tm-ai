@@ -1,0 +1,21 @@
+@layer components {
+    /* components/carousel-arrows.html: the theme's slider buttons (page-builder-blog-posts.css .swiper-button) over a scroll-snap row. */
+    .carousel { @apply relative; container-type: inline-size; }
+    .carousel-track { @apply flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth motion-reduce:scroll-auto; scrollbar-width: none; }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .carousel-track > * { @apply shrink-0 snap-start; }
+    .carousel-arrow { @apply absolute top-1/2 z-10 flex size-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-1 bg-white/90 text-tmx-primary-green shadow-arrow transition-colors hover:bg-white focus:outline-hidden focus-visible:ring-4 focus-visible:ring-form-input/50 motion-reduce:transition-none; }
+    .carousel-arrow > svg { @apply size-5; }
+    .carousel-arrow-prev { @apply left-4; }
+    .carousel-arrow-next { @apply right-4; }
+    .carousel-arrow-next > svg { @apply rotate-180; }
+    /* The theme hides an arrow at the end of the row (.swiper-button-disabled). */
+    .carousel-arrow:disabled { @apply hidden; }
+    /* In a carousel under 30rem (a phone, where swiping is the main way through), the theme's 48px arrows 16px in cover a
+       third of a 16:9 photo: there they are 40px, 8px from the edge. */
+    @container (width < 30rem) {
+        .carousel-arrow { @apply size-10; }
+        .carousel-arrow-prev { @apply left-2; }
+        .carousel-arrow-next { @apply right-2; }
+    }
+}

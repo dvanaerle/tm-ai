@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Static checks on a built prototype: what a pattern can see, so the build checklist doesn't have to.
- * Prints `error` and `warn` lines and a placeholder count; exits 1 on any error.
+ * Prints `error` and `warn` lines, the sheet components used (their COMPONENT markers) and a placeholder
+ * count; exits 1 on any error.
  *
  * Usage: node check-prototype.mjs <prototype.html>
  */
@@ -44,7 +45,7 @@ const flag = (test, message) => {
     const hits = [...new Set(classes.filter(test))];
     if (hits.length > 0) errors.push(`${message}: ${hits.slice(0, 8).join(' ')}`);
 };
-flag((name) => name.includes('has-['), 'has-[…] variant (use .option-card)');
+flag((name) => name.includes('has-['), 'has-[…] variant (copy the choice card from components/choice-card.html)');
 flag((name) => /-\[[^\]]+\]/.test(name) && !name.includes('has-['), 'arbitrary value');
 flag((name) => name === 'btn-size-lg', 'btn-size-lg');
 
@@ -58,7 +59,12 @@ if (babel && babel[1] !== '7.26.10') errors.push('@babel/standalone not pinned t
 // Placeholders: counted, so the hand-over can name them
 const placeholders = html.match(/\[PLACEHOLDER:[^\]]*\]/g) ?? [];
 
+// Sheet components: listed by their COMPONENT markers, so the hand-over can name them; never an error
+const used = new Map();
+for (const [, name] of html.matchAll(/<!--\s*COMPONENT:\s*([\w-]+)/g)) used.set(name, (used.get(name) ?? 0) + 1);
+
 for (const message of errors) console.log(`error ${message}`);
 for (const message of warnings) console.log(`warn  ${message}`);
+console.log(`components used: ${used.size ? [...used].map(([name, count]) => `${name} ×${count}`).join(', ') : 'none'}`);
 console.log(`${registry.length} variants, ${placeholders.length} placeholders, ${errors.length} errors`);
 process.exitCode = errors.length > 0 ? 1 : 0;

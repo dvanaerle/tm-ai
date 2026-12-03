@@ -1,0 +1,99 @@
+@layer components {
+    /* components/form.html and components/dropdown.html: the Figma Input field (1331:14308), Textarea input field (1333:20196)
+     * and Dropdown button (1343:22101). The box draws the field; the input inside it is bare, so icons, a prefix and a
+     * dropdown sit in the same box. Figma wins over the theme's .form-input: 15/22 text, the grey focus ring, a warning
+     * state and a triangle error icon. */
+    .input-field { @apply flex w-full flex-col gap-1.5; }
+    .input-field-label { @apply flex items-center gap-1.5 text-3.5 leading-5 font-medium text-tmx-neutral-grey; }
+    .input-field-required .input-field-label { @apply after:icon-asterisk after:text-3 after:text-tmx-status-error; }
+    /* A 20px icon; ::after widens the tap target to 24px without moving it. */
+    .input-field-info { @apply relative flex size-5 shrink-0 after:absolute after:-inset-0.5 cursor-pointer items-center justify-center rounded-full text-tmx-primary-green focus:outline-hidden focus-visible:ring-4 focus-visible:ring-tmx-neutral-mediumGrey/40; }
+    .input-field-info > svg { @apply size-5; }
+    .input-field-hint { @apply text-3.5 leading-5 text-tmx-neutral-grey; }
+
+    /* Figma pads 14/10 inside a 1px inner stroke; CSS borders sit outside the padding, so the box pads 13/9 for the
+     * same 44px height and 14px text inset. */
+    .input-field-box { @apply relative flex w-full items-center gap-1.5 rounded-1 border border-tmx-neutral-lightGrey bg-white px-3.25 py-2.25 text-left transition-shadow motion-reduce:transition-none; }
+    .input-field-box:hover { @apply border-tmx-neutral-grey; }
+    .input-field-box:focus-within { @apply border-tmx-neutral-grey ring-4 ring-tmx-neutral-mediumGrey/40; }
+    .input-field-control { @apply h-6 min-w-0 flex-1 appearance-none rounded-none border-0 bg-transparent bg-none p-0 text-3.75 leading-5.5 font-normal text-tmx-primary-green/90 placeholder:text-tmx-neutral-grey/90; }
+    .input-field-control:focus { box-shadow: none; outline: none; }
+    .input-field-icon { @apply size-6 shrink-0 text-tmx-neutral-grey; }
+    .input-field-status { @apply size-5 shrink-0 text-tmx-status-info; }
+    .input-field-chevron { @apply pointer-events-none size-5 shrink-0 text-tmx-neutral-grey; }
+
+    /* Disabled: the whole field, label and hint included, at 50%. */
+    .input-field:has(.input-field-control:disabled) { @apply opacity-50; }
+    .input-field:has(.input-field-control:disabled) .input-field-box { @apply border-tmx-neutral-lightGrey; }
+    .input-field-control:disabled { @apply cursor-not-allowed; }
+
+    /* Textarea: a 160px box, text from the top. */
+    .input-field-box-textarea { @apply h-40 items-start; }
+    .input-field-box-textarea > .input-field-control { @apply h-full resize-none; }
+
+    /* Native select: the chevron is drawn beside it, so the select drops the base layer's own arrow. */
+    .input-field-box > select.input-field-control { @apply cursor-pointer pr-7 text-tmx-primary-green; }
+    .input-field-box > select.input-field-control + .input-field-chevron { @apply absolute right-3.25; }
+
+    /* Leading text: a grey prefix, then the input in its own bordered part that carries the feedback colour. */
+    .input-field-box-prefixed { @apply gap-0 p-0; }
+    .input-field-prefix { @apply flex shrink-0 items-center self-stretch pr-3 pl-3.25 text-3.75 leading-5.5 text-tmx-neutral-grey; }
+    .input-field-inset { @apply -my-px -mr-px flex min-w-0 flex-1 items-center gap-1.5 self-stretch rounded-r-1 border border-tmx-neutral-lightGrey bg-white py-2.25 pr-3.25 pl-3; }
+
+    /* Leading or trailing dropdown inside the field (country code, unit): value, then a chevron. */
+    .input-field-addon { @apply relative flex shrink-0 items-center; }
+    .input-field-addon > select { @apply h-6 cursor-pointer appearance-none rounded-none border-0 bg-transparent bg-none p-0 pr-6 text-3.75 leading-5.5 text-tmx-primary-green; }
+    .input-field-addon > select:focus { box-shadow: none; outline: none; }
+    .input-field-addon > .input-field-chevron { @apply absolute right-0; }
+
+    /* Feedback: border, focus ring, status icon and hint take the status colour. */
+    .input-field-error .input-field-box, .input-field-error .input-field-inset { @apply border-tmx-status-error; }
+    .input-field-error .input-field-box:focus-within { @apply ring-tmx-status-error/20; }
+    .input-field-error .input-field-status { @apply text-tmx-status-error; }
+    .input-field-error .input-field-hint { @apply text-tmx-status-error-text; }
+    .input-field-warning .input-field-box, .input-field-warning .input-field-inset { @apply border-tmx-status-warning; }
+    .input-field-warning .input-field-box:focus-within { @apply ring-tmx-status-warning/20; }
+    .input-field-warning .input-field-status { @apply text-tmx-status-warning; }
+    .input-field-warning .input-field-hint { @apply text-tmx-status-warning-text; }
+    .input-field-success .input-field-box, .input-field-success .input-field-inset { @apply border-tmx-status-success; }
+    .input-field-success .input-field-box:focus-within { @apply ring-tmx-status-success/20; }
+    .input-field-success .input-field-status { @apply text-tmx-status-success; }
+    .input-field-success .input-field-hint { @apply text-tmx-status-success-text; }
+    .input-field-error .input-field-box-prefixed, .input-field-warning .input-field-box-prefixed, .input-field-success .input-field-box-prefixed { @apply border-tmx-neutral-lightGrey; }
+
+    /* Figma Base/_CheckRadio (1412:30587): checkbox, radio button and check circle at S 16, M 20 (default) and L 24.
+     * Figma wins over the theme's .field.choice input: #E3E3E3 border (not #878787), the grey focus ring (not the green
+     * outline), and the disabled checked box at 50% with a #E3E3E3 glyph. The glyphs are Figma's. */
+    .check-radio { @apply relative m-0 size-5 shrink-0 cursor-pointer appearance-none rounded-1 border border-tmx-neutral-lightGrey bg-white bg-center bg-no-repeat p-0 align-top transition-shadow motion-reduce:transition-none; background-size: 100% 100%; }
+    .check-radio[type='radio'], .check-radio-circle { @apply rounded-full; }
+    .check-radio-sm { @apply size-4; }
+    .check-radio-lg { @apply size-6; }
+    .check-radio:hover:not(:checked, :disabled, [type='checkbox']:indeterminate) { @apply border-tmx-neutral-grey bg-transparent; }
+    .check-radio:focus { box-shadow: none; outline: none; }
+    .check-radio:focus-visible { @apply ring-4 ring-tmx-neutral-mediumGrey/40; }
+    .check-radio:focus-visible:not(:checked, [type='checkbox']:indeterminate) { @apply border-tmx-neutral-grey; }
+    .check-radio:checked, .check-radio[type='checkbox']:indeterminate { @apply border-transparent bg-tmx-primary-lighterGreen; }
+    .check-radio[type='checkbox']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='white' fill-rule='evenodd' d='M14.48 5.12a1 1 0 0 1 .4 1.36l-4.4 8a1 1 0 0 1-1.58.23l-3.6-3.55a1 1 0 1 1 1.4-1.42l2.66 2.62 3.77-6.84a1 1 0 0 1 1.36-.4Z'/%3E%3C/svg%3E"); }
+    .check-radio[type='checkbox']:indeterminate { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath stroke='white' stroke-linecap='round' stroke-width='2' d='M6 10h8'/%3E%3C/svg%3E"); }
+    .check-radio[type='radio']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='4' fill='white'/%3E%3C/svg%3E"); }
+    .check-radio-sm[type='radio']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E"); }
+    .check-radio-lg[type='radio']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5' fill='white'/%3E%3C/svg%3E"); }
+    .check-radio:disabled { @apply cursor-not-allowed opacity-50; }
+    .check-radio:disabled:checked { @apply border-tmx-neutral-lightGrey bg-white; }
+    .check-radio[type='checkbox']:disabled:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23E3E3E3' fill-rule='evenodd' d='M14.48 5.12a1 1 0 0 1 .4 1.36l-4.4 8a1 1 0 0 1-1.58.23l-3.6-3.55a1 1 0 1 1 1.4-1.42l2.66 2.62 3.77-6.84a1 1 0 0 1 1.36-.4Z'/%3E%3C/svg%3E"); }
+    .check-radio[type='radio']:disabled:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%23E3E3E3'/%3E%3C/svg%3E"); }
+
+    /* Figma Checkbox (1420:30806), Radiobutton (1420:31898), Checkcircle (1420:32473) with Text: the input, then label
+     * and hint. M and L 10px apart, S 8px; L sets the label at 15/22. A checked label turns semibold. */
+    .check-field { @apply flex cursor-pointer items-start gap-2.5; }
+    .check-field-sm { @apply gap-2; }
+    /* The box centres on the label's first line: S (16px) drops 2px into the 20px line, L (24px) rises 1px over the 22px line. */
+    .check-field-sm > .check-radio-sm { @apply mt-0.5; }
+    .check-field-lg > .check-radio-lg { @apply -mt-px; }
+    .check-field-text { @apply flex min-w-0 flex-1 flex-col; }
+    .check-field-label { @apply flex items-center gap-1.5 text-3.5 leading-5 font-medium text-tmx-primary-green; }
+    .check-field-lg .check-field-label { @apply text-3.75 leading-5.5; }
+    .check-field:has(:checked) .check-field-label { @apply font-semibold; }
+    .check-field-hint { @apply text-3.5 leading-5 text-tmx-neutral-grey; }
+    .check-field:has(:disabled) { @apply cursor-not-allowed; }
+}

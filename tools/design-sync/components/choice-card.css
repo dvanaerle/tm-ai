@@ -1,0 +1,56 @@
+@layer components {
+    /* components/choice-card.html. Figma Radiobutton in container (1426:30850) and Product Card (6969:1655); the input
+     * inside is form.css's .check-radio. Figma wins over the theme's .olc-card: #E3E3E3 border, rounded-1.5 (container)
+     * or rounded-2 (product card), the selected 2px #809700 drawn as border plus an inner outline so nothing shifts. */
+    .choice-card { @apply flex cursor-pointer flex-col gap-2.5 rounded-1.5 border border-tmx-neutral-lightGrey bg-white p-4 transition-colors motion-reduce:transition-none; }
+    /* Inset in the padded rounded-1.5 card, so a smaller radius than the card (nested corners stay concentric). */
+    .choice-card-media { @apply overflow-hidden rounded-1; }
+    .choice-card-row { @apply flex items-start gap-2.5; }
+    .choice-card-content { @apply flex min-w-0 flex-1 flex-col gap-3; }
+    .choice-card-head { @apply flex items-start gap-2; }
+    .choice-card-text { @apply flex min-w-0 flex-1 flex-col wrap-break-word; }
+    .choice-card-label { @apply text-3.5 leading-5 font-medium text-tmx-primary-green; }
+    .choice-card-hint { @apply text-3.5 leading-5 text-tmx-neutral-grey; }
+    /* 24px tall on a 20px first line: -my-0.5 centres it on that line without pushing the row down. */
+    .choice-card-logo { @apply -my-0.5 h-6 w-9 shrink-0 overflow-hidden rounded-0.5; }
+    /* Too small for its placeholder label: the label stays in the markup, unseen. */
+    .choice-card-logo > .image-placeholder { @apply size-full p-0 text-2.5 leading-none text-transparent; }
+    .choice-card-trailing { @apply text-3.75 leading-5.5 wrap-break-word text-tmx-primary-green; }
+    .choice-card-error { @apply text-3.5 leading-5 text-tmx-status-error-text; }
+
+    .product-card { @apply relative flex cursor-pointer flex-col overflow-hidden rounded-2 border border-tmx-neutral-lightGrey bg-white transition-colors motion-reduce:transition-none; }
+    /* Vertical: the photo is flush with the card's top edge, so the card's clipping rounds it; its own radius would leave
+       notches at the bottom corners. Horizontal: a free-standing thumbnail, rounded-1. */
+    .product-card-media { @apply overflow-hidden; }
+    .product-card-body { @apply flex min-w-0 flex-col gap-3 p-4 wrap-break-word; }
+    .product-card-head { @apply flex flex-col gap-2; }
+    /* items-start: the 20px input and info button sit on the label's first 20px line when the label wraps. */
+    .product-card-row { @apply flex items-start gap-2; }
+    /* The info icon stays 20px; the button grows to a 24px target with a negative margin, so the row doesn't move. */
+    .product-card-row > .input-field-info { @apply -m-0.5 size-6; }
+    /* The label stretches over the card, so a card that is a div (because it holds an info button) still ticks on click. */
+    .product-card-label { @apply min-w-0 flex-1 text-3.5 leading-5 font-semibold text-tmx-primary-green; }
+    .product-card-label::after { @apply absolute inset-0; content: ''; }
+    .product-card-hint, .product-card-trailing { @apply text-3.5 leading-5 text-tmx-neutral-grey; }
+    /* Horizontal: a 16:9 image beside the text; the input sits bottom right after the trailing text. Figma's 160px image
+       left about 90px for the text in a phone-width card, so it is 112px in a card under 24rem and Figma's 160px from
+       24rem (the card is its own size container). */
+    .product-card-horizontal { @apply flex-row items-start gap-3 p-4; container-type: inline-size; }
+    .product-card-horizontal .product-card-media { @apply w-28 shrink-0 rounded-1; }
+    .product-card-horizontal .product-card-media.image-placeholder { @apply p-2 text-3 wrap-anywhere; }
+    @container (width >= 24rem) {
+        .product-card-horizontal .product-card-media { @apply w-40; }
+    }
+    .product-card-horizontal .product-card-body { @apply min-h-22.5 flex-1 justify-between gap-2 p-0; }
+    .product-card-horizontal .product-card-head { @apply gap-1; }
+
+    /* States, shared: hover and keyboard focus darken the border; checked is green on #F8FCE6 with a semibold label;
+     * disabled drops to 50% (the container's logo to 30% on top). */
+    .choice-card:hover, .choice-card:has(:focus-visible), .product-card:hover, .product-card:has(:focus-visible) { @apply border-tmx-neutral-grey; }
+    .choice-card:has(:checked), .product-card:has(:checked) { @apply border-tmx-primary-lighterGreen bg-tmx-primary-lighterGreenSubtle outline-1 -outline-offset-2 outline-tmx-primary-lighterGreen; outline-style: solid; }
+    .choice-card:has(:checked) .choice-card-label { @apply font-semibold; }
+    .product-card .check-radio:focus-visible { box-shadow: none; }
+    .product-card:has([aria-invalid='true']:not(:checked)) { @apply border-tmx-status-error; }
+    .choice-card:has(:disabled), .product-card:has(:disabled) { @apply cursor-not-allowed border-tmx-neutral-lightGrey opacity-50; }
+    .choice-card:has(:disabled) .choice-card-logo { @apply opacity-30; }
+}

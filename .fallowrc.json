@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
   "entry": ["tools/**/*.mjs", "skills/*/scripts/**/*.{mjs,js}", "evals/probe/*/scripts/*.mjs"],
-  "ignorePatterns": ["skills/tuinmaximaal-design/assets/theme.css", "skills/tuinmaximaal-design/assets/*.html", "evals/probe/*/assets/*.html"],
+  "ignorePatterns": ["skills/tuinmaximaal-design/assets/theme.css", "tools/design-sync/components.css", "tools/design-sync/components/*.css", "skills/tuinmaximaal-design/assets/*.html", "evals/probe/*/assets/*.html"],
   "ignoreDependencies": ["@tailwindcss/forms"]
 }

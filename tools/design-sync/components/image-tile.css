@@ -1,0 +1,24 @@
+@layer components {
+    /* components/image-tile.html. The tile is its own size container: the content box pads 16px in a phone-width tile,
+       24px from 30rem and 32px from 40rem of tile width (the homepage's 24/32 took the viewport, so a tile in a two-up
+       row at md got 32px in a 350px tile), and the heading is 24px in a narrow tile, the homepage's 28px from 30rem. */
+    .image-tile { @apply relative isolate overflow-hidden rounded-2 text-white; container-type: inline-size; }
+    .image-tile-content { @apply flex min-h-80 flex-col items-start justify-between gap-6 p-4; }
+    .image-tile-media { @apply absolute inset-0 -z-10; }
+    .image-tile-media > img, .image-tile-media > .image-placeholder { @apply size-full object-cover; }
+    /* The placeholder label sits bottom right, clear of the heading, the chip and the action. */
+    .image-tile-media > .image-placeholder { @apply items-end justify-end text-right text-3 wrap-break-word; padding-left: 66%; }
+    /* The scrim is required: white text never sits on a bare photo. */
+    .image-tile-media::before, .image-tile-media::after { @apply absolute inset-0 from-tmx-primary-black/60 via-transparent to-transparent; content: ''; }
+    .image-tile-media::before { @apply bg-gradient-to-br; }
+    .image-tile-media::after { @apply bg-gradient-to-tr; }
+    .image-tile-body { @apply flex flex-col items-start gap-3; }
+    .image-tile-title { @apply text-6 font-black wrap-break-word text-white; }
+    @container (width >= 30rem) {
+        .image-tile-content { @apply p-6; }
+        .image-tile-title { @apply text-7; }
+    }
+    @container (width >= 40rem) {
+        .image-tile-content { @apply min-h-96 p-8; }
+    }
+}

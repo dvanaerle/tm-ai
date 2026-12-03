@@ -1,0 +1,275 @@
+<!-- SHEET: filter-drawer
+     Use: DESIGN.md → Elevation & Depth → Filter groups and Category grid (Components has no filter section yet).
+     Theme classes: sidebar-main, block-filter, filter-sheet, block-title, filter-content, filter-option, filter-options-title, title,
+     filter-options-content, items, item, amshopby-link-selected, filter-row, label, am-filter-state, filter-actions,
+     am_shopby_apply_filters, am-show-button, amshopby-button, filter-bar, filter-bar-button, filter-bar-label,
+     filter-bar-label-short, heading-5. Amasty's script hooks without CSS
+     (am-filter, filter-current, amshopby-remove-item, filter-value, block-actions, block-content) are left out.
+     Prototype-only classes (tools/design-sync/components/filter-drawer.css): filter-drawer-demo (the sheet's box for the fixed drawer);
+     from tools/design-sync/components/button.css: button, button-primary, button-secondary.
+     Source: theme on main (PRs 195 and 196, slimmed in 206 and 207): Amasty_ShopbyHyvaCompatibility/templates/layer/view.phtml,
+     Amasty_Shopby/templates/layer/state.phtml, Amasty_Shopby/templates/navigation/apply_button.phtml,
+     Magento_Catalog/templates/product/list/toolbar/filter-button.phtml, theme/components/category.css, components/forms.css (.filter-row);
+     the option row is Amasty's layer/filter/default.phtml (the theme copy went in PR 207); labels from the theme's nl_NL.csv;
+     .scratch/filter-drawer/PRD.md. The bar's button and the footer's primary are the Figma buttons (button.html, Size=M), not
+     the theme's .btn; the footer button drops amshopby-button, whose theme rule (.sidebar-main .amshopby-button: py-3, 15px)
+     would override the Figma size. Theme wins over DESIGN.md's "outlined, or borderless beige": the groups are outlined.
+     Template utilities that category.css overrides (Hyvä's card, p-2, shadow-lg, fixed, border-container …) are left out:
+     on this sheet category.css sits in a layer below the utilities, so they would win. The theme's .card gives a group
+     its p-4 and isn't in theme.css; the group carries p-4 instead.
+     Options with 0 results don't render and options show no count (PRD: all filters "Filterable (with results)").
+     Keyboard focus on a checkbox is the 2px green outline from forms.css, never on a tap.
+     Copy a COMPONENT block whole, keep its marker, and swap the placeholders for sourced content. -->
+
+<!-- COMPONENT: filter-drawer-bar
+     Mobile only (md:hidden): sticky under the fixed header, at the top of the product list. The result count left, the drawer's
+     button right. Below a 324px bar the label shortens to "Filteren" by a container query. -->
+<div class="sidebar-main">
+    <div class="filter-bar md:hidden flex items-center justify-between gap-3 py-2 bg-white">
+        <p>[PLACEHOLDER: count] resultaten</p>
+        <button type="button" class="filter-bar-button button button-secondary shrink-0" aria-expanded="false">
+            <span class="filter-bar-label">Filteren &amp; sorteren</span>
+            <span class="filter-bar-label-short">Filteren</span>
+        </button>
+    </div>
+</div>
+
+<!-- COMPONENT: filter-drawer-bar-active
+     With active filters the label carries their number, which assistive technology hears as "3 filters actief". -->
+<div class="sidebar-main">
+    <div class="filter-bar md:hidden flex items-center justify-between gap-3 py-2 bg-white">
+        <p>[PLACEHOLDER: count] resultaten</p>
+        <button type="button" class="filter-bar-button button button-secondary shrink-0" aria-expanded="false">
+            <span class="filter-bar-label">Filteren &amp; sorteren<span aria-hidden="true"> (3)</span></span>
+            <span class="filter-bar-label-short">Filteren<span aria-hidden="true"> (3)</span></span>
+            <span class="sr-only">, 3 filters actief</span>
+        </button>
+    </div>
+</div>
+
+<!-- COMPONENT: filter-drawer-group
+     An open filter group: an outlined box (light grey, rounded-lg), one per filter, the same in the drawer and the desktop sidebar.
+     Each option is a .filter-row: a 24px checkbox and the label; a selected option is ticked and bold. No counts. -->
+<div class="sidebar-main">
+    <div class="filter-option relative p-4">
+        <div class="filter-options-title flex justify-start items-center cursor-pointer" role="button" tabindex="0" aria-expanded="true">
+            <span class="title">[PLACEHOLDER: filter name]</span>
+            <span class="order-2 ml-auto">
+                <svg class="rotate-180 transition-transform duration-300 ease-in-out" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg>
+            </span>
+        </div>
+        <div class="filter-options-content pt-3">
+            <form aria-label="Filter [PLACEHOLDER: filter name]" autocomplete="off">
+                <ol role="list" class="items">
+                    <li class="item amshopby-link-selected flex justify-between">
+                        <div class="filter-row w-full">
+                            <input type="checkbox" name="amshopby[filter][]" value="1" aria-labelledby="filter-drawer-group-1" checked>
+                            <a id="filter-drawer-group-1" class="amshopby-link-selected flex w-full items-center max-w-full" href="#" tabindex="-1"><span class="label">[PLACEHOLDER: option]</span></a>
+                        </div>
+                    </li>
+                    <li class="item flex justify-between">
+                        <div class="filter-row w-full">
+                            <input type="checkbox" name="amshopby[filter][]" value="2" aria-labelledby="filter-drawer-group-2">
+                            <a id="filter-drawer-group-2" class="flex w-full items-center max-w-full" href="#" tabindex="-1"><span class="label">[PLACEHOLDER: option]</span></a>
+                        </div>
+                    </li>
+                    <li class="item flex justify-between">
+                        <div class="filter-row w-full">
+                            <input type="checkbox" name="amshopby[filter][]" value="3" aria-labelledby="filter-drawer-group-3">
+                            <a id="filter-drawer-group-3" class="flex w-full items-center max-w-full" href="#" tabindex="-1"><span class="label">[PLACEHOLDER: option]</span></a>
+                        </div>
+                    </li>
+                </ol>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- COMPONENT: filter-drawer-group-closed
+     A closed group: the title and the chevron only. -->
+<div class="sidebar-main">
+    <div class="filter-option relative p-4">
+        <div class="filter-options-title flex justify-start items-center cursor-pointer" role="button" tabindex="0" aria-expanded="false">
+            <span class="title">[PLACEHOLDER: filter name]</span>
+            <span class="order-2 ml-auto">
+                <svg class="transition-transform duration-300 ease-in-out" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg>
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- COMPONENT: filter-drawer-chips
+     Active filters: a plain block (bold heading, no box, no chevron). Each chip is a 32px green-bordered pill and the whole pill
+     is the remove link. "Alle filters wissen" sits under the chips on desktop; in the drawer it moves to the footer. -->
+<div class="sidebar-main">
+    <div class="am-filter-state filter-options-content">
+        <div class="filter-options-title">
+            <span class="font-bold">Actieve filters</span>
+        </div>
+        <div class="items">
+            <a class="inline-flex items-center gap-1 min-h-8 ps-3 pe-2 border border-currentFilters rounded-full text-sm font-medium" href="#" aria-label="Verwijder filter [PLACEHOLDER: option]">
+                <span>[PLACEHOLDER: option]</span>
+                <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+            </a>
+            <a class="inline-flex items-center gap-1 min-h-8 ps-3 pe-2 border border-currentFilters rounded-full text-sm font-medium" href="#" aria-label="Verwijder filter [PLACEHOLDER: option]">
+                <span>[PLACEHOLDER: option]</span>
+                <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+            </a>
+            <div class="filter-actions">
+                <a href="#">Alle filters wissen</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- COMPONENT: filter-drawer-chips-empty
+     In the drawer the block is always there, so the first chip doesn't push the options down; on desktop it's hidden while empty. -->
+<div class="sidebar-main">
+    <div class="am-filter-state filter-options-content">
+        <div class="filter-options-title">
+            <span class="font-bold">Actieve filters</span>
+        </div>
+        <div class="items">
+            <span class="text-sm text-tmx-neutral-grey">Nog geen filters gekozen</span>
+        </div>
+    </div>
+</div>
+
+<!-- COMPONENT: filter-drawer-sheet
+     The open drawer. Below md a bottom sheet: rounded top over a dark backdrop that closes it, a "Filteren & sorteren" header
+     with ✕, the active filters and the groups scrolling, the footer fixed at the bottom. From md the same markup is the
+     sidebar: no header, no footer. The live drawer adds filters-opened (stacking, the page's scroll lock, the open
+     animation); it's left off here so the sheet stays scrollable. The sort select (moved in by Amasty) isn't shown. -->
+<div class="filter-drawer-demo">
+    <div class="sidebar-main">
+        <div class="block-filter flex flex-col md:block">
+            <div class="filter-sheet max-md:flex max-md:flex-col max-md:h-full max-md:bg-white max-md:rounded-ss-4 max-md:rounded-se-4 max-md:overflow-clip" id="filter-drawer-sheet" role="dialog" aria-modal="true" aria-labelledby="filter-drawer-title">
+                <div class="block-title flex items-center justify-between md:hidden" role="button" tabindex="0" aria-expanded="true">
+                    <span class="heading-5" id="filter-drawer-title">Filteren &amp; sorteren</span>
+                    <span class="flex items-center justify-center size-11">
+                        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+                    </span>
+                </div>
+                <div class="filter-content">
+                    <div class="flex flex-col gap-y-3">
+                        <div class="am-filter-state filter-options-content">
+                            <div class="filter-options-title">
+                                <span class="font-bold">Actieve filters</span>
+                            </div>
+                            <div class="items">
+                                <a class="inline-flex items-center gap-1 min-h-8 ps-3 pe-2 border border-currentFilters rounded-full text-sm font-medium" href="#" aria-label="Verwijder filter [PLACEHOLDER: option]">
+                                    <span>[PLACEHOLDER: option]</span>
+                                    <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="filter-option relative p-4">
+                            <div class="filter-options-title flex justify-start items-center cursor-pointer" role="button" tabindex="0" aria-expanded="true">
+                                <span class="title">[PLACEHOLDER: first filter name]</span>
+                                <span class="order-2 ml-auto">
+                                    <svg class="rotate-180 transition-transform duration-300 ease-in-out" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg>
+                                </span>
+                            </div>
+                            <div class="filter-options-content pt-3">
+                                <form aria-label="Filter [PLACEHOLDER: first filter name]" autocomplete="off">
+                                    <ol role="list" class="items">
+                                        <li class="item amshopby-link-selected flex justify-between">
+                                            <div class="filter-row w-full">
+                                                <input type="checkbox" name="amshopby[filter][]" value="1" aria-labelledby="filter-drawer-sheet-1" checked>
+                                                <a id="filter-drawer-sheet-1" class="amshopby-link-selected flex w-full items-center max-w-full" href="#" tabindex="-1"><span class="label">[PLACEHOLDER: option]</span></a>
+                                            </div>
+                                        </li>
+                                        <li class="item flex justify-between">
+                                            <div class="filter-row w-full">
+                                                <input type="checkbox" name="amshopby[filter][]" value="2" aria-labelledby="filter-drawer-sheet-2">
+                                                <a id="filter-drawer-sheet-2" class="flex w-full items-center max-w-full" href="#" tabindex="-1"><span class="label">[PLACEHOLDER: option]</span></a>
+                                            </div>
+                                        </li>
+                                        <li class="item flex justify-between">
+                                            <div class="filter-row w-full">
+                                                <input type="checkbox" name="amshopby[filter][]" value="3" aria-labelledby="filter-drawer-sheet-3">
+                                                <a id="filter-drawer-sheet-3" class="flex w-full items-center max-w-full" href="#" tabindex="-1"><span class="label">[PLACEHOLDER: option]</span></a>
+                                            </div>
+                                        </li>
+                                    </ol>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="filter-option relative p-4">
+                            <div class="filter-options-title flex justify-start items-center cursor-pointer" role="button" tabindex="0" aria-expanded="false">
+                                <span class="title">[PLACEHOLDER: filter name]</span>
+                                <span class="order-2 ml-auto">
+                                    <svg class="transition-transform duration-300 ease-in-out" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="filter-option relative p-4">
+                            <div class="filter-options-title flex justify-start items-center cursor-pointer" role="button" tabindex="0" aria-expanded="false">
+                                <span class="title">[PLACEHOLDER: filter name]</span>
+                                <span class="order-2 ml-auto">
+                                    <svg class="transition-transform duration-300 ease-in-out" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <div class="am_shopby_apply_filters">
+                        <div class="am-show-button flex items-center bg-white relative">
+                            <div class="filter-actions">
+                                <a href="#">Alle filters wissen</a>
+                            </div>
+                            <button type="button" class="button button-primary relative w-full whitespace-normal" aria-busy="false">Bekijk 24 resultaten</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- COMPONENT: filter-drawer-footer-count
+     The drawer's footer (mobile only, md:hidden): "Alle filters wissen" beside the one primary, which shows the live count
+     ("Bekijk 1 resultaat" for one; 24 stands in for the count, as a placeholder would overflow the button) and only closes the drawer; the filters already apply on each tick. -->
+<div class="sidebar-main">
+    <div class="md:hidden">
+        <div class="am_shopby_apply_filters">
+            <div class="am-show-button flex items-center bg-white relative">
+                <div class="filter-actions">
+                    <a href="#">Alle filters wissen</a>
+                </div>
+                <button type="button" class="button button-primary relative w-full whitespace-normal" aria-busy="false">Bekijk 24 resultaten</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- COMPONENT: filter-drawer-footer-empty
+     A selection with 0 results: the button is disabled and reads "Geen resultaten"; the chips and "Alle filters wissen" keep working. -->
+<div class="sidebar-main">
+    <div class="md:hidden">
+        <div class="am_shopby_apply_filters">
+            <div class="am-show-button flex items-center bg-white relative">
+                <div class="filter-actions">
+                    <a href="#">Alle filters wissen</a>
+                </div>
+                <button type="button" class="button button-primary relative w-full whitespace-normal" aria-busy="false" disabled>Geen resultaten</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- COMPONENT: filter-drawer-footer-error
+     A failed count request: the spinner stops and the button reads "Opnieuw proberen", which retries the latest selection. -->
+<div class="sidebar-main">
+    <div class="md:hidden">
+        <div class="am_shopby_apply_filters">
+            <div class="am-show-button flex items-center bg-white relative">
+                <div class="filter-actions">
+                    <a href="#">Alle filters wissen</a>
+                </div>
+                <button type="button" class="button button-primary relative w-full whitespace-normal" aria-busy="false">Opnieuw proberen</button>
+            </div>
+        </div>
+    </div>
+</div>

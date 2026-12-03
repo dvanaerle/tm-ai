@@ -4,8 +4,10 @@
   "type": "module",
   "scripts": {
     "design:sync": "node tools/design-sync/sync.mjs",
+    "sheets": "node tools/sheets.mjs",
     "skills:check": "node tools/check-skills.mjs",
-    "skills:install": "node tools/install.mjs"
+    "skills:install": "node tools/install.mjs",
+    "component:add": "node tools/add-component.mjs"
   },
   "devDependencies": {
     "@google/design.md": "0.4.0",

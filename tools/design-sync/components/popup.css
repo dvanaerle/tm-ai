@@ -1,0 +1,23 @@
+@layer components {
+    /* components/popup.html. The backdrop is the query container: in a page it spans the viewport, so the
+       container breakpoint equals Figma's (sm below 1024px, lg from @5xl). A query measures the content box, so the
+       backdrop has no inline padding (it would shift the breakpoint by 32px): the pop-up keeps its 16px side margin
+       itself and shrinks from its Figma width to fit. */
+    .popup-backdrop { @apply @container relative flex items-center justify-center bg-tmx-primary-black/40 py-12; }
+    .popup { @apply relative mx-4 flex min-w-0 shrink grow-0 basis-148 flex-col overflow-hidden rounded-2 bg-white shadow-xl @5xl:basis-220 @5xl:flex-row; }
+    /* Figma sm: a 592×256 photo. Fixed at 256px it fills two thirds of a phone, so the photo is 16:9 up to Figma's 256px. */
+    .popup-media { @apply aspect-video max-h-64 shrink-0 @5xl:aspect-auto @5xl:max-h-none @5xl:w-75; }
+    .popup-media > img, .popup-media > .image-placeholder { @apply size-full object-cover; }
+    .popup-content { @apply flex min-w-0 flex-1 flex-col gap-4 px-6 pt-8 pb-6; }
+    .popup-message { @apply mb-4 flex flex-col gap-2 text-center @5xl:text-left; }
+    /* Figma has no xs: in a phone-wide pop-up (below @md, 448px) the title is 24/32, Figma's 30/36 (text-7) from there. */
+    .popup-title { @apply text-6 leading-8 font-semibold wrap-break-word text-tmx-primary-black @md:text-7 @md:leading-9; }
+    .popup-text { @apply text-3.75 leading-5.5 text-tmx-neutral-grey; }
+    .popup-actions { @apply flex justify-end; }
+    .popup-actions > .button { @apply w-full @5xl:w-auto; }
+    /* The close sits flush in the pop-up's top-right corner, so the pop-up's overflow clips that corner. Figma's 40px
+       grows to 44px below lg, where it is the one control a phone visitor reaches for. */
+    .popup-close { @apply absolute top-0 right-0 flex items-center rounded-bl-2 bg-tmx-primary-orange p-2.5 text-white @5xl:p-2; }
+    .popup-close:focus-visible { @apply outline-2 -outline-offset-4 outline-white; }
+    .popup-close > svg { @apply size-6; }
+}

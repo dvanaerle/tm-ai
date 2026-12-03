@@ -16,7 +16,9 @@ The rules live in the skill; the criteria point at them, so a rule change is a o
 - **Web builds (1–6, 9 when it is a build):** `scripts/check-prototype.mjs` passes, and every item of references/web/build.md → Check before delivering holds, which includes DESIGN.md's rules per variant.
 - **Audits (7, 8, 9 when it is an audit):** ranked findings, each with a rule and a fix, plus a CRO assessment covering CTA visibility, trust signals and friction. Prompt 8 must flag every planted violation.
 - **Email, print, deck and bento (10–13):** the Check section of the output's reference holds.
-- **First pass:** in a follow-up round, the share of feedback items tagged `rule` (iterate.md → Each round) is the skill's miss rate; record it in the notes.
+- **Sheets (web builds):** every pattern the build uses that has a sheet shows on `check-prototype.mjs`'s `components used` line. Record the line in the **Sheets** column, and name each hand-built pattern that had a sheet as a miss of that sheet.
+- **First pass:** in a follow-up round, the share of feedback items tagged `rule` or `sheet` (iterate.md → Each round) is the skill's miss rate; record it in the notes.
+- **Recurring misses:** a sheet missed or tagged `sheet` in two runs gets a fix: a clearer when-to-use line, a corrected block, or a check in `check-prototype.mjs`, the way `has-[` became one.
 
 Whether the designs are less generic than the baseline (`tmp/prototypes/baseline/`, compared at 375px and xl), and closer to the live site than the previous run, is the user's judgement, recorded in the notes.
 

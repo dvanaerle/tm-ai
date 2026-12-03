@@ -1,0 +1,74 @@
+<!-- SHEET: info-disclosure
+     Use: DESIGN.md → Components → Product page.
+     Theme classes: none on main.
+     Prototype-only classes (tools/design-sync/components/info-disclosure.css): info-toggle, disclosure, price-info, buy-box-copy
+     (all from PR #277; move to the sync once merged).
+     Source: PR #277 (feature/249-pdp-buy-box): product-info.phtml (the price info) and Valantic_Catalog delivery.phtml (the
+     delivery cost), styled by product-page.css. Alpine toggles aria-expanded on the button and data-open on the panel; the
+     blocks below show each state as static markup.
+     Copy a COMPONENT block whole, keep its marker, and swap the placeholders for sourced content.
+     The button sits right after the text it explains, and the panel opens in place under that line: no popover, no tooltip.
+     The panel's text is a CMS block (price info: product_buy_box_price_info, plus …_configurator on a configurator product). -->
+
+<!-- COMPONENT: info-disclosure
+     Closed: the 32px (i) button after a label, the panel collapsed (it stays in the DOM, hidden). Label and button are
+     one group, so the button never wraps onto a line of its own; it centres on the label's first line. -->
+<div class="flex flex-wrap items-center gap-x-3">
+    <div class="flex items-start gap-x-3">
+        <span class="font-semibold">[PLACEHOLDER: the label the button explains]</span>
+        <button type="button" class="info-toggle -my-1 size-8 shrink-0" aria-label="Wat zit er in deze prijs?" aria-controls="info-disclosure-panel" aria-expanded="false">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        </button>
+    </div>
+    <div id="info-disclosure-panel" class="disclosure price-info">
+        <div>
+            <div class="buy-box-copy max-w-md pt-3">[PLACEHOLDER: CMS block, what the price includes]</div>
+        </div>
+    </div>
+</div>
+
+<!-- COMPONENT: info-disclosure-open
+     Open: the button turns green with aria-expanded="true", and the panel has data-open. -->
+<div class="flex flex-wrap items-center gap-x-3">
+    <div class="flex items-start gap-x-3">
+        <span class="font-semibold">[PLACEHOLDER: the label the button explains]</span>
+        <button type="button" class="info-toggle -my-1 size-8 shrink-0" aria-label="Wat zit er in deze prijs?" aria-controls="info-disclosure-open-panel" aria-expanded="true">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        </button>
+    </div>
+    <div id="info-disclosure-open-panel" class="disclosure price-info" data-open>
+        <div>
+            <div class="buy-box-copy max-w-md pt-3">
+                <p>[PLACEHOLDER: CMS block, what the price includes, e.g. the product as described, incl. btw]</p>
+                <p>[PLACEHOLDER: CMS block, what the configurator adds and where delivery cost shows]</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- COMPONENT: info-disclosure-table
+     Open, with a table in the CMS text: the delivery row's "Wat kost bezorgen?" (24px button inside a 16px line). -->
+<div class="flex flex-col">
+    <div class="flex items-center gap-1">
+        <span class="font-semibold">Bezorgen</span>
+        <button type="button" class="info-toggle size-6 shrink-0" aria-label="Wat kost bezorgen?" aria-controls="info-disclosure-table-panel" aria-expanded="true">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        </button>
+    </div>
+    <div id="info-disclosure-table-panel" class="disclosure" data-open>
+        <div>
+            <div class="buy-box-copy pb-4">
+                <p>[PLACEHOLDER: CMS block, one line on delivery cost]</p>
+                <table>
+                    <thead>
+                        <tr><th scope="col">[PLACEHOLDER: column, e.g. area]</th><th scope="col">[PLACEHOLDER: column, e.g. cost]</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>[PLACEHOLDER: area]</td><td>[PLACEHOLDER: cost]</td></tr>
+                        <tr><td>[PLACEHOLDER: area]</td><td>[PLACEHOLDER: cost]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

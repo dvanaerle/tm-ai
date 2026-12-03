@@ -1,0 +1,19 @@
+/* Prototype-only classes (tools/design-sync/components.css), merged into assets/theme.css by sync.mjs.
+   The Magento theme doesn't have them yet: a hand-off lists the ones a design uses as theme work.
+   Convention: a semantic base class carries the look (`image-tile`), parts take the base as prefix
+   (`image-tile-body`), modifiers too (`image-tile-plain`); Tailwind utilities in the markup only
+   place and space things. Shared classes live here; each sheet's own classes live in components/<sheet>.css, merged after this file. */
+/* Theme gap: the 2px green keyboard-focus outline. The theme's .btn is a utility whose :focus hides the outline,
+   so this sits in the utilities layer with a doubled class to outrank it. */
+@layer utilities {
+    .btn.btn:focus-visible { outline: 2px solid var(--color-tmx-primary-green); outline-offset: 2px; }
+}
+@layer components {
+    /* Theme gap: a highlight that rotates on an inline phrase. */
+    .heading-highlight { @apply inline-block; }
+
+    /* A photo the live site can't give: a tinted box at the photo's real ratio (set the ratio with `aspect-*`
+       or let the parent size it), carrying its `[PLACEHOLDER: image, …]` label. */
+    .image-placeholder { @apply flex items-center justify-center bg-tmx-neutral-lightGrey p-4 text-center text-3.5 font-semibold text-tmx-neutral-grey; }
+
+}

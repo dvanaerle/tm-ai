@@ -1,0 +1,57 @@
+@layer components {
+    /* components/button.html: Figma's Button (02 Components → Buttons, 1286:12715), the customised Hyvä button.
+       Figma draws every stroke inside the box, so the 1px and 3px outlines are inset rings (no layout effect) and the
+       primary's 4px bottom border comes out of its bottom padding: the sizes stay 36/40/42/46/60px high, as in Figma.
+       .button alone is Size=M; button-s, -l, -xl, -2xl change the size.
+       A label longer than a phone's width wraps inside the button (max-w-full) instead of pushing it off the screen;
+       in a flex row the button doesn't shrink (shrink-0), so it only wraps when it alone is wider than its container. */
+    .button { @apply inline-flex max-w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-1 px-5 py-2.5 text-center text-3.5 leading-5 font-semibold wrap-break-word transition-colors focus:outline-hidden motion-reduce:transition-none; }
+    /* A full-width button fills what its row leaves, so it does shrink beside a sibling. */
+    .button.w-full { @apply shrink; }
+    .button > svg { @apply size-5 shrink-0; }
+    /* Icon=Leading / Trailing: the icon side has 2px less padding (Figma pl-18 pr-20 at M). */
+    .button > svg:first-child:not(:last-child) { @apply -ml-0.5; }
+    .button > svg:last-child:not(:first-child) { @apply -mr-0.5; }
+    .button:disabled, .button[aria-disabled='true'] { @apply cursor-not-allowed opacity-50; }
+
+    /* Size */
+    .button-s { @apply px-4 py-2; }
+    .button-l { @apply text-3.75 leading-5.5 font-bold; }
+    .button-xl { @apply px-6 py-3 text-3.75 leading-5.5 font-bold; }
+    .button-2xl { @apply px-8 py-4 text-4.5 leading-7 font-semibold; }
+    .button-2xl > svg { @apply size-6; }
+
+    /* Icon=Only and Only (Round): square, padding all round, a larger icon from L up. The label goes in aria-label. */
+    .button-icon { @apply p-2.5; }
+    .button-icon.button-s { @apply p-2; }
+    .button-icon.button-xl { @apply p-3; }
+    .button-icon.button-2xl { @apply p-3.5; }
+    .button-icon.button-l > svg, .button-icon.button-xl > svg { @apply size-6; }
+    .button-icon.button-2xl > svg { @apply size-8; }
+    .button-round { @apply rounded-full; }
+
+    /* Style=Primary: secondary #809700 with a secondary-strong #6D8005 bottom border; hover and pressed fill with #6D8005. */
+    .button-primary { @apply border-b-4 border-tmx-primary-lightGreen bg-tmx-primary-lighterGreen pb-1.5 text-white; }
+    .button-primary.button-s { @apply pb-1; }
+    .button-primary.button-xl { @apply pb-2; }
+    .button-primary.button-2xl { @apply pb-3; }
+    .button-primary.button-icon.button-2xl { @apply pb-2.5; }
+    .button-primary:is(:hover, :active, .button-hover, .button-pressed):not(:disabled, [aria-disabled='true']) { @apply bg-tmx-primary-lightGreen; }
+    .button-primary:is(:focus-visible, .button-focus) { @apply ring-4 ring-tmx-primary-lighterGreen/20; }
+
+    /* Style=Secondary: brand #003017 outline; hover, focus and pressed fill it. */
+    .button-secondary { @apply bg-transparent text-tmx-primary-green inset-ring inset-ring-tmx-primary-green; }
+    .button-secondary:is(:hover, :active, :focus-visible, .button-hover, .button-focus, .button-pressed):not(:disabled, [aria-disabled='true']) { @apply bg-tmx-primary-green text-white; }
+    .button-secondary:is(:focus-visible, .button-focus) { @apply ring-4 ring-tmx-primary-green/20; }
+
+    /* Style=Tertiary: muted #636363 on a #E3E3E3 outline; hover and pressed turn the fill white,
+       focus also darkens the outline to #636363 and adds a grey halo (Figma ring #A1A1A1 = neutral-400, no tmx token). */
+    .button-tertiary { @apply bg-transparent text-tmx-neutral-grey inset-ring inset-ring-tmx-neutral-lightGrey; }
+    .button-tertiary:is(:hover, :active, :focus-visible, .button-hover, .button-focus, .button-pressed):not(:disabled, [aria-disabled='true']) { @apply bg-white; }
+    .button-tertiary:is(:focus-visible, .button-focus) { @apply ring-4 ring-neutral-400/50 inset-ring-tmx-neutral-grey; }
+
+    /* Style=Transparent: a link-coloured label (#5C6B08, hover #4B570A); focus and pressed draw a 3px grey outline inside. */
+    .button-transparent { @apply bg-transparent text-link-text; }
+    .button-transparent:is(:hover, :active, :focus-visible, .button-hover, .button-focus, .button-pressed):not(:disabled, [aria-disabled='true']) { @apply text-link-textHover; }
+    .button-transparent:is(:active, :focus-visible, .button-focus, .button-pressed):not(:disabled, [aria-disabled='true']) { @apply inset-ring-3 inset-ring-neutral-400/50; }
+}

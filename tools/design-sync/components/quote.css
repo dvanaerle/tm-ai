@@ -1,0 +1,7 @@
+@layer components {
+    /* components/quote.html: a beige surface box holding the quote, beside unboxed running text. The padding follows the
+       box's own width (a percentage of its grid cell): 16px on a phone, growing to 24px at 480px. */
+    .quote { @apply flex flex-col gap-4 rounded-2 bg-tmx-secondary-beige wrap-break-word; padding: clamp(1rem, 5%, 1.5rem); }
+    .quote-text { @apply text-4.5 font-semibold; }
+    .quote-cite { @apply text-3.5 text-stone-600; }
+}

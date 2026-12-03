@@ -1,0 +1,34 @@
+@layer components {
+    /* components/info-disclosure.html: the (i) toggle and the inline panel it opens. From PR #277 (product-page.css, scoped
+       to .product-info-main there); move to the sync once merged. */
+    /* Grey at rest; green on hover, press and while open. ::after widens the tap target to 44px without moving the icon. */
+    .info-toggle { @apply relative grid place-items-center rounded-full text-tmx-neutral-grey transition-colors motion-reduce:transition-none; }
+    .info-toggle::after { content: ""; position: absolute; inset: min(0px, (100% - 44px) / 2); }
+    .info-toggle:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
+    .info-toggle:active, .info-toggle[aria-expanded="true"] { @apply text-tmx-primary-green; }
+    @media (hover: hover) and (pointer: fine) {
+        .info-toggle:hover { @apply text-tmx-primary-green; }
+    }
+
+    /* The panel opens in place: grid rows 0fr → 1fr while data-open is set (Alpine binds it to the toggle). */
+    .disclosure { display: grid; grid-template-rows: 0fr; }
+    /* overflow-clip-margin leaves room for a focus ring at the panel edge. */
+    .disclosure > * { min-height: 0; overflow: clip; overflow-clip-margin: 0.5rem; }
+    .disclosure:not([data-open]) > * { visibility: hidden; }
+    .disclosure[data-open] { grid-template-rows: 1fr; }
+    @media (prefers-reduced-motion: no-preference) {
+        .disclosure { transition: grid-template-rows 280ms cubic-bezier(.65, 0, .35, 1); }
+        .disclosure:not([data-open]) > * { transition: visibility 0s 280ms; }
+    }
+    /* In the price row the panel takes its own line under the chip. */
+    .price-info { @apply basis-full; }
+
+    /* The buy box's small print: CMS text and tables inside a panel, and the second line of a buy-box row. */
+    .buy-box-copy { @apply text-3.5 wrap-break-word text-tmx-neutral-grey; }
+    /* Plain descendant selectors: the build drops the space before a leading :where()/:is() (".x :is(…)" compiles to
+       ".x:is(…)"), so those rules never matched. */
+    .buy-box-copy p + p, .buy-box-copy p + table, .buy-box-copy table + p { @apply mt-2; }
+    .buy-box-copy table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .buy-box-copy th, .buy-box-copy td { @apply border-b border-tmx-neutral-lightGrey py-1 pr-4 text-left align-top; }
+    .buy-box-copy th { @apply font-semibold text-tmx-primary-green; }
+}

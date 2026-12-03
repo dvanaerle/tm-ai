@@ -1,0 +1,32 @@
+@layer components {
+    /* components/buy-box-row.html: the delivery, pick-up and USP rows under the buy box's actions. From PR #277
+       (product-page.css .buy-box-row and its rule for the Page Builder USP items, scoped to .product-info-main there);
+       move to the sync once merged. */
+    /* Icon left, 16px green text, a light-grey line between rows; the first row has neither line nor top padding. */
+    .buy-box-row { @apply flex items-start gap-3 border-t border-tmx-neutral-lightGrey py-3.5 text-4 text-tmx-primary-green; }
+    .buy-box-row:first-child { @apply border-t-0 pt-0; }
+    /* The delivery row: "Bezorgen (i)" with "Controleer uw postcode" on the right of the same line. Where both don't fit
+       (under 18rem of text column, so on a phone) the link would float right on a line of its own; there it moves
+       under the delivery time, left-aligned. The text column is the size container. */
+    .buy-box-row-body { @apply flex min-w-0 flex-1 flex-col; container-type: inline-size; }
+    .buy-box-row-title { @apply flex flex-wrap items-center gap-x-2; }
+    .buy-box-row-action { @apply ms-auto min-h-6 text-end text-3.5; }
+    @container (width < 18rem) {
+        .buy-box-row-title { @apply contents; }
+        .buy-box-row-action { @apply order-last ms-0 mt-1 self-start text-start; }
+    }
+    /* The USP rows come from the CMS block product_buy_box_usp; the last one ends flush with the box's padding. */
+    .buy-box-usps { @apply flex flex-col; }
+    .buy-box-usps > .buy-box-row:first-child { @apply border-t pt-3.5; }
+    .buy-box-usps > .buy-box-row:last-child { @apply pb-0; }
+    .buy-box-usps strong { @apply font-semibold; }
+    .delivery-check .matrix-rate-widget { @apply pb-4; }
+
+    /* The theme's text link (main: typography.css .link), not in the sync yet: olive, semibold, underlined. */
+    .link { @apply relative font-semibold text-link-text underline underline-offset-2; }
+    .link:active { @apply text-link-textHover; }
+    @media (hover: hover) and (pointer: fine) {
+        .link:hover { @apply text-link-textHover; }
+    }
+    .link:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
+}

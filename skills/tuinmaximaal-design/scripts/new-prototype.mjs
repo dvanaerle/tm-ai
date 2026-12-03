@@ -48,8 +48,9 @@ const fill = (text, marker, value) => text.replace(marker, () => value);
 let html = asset('prototype-skeleton.html');
 if (values.shell !== undefined) {
     // Only for a question about the header, menu or footer: the live site's full shell replaces the logo bar
-    const shell = asset('page-shell.html');
-    const top = fill(shell.slice(shell.indexOf('<header'), shell.indexOf('<footer')).trim(), 'BREADCRUMB', values.shell);
+    // Without its leading comment, which names <header> and <main> itself
+    const shell = asset('page-shell.html').replace(/^<!--[\s\S]*?-->\s*/, '');
+    const top = fill(shell.slice(shell.indexOf('<header'), shell.indexOf('<main')).trim(), 'BREADCRUMB', values.shell);
     const footer = shell.slice(shell.indexOf('<footer'), shell.indexOf('</footer>') + '</footer>'.length);
     html = html.replace(/<!-- ===== Page frame[\s\S]*?<\/header>/, () => top).replace('</main>', () => `</main>\n${footer}`);
 }

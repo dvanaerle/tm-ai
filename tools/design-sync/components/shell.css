@@ -1,0 +1,56 @@
+@layer components {
+    /* components/shell.html → shell-menu: the desktop mega menu, after header/mega-menu/desktop.phtml (PR 273, on main
+       since PR 291). The theme writes these as utilities in the template; move them to the sync once the theme has classes.
+       An item is a button; hover, the open item (aria-expanded="true") and the pressed item get a light green box on the
+       label, never orange. The open item shows a white caret pointing into the panel. */
+    .shell-menu-item { @apply relative flex items-center py-4 text-base font-semibold text-menu focus-visible:outline-hidden xl:py-2; }
+    .shell-menu-item::after { @apply absolute bottom-0 left-1/2 hidden -translate-x-1/2 border-x-8 border-b-8 border-x-transparent border-b-tmx-neutral-white; content: ''; }
+    .shell-menu-item[aria-expanded="true"]::after { @apply block; }
+    .shell-menu-item-label { @apply rounded-sm px-3 py-1 transition-colors duration-200; }
+    .shell-menu-item[aria-expanded="true"] > .shell-menu-item-label { @apply bg-tmx-primary-green/5; }
+    @media (hover: hover) and (pointer: fine) {
+        .shell-menu-item:hover > .shell-menu-item-label { @apply bg-tmx-primary-green/5; }
+    }
+    .shell-menu-item:active > .shell-menu-item-label { @apply bg-tmx-primary-green/10; }
+    .shell-menu-item:focus-visible > .shell-menu-item-label { @apply outline-2 outline-offset-2 outline-current; }
+    /* The open panel: white, full width under the strip, over the page. */
+    .shell-menu-panel { @apply absolute inset-x-0 top-full z-20 bg-tmx-neutral-white; }
+    .shell-menu-group-title { @apply mb-1 text-4 font-semibold text-menu; }
+    .shell-menu-link { @apply block py-0.5 text-3.75 leading-6 text-tmx-neutral-grey hover:text-menu hover:underline active:opacity-70; }
+    .shell-menu-link-subtitle { @apply block text-3.5 leading-5 text-tmx-neutral-grey; }
+    .shell-menu-tile { @apply block active:opacity-70; }
+    .shell-menu-tile-media { @apply aspect-video w-full rounded-2 object-cover; }
+    .shell-menu-tile-title { @apply mt-4 text-4 font-semibold text-menu; }
+    @media (hover: hover) and (pointer: fine) {
+        .shell-menu-tile:hover .shell-menu-tile-title { @apply underline; }
+    }
+    .shell-menu-tile-text { @apply mt-1 text-3.75 leading-5 text-tmx-neutral-grey; }
+    /* Dims the page under the open panel; it sits under the header's stacking context, so the bars stay bright. */
+    .shell-menu-scrim { @apply fixed inset-0 -z-10 bg-tmx-primary-black/20; }
+
+    /* components/shell.html → shell-menu-mobile: the mega menu's full-height drawer, after header/mega-menu/mobile.phtml.
+       A <dialog> opened with showModal(): green header row, sand title bar (the title, or a back button once drilled in),
+       then beige rows with light-grey hairlines and chevrons. Pressed rows get the light green box. */
+    .shell-drawer { @apply m-0 h-dvh max-h-none w-full max-w-none flex-col bg-transparent p-0 backdrop:bg-transparent open:flex; }
+    .shell-drawer-header { @apply h-15 shrink-0 bg-header py-2; }
+    /* The header's Menu, Sluiten and cart: 24px icons on a phone, so the hit area reaches 10px past them (44px tall). */
+    .shell-drawer-action { @apply relative flex items-center gap-x-2 text-3.75 font-semibold text-tmx-neutral-white after:absolute after:-inset-2.5 active:opacity-70; }
+    .shell-drawer-bar { @apply flex h-15 shrink-0 items-center gap-x-4 bg-menu px-4; }
+    .shell-drawer-title { @apply flex min-w-0 flex-1 select-none items-center gap-x-3 text-left text-4 font-semibold leading-5 text-menu; }
+    button.shell-drawer-title { @apply active:opacity-70; }
+    .shell-drawer-body { @apply relative flex-1 overflow-y-auto overscroll-contain bg-menu-mobile; }
+    .shell-drawer-row { @apply relative flex w-full select-none items-center justify-between gap-x-4 px-4 py-3 text-left text-3.75 leading-6 text-menu active:bg-tmx-primary-green/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current; }
+    .shell-drawer-row::after { @apply absolute inset-x-4 bottom-0 h-px bg-tmx-neutral-lightGrey; content: ''; }
+    .shell-drawer-row-subtitle { @apply block text-tmx-neutral-grey; }
+    .shell-drawer-tile { @apply block active:opacity-70; }
+    .shell-drawer-tile-title { @apply mt-2 text-3.75 font-semibold leading-5 text-menu; }
+    /* Two tiles side by side are ~150px wide on a phone: the stand-in's text shrinks and clips, so the tile stays 16:9. */
+    .shell-drawer-tile > .image-placeholder { @apply min-h-0 overflow-clip p-2 text-3 wrap-anywhere; }
+
+    /* components/shell.html → shell-menu-legacy: the old desktop menu (header/menu/desktop.phtml), still rendered on stores
+       without a mega menu tree. Hover and the current page's item (data-active) are the same light green box. */
+    .shell-menu-legacy-item { @apply relative flex items-center rounded-sm px-3 py-1 transition-colors duration-200 hover:bg-tmx-primary-green/5; }
+    .shell-menu-legacy-item[data-active] { @apply bg-tmx-primary-green/5; }
+    .shell-menu-legacy-link { @apply w-full text-base font-semibold text-menu; }
+    .shell-menu-legacy-toggle { @apply rounded-sm p-1 text-gray-500; }
+}
