@@ -7,8 +7,7 @@ Agent skills for Tuinmaximaal and Gumax®, the tools that keep them in step with
 | Skill | For |
 | --- | --- |
 | [tuinmaximaal-design](skills/tuinmaximaal-design/SKILL.md) | Design in the house style: web prototypes, emails, print, decks and bento sheets; new designs, feedback rounds and reviews |
-| [tuinmaximaal-copy](skills/tuinmaximaal-copy/SKILL.md) | Copy in the house tone of voice, with the word lists |
-| [tuinmaximaal-translator](skills/tuinmaximaal-translator/SKILL.md) | Brand-sensitive translation (EN, FR, NL, DE) |
+| [tuinmaximaal-copy](skills/tuinmaximaal-copy/SKILL.md) | Copy in the brand voice: writing, localisation (DE, FR, EN, PL terms) and review; web, SEO, UX copy, social and webcare |
 | [tuinmaximaal-asset-path](skills/tuinmaximaal-asset-path/SKILL.md) | Upload paths and filenames for CMS assets |
 | [tuinmaximaal-magento-content](skills/tuinmaximaal-magento-content/SKILL.md) | Magento content work in the browser: CMS and category pages, localisation, media, email templates, campaigns, SEO/CRO and parity reviews |
 
@@ -68,6 +67,18 @@ Left out of DESIGN.md on purpose, after checking the StyleGuide module, `tailwin
 - **Image utilities** (`bg-right-arrow`, `bg-close`, `bg-search`, the `content-chevron` family): they point at theme image files a prototype can't load.
 - **New tokens:** the dev rules allow one only after agreement with the DEV/FED lead, recorded in the cheatsheet.
 
+## Brand sources and glossary
+
+The `tuinmaximaal-copy` skill follows Marketing-Branding's documents: the brand story, the brandbook extension, the FAB sheet, the social guidelines and Legal's content rules. When Marketing publishes a new version, update the skill's SKILL.md and references to match.
+
+The glossaries in `skills/tuinmaximaal-copy/references/glossary/` are generated. To update them, replace the `.xlsx` in `glossary/` with Marketing's newest word list (keep one file there) and run:
+
+```
+npm run glossary:build
+```
+
+[`glossary/aanvullingen.md`](glossary/aanvullingen.md) holds corrections and webshop terms that the word list lacks. The build warns when the word list has caught up with a row; delete that row then. Keep the glossary to brand and product terms, not general vocabulary.
+
 ## Evaluations
 
-[evals/tuinmaximaal-design.md](evals/tuinmaximaal-design.md): fixed prompts per output and the results of each run. Rerun them after a change to the skill.
+[evals/tuinmaximaal-design.md](evals/tuinmaximaal-design.md) and [evals/tuinmaximaal-copy.md](evals/tuinmaximaal-copy.md): fixed prompts per skill and the results of each run. Rerun them after a change to the skill.

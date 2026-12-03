@@ -7,7 +7,8 @@
     "sheets": "node tools/sheets.mjs",
     "skills:check": "node tools/check-skills.mjs",
     "skills:install": "node tools/install.mjs",
-    "component:add": "node tools/add-component.mjs"
+    "component:add": "node tools/add-component.mjs",
+    "glossary:build": "node tools/glossary.mjs"
   },
   "devDependencies": {
     "@google/design.md": "0.4.0",
