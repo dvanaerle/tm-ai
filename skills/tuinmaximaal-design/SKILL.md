@@ -1,35 +1,35 @@
 ---
 name: tuinmaximaal-design
-description: Tuinmaximaal UI and UX in the house design system. Use for any Tuinmaximaal or Gumax page, section, component, prototype (also next to a generic prototype skill), design iteration, Figma hand-off, design review or design presentation.
+description: Tuinmaximaal and Gumax design in the house style. Use for web pages, components and prototypes, emails, print, slide decks and bento sheets; for new designs, feedback rounds and design reviews.
 ---
 
 # Tuinmaximaal design
 
-[DESIGN.md](DESIGN.md) is the design system: tokens generated from the live theme, plus the brand rules. Read all of it before any design work; every job below depends on it. For a product page, also read [references/pdp.md](references/pdp.md).
-The brand essentials, which every output honours:
+Every output is a self-contained HTML file that opens by double-click. The brand core below holds for all of them.
 
-- Build with the theme's `tmx-*` and semantic classes, on the scales in DESIGN.md; where the theme has no neutral for a role, use the Tailwind neutral DESIGN.md → Colors → Neutrals assigns. Every value is a token.
-- The primary button is #809700 with a 4px #6D8005 bottom border. Orange (#FF8000) marks prices, highlights, badges and active states, rotated −2° where the theme rotates it.
-- Veranda and structure pages lead to the configurator; other products go straight to the cart. "Offerte" is a checkout payment method, so the flow ends in the cart.
-- Body text is 15px (`text-3.75`), green (#003017), in ArticulatCF; the surfaces are light and warm.
-- Whitespace groups content first, then a change of surface, and a border only where DESIGN.md → Elevation & Depth gives one. Every page has one big moment for its register.
-- Every page opens with a beige intro, keeps all content and images inside the container, and decides per block between a card (repeated content), a beige box (one block that needs emphasis) and no box (everything else, on whitespace). The price box is sized by its component. No eyebrow labels, no `btn-size-lg`.
-- Every block earns its place: it answers a buyer question, isn't already in the shell or on another page, and works for every product line with the data that exists.
+## Brand core
 
-## Pick the job
+- **Colour roles:** text green #003017 on light, warm surfaces (white, beige, sand). The primary action is #809700 with a 4px #6D8005 bottom border. Orange #FF8000 marks prices, highlights, badges and active states only, rotated −2° where the theme rotates it.
+- **Type:** ArticulatCF, body 15px, headings heavy.
+- **Primary action:** verandas and structures lead to the configurator, every other product to the cart. "Offerte" is a payment method in the checkout, so nothing ends in a quote request.
+- **Calm:** whitespace groups content first, then a change of surface, and a border only where DESIGN.md → Elevation & Depth gives one. One focus per view, one big moment per page or sheet.
+- **Every block earns its place:** it answers a question the audience has, isn't already said elsewhere, and works with the data that exists.
+- **Sourced content:** names, prices, specs, labels, badges ("Meest gekozen"), totals and social proof come exactly as the request, the live site or the user gives them. Anything without such a source is a visible placeholder, e.g. `[PLACEHOLDER: USP about delivery]` or `[PLACEHOLDER: image, veranda anthracite]`.
 
-- **Build:** the user wants something made: a page, section, component or prototype. Read [references/build.md](references/build.md) and follow it. The result is one throwaway file with 3 structurally different variants (or the number asked for, at most 5) below a green logo bar that stands in for the page shell, with a switcher.
-- **Iterate:** the user gives feedback on a prototype, or has picked one design and wants it worked out over rounds, or wants an accepted design in Figma. Read [references/iterate.md](references/iterate.md) and follow it. The result is the next version, a checklist that settles every feedback item, and an updated decisions ledger.
-- **Audit:** the user hands over an existing page, screenshot, URL or snippet to review. Read [references/audit.md](references/audit.md) and follow it. The result is a report with findings ranked by impact, each with the rule it breaks and a fix, plus a CRO assessment.
+## 1. Pick the output
 
-- **Present:** the user wants a presentation or case study about a design, in Figma Slides. Read [references/present.md](references/present.md) and follow it. The result is a short, visual deck where every number traces to a source.
+Read DESIGN.md through `node scripts/design.mjs` (from this skill's folder), which leaves out the generated front matter, then the output's reference:
 
-If a request asks for both ("review this block and suggest better versions"), audit first, then build variants that fix the top findings.
+| Output | DESIGN.md | Reference |
+|---|---|---|
+| **Web**: a page, section, component, flow or app screen | all prose: `design.mjs` | [references/web/build.md](references/web/build.md); a product page also [references/web/pdp.md](references/web/pdp.md) |
+| **Email**: a transactional or marketing email | brand: `design.mjs Overview Colors Typography Shapes` | [references/email.md](references/email.md) |
+| **Print**: an A4 document such as an invoice or order PDF | brand | [references/print.md](references/print.md) |
+| **Deck**: a presentation or case study | brand | [references/deck.md](references/deck.md) |
+| **Bento**: one visual sheet of large tiles | brand | [references/bento/bento.md](references/bento/bento.md) |
 
-## Copy and assets
+## 2. Pick the job
 
-Text, translations and asset paths come from the request, the live site or what the user supplies. Anything without such a source is a clearly marked placeholder, such as `[PLACEHOLDER: USP about delivery]` or `[PLACEHOLDER: image, veranda anthracite]`, so nobody mistakes filler for approved text.
-
-## Licence
-
-The audit's craft floor and refine checklist are adapted from Impeccable (Apache-2.0); see [NOTICE.md](NOTICE.md).
+- **New:** follow the output's reference.
+- **Feedback round:** the user reacts to a version, or has picked one to work out. Follow [references/iterate.md](references/iterate.md) as well; it holds for every output.
+- **Review:** the user hands over existing work to judge. Follow [references/web/audit.md](references/web/audit.md); for another output, judge against its reference and the audit's craft floor. When the request also wants better versions, review first, then build versions that fix the top findings.
