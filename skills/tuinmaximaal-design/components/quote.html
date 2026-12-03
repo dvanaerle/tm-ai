@@ -1,0 +1,39 @@
+<!-- SHEET: quote
+     Use: DESIGN.md → Components → Content patterns.
+     Theme classes: heading-2.
+     Prototype-only classes (tools/design-sync/components/quote.css): quote, quote-text, quote-cite.
+     Source: DESIGN.md → Content patterns → Quote and Elevation & Depth → The box decision (the quote is the boxed emphasis,
+     the running text beside it has no box); no theme component or signed-off prototype has one yet.
+     Copy a COMPONENT block whole, keep its marker, and swap the placeholders for sourced content. -->
+
+<!-- COMPONENT: quote
+     Running text left, the quote box beside it; on phones the quote follows the text. -->
+<section class="grid gap-8 md:grid-cols-2 md:items-start">
+    <div class="flex flex-col gap-4">
+        <h2 class="heading-2">[PLACEHOLDER: heading]</h2>
+        <p>[PLACEHOLDER: running text, first paragraph]</p>
+        <p>[PLACEHOLDER: running text, second paragraph]</p>
+    </div>
+    <figure class="quote">
+        <blockquote class="quote-text">
+            <p>[PLACEHOLDER: quote, customer or expert words, sourced]</p>
+        </blockquote>
+        <figcaption class="quote-cite">[PLACEHOLDER: name, place or role]</figcaption>
+    </figure>
+</section>
+
+<!-- COMPONENT: quote-start
+     The quote box first, the running text beside it on the right. -->
+<section class="grid gap-8 md:grid-cols-2 md:items-start">
+    <figure class="quote">
+        <blockquote class="quote-text">
+            <p>[PLACEHOLDER: quote, customer or expert words, sourced]</p>
+        </blockquote>
+        <figcaption class="quote-cite">[PLACEHOLDER: name, place or role]</figcaption>
+    </figure>
+    <div class="flex flex-col gap-4">
+        <h2 class="heading-2">[PLACEHOLDER: heading]</h2>
+        <p>[PLACEHOLDER: running text, first paragraph]</p>
+        <p>[PLACEHOLDER: running text, second paragraph]</p>
+    </div>
+</section>

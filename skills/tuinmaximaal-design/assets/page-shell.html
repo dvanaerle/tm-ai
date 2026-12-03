@@ -1,8 +1,9 @@
 <!-- Full page shell (header with the hanging logo tab, menu, USP bar, mobile search, breadcrumbs, footer), after the live site.
      Use it only when the prototype's question is about the header, menu or footer: replace the skeleton's page-frame <header>
      with the part above <main>, and put the footer after </main>. Its labels are the site's own; fill BREADCRUMB for the page.
-     The bar is h-15 and the logo h-11 at every breakpoint, as in the light frame. -->
-<header class="bg-header text-white">
+     The bar is h-15 and the logo h-11 at every breakpoint, as in the light frame. A design about the menu itself copies its
+     blocks (open state, mobile drawer) from components/shell.html. -->
+<header class="relative z-40 bg-header text-white">
     <div class="container relative flex items-center gap-6 h-15">
         <button type="button" class="lg:hidden flex items-center gap-2 text-3 font-bold uppercase" aria-label="Menu">
             <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -26,17 +27,22 @@
         </a>
     </div>
 </header>
-<nav class="hidden lg:block bg-menu text-menu" aria-label="Hoofdmenu">
-    <ul class="container flex justify-end gap-2 py-1.5 font-semibold">
-        <li><a href="#" class="block px-3 py-2">Terrasoverkapping</a></li>
-        <li><a href="#" class="block px-3 py-2">Schuifwand</a></li>
-        <li><a href="#" class="block px-3 py-2">Carport</a></li>
-        <li><a href="#" class="block px-3 py-2">Veranda</a></li>
-        <li><a href="#" class="block px-3 py-2">Zonwering</a></li>
-        <li><a href="#" class="block px-3 py-2">Serre</a></li>
-        <li><a href="#" class="block px-3 py-2">Verlichting</a></li>
-    </ul>
-</nav>
+<!-- The mega menu, closed (components/shell.html → shell-menu has it open, with the panel and the scrim). -->
+<div class="relative z-30 bg-menu">
+    <div class="container hidden lg:block">
+        <nav aria-label="Hoofdmenu">
+            <ul class="flex flex-wrap justify-end gap-x-1">
+                <li class="flex"><button type="button" class="shell-menu-item" aria-controls="mega-menu-panel-1" aria-expanded="false"><span class="shell-menu-item-label">Terrasoverkapping</span></button></li>
+                <li class="flex"><button type="button" class="shell-menu-item" aria-controls="mega-menu-panel-2" aria-expanded="false"><span class="shell-menu-item-label">Schuifwand</span></button></li>
+                <li class="flex"><button type="button" class="shell-menu-item" aria-controls="mega-menu-panel-3" aria-expanded="false"><span class="shell-menu-item-label">Carport</span></button></li>
+                <li class="flex"><button type="button" class="shell-menu-item" aria-controls="mega-menu-panel-4" aria-expanded="false"><span class="shell-menu-item-label">Veranda</span></button></li>
+                <li class="flex"><button type="button" class="shell-menu-item" aria-controls="mega-menu-panel-5" aria-expanded="false"><span class="shell-menu-item-label">Zonwering</span></button></li>
+                <li class="flex"><button type="button" class="shell-menu-item" aria-controls="mega-menu-panel-6" aria-expanded="false"><span class="shell-menu-item-label">Serre</span></button></li>
+                <li class="flex"><button type="button" class="shell-menu-item" aria-controls="mega-menu-panel-7" aria-expanded="false"><span class="shell-menu-item-label">Verlichting</span></button></li>
+            </ul>
+        </nav>
+    </div>
+</div>
 <div class="bg-usps-mobile lg:bg-usps">
     <ul class="container flex justify-center lg:justify-between gap-6 py-3 text-3.5">
         <li class="flex items-center gap-2"><svg class="size-5 shrink-0 text-tmx-primary-lighterGreen" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Laagste prijs</strong> garantie</span></li>
@@ -53,12 +59,15 @@
         </div>
     </div>
 </div>
-<nav class="bg-breadcrumbs text-breadcrumbs" aria-label="Kruimelpad">
-    <ol class="container flex flex-wrap items-center gap-2 pt-5 pb-2 text-3.5">
-        <li><a href="#">Home</a></li>
-        <li aria-hidden="true"><svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></li>
-        <li class="font-semibold">BREADCRUMB</li>
-    </ol>
+<nav class="breadcrumbs" aria-label="Kruimelpad">
+    <div class="breadcrumbs-row container">
+        <div class="breadcrumbs-trail">
+            <ol class="breadcrumbs-list">
+                <li><a href="#" class="breadcrumbs-link">Home</a><svg class="breadcrumbs-separator" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.376 8.824a.6.6 0 0 1 0-.848L6.351 6 4.376 4.024a.6.6 0 0 1 .848-.848l2.4 2.4a.6.6 0 0 1 0 .848l-2.4 2.4a.6.6 0 0 1-.848 0Z"/></svg></li>
+            </ol>
+        </div>
+        <p class="breadcrumbs-current" aria-current="page">BREADCRUMB</p>
+    </div>
 </nav>
 
 <main>…</main>

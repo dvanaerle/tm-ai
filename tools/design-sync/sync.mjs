@@ -12,7 +12,7 @@
  * against the theme.
  */
 import { createRequire } from 'node:module';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { compile } from 'tailwindcss';
@@ -30,7 +30,8 @@ const themePath = resolve(positionals[0] ?? process.env.TM_THEME_PATH ?? default
 const skillDir = resolve(values['skill-dir'] ?? join(workspace, 'skills/tuinmaximaal-design'));
 const tailwindDir = join(themePath, 'web/tailwind');
 const read = (file) => readFileSync(join(tailwindDir, file), 'utf8').replace(/\r\n/g, '\n');
-const css = (file) => read(join('components', file));
+// `theme/…` paths are the theme's own component CSS; the rest live in components/
+const css = (file) => read(file.startsWith('theme/') ? file : join('components', file));
 
 // --- CSS blocks --------------------------------------------------------------------
 
@@ -397,7 +398,7 @@ const bodyOffset = designMd.length - body.length;
 const bodyStartLine = designMd.slice(0, bodyOffset).split('\n').length;
 for (const [line, number] of body.split('\n').map((text, index) => [text, bodyStartLine + index])) {
     // `text-[#123456]` illustrates a forbidden arbitrary value, not a colour
-    for (const [hex] of line.matchAll(/(?<!\[)(?:#[0-9A-Fa-f]{6}|#[0-9A-Fa-f]{3})\b/g)) {
+    for (const [hex] of line.matchAll(/(?<!\[|PRs? |issues? |#|\/)(?:#[0-9A-Fa-f]{6}|#[0-9A-Fa-f]{3})\b/g)) {
         if (!hexes.has(normalizeHex(hex))) drift.push(`line ${number}: ${hex} is not a theme colour`);
     }
     for (const [, name, hex] of line.matchAll(/`(tmx-[\w-]+)`\s*(#[0-9A-Fa-f]{3,6})\b/g)) {
@@ -409,6 +410,38 @@ for (const [line, number] of body.split('\n').map((text, index) => [text, bodySt
     }
 }
 for (const message of drift) console.log(`error   DESIGN.md prose: ${message}`);
+
+/** The sheets (components/*.html, pages/*.html) quote theme colours too, and may only use classes that produce CSS. */
+const sheets = ['components', 'pages'].filter((folder) => existsSync(join(skillDir, folder))).flatMap((folder) => readdirSync(join(skillDir, folder))
+    .filter((name) => name.endsWith('.html'))
+    .map((name) => ({ file: `${folder}/${name}`, source: readFileSync(join(skillDir, folder, name), 'utf8').replace(/\r\n/g, '\n') })));
+for (const { file, source } of sheets) {
+    source.split('\n').forEach((line, index) => {
+        for (const [hex] of line.matchAll(/(?<!\[|PRs? |issues? |#|\/)(?:#[0-9A-Fa-f]{6}|#[0-9A-Fa-f]{3})\b/g)) {
+            if (hexes.has(normalizeHex(hex))) continue;
+            drift.push(`${file} line ${index + 1}: ${hex} is not a theme colour`);
+            console.log(`error   ${file} line ${index + 1}: ${hex} is not a theme colour`);
+        }
+    });
+}
+
+/** Classes the theme hangs behaviour or a parent selector on without CSS of their own. */
+const hookClasses = ['group', 'peer', 'list-text', 'field-reserved'];
+/** Flags each sheet class that is neither a selector in the compiled theme.css nor a utility the compiler generates. */
+const checkSheetClasses = (compiler) => {
+    const used = sheets.map(({ file, source }) => ({
+        file,
+        classes: [...new Set([...source.matchAll(/\bclass=["']([^"']*)["']/g)].flatMap(([, list]) => list.split(/\s+/).filter(Boolean)))],
+    }));
+    const output = compiler.build([...new Set(used.flatMap(({ classes }) => classes))]);
+    const selector = (name) => new RegExp(`\\.${name.replace(/[^\w-]/g, '\\$&').replace(/[\\.*+?^${}()|[\]]/g, '\\$&')}(?![\\w-]|\\\\)`);
+    for (const { file, classes } of used) {
+        for (const name of classes.filter((name) => !hookClasses.includes(name) && !selector(name).test(output))) {
+            drift.push(`${file}: class ${name} produces no CSS`);
+            console.log(`error   ${file}: class ${name} produces no CSS (not in theme.css, not a Tailwind utility)`);
+        }
+    }
+};
 
 // --- Logo ------------------------------------------------------------------------
 
@@ -462,9 +495,16 @@ const parseCss = (source) => {
 };
 
 /** Writes parsed nodes back as nested CSS, which the in-browser v4 compiler accepts as is. */
-const serialize = (nodes, indent = '') => nodes.flatMap((node) => (typeof node === 'string'
-    ? [`${indent}${node};`]
-    : [`${indent}${node.selector} {`, ...serialize(node.body, `${indent}    `), `${indent}}`]));
+/**
+ * A `& { … }` block inside a pseudo-element is inlined into it: the theme's build flattens it, but the
+ * browser compiler keeps it as native nesting, which can't nest under a pseudo-element, so the
+ * declarations (the field icons' and checked glyphs' `mask`) would be dropped.
+ */
+const serialize = (nodes, indent = '', pseudo = false) => nodes.flatMap((node) => {
+    if (typeof node === 'string') return [`${indent}${node};`];
+    if (pseudo && node.selector === '&') return serialize(node.body, indent, true);
+    return [`${indent}${node.selector} {`, ...serialize(node.body, `${indent}    `, /:(after|before)\b/.test(node.selector)), `${indent}}`];
+});
 
 /**
  * The theme file's top-level rules that `keep` accepts. Statements (`@import`) and `@font-face` never
@@ -502,30 +542,28 @@ const themeCss = [
     '/* @tailwindcss/forms, strategy "base" (compiled by sync.mjs) */',
     formsBase,
     ...themeRules('typography-utilities.css'),
-    ...themeRules('typography.css', (selector) => selector.startsWith('@layer')),
+    // `ul, ol` holds the theme's `.list-base` and `.list-usps`
+    ...themeRules('typography.css', (selector) => selector.startsWith('@layer') || selector === 'ul, ol'),
     ...themeRules('button.css'),
     ...themeRules('forms/float_label.css', () => true, '@layer utilities'),
     ...themeRules('forms.css'),
     ...themeRules('messages.css', (selector) => selector === '.message'),
     ...themeRules('product-prices.css', () => true, '@layer utilities'),
+    // Built patterns the component sheets copy, layered as tailwind-source.css layers them: the PDP, the card base,
+    // the configurator kit in utilities; the page styles (blog, post card, category filters) unlayered, so they win
+    ...themeRules('product-page.css'),
+    ...themeRules('theming.css', (selector) => selector.startsWith('.card'), '@layer utilities'),
+    ...themeRules('tuinmaximaal/order-line-configurator.css', () => true, '@layer utilities'),
+    ...themeRules('theme/components/category.css'),
+    ...themeRules('theme/components/blog.css'),
+    ...themeRules('theme/components/post-card.css'),
     '/* Magento_Catalog/templates/product/list/item.phtml */',
     '@layer components {',
     ...Object.entries(productTile).map(([selector, classes]) => `    ${selector} { @apply ${classes.join(' ')}; }`),
     '}',
-    '/* Prototype additions: a visible focus ring (the theme only swaps the fill), a highlight that rotates on an inline phrase,',
-    '   and the selected card (DESIGN.md → Forms), which exists only in prototypes: `label.option-card` around an `sr-only` input. */',
-    '@layer components {',
-    ...[
-        '.btn { @apply focus-visible:ring-4 focus-visible:ring-form-input/50; }',
-        '.heading-highlight { @apply inline-block; }',
-        '.option-card { @apply cursor-pointer rounded-2 border border-tmx-neutral-lightGrey bg-white transition-colors; }',
-        '.option-card:hover { @apply border-tmx-neutral-grey; }',
-        '.option-card:has(input:checked) { @apply border-tmx-primary-lighterGreen bg-tmx-primary-lighterGreenSubtle; }',
-        '.option-card:has(input:focus-visible) { @apply ring-4 ring-form-input/50; }',
-        '.option-card:has(input:disabled) { @apply cursor-not-allowed opacity-50; }',
-    ].map((line) => `    ${line}`),
-    '}',
-    '',
+    // Prototype-only classes the sheets use (components.css, then one components/<sheet>.css per sheet); not in the Magento theme yet.
+    ...['components.css', ...readdirSync(join(import.meta.dirname, 'components')).filter((name) => name.endsWith('.css')).sort().map((name) => `components/${name}`)]
+        .map((file) => readFileSync(join(import.meta.dirname, file), 'utf8').replace(/\r\n/g, '\n')),
 ].join('\n');
 
 writeFileSync(join(skillDir, 'assets/theme.css'), themeCss);
@@ -539,6 +577,7 @@ try {
     const compiler = await compile(`@import "tailwindcss";\n${themeCss}`, { base: workspace, loadStylesheet, loadModule });
     const skeleton = readFileSync(join(skillDir, 'assets/prototype-skeleton.html'), 'utf8');
     compiler.build([...new Set(skeleton.match(/[\w:./!-]+/g))]);
+    checkSheetClasses(compiler);
 } catch (error) {
     themeCssCompiles = false;
     console.log(`error   assets/theme.css: ${error.message}`);

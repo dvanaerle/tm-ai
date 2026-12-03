@@ -43,7 +43,18 @@ The `tuinmaximaal-design` skill's DESIGN.md front matter and generated prose reg
 npm run design:sync -- [themePath]   # default: ../ecom2-m2-magento/app/design/frontend/Tuinmaximaal/base
 ```
 
-The sync only reads the theme. It fails when a value quoted in DESIGN.md's prose no longer matches the theme, or when the stylesheet stops compiling.
+The sync only reads the theme. It fails when a value quoted in DESIGN.md's prose or a component sheet no longer matches the theme, when a sheet uses a class that produces no CSS, or when the stylesheet stops compiling.
+
+## Component sheets
+
+The skill's canonical markup lives in `skills/tuinmaximaal-design/components/*.html` and `pages/*.html`, one sheet per reusable unit, with a `<!-- COMPONENT: name -->` marker per variant or state. DESIGN.md references them as `` `@components/x.html` `` (Google's DESIGN.md external references). Classes the theme doesn't have yet live in `tools/design-sync/components.css` (shared) and `tools/design-sync/components/<sheet>.css`, and the sync merges them into `assets/theme.css`.
+
+```
+npm run sheets [-- <sheet>]              # viewable gallery in tmp/components/ (index.html, or <sheet>.html)
+npm run component:add -- <file>.proposal.html   # add a block proposed in a design session
+```
+
+A design session in any environment (claude.ai, Desktop, Claude Code) can produce a proposal file when you ask it to add a component, section or pattern to the skill (`references/iterate.md` → Proposals for the skill). In a Claude Code session on this repo, ask it to "add this proposal": it runs `component:add`, adds the when-to-use line to DESIGN.md, and opens a PR. `skills:check` fails when a sheet or an `@`-reference is broken, or when DESIGN.md doesn't reference a sheet.
 
 Left out of DESIGN.md on purpose, after checking the StyleGuide module, `tailwind.cheatsheet.md`, `tailwind.dev.rules.md`, `tailwind.spacing.md`, `tokens.css` and the component CSS:
 

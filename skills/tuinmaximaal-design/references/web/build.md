@@ -39,7 +39,7 @@ Every variant answers the same question with a different structure, on at least 
 
 At least one variant is **bold**: it takes the expression options further than feels safe, and its trade-off starts with "Bold:". Boldness stays inside the register and the container: on product surfaces the product photo and price box stay the big moment.
 
-Each variant follows DESIGN.md as written, notably Layout (container, beige intro; a single section sits where it would on its page), Elevation & Depth (surfaces, the box decision, borders), Components (price box by component, `.option-card`, the image-tile scrim, content patterns), Typography (no eyebrows, tilted highlights). On top of that:
+Each variant follows DESIGN.md as written, notably Layout (container, beige intro; a single section sits where it would on its page), Elevation & Depth (surfaces, the box decision, borders), Components (price box by component, the choice card, the image-tile scrim, content patterns), Typography (no eyebrows, tilted highlights). On top of that:
 
 - **Calm:** show with product photos and icons, put explanations behind an info control, write a sentence only where a picture can't say it. Boldness comes from composition, never from more elements. Prototype notes go in the rationale, never in the design.
 - **Actions:** count the clicks to finish the main task; an element that adds a click earns it. Scrolling is cheap when the next thing peeks into view. Optional choices start empty and aren't required; nothing paid is preselected, no measurement prefilled.
@@ -59,7 +59,7 @@ Write `<name>-v1.variants.html` with the PLAN line, the registry and one section
 <section data-variant="A"><div>…</div></section>
 ```
 
-Keep display classes off the `section`; wrap the layout in a child. Extra styles go in a `<style type="text/tailwindcss">` block, using only theme classes in `@apply`: one unknown class stops the whole style block. React's `<script src>` tags and the `text/babel` root go in the same file. Then build:
+Every pattern that has a sheet (DESIGN.md → Components names each `@components/…` or `@pages/…` file; [components.md](components.md) maps the Figma design system's buttons, fields, dropdowns, breadcrumbs, pagination, cards, accordion, alerts, modals and pop-ups to theirs) comes from it: read the sheet, copy the block whole with its `<!-- COMPONENT: name -->` marker, and change only the content, the placement and the spacing around it. A pattern without a sheet is built from the prose and has no marker. Keep display classes off the `section`; wrap the layout in a child. Extra styles go in a `<style type="text/tailwindcss">` block, using only theme classes in `@apply`: one unknown class stops the whole style block. React's `<script src>` tags and the `text/babel` root go in the same file. Then build:
 
 ```
 node scripts/new-prototype.mjs <name>-v1.variants.html            # writes <name>-v1.html
@@ -70,12 +70,12 @@ The script inlines the theme stylesheet, the logo, the frame and the switcher, s
 
 ## 5. Check before delivering
 
-- `node scripts/check-prototype.mjs <name>-v1.html` passes: variant count, names, trade-offs, a bold one, theme classes only, nothing that needs a server.
+- `node scripts/check-prototype.mjs <name>-v1.html` passes: variant count, names, trade-offs, a bold one, theme classes only, nothing that needs a server. Its `components used` line lists the sheet blocks the build copied; a pattern that has a sheet but isn't on the line was hand-built: copy it from the sheet.
 - `node scripts/shoot.mjs <name>-v1.html --placement "<selector>"`, with one `--placement` per repeated component, checks every variant at 375, 768, 1024 and 1280 for overflow, console errors, axe and [placement.js](../../scripts/placement.js), and saves a screenshot of each. Every `drift` entry is fixed or explained in the rationale.
 - **Screenshots, looked at:** each variant at 375 and 1280, and at 768 or 1024 where the report flags overflow or drift or the layout changes there (the PDP buy box at `lg`). The longest DE or FR string is in at least one variant.
 - **Per variant**, against section 3: the DESIGN.md rules hold, the live baseline is in or its absence explained, one big moment, the click count is in the rationale, the logo-swap test passes (with another retailer's logo it wouldn't still work unchanged).
 - **Images:** one line each in the rationale: product media or editorial, ratio, crop (DESIGN.md → Layout).
-- **States:** every interactive control shows hover, focus, pressed and loading (DESIGN.md → Motion); text pairs meet AA apart from DESIGN.md's documented exceptions; the craft floor in [audit.md](audit.md) → Craft floor holds.
+- **States:** every interactive control shows hover, focus, pressed and disabled, as its sheet block does (DESIGN.md → Motion); Figma has no loading state, so don't invent one; text pairs meet AA apart from DESIGN.md's documented exceptions; the craft floor in [audit.md](audit.md) → Craft floor holds.
 
 ## 6. Deliver
 

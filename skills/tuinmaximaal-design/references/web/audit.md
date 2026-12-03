@@ -19,7 +19,7 @@ Checkout pages run on a separate LESS theme: judge them against their own styles
 Check the input against every section of DESIGN.md, including the flag line of each visual principle (Overview → Visual principles). The breaks to flag, with the section that holds the rule:
 
 - **Tokens** (Colors, Typography, Layout): a class outside the theme and the Tailwind neutrals, an arbitrary value, an inline colour, a new font, a size above `text-7`, running text not at 15px.
-- **Action colour** (Components → Buttons): a primary that isn't #809700 with its #6D8005 bottom border, more than one primary per view, a secondary or tertiary as loud as the primary, `btn-size-lg`.
+- **Action colour** (Components → Buttons): a primary that isn't #809700 with its #6D8005 bottom border, more than one primary per view, a secondary or tertiary as loud as the primary, a button size picked to make it stand out.
 - **Orange** (Colors): orange on a button, a link or small text.
 - **Purchase path** (SKILL.md → Brand core): a quote-request CTA or form, or a veranda or structure view without the configurator path. Always P0.
 - **Components:** a bordered message, a product tile without its white info area or price box, a content pattern that departs from Components → Content patterns, a form field without the theme's states, black weight below h2.
@@ -35,7 +35,7 @@ Each item is a target; the "flag" line names the common pattern that misses it.
 
 - **Contrast** (Colors → Contrast): on coloured surfaces, secondary text is tinted from the surface or the text colour, never a neutral grey.
 - **Spacing, type and motion:** Layout → Rhythm, Typography and Motion, as written.
-- **States:** every control has hover, focus, disabled, loading and error states; lists and results have an empty state; focus is visible from the keyboard.
+- **States:** every control has hover, focus and disabled states, and an error state where input can fail; lists and results have an empty state; focus is visible from the keyboard.
 - **Copy:** controls name their action ("Configureer je veranda", not "Klik hier"); errors name the problem and how to recover.
 - **Coverage:** everything the page promises can be found within seconds.
 
@@ -46,8 +46,9 @@ Each item is a target; the "flag" line names the common pattern that misses it.
 - **Container width** (Layout → Container). Flag: a full-bleed image or content outside the container.
 - **Intro** (Layout → Beige intro). Flag: no beige intro.
 - **Price box** (Components → Price box). Flag: a chip sized for another component, such as a 16px product-tile chip on an image tile or a promo-size chip on a product tile.
+- **Sheets** (Components). Flag (P2): a pattern that has a sheet but is built differently, without its `COMPONENT` marker or with other classes. Fix: the sheet's block.
 - **Text on photos** (Components → Content patterns → Image tile). Flag: white text on a photo without a scrim, as an AA risk; mark the ratio "unverified" when the evidence can't show it.
-- **Option cards** (Components → Forms → Selected card). Flag: `has-[:checked]:` or any other `has-[…]:` variant in a prototype.
+- **Option cards** (Components → Forms). Flag: `has-[:checked]:` or any other `has-[…]:` variant in a prototype.
 - **Emphasis** (Overview → Expression). Flag: gradient text (`bg-clip-text` with a gradient).
 - **Alerts and callouts** (Components → Messages). Flag: a coloured `border-left` or `border-right` above 1px on cards, list items, callouts or alerts.
 - **Depth** (Elevation & Depth). Flag: decorative or heavy drop shadows (`shadow-lg` and similar), hard offset shadows, glass and blur.
@@ -90,9 +91,9 @@ Use this structure:
 
 ### Findings
 1. **[P1] Orange primary button** · `button.bg-tmx-primary-orange`
-   - Rule: DESIGN.md → Colors: orange is an accent only; the primary button is #809700 (Buttons → Primary).
+   - Rule: DESIGN.md → Colors: orange is an accent only; the primary button is #809700 (Components → Buttons).
    - Impact: the action reads as a price or promotion; white on orange is 2.52:1 at 16px.
-   - Fix: `class="btn btn-primary"` (or `bg-btn-primary border-b-4 border-btn-primary text-btn-primary pt-3 pb-2`).
+   - Fix: `class="button button-primary"` (`@components/button.html#button-primary`).
 2. …
 
 ### CRO

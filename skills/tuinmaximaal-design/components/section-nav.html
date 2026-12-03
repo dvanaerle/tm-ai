@@ -1,0 +1,26 @@
+<!-- SHEET: section-nav
+     Use: DESIGN.md → Components → Product page.
+     Theme classes: container.
+     Prototype-only classes (tools/design-sync/components/section-nav.css): section-nav, section-nav-track, section-nav-link.
+     Source: the accepted v14 PDP (ecom2-m2-magento .scratch/pdp-cro/src-v14: ui14.jsx SectionNav, data14.jsx NAV, head.html
+     .snav; DESIGN-RATIONALE §21). The theme has no section nav yet.
+     Copy a COMPONENT block whole, keep its marker, and swap the placeholders for sourced content. -->
+
+<!-- COMPONENT: section-nav
+     The first thing below the intro: white, sticky at the top, anchors only (no name, price or button). The labels are
+     grey 14px semibold and left aligned; the section in view is green with a 3px green underline (aria-current="true",
+     set by a scroll spy: the last section whose top has passed 35% of the viewport, none while the intro is in view).
+     On phones the row scrolls sideways under a fade at both edges, and the scroll spy keeps the active link in view.
+     Each section carries the anchor's id; drop the link of a section the product doesn't have. -->
+<nav class="section-nav" aria-label="Op deze pagina">
+    <div class="container">
+        <div class="section-nav-track">
+            <a href="#productinformatie" class="section-nav-link">Productinformatie</a>
+            <a href="#daksoorten" class="section-nav-link">Daksoorten</a>
+            <a href="#specificaties" class="section-nav-link" aria-current="true">Specificaties</a>
+            <a href="#montage" class="section-nav-link">Montage</a>
+            <a href="#vergelijken" class="section-nav-link">Vergelijken</a>
+            <a href="#vragen" class="section-nav-link">Vragen</a>
+        </div>
+    </div>
+</nav>

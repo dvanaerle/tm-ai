@@ -1,0 +1,43 @@
+@layer components {
+    /* components/content-card.html: Figma's ui_card_a and ui_card_b. White, rounded-2, a 1px outline; the link's ::after
+       stretches over the card, so the whole card is the hit area. */
+    .content-card { @apply relative flex overflow-clip rounded-2 border bg-white text-body; container-type: inline-size; }
+    .content-card:has(.content-card-link:focus-visible) { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
+    .content-card-text { @apply flex flex-col gap-3 self-stretch wrap-break-word; }
+    /* Figma: Articulat CF Bold 24/32 from sm; 20/28 in a narrow card (the card is its own size container). */
+    .content-card-title { @apply text-5 leading-7 font-bold; }
+    /* Figma: 16/24 (IBM Plex Sans in Figma; the theme has Articulat CF only). */
+    .content-card-copy { @apply text-4 leading-6; }
+    /* Figma's tertiary link button: Articulat CF Bold 15/22, link olive, a 20px arrow 6px after the label. Inline, so
+       the arrow follows the label's last word when the label wraps instead of floating at the right edge. */
+    .content-card-link { @apply inline rounded-1 text-3.75 leading-5.5 font-bold text-link-text after:absolute after:inset-0 focus-visible:outline-none; }
+    .content-card-link > svg { @apply ml-1.5 inline-block size-5 align-middle; }
+    @media (hover: hover) and (pointer: fine) {
+        .content-card:hover .content-card-link { @apply text-link-textHover; }
+    }
+
+    /* ui_card_a: the photo on top at 16:9 (every photo we have is 16:9; Figma's fixed 480px crops it to a tall slice on
+       a phone), the text below with 16px padding, 24px from 30rem of card width. Gray-300 outline. */
+    .content-card-stacked { @apply flex-col border-gray-300; }
+    .content-card-stacked-media { @apply aspect-video w-full shrink-0; }
+    .content-card-stacked-media > img, .content-card-stacked-media > .image-placeholder { @apply size-full object-cover; }
+    .content-card-stacked-body { @apply flex flex-col items-start gap-4 p-4; }
+
+    /* ui_card_b: the text left, a square thumbnail top right. Light-grey outline. Figma's 124px (xs) leaves the text a narrow
+       column in a phone-width card, so the thumbnail is 96px under 24rem of card width, 124px from 24rem, 150px from 30rem. */
+    .content-card-thumb { @apply items-start gap-4 border-tmx-neutral-lightGrey p-4; }
+    /* The body fills the card's height: the link follows the text by 20px, or sits at the bottom beside a taller thumbnail. */
+    .content-card-thumb-body { @apply flex min-w-0 flex-1 flex-col items-start justify-between gap-5 self-stretch; }
+    .content-card-thumb .content-card-copy { @apply text-body/90; }
+    .content-card-thumb-media { @apply size-24 shrink-0 overflow-clip rounded-1; }
+    .content-card-thumb-media > img, .content-card-thumb-media > .image-placeholder { @apply size-full object-cover; }
+    .content-card-thumb-media > .image-placeholder { @apply p-2 text-3 wrap-anywhere; }
+    @container (width >= 24rem) {
+        .content-card-thumb-media { @apply size-31; }
+    }
+    @container (width >= 30rem) {
+        .content-card-title { @apply text-6 leading-8; }
+        .content-card-stacked-body { @apply gap-6 p-6; }
+        .content-card-thumb-media { @apply size-37.5; }
+    }
+}

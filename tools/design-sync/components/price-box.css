@@ -1,0 +1,30 @@
+@layer components {
+    /* components/price-box.html: the promo-label chip, also used on the image tile. */
+    /* In a narrow tile the amount drops whole under "vanaf" rather than breaking beside it; max-w-full keeps the
+       tilted chip inside its column. */
+    .promo-price { @apply inline-flex w-fit max-w-full flex-wrap items-baseline gap-x-1.5 bg-price px-2 py-1.5 text-white -rotate-2; }
+    .promo-price-from { @apply text-3.75 font-semibold md:text-4.75; }
+    .promo-price-amount { @apply min-w-0 text-5 font-black wrap-break-word md:text-6; }
+    /* The struck old price beside a promo chip: flat, no chip, in the surrounding text colour. */
+    .promo-price-old { @apply text-3.75 font-semibold line-through md:text-4.75; }
+}
+/* components/price-box.html → price-box-buy-box: the buy box's price row. From PR #277 (product-page.css and
+   product-prices.css); move to the sync once merged. In the utilities layer, like the theme's own price rules, so they
+   outrank the theme's rule and the utilities on the markup (flex-1 on .final-price), as the unlayered PR CSS does. */
+@layer utilities {
+    /* The chip is 24px at every width (main: 20px, 24px from md), tabular. */
+    .product-info-main .buy-box-wrapper .final-price .price { @apply inline-block px-2 pt-1 pb-0.5 text-6 tabular-nums; }
+    /* The chip column takes what the row leaves; "Incl. btw" with its (i) follows or wraps below (price-row-meta). */
+    .buy-box .price-box { flex: 1 1 0%; min-inline-size: 0; max-inline-size: max-content; }
+    /* A chip never runs past the box: a long amount (or a placeholder) wraps inside it. */
+    .buy-box .final-price { flex: none; max-inline-size: 100%; }
+    .buy-box .final-price .price { overflow-wrap: anywhere; }
+    /* Live, the flex utility on .price-container beats the theme's .price-container { display: block } (the theme puts
+       its component CSS before Tailwind's utilities); in assets/theme.css the order is the other way round, so restate it. */
+    .buy-box .price-container { display: flex; }
+    /* The row: the chip, then "Incl. btw" with its (i) as one group that never breaks; the panel takes the full width
+       below. The row gap clears the chip's −2° tilt when the group wraps under it on a phone. */
+    .buy-box .price-row { @apply flex flex-wrap items-center gap-x-3 gap-y-2; }
+    .buy-box .price-row-meta { @apply inline-flex items-center gap-1 text-3.5 whitespace-nowrap; }
+    .buy-box .price-row > .price-info { @apply basis-full; }
+}

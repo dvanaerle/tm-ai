@@ -1,0 +1,16 @@
+@layer components {
+    /* components/read-more.html: a <details> that shows its content clamped while closed.
+       ::details-content is made visible, the body clamps itself, and the summary (the button) sits below it. */
+    /* Items stretch, so ::details-content (and the body in it) takes the full width; the toggle keeps w-fit. */
+    .read-more { @apply flex flex-col gap-3; }
+    .read-more::details-content { content-visibility: visible; }
+    .read-more-toggle { @apply order-last list-none; }
+    .read-more-toggle::-webkit-details-marker { display: none; }
+    .read-more-body { @apply relative max-h-40 w-full overflow-hidden; }
+    .read-more[open] .read-more-body { @apply max-h-none overflow-visible; }
+    /* The theme's fade over the last lines; gone once open. */
+    .read-more-fade { @apply pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-showMore; }
+    .read-more[open] .read-more-fade, .read-more:not([open]) .read-more-less, .read-more[open] .read-more-more { @apply hidden; }
+    .read-more-chevron { @apply transition-transform duration-200 ease-out motion-reduce:transition-none; }
+    .read-more[open] .read-more-chevron { @apply rotate-180; }
+}

@@ -515,7 +515,7 @@ The palette comes from the theme's `tmx` namespace. `primary` is an alias for `t
 - **Dark green** (#001A13) belongs to the shell (Components → Shell). **Medium green** (#002E21) is used only at 10% as a tag tint.
 - **Lighter green (`tmx-primary-lighterGreen` #809700)** is the action colour: the primary button, checked checkboxes and radios, selected cards, the pager, link hover and the USP check marks. **Light green (`tmx-primary-lightGreen` #6D8005)** is its shadow: the primary button's 4px bottom border and hover fill.
 - **Lighter green second (#8BA407)** is used for search-suggestion hover and the secondary link hover.
-- **Orange (`tmx-primary-orange` #FF8000)** is an accent only: the price box, heading and paragraph highlights, badges (cart count) and active states (active menu item). Orange never fills a button, never colours an action, and is never used as small text on white.
+- **Orange (`tmx-primary-orange` #FF8000)** is an accent only: the price box, heading and paragraph highlights, badges (cart count) and selected filter or step states. Hover and the active menu item are a light green box (`bg-tmx-primary-green/5`), never orange. Orange never fills a button, never colours an action, and is never used as small text on white.
 - **Warm surfaces.** Beige (`tmx-secondary-beige` #FFF5ED) is used for the intro section of every page (`bg-container-beige`) and content boxes; sand (`tmx-secondary-sand` #F5E6D7) for stronger content bands. Both also carry parts of the shell. White, beige and sand are the only page surfaces (Elevation & Depth → Surfaces). Bone (#E0D2C5) is not a surface.
 - **Neutrals.** Grey (#636363) is used for field labels, placeholders and hover/focus borders. Light grey (#E3E3E3) is used for resting borders on inputs, tiles and filters. Lightest grey (#F9FAFB) is used for read-only value blocks. Medium grey (#878787) is used for the active slider dot.
 - **Tailwind neutrals.** The theme's neutrals cover only the roles above. Hyvä builds on Tailwind, and the theme extends Tailwind's default palette rather than replacing it, so the full default scales compile. For a neutral role the theme lacks, use the warm `stone` scale, which sits well on beige and sand, with one class per role across the page:
@@ -541,12 +541,12 @@ The linter's contrast warnings come from the live theme and are known:
 
 | Component | Pair | Ratio | Rule for prototypes |
 |---|---|---|---|
-| `button-primary` | white on #809700 | 3.31:1 | Brand standard; keep it, at the default size anyway (Buttons → Sizes). Flag it in audits as a theme-level finding, not a prototype error. |
+| `button-primary` | white on #809700 | 3.31:1 | Brand standard, and Figma's primary: keep it at every size (Components → Buttons). Flag it in audits as a design-system finding, not a prototype error. |
 | `button-primary-hover` | white on #6D8005 | 4.43:1 | As above. |
-| `button-tertiary-hover` | #809700 on white | 3.31:1 | Hover state only; the resting state is green. |
+| `button-tertiary-hover` | #809700 on white | 3.31:1 | The live theme's link-like tertiary only; the Figma tertiary in the sheets is grey on a light-grey outline. |
 | `form-choice-checked` | #E3E3E3 glyph on white | 1.28:1 | The disabled checked state, which WCAG exempts. The enabled checked state is a white glyph on #809700, a graphic that passes 3:1. |
-| `heading-highlight`, `paragraph-highlight`, `price-box` | white on #FF8000 | 2.52:1 | Signature brand detail. Use it only on heavy text: headings, the paragraph highlight and the price box at its size per component (Components → Price box). The product tile's 16px weight-900 price is the theme's own choice, a documented exception like the primary button. Never put small or regular-weight text on orange. |
-| `breadcrumbs` | #8A7B6C on #FFF5ED | 3.81:1 | Theme as is. Don't reuse brown for other text. |
+| `heading-highlight`, `paragraph-highlight`, `price-box` | white on #FF8000 | 2.52:1 | Signature brand detail. Use it only on heavy text: headings, the paragraph highlight and the price box at its size per component (Components → Price box). The product tile's 16px weight-900 price and the flat data badges ("Deze overkapping", the cart count) are the theme's own choices, documented exceptions like the primary button. Never put other small or regular-weight text on orange. |
+| `breadcrumbs` | #8A7B6C on #FFF5ED | 3.81:1 | The live theme only; prototypes use the Figma breadcrumbs (green and grey on white). Don't reuse brown for other text. |
 
 ## Typography
 
@@ -615,22 +615,22 @@ The reference is the homepage: a beige intro band holding the image tiles, a con
 
 **The box decision.** Every block on a page gets one of three treatments. Decide it per block:
 
-1. **A card that repeats** (a product tile, blog tile, review, link card or FAQ row) is a card: white, `rounded-2`. On white it has a 1px light-grey outline (`bg-white border border-tmx-neutral-lightGrey rounded-2`). On a beige or sand band it has no border: the change of surface does the separating. The one exception is the intro link card (Components → Intro link card).
+1. **A card that repeats** (a product tile, blog tile, review, link card or content card) is a card: white, `rounded-2`. On white it has a 1px light-grey outline (`bg-white border border-tmx-neutral-lightGrey rounded-2`). On a beige or sand band it has no border: the change of surface does the separating. The one exception is the intro link card (Components → Intro link card).
 2. **One block that needs emphasis** (a quote, a text + image content block, a promo) is a surface box: beige, `rounded-2`, no border. Sand is the stronger step; the one green block is the strongest.
 3. **Everything else has no box:** running text in one to four columns, text + image, video + text, a gallery, the SEO text. It sits inside the container, separated by whitespace, with its images `rounded-2`.
 
 A card or surface box takes `p-4` to `p-6` (more on a content block), with `gap-3` to `gap-4` between cards. There is never one wrapper around everything, and a box or card holds its content directly, never another card of the same surface.
 
-- **Filter groups** keep a box each: outlined, or borderless beige, one style for all of them on a page.
+- **Filter groups** keep an outlined box each (Components → Filters).
 - **No borders on coloured boxes.** A beige, sand or green box is separated by its tone. The intro link card is the one bordered coloured card.
 - **One level of nesting,** and only when the inner box is a different surface: white tiles in a beige box. The same surface inside the same surface, or a third level, is wrong.
 
 **Tinted tile bands.** A section of repeated cards may sit on a full-width beige or sand band, with its content in the container, to set it apart from the white around it. The cards on it are white without a border. A band is a colour only: its images and cards stay contained.
 
-**Category grid.** The intro is a beige band. The grid area is white, with one box per filter group: outlined, or borderless beige. A sand trust or USP block sits between product rows. Below the grid, the FAQ is a list of outlined rows and the SEO text sits unboxed, clamped with the theme's "Lees meer" fade (`bg-gradient-showMore` over the last lines, then a tertiary "Lees meer" button). Product tiles on the white grid keep their white info area and outline; on a tinted band they lose the outline.
+**Category grid.** The intro is a beige band. The grid area is white, with one outlined box per filter group. A sand trust or USP block sits between product rows. Below the grid, the FAQ is a list of outlined rows and the SEO text sits unboxed, clamped with the theme's "Lees meer" fade (`bg-gradient-showMore` over the last lines, then a tertiary "Lees meer" button). Product tiles on the white grid keep their white info area and outline; on a tinted band they lose the outline.
 
 - `shadow-1px` (inset 0 0 0 1px green) is a crisp selected or hover outline without layout shift. The product tile uses it together with the green hover border.
-- `shadow-arrow` (0 4px 12px rgb(0 0 0 / 0.16)) is for floating elements only: carousel arrows (Components → Carousel arrows), dropdowns and overlays.
+- `shadow-arrow` (0 4px 12px rgb(0 0 0 / 0.16)) is for floating elements only: carousel arrows and the floating buy bar. Figma gives the dropdown list `shadow-lg` and modals and pop-ups `shadow-xl`.
 - There are no decorative drop shadows on cards, no heavy or dark shadows, no glassmorphism, and the theme is always light.
 
 ## Shapes
@@ -649,97 +649,125 @@ Motion confirms a state change (hover, focus, open/close, selection); it never p
 
 ## Components
 
+Component implementations live as HTML sticker sheets in `components/` and `pages/`: one file per reusable unit, with a `<!-- COMPONENT: name -->` marker per variant or state. Read each file before use. Copy a block whole, keep its marker, and change only the content, the placement and the spacing around it. Each sheet's header names its theme classes and its prototype-only classes. The rules below are what markup can't show.
+
+The Figma design system (Tuinmaximaal Design System → 02 Components) is the source for the components it has: buttons, inputs, checkboxes and radios, dropdowns, breadcrumbs, pagination, cards, accordion, alerts, modals and pop-ups. Where Figma and the live theme differ, the sheets follow Figma and the difference is theme work; [references/web/components.md](references/web/components.md) maps each Figma component to its sheet block and lists the differences.
+
 ### Buttons
 
-The base `.btn` is `flex items-center justify-center gap-2`, 16px semibold, `rounded-1`, with `transition-all`. Disabled buttons get `opacity-50` and `cursor-not-allowed`.
+`@components/button.html`: `button-primary`, `button-secondary`, `button-tertiary`, `button-transparent`, `button-sizes`, `button-icon-leading`, `button-icon-trailing`, `button-icon-only`, `button-icon-round`, `button-icon-sizes`, `button-pair`, `button-full-width`, `button-small`, `button-states`.
 
-- **Primary** (`.btn-primary`): a #809700 fill, white text and a **4px bottom border in #6D8005** (`border-b-4 border-btn-primary`), with `pt-3 pb-2 px-6` so the label sits optically centred. On hover and focus the fill turns #6D8005. This is the only action colour. Use one primary action per view.
-- **Secondary** (`.btn-secondary`): transparent, green text and a 1px green border. On hover it fills green with white text.
-- **Tertiary** (`.btn-tertiary`): no padding, green text, and #809700 on hover. It behaves like an inline link.
-- **Sizes:** use `btn-size-sm` (`px-4 py-1.5`) and the default (`px-6 py-2.5`, no size class) only. The theme also defines `btn-size-lg` (`px-8 py-4.5`, 24px text); never use it. The product page's main CTA is a default-size `btn-primary w-full`. Primary buttons swap the vertical padding for the bottom-border correction. Tertiary buttons keep `p-0` at every size. Add `w-full` for a full-width button.
-- **Forced states:** `--hovered`, `--focused` and `--disabled` apply the hover, focus and disabled looks without interaction. The styleguide uses them, and they are handy for showing states side by side in a prototype.
-- **Focus:** the theme removes the outline and shows the hover fill. Prototypes add a visible ring as well (`focus-visible:ring-4 ring-form-input/50`).
+- The primary (#809700 with a #6D8005 bottom border) is the only action colour: one per view.
+- `.button` alone is Figma's Size=M (40px high). S, L, XL and 2XL exist; pick by role, not to make a button stand out.
+- A block that offers two actions puts a primary beside a secondary. Tertiary is a quiet grey outline; Transparent is a link-weight action with no box.
+- Keyboard focus is Figma's 4px halo in the button's colour (grey on tertiary and transparent).
 
 ### Forms
 
-`form` and `fieldset` are `flex flex-col gap-4`. A `.field` is `flex flex-col gap-1.5`.
+`@components/form.html`: `form-field`, `form-field-filled`, `form-field-error`, `form-field-warning`, `form-field-success`, `form-field-disabled`, `form-field-required`, `form-field-icons`, `form-field-prefix`, `form-field-leading-dropdown`, `form-field-trailing-dropdown`, `form-select`, `form-select-error`, `form-textarea`, `form-textarea-error`, `form-checkbox`, `form-checkbox-sizes`, `form-checkbox-info`, `form-radio`, `form-radio-sizes`, `form-check-circle`, `form-fieldset`.
 
-- **Label:** 14px medium, grey. Required fields (`field-required` or `required`) get a red asterisk in `tmx-status-error`. A label may carry a trailing info icon for a tooltip, in grey.
-- **Structure:** a label, then `.control` (`relative flex flex-col gap-y-2`) holding the input, then an optional `.messages` or `.warning` line. `.field-group` stacks related fields with `gap-0.5`. `field-reserved` comes from the Hyvä parent theme (`base` doesn't style it); keep it on fields as the theme does.
-- **Input, select and textarea:** full width, 16px, `px-3.5 py-2.5`, `rounded-1`, a white fill, green text, a 1px light-grey border and a grey placeholder at 90%.
-- **Hover:** grey border. **Focus:** grey border plus a 4px `ring-form-input/50`.
-- **Error:** border in `tmx-status-error`, focus ring `ring-form-input-error/20`, an error icon inside the field on the right, and the message below in 14px `tmx-status-error-text`. Associate it with `aria-describedby`.
-- **Success:** border in `tmx-status-success`, focus ring at 20% and a check icon inside the field.
-- **Warning hint:** 14px grey with a leading info icon.
-- **Filled:** green 16px text, same border as the default state.
-- **Disabled:** `opacity-50`.
-- **Select:** `.form-select` has the same box as the input, with `pr-13` and a green chevron 1rem from the right.
-- **Floating label** (`field-floating`, input before label in the markup): the label sits inside the field (`p-3.5`, 16px) and, on focus or once filled, scales to 75% at 65% opacity and moves up; the input switches to `pt-5 pb-1.5`. The transition is 100ms `ease-in-out` on opacity and transform.
-- **`aria-invalid:`** is a theme variant for `[aria-invalid="true"]`, used for the error border and ring on a flagged field.
-- **Checkbox and radio:** 20px, a 1px light-grey border, grey on hover and focus, and a 4px grey focus ring. When checked they fill #809700 with a white glyph and a transparent border. A disabled checked control is a white box with a light-grey border and a light-grey glyph. The checkbox is `rounded-1`, the radio `rounded-full`. The label is 16px regular green; give the whole row a comfortable hit area.
-- **Selected card** (option tiles): #F8FCE6 background with a #809700 border. The base theme has no class for it, so prototypes use `.option-card` from the prototype stylesheet (`assets/theme.css`): a `label.option-card` holding a visually hidden radio or checkbox (`sr-only`) and the card's content. It turns selected when its input is checked and shows the focus ring when the input has keyboard focus.
+- Every field has a visible label above it. An error says what is wrong and how to fix it, under the field, tied to it with `aria-describedby`.
+- Option tiles are choice cards: `@components/choice-card.html` (`choice-card-image`, `choice-card-price`, `choice-card-checkbox-info`, `choice-card-horizontal`, `choice-card-radio`, `choice-card-illustration`, `choice-card-invalid`, `choice-card-disabled`). The classes carry their own checked states; never write `has-[…]:` variants yourself.
+- A custom list that opens under a field (images or icons per option) is the dropdown: `@components/dropdown.html` (`dropdown-closed`, `dropdown-open`, `dropdown-list-images`, `dropdown-list-icons`). A plain choice stays a native select.
 
 ### Messages
 
-`.message` is `flex items-start gap-2 p-3 rounded-1`, 14px, with a tinted `-subtle` background, `-strong` text and a leading 20px icon in the status default colour. **Messages have no border**: no outline and no side stripe. Links inside messages are underlined. The types are notice (neutral, with no icon), info, success, warning and error.
+`@components/message.html`: `message-notice`, `message-info`, `message-success`, `message-warning`, `message-error`, the outlined `message-*-outline` versions, `message-with-link`.
+
+- A message is a tinted box without a border; the outline version (1px light grey on white) is for a message that sits on a tinted surface. Never a side stripe.
+- Pick the type by meaning; the notice is neutral.
+
+### Overlays
+
+`@components/modal.html`: `modal`, `modal-breakpoints`. `@components/popup.html`: `popup-image`, `popup-image-sm`.
+
+- A modal asks one question with an icon, a title, one or two sentences and two actions; the actions close it.
+- The pop-up is the newsletter sign-up with a photo. Neither opens on page load in a design for a product or category page.
+
+### Navigation
+
+`@components/breadcrumbs.html`: `breadcrumbs`, `breadcrumbs-back`, `breadcrumbs-scroll-states`. `@components/pagination.html`: `pagination`, `pagination-middle`, `pagination-buttons`.
+
+- Breadcrumbs sit on white. On phones the trail scrolls sideways with the current page pinned; a single-level page uses the back link.
+- The current page in the pager is outlined green on a pale green fill.
 
 ### Product tile
 
-The product tile is a 1px light-grey border with `rounded-2` and `overflow-hidden`. On hover it gets a green border plus `shadow-1px`, with colour and shadow transitions. It has a 16:9 image and a **white info area** (`py-3 px-4`) holding the name (15/16px semibold, clamped to 3 lines), up to three dash-prefixed USPs in 14px, and the price at the product-tile size (Price box). In related-product sliders the tile gets a full-width primary button. On white the tile has its 1px light-grey outline; on a beige or sand band it has none (Elevation & Depth → The box decision).
+`@components/product-tile.html`: `product-tile`, `product-tile-long-name`, `product-tile-slider`, `product-tile-grid`, `product-tile-band`.
+
+- On white the tile has its light-grey outline; on a beige or sand band it has none (Elevation & Depth → The box decision).
+- The name clamps at 3 lines; in related-product sliders the tile gets a full-width primary button.
 
 ### Price box
 
-The price box scales with its component; pick the size by component, not from the global `price` token. Every chip is `bg-price` with white text, tilted −2°, and the old price is never in a chip.
+`@components/price-box.html`: `price-box-tile`, `price-box-tile-old`, `price-box-promo`, `price-box-promo-old`, `price-box-buy-box`, `price-box-buy-box-old`.
 
-| Component | Chip | Source |
-|---|---|---|
-| Product tile | the theme's `.price-container` > `.price`: 16px weight 900, `py-1 px-2`; the old price 16px medium, struck through, before it | `product-prices.css` |
-| Image tile and promo label | "vanaf" `text-4.75` semibold, then the amount `text-6` black (24px), `px-2 py-1.5`, `gap-1.5` between them; below `md` "vanaf" is `text-3.75` and the amount `text-5` | the theme's promo-banner label |
-| Product page buy box | the largest on the page: the final price `text-5`, `text-6` from `md`; the old price 16px semibold green, 20px from `md`, struck through | `product-prices.css` (`.buy-box-wrapper`) |
-
-Use the table's classes on a `span` chip where the theme markup doesn't apply (the image tile, a promo label).
+- The chip scales with its component: pick the block by component (product tile, image tile or promo label, buy box), never from the global `price` token.
+- Every chip is tilted −2°. The old price is never in a chip and never rotated.
+- On a product page the buy box's chip is the page's main price; the sticky buy bar repeats it as a 15px chip, and in a table the price is black-weight text.
+- Delivery cost comes from the postcode check, never from a line next to the price.
 
 ### Content patterns
 
-- **Content block (text + image, on colour).** One beige box, `rounded-2` and `overflow-hidden`, split in half (`md:grid-cols-2`). The text side has generous padding (`p-6`, `p-12` from `md`, `p-20` (80px) from `xl`) and holds a heading in `text-7 font-black`, body text, and a primary button beside a secondary one. The image fills the other half up to the box edges, with no padding (`size-full object-cover`), so it is rounded only on its outer corners by the box's `overflow-hidden`. The image may sit left or right. This is the "one block that needs emphasis" with an image; never a padded box with a separately rounded image inside it.
-- **Image tile.** The homepage's category entries. A contained lifestyle photo with `rounded-2` and `overflow-hidden`, with a soft dark scrim behind the text (`bg-gradient-to-br from-tmx-primary-black/60 via-transparent to-transparent` over the top left, and the same `to-tr` over the bottom left). It holds a white heading top left in `text-7 font-black`, a price chip under it at the image-tile size (Price box), and a default-size primary button bottom left ("Stel nu samen", "Bekijk producten"). A tile without a price ("Losse onderdelen", "Zelf monteren of via partner?") keeps the heading and the button. Two or six tiles in the intro are the big moment of a home or category page. The scrim is required: white text never sits on a bare photo.
-- **Intro link card.** In the beige intro: a beige card with a sand border on three sides (`border-2 border-r-0 border-tmx-secondary-sand`), `rounded-2` and `overflow-hidden`. The text side is `p-6`, with a `text-5 font-bold` title and a green arrow link (#8BA407 on hover only: it is 2.7:1 on beige), and a photo sits flush on the right edge, rounded on its outer corners only. Three in a row from `lg`. It is the one bordered coloured card.
-- **Blog tile.** A repeated card: a photo at 16:9 (`aspect-video`), rounded at the top, then `p-4` with a category pill (`bg-tmx-neutral-lightestGrey rounded-full text-3.5 px-3 py-1`), a `text-4 font-semibold` title, a `text-3.5` excerpt clamped to 3 lines (`line-clamp-3`) and a tertiary "Lees verder →" link. Outlined on white, borderless on a tinted band.
-- **Review cards.** Outlined white cards on white, with the Trustpilot-style rating summary above them as an outlined pill (`rounded-full border border-tmx-neutral-lightGrey`).
-- **Quote.** A beige surface box with the quote in `text-4.5 font-semibold`, beside a column of running text.
-- **FAQ.** A list of outlined rows on white (`gap-3`), each a question with a chevron that opens its answer (Motion).
-- **Carousel arrows.** The theme's slider buttons: `size-12` white squares at 90% opacity (`bg-white/90`), `rounded-1`, `shadow-arrow`, a green arrow icon, placed over the images.
-- **Buttons.** Default size everywhere (48px high), a primary beside a secondary where a block offers two actions (Buttons).
-- **Upsell link card.** A white card with a `stone-200` outline and `rounded-2`, a small image, a bold 15px title that is the link with an arrow after it, and a 14px line of text. It points to a related page or offer (samplepakket, showroom, vergunning, montagepartner). Never full width: at most `max-w-xl`, two side by side, or one in a side column.
-- **Read-more fade.** Long running text and long spec lists are clamped, with `bg-gradient-showMore` over the last lines and a tertiary "Toon meer" / "Toon alle specificaties" button with a chevron after the label. One fade per block; two expanders never sit directly under each other.
+Each pattern is its own sheet.
+
+- **Content block.** `@components/content-block.html`: `content-block`, `content-block-image-left`. The "one block that needs emphasis" with an image: one beige box with the photo flush to its edges, left or right. Never a padded box with a separately rounded image inside it.
+- **Image tile.** `@components/image-tile.html`: `image-tile`, `image-tile-plain`, `image-tile-intro`. A contained lifestyle photo with a heading, a price chip where there is a price, and one primary action. Two or six tiles in the intro are the big moment of a home or category page. The scrim is required: white text never sits on a bare photo.
+- **Intro link card.** `@components/link-card.html#link-card-intro`, three in a row: `link-card-intro-row`. In the beige intro only, and the one bordered coloured card. The link is green; #8BA407 on hover only, because it is 2.7:1 on beige.
+- **Upsell link card.** `@components/link-card.html#link-card-upsell`, a line drawing instead of a photo: `link-card-upsell-drawing`, two side by side: `link-card-upsell-pair`, on a beige or sand surface: `link-card-upsell-on-surface`. It points to a related page or offer (samplepakket, showroom, vergunning, montagepartner) inside the section it belongs to. In running content it stays at most `max-w-xl` wide.
+- **Content card.** `@components/content-card.html`: `content-card-stacked`, `content-card-stacked-row`, `content-card-thumb`, `content-card-thumb-row`. A photo, a title, a line of text and a link: the photo on top, or a thumbnail beside the text.
+- **Blog post card.** `@components/blog-tile.html#post-card-grid`: the theme's post card, in a grid that fits up to four columns. Its 16:9 photo is the one editorial photo at that ratio; a post without a photo keeps the empty beige box.
+- **Filter pills.** `@components/filter-pills.html`: `filter-pills`, `filter-pills-blog-intro`. One row of category links above a list; the current one is filled and marked `aria-current`.
+- **Review cards.** `@components/review-card.html`: `review-summary`, `review-card`, `review-card-row`. Shop reviews only: there are no reviews per product.
+- **Quote.** `@components/quote.html`: `quote`, `quote-start`. A beige box beside a column of unboxed running text.
+- **Accordion.** `@components/accordion.html`: `accordion-closed`, `accordion-open`, `accordion-plain`, `accordion-plain-icon`, `accordion-list`. Outlined `rounded-1` rows with a grey plus and minus, 8px apart; the plain version has no box.
+- **FAQ.** `@components/faq.html`: `faq-list`, `faq-item-open`. The accordion with one question per row.
+- **Read-more fade.** `@components/read-more.html#read-more-text` for long running text; long spec lists use Tables → spec list. One fade per block; two expanders never sit directly under each other.
+- **Carousel arrows.** `@components/carousel-arrows.html`: `carousel-arrows-gallery`, `carousel-arrows-row`. Over a row of images only.
 
 ### Tables
 
-Data a visitor compares (product lines, roof types, sizes, specs) goes in a table, because visitors scan: a table beats paragraphs and tiles of the same facts.
+`@components/table.html`: `compare-table`, `compare-table-on-beige`, `spec-list`, `spec-list-short`.
 
-- Row labels in the left column, values per column; group rows under small bold headings. Values equal to the reference column may be grey, values that differ bold.
-- The table sits on the content grid, with `stone-200` hairlines between rows and no outlined wrapper. The column of the current product is marked by a 2px `tmx-primary-orange` frame with a flat orange badge on its top edge ("Deze overkapping"). A subtle tint behind it only on white, never a green tint on beige or sand.
-- Prices in a table are black-weight text, not orange chips: the buy box keeps the page's one price chip.
-- On phones the table scrolls horizontally with the label column sticky, or shows the current column beside one switchable column.
-- Specifications are one column of label–value rows, in groups (Afmetingen, Algemeen, Dak …), clamped with the read-more fade.
+- Data a visitor compares (product lines, roof types, sizes, specs) goes in a table, because visitors scan: a table beats paragraphs and tiles of the same facts.
+- No outlined wrapper. The current product's column has the orange frame and a flat badge on its top edge ("Deze overkapping"); a tint behind it only on white, never a green tint on beige or sand.
+- Specifications are the spec list: grouped label–value rows, clamped with the read-more fade.
+
+### Filters
+
+`@components/filter-drawer.html`: `filter-drawer-bar`, `filter-drawer-bar-active`, `filter-drawer-group`, `filter-drawer-group-closed`, `filter-drawer-chips`, `filter-drawer-chips-empty`, `filter-drawer-sheet`, `filter-drawer-footer-count`, `filter-drawer-footer-empty`, `filter-drawer-footer-error`.
+
+- Every filter group is an outlined box. Options that would give no results are hidden, never greyed out, and show no counts.
+- On phones the filters open as a bottom sheet whose footer button says how many results the choice gives.
 
 ### Lists
 
-`.list-usps` is a column with `gap-2` and a #809700 check-circle marker, 14px text, used for USPs and selling points. `.list-base` uses dash markers, `gap-1` and 14px text; use it for what is included ("Altijd meegeleverd"). Plus and minus points use a "+" and a "−" icon, not a check. List items wrap their text in `.list-text`.
+`@components/list.html`: `list-usps`, `list-base`, `list-plus-minus`.
+
+- `.list-usps` (a #809700 check) for USPs and selling points; `.list-base` (a dash) for what is included ("Altijd meegeleverd"); plus and minus points with a green "+" and a grey "−", never a check.
 
 ### Shell
 
-- **Header:** green with white text, a dark-green search field, an orange cart-count badge, light-green service links, and a red (logged out) or light-green (logged in) login indicator.
-- **Menu:** sand on desktop, beige on mobile with bone dividers (bone's only use). The active item is marked in orange.
-- **USP bar:** beige on desktop, sand on mobile.
-- **Breadcrumbs:** brown on beige.
-- **Footer:** green with dark-green dividers.
+`@components/logo-bar.html`: `logo-bar`. `@components/shell.html`: `shell-header`, `shell-menu`, `shell-menu-mobile`, `shell-menu-mobile-panel`, `shell-menu-legacy`, `shell-usp-bar`, `shell-mobile-search`, `shell-breadcrumbs`, `shell-footer`.
+
+- Prototypes get the logo bar from the build script; never hand-build it, and never add a breadcrumb under it. The full shell is only for a question about the shell itself (the build reference's `--shell`).
+- **Header:** green with white text and white service links, a dark-green search field, an orange cart-count badge, and a red (logged out) or light-green (logged in) login indicator.
+- **Menu:** the mega menu (`shell-menu`) on stores that have one: a sand strip whose items open a white panel over a dimmed page; on phones a full-height drawer with light-grey dividers. Stores without it keep the old menu (`shell-menu-legacy`). Hover and the active or open item are a light green box (`bg-tmx-primary-green/5`), never orange.
+- **USP bar:** beige on desktop, sand on mobile. **Breadcrumbs:** Navigation → breadcrumbs (the live site still shows them brown on beige). **Footer:** green with dark-green dividers.
 - **Checkout:** out of scope; see Known exceptions.
 
-Prototypes replace this shell with the single green logo bar the build script adds, unless the question is about the shell itself; see the build reference.
+### Product page
+
+`@pages/pdp.html`: `pdp-intro`, `pdp-buy-box`, `pdp-buy-box-direct-add`, `pdp-buy-box-cart`, `pdp-section-nav`, `pdp-sticky-buy-bar`, `pdp-content-order`. The layout of a product page, with the reason for each choice in its comments; [references/web/pdp.md](references/web/pdp.md) holds the facts it has to fit. Its parts have their own sheets:
+
+- **Sibling switcher.** `@components/sibling-switcher.html`: `sibling-switcher`, `sibling-switcher-open`, `sibling-switcher-loading`, `sibling-switcher-colour-loading`. Size and colour are links to sibling products, never options on one product.
+- **Info disclosure.** `@components/info-disclosure.html`: `info-disclosure`, `info-disclosure-open`, `info-disclosure-table`. An ⓘ toggle that opens an explanation in place (price, delivery cost), never a popover over the buy box.
+- **Buy-box rows.** `@components/buy-box-row.html`: `buy-box-rows`, `buy-box-row-delivery`, `buy-box-row-delivery-postcode`, `buy-box-row-delivery-postcode-result`, `buy-box-row-pickup`, `buy-box-row-usps`. Delivery cost comes from the postcode check in the delivery row.
+- **Section nav.** `@components/section-nav.html`: `section-nav`. Anchors only; the active link is green with a green underline.
 
 ## Known exceptions
 
 - **Checkout:** the checkout runs on a separate LESS theme. This document doesn't describe it, and audits of checkout pages judge it against its own styles.
 - **PDP configurator button:** the theme uses #8BA407 (`tmx-primary-lighterGreenSecond`) there. That is a theme bug tracked outside this skill; always use #809700.
 - **Blog links:** the theme uses orange text; it's a legacy usage, not a pattern.
+- **Built components that differ from the rules above**, followed as the theme builds them: the blog post card (`rounded-lg`, a square tinted chip, `shadow-md` on hover), the blog filter pills (`rounded-1`), the product page H1 (`font-bold`, not black), the sibling switcher (14px semibold green labels, medium-grey field borders, `shadow-lg` on its size list) and the buy-box hairlines (light grey).

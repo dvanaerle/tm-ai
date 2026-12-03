@@ -1,0 +1,10 @@
+@layer components {
+    /* components/list.html */
+    /* Plus and minus points: .list-usps's column and 14px text, with a 20px "+" or "−" circle instead of the check. */
+    .list-points { @apply flex list-none flex-col gap-2 pl-0; }
+    .list-points > li { @apply flex gap-1.5; }
+    .list-points .list-text { @apply text-3.5 font-normal; }
+    .list-points > li::before { @apply flex size-5 shrink-0 items-center justify-center rounded-full text-3.5 leading-none font-bold text-white; }
+    .list-points-plus::before { @apply bg-tmx-primary-lighterGreen; content: '+'; }
+    .list-points-minus::before { @apply bg-tmx-neutral-grey; content: '\2212'; }
+}

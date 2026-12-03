@@ -1,0 +1,62 @@
+@layer components {
+    /* pages/pdp.html: the product page layout. */
+
+    /* Intro: the gallery and buy-box row on the beige intro band. */
+    .pdp-intro { @apply bg-container-beige pt-4 pb-4 md:pt-6 md:pb-6; }
+    /* The gallery column (PR #277 product-detail-page.phtml: lg:!sticky lg:top-4 on .gallery-wrapper; move to the sync once
+       merged). In the grid's items-start row it travels down with the buy box and stops at its bottom edge. min-w-0 keeps
+       the carousel track from widening the grid column. */
+    .gallery-wrapper { @apply flex min-w-0 flex-col gap-3 lg:sticky lg:top-4; }
+    .pdp-gallery-main { @apply overflow-hidden rounded-2; }
+    .pdp-gallery-thumbs { @apply hidden grid-cols-6 gap-2 md:grid; }
+    .pdp-gallery-thumb { @apply overflow-hidden rounded-1 border-2 border-transparent transition-colors hover:border-stone-500 focus-visible:ring-4 focus-visible:ring-form-input/50 motion-reduce:transition-none; }
+    .pdp-gallery-thumb[aria-current="true"] { @apply border-tmx-primary-green; }
+    .pdp-gallery-thumb > .image-placeholder { @apply p-1 text-2.5; }
+    /* A stand-in line for a part that has its own sheet (the comment above it names the block). */
+    .pdp-slot { @apply rounded-1 border border-dashed border-stone-300 p-3 text-3.5 text-tmx-neutral-grey; }
+
+    /* Sticky buy bar (v14): white, docked full width at the bottom below 1360px, floating bottom-centre from 1360px with
+       8px corners and the floating shadow, narrow enough to clear the chatbot (right) and the store switcher (left). One
+       row on one centre line: 64 × 36 thumbnail, the H1 word for word on one line, the 15px price chip, one Size=L primary.
+       The container queries below key on the bar's own width. */
+    .pdp-sticky-buy-bar { @apply sticky bottom-0 z-40 w-full border-t border-stone-200 bg-white px-4 pt-2 md:px-6; padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); container-type: inline-size; }
+    @media (min-width: 1360px) {
+        .pdp-sticky-buy-bar { @apply bottom-4 mx-auto rounded-2 border p-2 shadow-arrow; width: min(44rem, 100vw - 49rem); }
+    }
+    .pdp-sticky-buy-bar-inner { @apply mx-auto flex max-w-7xl items-center gap-3; }
+    .pdp-sticky-buy-bar-thumb { @apply aspect-video w-16 flex-none overflow-hidden rounded-1; }
+    .pdp-sticky-buy-bar-thumb > .image-placeholder { @apply size-full p-0.5 text-2.5 leading-tight; }
+    .pdp-sticky-buy-bar-name { @apply min-w-0 flex-1 truncate text-3.75 leading-5 font-semibold; }
+    .pdp-sticky-buy-bar-price { @apply flex-none; }
+    .pdp-sticky-buy-bar-action { @apply flex-none; }
+    /* "Configureer uw …" from 48rem of bar width (the docked bar on a laptop), "Configureer" below that. */
+    .pdp-sticky-buy-bar-long { @apply hidden; }
+    @container (width >= 48rem) {
+        .pdp-sticky-buy-bar-long { @apply inline; }
+        .pdp-sticky-buy-bar-short { @apply hidden; }
+    }
+    /* Phones: no thumbnail; the name over the price on the left, the button on the right. */
+    @container (width < 36rem) {
+        .pdp-sticky-buy-bar-inner { @apply grid gap-x-3 gap-y-0.5; grid-template-columns: minmax(0, 1fr) auto; }
+        .pdp-sticky-buy-bar-thumb { @apply hidden; }
+        .pdp-sticky-buy-bar-name { @apply col-start-1 row-start-1 text-3.5; }
+        .pdp-sticky-buy-bar-price { @apply col-start-1 row-start-2 justify-self-start; }
+        .pdp-sticky-buy-bar-action { @apply col-start-2 row-span-2 row-start-1; }
+    }
+
+    /* Content below the section nav, on white, in the v14 order; scroll-mt keeps a heading clear of the 52px sticky nav. */
+    .pdp-section { @apply scroll-mt-13 bg-white; }
+    /* v14's 80px rhythm from md; a phone gets 48px around and 32px inside a section, so a screen isn't half white space. */
+    .pdp-section-body { @apply flex flex-col gap-8 py-12 md:gap-12 md:py-20; }
+    /* Every section after the first starts on a stone-200 line across the content width. */
+    .pdp-section + .pdp-section .pdp-section-body { @apply border-t border-stone-200; }
+    /* A statement heading's second line: the proof, in stone-600. */
+    .pdp-section-sub { @apply block text-stone-600; }
+    .pdp-section-split { @apply grid gap-8 md:gap-10 lg:grid-cols-12 lg:gap-14; }
+    .pdp-section-main { @apply flex flex-col gap-8 md:gap-10 lg:col-span-7; }
+    .pdp-section-side { @apply flex flex-col gap-8 md:gap-10 lg:col-span-5; }
+}
+/* The bar's chip at 15px: in the utilities layer, after the theme's .price-container .price, so it wins. */
+@layer utilities {
+    .pdp-sticky-buy-bar-price .price { @apply px-1.5 pt-0.5 pb-0 text-3.75 leading-5 tabular-nums; }
+}

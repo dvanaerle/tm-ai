@@ -1,0 +1,20 @@
+@layer components {
+    /* components/message.html: Figma's Alerts. The theme's .message is the older look (p-3, gap-2, 21px lines, mb-2);
+       this is the Figma version: p-4, gap-3, 14px on a 20px line at 90% opacity, rounded-1, no margin.
+       Color variant: a status tint, the status-strong text and the status icon. Outline variant: no fill, a 1px light-grey
+       border, neutral-text copy, the icon keeps its status colour. The base without a status is the neutral one. */
+    .alert { @apply flex w-full items-start gap-3 rounded-1 bg-tmx-neutral-lightestGrey p-4 text-3.5 leading-5 font-normal text-tmx-primary-black; }
+    .alert > svg { @apply size-5 shrink-0; }
+    .alert > span { @apply min-w-0 grow opacity-90; }
+    .alert a { @apply underline; }
+    .alert-info { @apply bg-tmx-status-info-subtle text-tmx-status-info-strong; }
+    .alert-info > svg { @apply text-tmx-status-info; }
+    .alert-success { @apply bg-tmx-status-success-subtle text-tmx-status-success-strong; }
+    .alert-success > svg { @apply text-tmx-status-success; }
+    .alert-warning { @apply bg-tmx-status-warning-subtle text-tmx-status-warning-strong; }
+    .alert-warning > svg { @apply text-tmx-status-warning; }
+    .alert-error { @apply bg-tmx-status-error-subtle text-tmx-status-error-strong; }
+    .alert-error > svg { @apply text-tmx-status-error; }
+    /* After the statuses, so it wins on fill and text colour. */
+    .alert-outline { @apply border border-tmx-neutral-lightGrey bg-transparent text-tmx-status-neutral-text; }
+}

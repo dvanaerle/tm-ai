@@ -1,0 +1,77 @@
+<!-- SHEET: image-tile
+     Use: DESIGN.md → Components → Content patterns.
+     Theme classes: none.
+     Prototype-only classes (tools/design-sync/components/image-tile.css; promo-price* from price-box.css, image-placeholder from components.css): image-tile, image-tile-media, image-tile-content, image-tile-body, image-tile-title,
+     promo-price, promo-price-from, promo-price-amount, image-placeholder; from tools/design-sync/components/button.css: button,
+     button-primary.
+     Source: the homepage's category entries; the price chip is the theme's promo-banner label (24px amount, py-1.5).
+     The action is the Figma primary button (button.html#button-primary, Size=M), not the theme's .btn.
+     Copy a COMPONENT block whole, keep its marker, and swap the placeholders for sourced content.
+     A live photo replaces the .image-placeholder div with <img src="…" alt="…">; the scrim stays. -->
+
+<!-- COMPONENT: image-tile
+     Heading, price chip at the image-tile size, one primary action bottom left. -->
+<article class="image-tile">
+    <div class="image-tile-media">
+        <div class="image-placeholder">[PLACEHOLDER: image, veranda on a terrace]</div>
+    </div>
+    <div class="image-tile-content">
+        <div class="image-tile-body">
+            <h3 class="image-tile-title">[PLACEHOLDER: category name]</h3>
+            <p class="promo-price">
+                <span class="promo-price-from">vanaf</span>
+                <span class="promo-price-amount">[PLACEHOLDER: price]</span>
+            </p>
+        </div>
+        <a href="#" class="button button-primary">Stel nu samen</a>
+    </div>
+</article>
+
+<!-- COMPONENT: image-tile-plain
+     A tile without a price ("Losse onderdelen", "Zelf monteren of via partner?") keeps the heading and the action. -->
+<article class="image-tile">
+    <div class="image-tile-media">
+        <div class="image-placeholder">[PLACEHOLDER: image, loose parts]</div>
+    </div>
+    <div class="image-tile-content">
+        <div class="image-tile-body">
+            <h3 class="image-tile-title">[PLACEHOLDER: category name]</h3>
+        </div>
+        <a href="#" class="button button-primary">Bekijk producten</a>
+    </div>
+</article>
+
+<!-- COMPONENT: image-tile-intro
+     Two (or six) tiles in the intro: the big moment of a home or category page. -->
+<div class="grid gap-4 md:grid-cols-2">
+    <article class="image-tile">
+        <div class="image-tile-media">
+            <div class="image-placeholder">[PLACEHOLDER: image, product line one]</div>
+        </div>
+        <div class="image-tile-content">
+            <div class="image-tile-body">
+                <h3 class="image-tile-title">[PLACEHOLDER: product line]</h3>
+                <p class="promo-price">
+                    <span class="promo-price-from">vanaf</span>
+                    <span class="promo-price-amount">[PLACEHOLDER: price]</span>
+                </p>
+            </div>
+            <a href="#" class="button button-primary">Stel nu samen</a>
+        </div>
+    </article>
+    <article class="image-tile">
+        <div class="image-tile-media">
+            <div class="image-placeholder">[PLACEHOLDER: image, product line two]</div>
+        </div>
+        <div class="image-tile-content">
+            <div class="image-tile-body">
+                <h3 class="image-tile-title">[PLACEHOLDER: product line]</h3>
+                <p class="promo-price">
+                    <span class="promo-price-from">vanaf</span>
+                    <span class="promo-price-amount">[PLACEHOLDER: price]</span>
+                </p>
+            </div>
+            <a href="#" class="button button-primary">Stel nu samen</a>
+        </div>
+    </article>
+</div>

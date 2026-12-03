@@ -1,0 +1,54 @@
+@layer components {
+    /* components/link-card.html: the intro link card, the one bordered coloured card (sand on three sides, photo flush right). */
+    .intro-link-card { @apply relative flex overflow-hidden rounded-2 border-2 border-r-0 border-tmx-secondary-sand bg-tmx-secondary-beige; }
+    .intro-link-card:has(.intro-link-card-link:focus-visible) { @apply ring-4 ring-form-input/50; }
+    /* min-w-0 lets a long title wrap instead of pushing the photo past the card edge. */
+    .intro-link-card-body { @apply flex min-w-0 grow flex-col justify-center gap-3 p-6; }
+    /* The theme's size: 16px, 20px from lg. */
+    .intro-link-card-title { @apply text-4 font-bold wrap-break-word text-body lg:text-5; }
+    /* Green at rest; #8BA407 on hover only, it is 2.7:1 on beige. The ::after stretches the link over the card. */
+    .intro-link-card-link { @apply wrap-break-word text-3.75 font-semibold text-tmx-primary-green transition-colors after:absolute after:inset-0 focus-visible:outline-none motion-reduce:transition-none; }
+    .intro-link-card:hover .intro-link-card-link { @apply text-tmx-primary-lighterGreenSecond; }
+    /* Flush on the right edge: the card's overflow-hidden rounds its outer corners only. */
+    .intro-link-card-media { @apply w-25 shrink-0 sm:w-34.5; }
+    .intro-link-card-media > img, .intro-link-card-media > .image-placeholder { @apply size-full min-h-33 object-cover; }
+    .intro-link-card-media > .image-placeholder { @apply p-2 text-3 wrap-anywhere; }
+    /* The arrow is inline after the last word, so it wraps with the label. */
+    .intro-link-card-link > svg { @apply inline size-4 align-middle; }
+
+    /* components/link-card.html: the upsell link card (Figma ui_card_c_upsell): white, a 1px #E3E3E3 outline, text left,
+       a 140px photo flush right at full card height, at least 108px tall. The 36rem cap is the sheet's max-w-xl. */
+    .upsell-link-card { @apply relative flex min-h-27 w-full items-stretch overflow-clip rounded-2 border border-tmx-neutral-lightGrey bg-white transition-colors duration-100 ease-out motion-reduce:transition-none; container-type: inline-size; }
+    /* ui_card_c_upsell-on-surface: on a beige or sand band, no outline. */
+    .upsell-link-card-on-surface { @apply border-0; }
+    @media (hover: hover) and (pointer: fine) {
+        .upsell-link-card:hover { @apply border-stone-400; }
+        .upsell-link-card:hover .upsell-link-card-link { @apply decoration-current; }
+        .upsell-link-card:hover .upsell-link-card-media > * { @apply scale-104; }
+    }
+    .upsell-link-card:active { @apply border-stone-500 bg-stone-50; }
+    /* Keyboard focus: the 2px green outline around the whole card, not around the title. */
+    .upsell-link-card:has(.upsell-link-card-link:focus-visible) { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
+    .upsell-link-card-body { @apply flex min-w-0 flex-1 flex-col justify-center gap-1 p-4; }
+    /* The title is the link: olive, bold, the underline only on hover; its ::after makes the whole card the hit area. */
+    .upsell-link-card-link { @apply wrap-break-word text-3.5 leading-5 font-bold text-link-text underline decoration-transparent underline-offset-2 after:absolute after:inset-0 focus-visible:outline-none; }
+    /* From 30rem of card width: 20px padding and a 15/22 title. */
+    @container (width >= 30rem) {
+        .upsell-link-card-body { @apply p-5; }
+        .upsell-link-card-link { @apply text-3.75 leading-5.5; }
+    }
+    .upsell-link-card-text { @apply wrap-break-word text-3.5 leading-5 text-body/90; }
+    /* Figma's 140px photo, but at most 40% of a card narrower than Figma's 376px xs (on a band, in a sidebar), so the text keeps room. */
+    .upsell-link-card-media { @apply relative w-2/5 max-w-35 shrink-0 overflow-clip bg-stone-100; }
+    .upsell-link-card-media > img, .upsell-link-card-media > .image-placeholder { @apply absolute inset-0 size-full object-cover; }
+    .upsell-link-card-media > .image-placeholder { @apply p-2 text-3 wrap-anywhere; }
+    /* A line drawing: contained on white with 8px padding. */
+    .upsell-link-card-drawing { @apply bg-white; }
+    .upsell-link-card-drawing > img { @apply object-contain p-2; }
+    @media (prefers-reduced-motion: no-preference) {
+        .upsell-link-card-link { transition: text-decoration-color 200ms ease-out; }
+        .upsell-link-card-media > * { transition: scale 400ms cubic-bezier(.2, .7, .2, 1); }
+    }
+    /* Two (or more) cards: 36rem columns, left aligned, stacking without a breakpoint below 22rem each. */
+    .upsell-link-card-pair { @apply grid gap-x-6 gap-y-4; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 36rem)); }
+}

@@ -6,10 +6,16 @@
  * built-ins (`node:`) and their own files, because claude.ai runs them without `npm install`; a
  * package such as Playwright is resolved at runtime from the user's project (bento/lib.mjs).
  *
+ * Component sheets (components/*.html, pages/*.html) follow DESIGN.md's External References: each
+ * starts with a `<!-- SHEET: <file name> -->` header and has at least one `<!-- COMPONENT: <name> -->`
+ * marker, marker names are unique, and DESIGN.md references every sheet. Every inline-code @-reference
+ * in DESIGN.md's prose or a sheet (`@components/button.html#button-primary`) resolves inside the skill
+ * folder to an existing file, and its fragment to an element id or a COMPONENT marker there.
+ *
  * Usage: npm run skills:check
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
+import { basename, join, relative, resolve, sep } from 'node:path';
 
 const root = resolve(import.meta.dirname, '../skills');
 const errors = [];
@@ -39,6 +45,59 @@ for (const entry of readdirSync(root, { withFileTypes: true }).filter((e) => e.i
             errors.push(`${relative(root, script)}: imports "${specifier}"; use a node: built-in, or resolve the package at runtime`);
         }
     }
+    errors.push(...references(join(root, entry.name)));
+}
+
+/** The sheet and @-reference rules for one skill folder. */
+function references(dir) {
+    const skill = basename(dir);
+    const sheets = ['components', 'pages'].flatMap((folder) => (existsSync(join(dir, folder))
+        ? readdirSync(join(dir, folder)).filter((name) => name.endsWith('.html')).map((name) => `${folder}/${name}`)
+        : []));
+    const found = sheetRules(dir, skill, sheets);
+    // DESIGN.md's prose: without the front matter and fenced code blocks
+    const design = join(dir, 'DESIGN.md');
+    const prose = existsSync(design)
+        ? readFileSync(design, 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---/, '').replace(/^```[\s\S]*?^```/gm, '')
+        : '';
+    const referenced = new Set();
+    for (const [from, source] of [['DESIGN.md', prose], ...sheets.map((sheet) => [sheet, readFileSync(join(dir, sheet), 'utf8')])]) {
+        for (const [, path, fragment] of source.matchAll(/`@([^`\s#]+\.\w+)(?:#([^`\s]+))?`/g)) {
+            const problem = referenceProblem(dir, path, fragment);
+            if (problem) found.push(`${skill}/${from}: @${path}${fragment ? `#${fragment}` : ''}${problem}`);
+            else if (from === 'DESIGN.md') referenced.add(relative(dir, resolve(dir, path)).split(sep).join('/'));
+        }
+    }
+    for (const sheet of sheets.filter((sheet) => !referenced.has(sheet))) found.push(`${skill}/${sheet}: DESIGN.md doesn't reference it`);
+    return found;
+}
+
+/** Each sheet starts with its SHEET header and has COMPONENT markers that are unique across the skill. */
+function sheetRules(dir, skill, sheets) {
+    const found = [];
+    const markers = new Map();
+    for (const sheet of sheets) {
+        const source = readFileSync(join(dir, sheet), 'utf8');
+        const name = basename(sheet, '.html');
+        if (source.match(/^\s*<!--\s*SHEET:\s*([\w-]+)/)?.[1] !== name) found.push(`${skill}/${sheet}: no <!-- SHEET: ${name} header at the top`);
+        const names = [...source.matchAll(/<!--\s*COMPONENT:\s*([\w-]+)/g)].map((match) => match[1]);
+        if (names.length === 0) found.push(`${skill}/${sheet}: no COMPONENT marker`);
+        for (const marker of names) {
+            if (markers.has(marker)) found.push(`${skill}/${sheet}: COMPONENT ${marker} is also in ${markers.get(marker)}`);
+            else markers.set(marker, sheet);
+        }
+    }
+    return found;
+}
+
+/** Why an `@path#fragment` reference doesn't resolve inside the skill folder, or null when it does. */
+function referenceProblem(dir, path, fragment) {
+    const target = resolve(dir, path);
+    if (path.startsWith('/') || !target.startsWith(dir + sep)) return ' points outside the skill folder';
+    if (!existsSync(target)) return ': no such file';
+    if (!fragment) return null;
+    const ids = new Set([...readFileSync(target, 'utf8').matchAll(/\bid=["']([^"']+)["']|<!--\s*COMPONENT:\s*([\w-]+)/g)].map((match) => match[1] ?? match[2]));
+    return ids.has(fragment) ? null : `: no element id or COMPONENT marker "${fragment}"`;
 }
 
 function scripts(dir) {
