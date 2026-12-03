@@ -12,6 +12,10 @@ Agent skills for Tuinmaximaal and Gumax®, the tools that keep them in step with
 | [tuinmaximaal-asset-path](skills/tuinmaximaal-asset-path/SKILL.md) | Upload paths and filenames for CMS assets |
 | [tuinmaximaal-magento-content](skills/tuinmaximaal-magento-content/SKILL.md) | Magento content work in the browser: CMS and category pages, localisation, media, email templates, campaigns, SEO/CRO and parity reviews |
 
+## Personal skills
+
+- [apple-hig](skills/apple-hig/SKILL.md) — Personal skill for responsive web design and reviews using Apple’s Human Interface Guidelines.
+
 ## Install
 
 Every change to a skill on `main` publishes a [release](https://github.com/dvanaerle/tm-ai/releases/latest) with a version number (`vYYYY.MM.DD`) and one zip per skill. Its notes list the zips that changed.
