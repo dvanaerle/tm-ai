@@ -10,6 +10,7 @@ Agent skills for Tuinmaximaal and Gumax®, the tools that keep them in step with
 | [tuinmaximaal-copy](skills/tuinmaximaal-copy/SKILL.md) | Copy in the house tone of voice, with the word lists |
 | [tuinmaximaal-translator](skills/tuinmaximaal-translator/SKILL.md) | Brand-sensitive translation (EN, FR, NL, DE) |
 | [tuinmaximaal-asset-path](skills/tuinmaximaal-asset-path/SKILL.md) | Upload paths and filenames for CMS assets |
+| [tuinmaximaal-magento-content](skills/tuinmaximaal-magento-content/SKILL.md) | Magento content work in the browser: CMS and category pages, localisation, media, email templates, campaigns, SEO/CRO and parity reviews |
 
 ## Install
 

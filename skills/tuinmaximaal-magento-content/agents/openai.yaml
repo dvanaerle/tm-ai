@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tuinmaximaal Magento Content"
+  short_description: "Magento CMS, category content, campaigns and verification"
+  default_prompt: "Use $tuinmaximaal-magento-content to complete this Magento content task in my authenticated browser session and verify the requested stage."
