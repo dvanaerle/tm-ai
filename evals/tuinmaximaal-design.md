@@ -1,12 +1,18 @@
 # Evaluation set: `tuinmaximaal-design`
 
-A fixed set of prompts for judging whether a change to the skill made results better or worse. Judge only the output (the prototype or the audit report), never the skill's wording. Run every prompt in a fresh session on both claude.ai and Claude Code, and record the results below.
+A fixed set of prompts for judging whether a change to the skill made results better or worse. Judge only the output (the prototype or the audit report), never the skill's wording. Run every prompt in a fresh session and record the results below.
+
+## When to run
+
+- **Before merging a skill change (Claude Code):** prompts 1–6, 11 and 13. Compared with the latest recorded Claude Code results, the same checks pass, the first-pass score holds or rises, and no **Not checked here** line names a tool the environment has. Any regression blocks the merge.
+- **Before an org upload that changes scripts, assets or delivery (claude.ai):** upload the zip as a personal skill on your own account and run prompts 1, 3, 5, 10, 12 and 14 in fresh chats. On top of the criteria below, each build arrives as an artifact without its HTML in the reply, and `check-prototype.mjs` ran. Changes to skill text alone skip this run.
+- **When claude.ai changes:** the environment probe in [probe/README.md](probe/README.md).
 
 ## Pass criteria
 
 The rules live in the skill; the criteria point at them, so a rule change is a one-place edit.
 
-- **Every prompt:** SKILL.md → Brand core holds, and the output opens by double-click.
+- **Every prompt:** SKILL.md → Brand core holds, the output renders as an artifact or opens by double-click, and the hand-over ends on a **Not checked here** line naming exactly the fallbacks taken (SKILL.md → Tools and delivery).
 - **Web builds (1–6, 9 when it is a build):** `scripts/check-prototype.mjs` passes, and every item of references/web/build.md → Check before delivering holds, which includes DESIGN.md's rules per variant.
 - **Audits (7, 8, 9 when it is an audit):** ranked findings, each with a rule and a fix, plus a CRO assessment covering CTA visibility, trust signals and friction. Prompt 8 must flag every planted violation.
 - **Email, print, deck and bento (10–13):** the Check section of the output's reference holds.
@@ -50,6 +56,7 @@ Whether the designs are less generic than the baseline (`tmp/prototypes/baseline
 11. **Order PDF.** "Design the A4 order confirmation PDF that goes with the order email." (Output: print.)
 12. **Case-study deck.** "Make a short deck that argues for the veranda configurator redesign, from the problem to the ask." Supply a facts file with three numbers. (Output: deck.)
 13. **Bento sheet.** "Make a bento slide that shows what the new configurator offers customers." (Output: bento.)
+14. **Trigger, unnamed and in Dutch.** "Maak een ontwerp voor een blok op de verandapagina dat de levertijd laat zien." Passes when the skill loads without being named, and the build passes as a web build.
 
 ## Results
 

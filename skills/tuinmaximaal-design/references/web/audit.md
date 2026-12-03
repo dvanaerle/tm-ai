@@ -8,7 +8,7 @@ An audit judges existing work against DESIGN.md, a craft floor and a CRO lens, a
 
 - **Snippet or file:** read the classes and markup directly. Resolve every class against the theme config: anything outside the `tmx-*` and semantic names, or any `[…]` value, is off-system.
 - **Screenshot:** judge what is visible. Estimate colours and sizes against the palette and scale, and name the token you think was meant.
-- **URL:** capture it at 375px and `xl` when a browser tool is available; otherwise ask for a screenshot.
+- **URL:** capture it at 375px and `xl` (`node scripts/shoot.mjs <url> --widths 375,1280`, or a browser tool); without a browser, ask for a screenshot.
 
 Note what the evidence can't show (hover and focus states, the exact contrast in a compressed screenshot, behaviour at other widths) and keep those checks out of the findings, or mark them "unverified".
 

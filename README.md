@@ -19,6 +19,7 @@ Every change to a skill on `main` publishes a [release](https://github.com/dvana
 
 - New skill: **Add → Upload a skill**, and pick the zip. Everyone in the organization gets it in claude.ai, the desktop app and Claude Code.
 - Update: open the skill in **Inventory** → **Upload new version**, and pick the new zip. **Version history** on the same page rolls back to an earlier version.
+- Optional, for `tuinmaximaal-design`: under **Organization settings → Capabilities**, set network egress to package managers plus specific domains, and add the shop domains (`tuinmaximaal.nl`, the other countries, `gumax.nl`). The skill then fetches the live page and its product photos itself; without them it asks for screenshots and draws photo placeholders.
 
 **Team members:** nothing to install. The skills appear under **Customize → Skills**, and Claude uses them when a task fits.
 
