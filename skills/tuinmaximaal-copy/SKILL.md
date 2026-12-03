@@ -1,132 +1,87 @@
 ---
 name: tuinmaximaal-copy
-description: Teksten voor Tuinmaximaal in de tone of voice van de schrijfwijzer. Gebruik dit bij het schrijven van een webpagina, blog, brochure, social post of klantmail voor Tuinmaximaal of Gumax®; bij het herschrijven van bestaande tekst van productgericht naar benefit-first; bij een kwaliteitscheck van een tekst tegen de schrijfwijzer; en wanneer een andere skill de merktoon of de aanspreekvorm nodig heeft.
+description: Tuinmaximaal and Gumax® copy in the brand voice, with the approved product terms for Dutch, German, French, English (UK) and Polish. Use when writing, rewriting, translating, localising or reviewing customer-facing text, such as web pages, product and category copy, UX copy, SEO titles and meta descriptions, CTAs, brochures, blogs, social posts, webcare and customer emails, and when another skill needs the brand voice, the address form or a product term.
 ---
 
-# Tuinmaximaal teksten
+# Tuinmaximaal copy
 
-Elke tekst dient één belofte: **maak buiten jouw thuis**.
+Every text serves one promise, **Maak buiten uw thuis**, and one pillar: **trust**. Trust comes from proof, not claims. The proof is the chain Tuinmaximaal keeps in its own hands: its own brand Gumax®, development, production, testing, warehouse and showrooms. Every promise in a text follows from that chain.
 
-Schrijf de tekst zelf in de taal van de markt. Voor een andere taal dan het
-Nederlands lever je eerst de Nederlandse versie en vertaal je die via de skill
-`tuinmaximaal-translator`. Voor zoekwoorden, meta-titel en interne links gebruik
-je de skill `web-quality-skills:seo`.
+## Voice
 
-## Zo klinkt Tuinmaximaal
+Tuinmaximaal is the dedicated, approachable authority: a **helpful neighbour** who knows everything about verandas. It is friendly and tidy, and never sounds like a manufacturer or a salesperson.
 
-Tuinmaximaal is de toegewijde en toegankelijke autoriteit. Je weet alles van
-overkappingen, en je praat als een **behulpzame buurman** met verstand van
-zaken — niet als een fabrikant, niet als een verkoper.
+- **Behulpzaam**, thinks along with the reader: _"Twijfelt u over de juiste maat? Onze montagevideo laat stap voor stap zien hoe u meet."_
+- **Zelfverzekerd**, every claim rests on a fact: _"Het aluminium is 25% sterker dan standaard aluminium en draagt 80 kg per m²."_
+- **Enthousiast**, enjoys outdoor living without exaggerating: _"Stelt u zich voor: een zwoele zomeravond, de schuifwand open, vrienden aan tafel."_
 
-Drie kernwoorden bepalen de toon:
-
-- **Behulpzaam** — je denkt mee en maakt het de lezer makkelijk. _"Twijfelt u over de juiste maat? Onze montagevideo laat stap voor stap zien hoe u meet."_
-- **Zelfverzekerd** — elke claim rust op een feit. _"Het Gumax® aluminium is 25% sterker dan standaard aluminium en draagt 80 kg per m²."_
-- **Enthousiast** — je schrijft met plezier over buitenleven, zonder overdrijving. _"Stelt u zich voor: een zwoele zomeravond, de schuifwanden open, vrienden aan tafel."_
-
-Vier dingen zijn Tuinmaximaal niet: belerend, schreeuwend (`MEGA DEAL!!!`),
-arrogant over concurrenten, of populair doen in jip-en-janneketaal.
+The voice stays calm (`MEGA DEAL!!!` is out), respectful of competitors, and talks to an adult reader without lecturing.
 
 ## Benefit-first
 
-**De gouden regel: begin bij de benefit, onderbouw met de feature.**
+**Open with the benefit, then prove it with the feature.** The reader buys a summer evening outside, a dry car, an extra room, not an aluminium profile. Each product has three layers (FAB): the feature (what it is), the advantage (what it does) and the benefit (what the reader gets from it).
 
-De lezer koopt geen aluminiumprofiel. De lezer koopt een zomeravond buiten, een
-droge auto, een extra kamer aan huis. Het kenmerk is het **bewijs** dat je die
-belofte waarmaakt.
+✗ _"De glazen schuifwand bestaat uit 10 mm gehard veiligheidsglas."_
+✓ _"Laat kinderen en huisdieren gerust spelen onder de overkapping. Het 10 mm geharde veiligheidsglas breekt nauwelijks en valt bij breuk uiteen in kleine, veilige stukjes."_
 
-Elk product heeft drie lagen: **Feature** (kenmerk) — wat is het? **Advantage**
-(voordeel) — wat doet het? **Benefit** (klantvoordeel) — wat heeft de klant
-eraan?
+Build every paragraph or block the same way:
 
-❌ Productgericht: _"De glazen schuifwand bestaat uit 10 mm gehard veiligheidsglas."_
-✅ Klantgericht: _"Laat kinderen en huisdieren gerust spelen onder de overkapping. Het 10 mm geharde veiligheidsglas breekt nauwelijks en valt bij breuk uiteen in kleine, veilige stukjes."_
+1. **Benefit:** the reader's gain as an experience or result, in the heading, subheading or first sentence.
+2. **Advantage + feature:** how the product delivers it, with one concrete spec.
+3. **Depth or CTA:** a second benefit, or the next step.
 
-Bouw elke alinea of tekstblok op hetzelfde patroon:
+One feature carries several benefits. Pick the one for this reader. For the do-it-yourselfer: _"Monteer het dak eenvoudig zelf, ook met z'n tweeën."_ For the reader who wants to enjoy: _"Zacht, diffuus licht zonder fel zonlicht of inkijk."_ The audience is cost-conscious and capable. They build it themselves (or have it built) and want to be proud of the result, so write with that confidence: the reader can do this, and Tuinmaximaal backs them all the way.
 
-1. **Benefit** — open met het klantvoordeel, in de kop, de tussenkop of de eerste zin, geschreven als beleving of resultaat.
-2. **Advantage + feature** — leg uit hoe het product dat waarmaakt, met een concrete specificatie.
-3. **Verdieping of CTA** — voeg een tweede voordeel toe of leid naar de volgende stap.
+## Steps
 
-Eén feature draagt meerdere benefits. Kies de benefit die bij deze lezer past: de
-doe-het-zelver ("Bouw in fases en verdeel de investering.") of de genieter ("Uw
-tuinkamer groeit mee met uw wensen."). De doelgroep is kostenbewust en capabel:
-iemand die zelf bouwt (of laat bouwen) en trots wil zijn op het resultaat. Spreek
-dat vertrouwen uit.
+1. **Set the frame.** Name the market and the channel before writing a word. They decide the language, the address form and the price notation:
 
-## Werkwijze
+   | Market | Language | Address form | Price | From-price |
+   | --- | --- | --- | --- | --- |
+   | Netherlands, Flanders | Dutch | website and brochure `u`; blog, social, chat and email `je` | `€ 1.151` | `vanaf € 799` |
+   | Germany | German | `Sie` | `1.151 €` | `ab 799 €` |
+   | France, Wallonia | French | `vous` | `1 151 €` | `à partir de 799 €` |
+   | United Kingdom | English (UK) | `you` | `£ 1,151` | `from £ 799` |
 
-1. **Zet het kader.** Benoem het kanaal en de markt, en daaruit de aanspreekvorm
-   en de taal, voordat je één woord schrijft. Eerst het taalgebied:
+   Round amounts above 100; keep smaller ones exact (`€ 37,45`). Use one address form from the heading to the CTA. Use `jij`/`jouw` only for emphasis (_"Maak buiten jouw thuis"_). Refer to the company as `wij` or `Tuinmaximaal`, and speak to the reader directly instead of about "de klant". ✗ _"Klanten kunnen hier hun overkapping samenstellen."_ ✓ _"Stel hier uw overkapping samen."_
 
-   | Taalgebied | Aanspreekvorm |
-   | --- | --- |
-   | Nederland en Vlaanderen | per kanaal, zie hieronder |
-   | Duitsland | `Sie` — in alle kanalen |
-   | Frankrijk en Wallonië | `vous` — in alle kanalen |
-   | Verenigd Koninkrijk | `you` |
+   Then load the branch the task takes:
+   - Any language other than Dutch, as source or target: [localisation.md](references/localisation.md) plus the glossary for that language.
+   - Web pages, UX copy, SEO or CRO: [web.md](references/web.md).
+   - Social posts or webcare: [social.md](references/social.md).
 
-   Daarna het kanaal, voor Nederland en Vlaanderen:
+2. **Collect the proof.** Every number and spec comes from the brief, the product data, Marketing's FAB sheet when the user supplies it, or [brand.md](references/brand.md), which also holds the USPs and their standard wording. When a claim lacks its fact, ask for the fact or drop the claim; product facts are Development's to confirm. Done when every benefit you plan to write has its proof next to it.
 
-   | Kanaal | Aanspreekvorm |
-   | --- | --- |
-   | Website | `u` |
-   | Brochure | `je` |
-   | Blog | `je` |
-   | Social media | `je` |
-   | Chat en e-mail (klantcontact) | `je` |
+3. **Pick two or three benefits.** Choose the strongest for this reader and this page. The rest belongs elsewhere, or in the spec table.
 
-   Eén aanspreekvorm per tekst, van de kop tot de call-to-action.
+4. **Write.** Follow benefit-first, the writing rules and the claim rules below. Take product names, style names and colours from [brand.md](references/brand.md), and their translations from the glossary.
 
-   De schrijfwijzer spreekt zichzelf tegen over de brochure: de kanaaltabel in
-   ch. 3 zegt `je`, terwijl ch. 9.1 en de brochureprompt in ch. 9.4 `u` zeggen.
-   De tabel hierboven volgt ch. 3. Vraag het na zodra een brochureopdracht komt.
+5. **Check the finished text.** Go through each writing rule and each claim rule against the actual text, then the address form, the proof and every product term. Fix what fails. Done when each rule has a verdict about the text on the page, not about your intention.
 
-   Twee vaste regels: `jij` blijft eruit, behalve voor nadruk (`Maak buiten jouw
-   thuis` mag); over het bedrijf spreek je als `wij` of `Tuinmaximaal`, en je
-   spreekt de lezer direct aan in plaats van "de klant" in de derde persoon te
-   beschrijven.
+## Writing rules
 
-   ❌ _"Klanten kunnen hier hun overkapping samenstellen."_
-   ✅ _"Stel hier uw overkapping samen."_ (website)
-   ✅ _"Stel hier je overkapping samen."_ (blog)
+These apply to Dutch. For other languages, [localisation.md](references/localisation.md) says which carry over.
 
-2. **Haal het bewijs op.** Elk cijfer en elke specificatie komt uit de briefing of
-   uit de productdata. Mist een claim zijn feit, vraag dan om het feit of laat de
-   claim vallen. Verzin geen specificaties. Klaar wanneer elke benefit die je wilt
-   schrijven zijn bewijs ernaast heeft staan.
+1. **Active, present tense.** Leave out `kunnen`, `worden`, `zullen` and `te`, and let the main verb carry the sentence instead of `zijn`, `blijven` or `lijken`. ✗ _"De bestelling kan worden geplaatst via de website."_ ✓ _"Plaats de bestelling via de website en profiteer van de korting."_ ✗ _"De overkapping is uitbreidbaar met schuifwanden."_ ✓ _"Breid de overkapping uit met schuifwanden."_
+2. **Short sentences.** Aim for 8 to 10 words. Vary the length for rhythm and split long sentences.
+3. **Positive.** Say what the reader gets. Turn sentences with `nooit`, `geen` or `niet te` around. ✓ _"Zit langer comfortabel buiten, ook op frisse avonden."_
+4. **Concrete.** Facts and numbers instead of `perfect`, `ideaal` or `ultiem`. ✓ _"Het doek kaatst 89% van de warmte terug."_
+5. **Everyday words.** Explain jargon or replace it. Use numbers the reader understands without explanation as proof anywhere (25% sterker, 80 kg/m², 10 mm veiligheidsglas). Codes and standards (6063-T6, EN 1090-1) belong in spec tables. RAL numbers are the exception: put them in brackets after a colour, _"mat antraciet (RAL 7016)"_, because they help the do-it-yourselfer match existing window frames.
+6. **Make the experience tangible.** Use words that call up the dream: `droomoverkapping`, `buitenruimte`, `buitenleven`, `tuinkamer`.
+7. **Lowercase after a colon.** ✓ _"Het resultaat: een tuinkamer voor elk seizoen."_
+8. **At most one exclamation mark per text**, saved for the CTA or the lowest price guarantee.
+9. **The right form.** Running text for benefits and atmosphere. A list only for 3 to 6 equal points, and every point names its benefit: a row of specs convinces no one. A table for specs and comparisons. Write subheadings as benefits: _"Koel op de warmste dag"_.
+10. **End with a CTA.** The reader knows the next step: configure, visit a showroom, chat, read on. ✓ _"Stel uw overkapping samen en bereken direct de prijs."_
 
-3. **Kies twee of drie benefits.** De sterkste voor deze lezer en deze pagina; de
-   rest hoort elders, of in de specificatietabel.
+## Claim rules
 
-4. **Schrijf de tekst.** Volg het benefit-first patroon en alle schrijfregels
-   hieronder. Zet elke formulering die je overneemt om naar de aanspreekvorm uit
-   stap 1. Voor productnamen, stijlnamen, kleurvolgorde,
-   prijsnotatie en de standaardformuleringen van de USP's, lees
-   `references/terminologie.md`.
+Legal sets these, and they override every other source, including the FAB sheet. Phrase each claim within them, or leave it out and flag it for Legal.
 
-5. **Keur de tekst.** Loop de tien schrijfregels één voor één langs de afgeronde
-   tekst, plus de aanspreekvorm uit stap 1, het bewijs uit stap 2 en de
-   terminologie uit stap 4. Herstel wat niet klopt. Klaar wanneer elke
-   schrijfregel en elk van die drie punten een uitspraak heeft over de echte
-   tekst — niet over je bedoeling.
-
-## Schrijfregels
-
-1. **Actief.** Houd koppelwerkwoorden (zijn, worden, blijven, lijken, blijken) uit de plaats van het hoofdwerkwoord, en laat passieve hulpwoorden (kunnen, worden, te) weg. ❌ _"De overkapping is uitbreidbaar met schuifwanden."_ ✅ _"Breid de overkapping uit met schuifwanden."_
-2. **Tegenwoordige tijd.** ❌ _"U zult jarenlang plezier hebben van uw overkapping."_ ✅ _"U geniet jarenlang van uw overkapping."_
-3. **Korte zinnen.** Richtlijn 8 tot 10 woorden. Wissel af voor ritme, splits wat lang wordt. ✅ _"Het modulaire systeem groeit met u mee. Breid uit met schuifwanden, zonwering of verlichting. Wanneer u maar wilt."_
-4. **Positief.** Benoem wat de lezer wél krijgt. Staat er `nooit`, `geen` of `niet te` in een zin, draai die zin dan om. ❌ _"U hoeft nooit meer bang te zijn voor roest."_ ✅ _"Het aluminium blijft jarenlang mooi, ook in weer en wind."_
-5. **Concreet.** Feiten, cijfers en specificaties in plaats van vage superlatieven — `perfect`, `ideaal` en `ultiem` verdienen hun vertrek. ❌ _"Onze zonwering biedt superieure bescherming tegen de zon."_ ✅ _"Het doek kaatst 89% van de warmte terug. Zo blijft het aangenaam koel onder de overkapping."_
-6. **Alledaagse taal.** Leg een technische term uit of vervang hem. ❌ _"Dankzij thermische ontkoppeling blijven koudebruggen achterwege."_ ✅ _"Het montagesysteem houdt de isolatielaag in tact. Zo blijft uw woning warm en droog."_
-7. **Maximaal één uitroepteken per tekst.** Bewaar het voor de call-to-action of de laagsteprijsgarantie.
-8. **Kleine letter na een dubbele punt.** ✅ _"Het resultaat: een tuinkamer voor elk seizoen."_
-9. **Sluit af met een call-to-action.** De lezer weet de volgende stap: samenstellen, showroom bezoeken, chatten, verder lezen. ✅ _"Stel uw overkapping samen en bereken direct de prijs."_
-10. **Kies de juiste contentvorm.** Lopende tekst voor benefits en sfeer; een opsomming alleen bij 3 tot 6 gelijkwaardige punten; een tabel voor specificaties en vergelijkingen. Opsommingen zijn de uitzondering. Twijfel je? Schrijf het eerst als lopende tekst — blijkt het een verkapte lijst, maak er dan een opsomming van. Formuleer tussenkoppen als benefit: _"Koel op de warmste dag"_.
-
-**Doseer de techniek.** Cijfers die de lezer zonder uitleg snapt vormen het
-bewijs en mogen overal staan: 25% sterker, draagt 80 kg/m², kaatst 89% van de
-warmte terug, 10 mm veiligheidsglas. Codes en normen (6063-T6, EN 1090-1) horen
-in specificatietabellen. RAL-nummers zijn de uitzondering: bij kleuren helpen ze
-de doe-het-zelver bij het afstemmen op bestaande kozijnen, dus zet ze tussen
-haakjes — _"mat antraciet (RAL 7016)"_.
+- **Lowest price:** present it as a result of the chain (own production, direct delivery, large volumes), never on its own. The guarantee covers complete sets of verandas, sliding doors and automatic sun shading in the Netherlands, Belgium, France and Germany (a € 50 voucher) and the UK (a £ 50 voucher) when the reader finds the set cheaper elsewhere. Add no other conditions.
+- **Warranty:** 10 years on verandas and glass sliding doors. Accessories have shorter terms, so state a term for any other product only when the brief gives it. Add no conditions or exclusions.
+- **Strength, weather and lifespan:** allowed are a load of 80 kg/m², wind up to 32 m/s, snow load to NEN 6702, CE marking, TÜV audits and tests under extreme weather. Let the 10-year warranty carry the promise of a long life. Never claim a long lifespan as such, resistance to hurricanes or earthquakes, immunity to moisture or UV, or protection against all weather (a carport included).
+- **Superior Coating:** use only these points: superior gloss and colour retention, made by AkzoNobel Interpon (world leader in powder coatings), easy to maintain, designed to meet QUALICOAT performance requirements.
+- **Sustainability:** make no environmental claims, including the brand story's "100% recyclebaar". Avoid `duurzaam` even when you mean durable; name the proof instead (25% sterker aluminium, 10 jaar garantie).
+- **Home value:** _"kan de waarde van uw woning verhogen"_ is allowed. A guaranteed value or a higher sale price is not.
+- **Permits:** in NL, BE, DE and FR, a veranda is permit-free in most cases under conditions; refer the reader to their municipality or the online permit check. In the UK, only refer the reader to the local council. Never guarantee that no permit is needed.
+- **Other brands:** glass sliding doors fit under other verandas, and Shading Panels fit most brands; checking the fit is the customer's responsibility. Never mention warranty in that combination. For a new product, Legal confirms compatibility first.
