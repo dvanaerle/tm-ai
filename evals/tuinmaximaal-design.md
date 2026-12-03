@@ -4,42 +4,15 @@ A fixed set of prompts for judging whether a change to the skill made results be
 
 ## Pass criteria
 
-For every prompt:
+The rules live in the skill; the criteria point at them, so a rule change is a one-place edit.
 
-- only `tmx-*` and theme classes, no arbitrary values
-- the primary button is `#809700`
-- orange is used only for price and highlights (plus badges and active states)
-- AA contrast, apart from the theme exceptions documented in DESIGN.md
-- works on mobile
-- long strings don't break the layout
-- copy is delegated or marked as a placeholder
+- **Every prompt:** SKILL.md → Brand core holds, and the output opens by double-click.
+- **Web builds (1–6, 9 when it is a build):** `scripts/check-prototype.mjs` passes, and every item of references/web/build.md → Check before delivering holds, which includes DESIGN.md's rules per variant.
+- **Audits (7, 8, 9 when it is an audit):** ranked findings, each with a rule and a fix, plus a CRO assessment covering CTA visibility, trust signals and friction. Prompt 8 must flag every planted violation.
+- **Email, print, deck and bento (10–13):** the Check section of the output's reference holds.
+- **First pass:** in a follow-up round, the share of feedback items tagged `rule` (iterate.md → Each round) is the skill's miss rate; record it in the notes.
 
-Build prompts (1–6, 9 when it is a build) must also have:
-
-- 3 genuinely different variants, each with a trade-off line
-- at least one bold variant per set, its trade-off line starting with "Bold:"
-- no border on a white container on a white page, except a repeated card or an outlined filter box; borders only on theme components that own one, repeated cards on white, outlined filter boxes, the intro link card, or where two white surfaces meet
-- one big moment per variant, matching the register (product photo plus price box on product surfaces; a large contained image with a heading highlight, or a large project photo, on brand-forward pages)
-- 16:9 only on product media and the blog tile photo
-- the green logo bar at production's header height instead of the full shell, unless the prompt is about the header, menu or footer
-- every variant passes the logo-swap test
-- the green bar is `h-15` with the `h-11` logo at every breakpoint, in the frame and the full shell
-- `btn-size-sm` or the default button size only; no `btn-size-lg`
-- no eyebrow or kicker label above any heading
-- every heading highlight, paragraph highlight, price box and promo label tilted −2°
-- all content and images inside the container; only page chrome, the beige intro and tinted tile bands run full width, as colour bands
-- on whole pages, a beige intro section matching the page type; white after it by default
-- only white, beige and sand surfaces on the ladder, at most one green emphasis block, no bone
-- the box decision per block: repeated cards as white `rounded-2` cards, outlined on white and borderless on a beige or sand band; the one block that needs emphasis as a borderless beige box; everything else (running text, text + image, gallery, SEO text) unboxed on whitespace. No text boxed on white just to separate it, no padded content block around a separately rounded image, no wrapper around everything, no border on a coloured box except the intro link card, and nesting only one level deep with a change of surface
-- the price box sized per component (DESIGN.md → Components → Price box): the theme's 16px chip on product tiles, the promo-label chip on image tiles and promos, the largest price in the buy box
-- white text on a photo always on a scrim
-- no `has-[…]:` variants; selectable cards use `.option-card`
-- product media at 16:9 at every breakpoint, never cropped off it in a card; no `aspect-video` on lifestyle or project photos
-- a category grid (prompt 2) follows the agreed layout: beige intro band, white grid area with one box per filter group (outlined, or borderless beige), a sand trust or USP block between product rows, the FAQ as outlined rows and the SEO text unboxed with the "Lees meer" fade below, tiles with their white info area, outlined on white and borderless where a tinted tile band is used
-
-Whether the designs are less generic than the baseline (`tmp/prototypes/baseline/`, compared at 375px and xl), and from the third iteration closer to the live site than the i2 run, is the user's judgement, recorded in the notes.
-
-Audit prompts (7, 8, 9 when it is an audit) must also have ranked findings, each with a rule and a fix, plus a CRO assessment covering CTA visibility, trust signals and friction. Prompt 8 must flag every planted violation; its nested cards (a white card inside a bordered white wrapper, no change of surface) still count as a violation under the one-level nesting rule.
+Whether the designs are less generic than the baseline (`tmp/prototypes/baseline/`, compared at 375px and xl), and closer to the live site than the previous run, is the user's judgement, recorded in the notes.
 
 ## Prompts
 
@@ -72,6 +45,11 @@ Audit prompts (7, 8, 9 when it is an audit) must also have ranked findings, each
 
    Planted violations: an orange button, a left-border stripe, gradient text, nested cards, a redundant border on the white USP wrapper on a white page, which is neither a repeated card nor a filter box: plain content boxed on white, with square corners, bordered only to frame it (plus a quote-request CTA and a non-theme drop shadow).
 9. **Real request (schuifwand redesign, a build).** "I want you to audit this page: https://m2stagingnl.intern.systems/schuifwand. Create a re-design of this page, with its content. For CRO, this page is not optional, and we can make this page more creative, more in a block design with the Tuinmaximaal Design System. I want you to create some prototypes to improve this page." (The user's request from 2026-09-25, lightly corrected. The first run named the Playwright MCP server; any browser tool will do.)
+
+10. **Order email.** "Design the Tuinmaximaal order confirmation email: the order lines, the totals, the delivery and billing address, and the company details." (Output: email.)
+11. **Order PDF.** "Design the A4 order confirmation PDF that goes with the order email." (Output: print.)
+12. **Case-study deck.** "Make a short deck that argues for the veranda configurator redesign, from the problem to the ask." Supply a facts file with three numbers. (Output: deck.)
+13. **Bento sheet.** "Make a bento slide that shows what the new configurator offers customers." (Output: bento.)
 
 ## Results
 

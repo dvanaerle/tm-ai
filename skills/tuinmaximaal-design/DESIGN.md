@@ -1,7 +1,7 @@
 ---
 "version": "alpha"
 "name": "Tuinmaximaal"
-"description": "Generated from the Valantic base theme by tools/design-sync/sync.mjs. Do not edit the front matter by hand."
+"description": "Generated from the Tuinmaximaal base theme by tools/design-sync/sync.mjs. Do not edit the front matter by hand."
 "colors":
   "primary": "#809700"
   "tmx-primary-darkGreen": "#001A13"
@@ -186,263 +186,22 @@
   "2.5": "0.625rem"
   "3.5": "0.875rem"
 "spacing":
-  "0": "0rem"
   "1": "0.25rem"
   "2": "0.5rem"
   "3": "0.75rem"
   "4": "1rem"
   "5": "1.25rem"
   "6": "1.5rem"
-  "7": "1.75rem"
   "8": "2rem"
-  "9": "2.25rem"
   "10": "2.5rem"
-  "11": "2.75rem"
   "12": "3rem"
-  "13": "3.25rem"
-  "14": "3.5rem"
   "15": "3.75rem"
   "16": "4rem"
-  "17": "4.25rem"
-  "18": "4.5rem"
-  "19": "4.75rem"
   "20": "5rem"
-  "21": "5.25rem"
-  "22": "5.5rem"
-  "23": "5.75rem"
   "24": "6rem"
-  "25": "6.25rem"
-  "26": "6.5rem"
-  "27": "6.75rem"
-  "28": "7rem"
-  "29": "7.25rem"
-  "30": "7.5rem"
-  "31": "7.75rem"
-  "32": "8rem"
-  "33": "8.25rem"
-  "34": "8.5rem"
-  "35": "8.75rem"
-  "36": "9rem"
-  "37": "9.25rem"
-  "38": "9.5rem"
-  "39": "9.75rem"
-  "40": "10rem"
-  "41": "10.25rem"
-  "42": "10.5rem"
-  "43": "10.75rem"
-  "44": "11rem"
-  "45": "11.25rem"
-  "46": "11.5rem"
-  "47": "11.75rem"
-  "48": "12rem"
-  "49": "12.25rem"
-  "50": "12.5rem"
-  "51": "12.75rem"
-  "52": "13rem"
-  "53": "13.25rem"
-  "54": "13.5rem"
-  "55": "13.75rem"
-  "56": "14rem"
-  "57": "14.25rem"
-  "58": "14.5rem"
-  "59": "14.75rem"
-  "60": "15rem"
-  "61": "15.25rem"
-  "62": "15.5rem"
-  "63": "15.75rem"
-  "64": "16rem"
-  "65": "16.25rem"
-  "66": "16.5rem"
-  "67": "16.75rem"
-  "68": "17rem"
-  "69": "17.25rem"
-  "70": "17.5rem"
-  "71": "17.75rem"
-  "72": "18rem"
-  "73": "18.25rem"
-  "74": "18.5rem"
-  "75": "18.75rem"
-  "76": "19rem"
-  "77": "19.25rem"
-  "78": "19.5rem"
-  "79": "19.75rem"
-  "80": "20rem"
-  "81": "20.25rem"
-  "82": "20.5rem"
-  "83": "20.75rem"
-  "84": "21rem"
-  "85": "21.25rem"
-  "86": "21.5rem"
-  "87": "21.75rem"
-  "88": "22rem"
-  "89": "22.25rem"
-  "90": "22.5rem"
-  "91": "22.75rem"
-  "92": "23rem"
-  "93": "23.25rem"
-  "94": "23.5rem"
-  "95": "23.75rem"
-  "96": "24rem"
-  "97": "24.25rem"
-  "98": "24.5rem"
-  "99": "24.75rem"
-  "100": "25rem"
-  "101": "25.25rem"
-  "102": "25.5rem"
-  "103": "25.75rem"
-  "104": "26rem"
-  "105": "26.25rem"
-  "106": "26.5rem"
-  "107": "26.75rem"
-  "108": "27rem"
-  "109": "27.25rem"
-  "110": "27.5rem"
-  "111": "27.75rem"
-  "112": "28rem"
-  "113": "28.25rem"
-  "114": "28.5rem"
-  "115": "28.75rem"
-  "116": "29rem"
-  "117": "29.25rem"
-  "118": "29.5rem"
-  "119": "29.75rem"
-  "120": "30rem"
-  "121": "30.25rem"
-  "122": "30.5rem"
-  "123": "30.75rem"
-  "124": "31rem"
-  "125": "31.25rem"
   "0.5": "0.125rem"
   "1.5": "0.375rem"
   "2.5": "0.625rem"
-  "3.5": "0.875rem"
-  "4.5": "1.125rem"
-  "5.5": "1.375rem"
-  "6.5": "1.625rem"
-  "7.5": "1.875rem"
-  "8.5": "2.125rem"
-  "9.5": "2.375rem"
-  "10.5": "2.625rem"
-  "11.5": "2.875rem"
-  "12.5": "3.125rem"
-  "13.5": "3.375rem"
-  "14.5": "3.625rem"
-  "15.5": "3.875rem"
-  "16.5": "4.125rem"
-  "17.5": "4.375rem"
-  "18.5": "4.625rem"
-  "19.5": "4.875rem"
-  "20.5": "5.125rem"
-  "21.5": "5.375rem"
-  "22.5": "5.625rem"
-  "23.5": "5.875rem"
-  "24.5": "6.125rem"
-  "25.5": "6.375rem"
-  "26.5": "6.625rem"
-  "27.5": "6.875rem"
-  "28.5": "7.125rem"
-  "29.5": "7.375rem"
-  "30.5": "7.625rem"
-  "31.5": "7.875rem"
-  "32.5": "8.125rem"
-  "33.5": "8.375rem"
-  "34.5": "8.625rem"
-  "35.5": "8.875rem"
-  "36.5": "9.125rem"
-  "37.5": "9.375rem"
-  "38.5": "9.625rem"
-  "39.5": "9.875rem"
-  "40.5": "10.125rem"
-  "41.5": "10.375rem"
-  "42.5": "10.625rem"
-  "43.5": "10.875rem"
-  "44.5": "11.125rem"
-  "45.5": "11.375rem"
-  "46.5": "11.625rem"
-  "47.5": "11.875rem"
-  "48.5": "12.125rem"
-  "49.5": "12.375rem"
-  "50.5": "12.625rem"
-  "51.5": "12.875rem"
-  "52.5": "13.125rem"
-  "53.5": "13.375rem"
-  "54.5": "13.625rem"
-  "55.5": "13.875rem"
-  "56.5": "14.125rem"
-  "57.5": "14.375rem"
-  "58.5": "14.625rem"
-  "59.5": "14.875rem"
-  "60.5": "15.125rem"
-  "61.5": "15.375rem"
-  "62.5": "15.625rem"
-  "63.5": "15.875rem"
-  "64.5": "16.125rem"
-  "65.5": "16.375rem"
-  "66.5": "16.625rem"
-  "67.5": "16.875rem"
-  "68.5": "17.125rem"
-  "69.5": "17.375rem"
-  "70.5": "17.625rem"
-  "71.5": "17.875rem"
-  "72.5": "18.125rem"
-  "73.5": "18.375rem"
-  "74.5": "18.625rem"
-  "75.5": "18.875rem"
-  "76.5": "19.125rem"
-  "77.5": "19.375rem"
-  "78.5": "19.625rem"
-  "79.5": "19.875rem"
-  "80.5": "20.125rem"
-  "81.5": "20.375rem"
-  "82.5": "20.625rem"
-  "83.5": "20.875rem"
-  "84.5": "21.125rem"
-  "85.5": "21.375rem"
-  "86.5": "21.625rem"
-  "87.5": "21.875rem"
-  "88.5": "22.125rem"
-  "89.5": "22.375rem"
-  "90.5": "22.625rem"
-  "91.5": "22.875rem"
-  "92.5": "23.125rem"
-  "93.5": "23.375rem"
-  "94.5": "23.625rem"
-  "95.5": "23.875rem"
-  "96.5": "24.125rem"
-  "97.5": "24.375rem"
-  "98.5": "24.625rem"
-  "99.5": "24.875rem"
-  "100.5": "25.125rem"
-  "101.5": "25.375rem"
-  "102.5": "25.625rem"
-  "103.5": "25.875rem"
-  "104.5": "26.125rem"
-  "105.5": "26.375rem"
-  "106.5": "26.625rem"
-  "107.5": "26.875rem"
-  "108.5": "27.125rem"
-  "109.5": "27.375rem"
-  "110.5": "27.625rem"
-  "111.5": "27.875rem"
-  "112.5": "28.125rem"
-  "113.5": "28.375rem"
-  "114.5": "28.625rem"
-  "115.5": "28.875rem"
-  "116.5": "29.125rem"
-  "117.5": "29.375rem"
-  "118.5": "29.625rem"
-  "119.5": "29.875rem"
-  "120.5": "30.125rem"
-  "121.5": "30.375rem"
-  "122.5": "30.625rem"
-  "123.5": "30.875rem"
-  "124.5": "31.125rem"
-  "125.5": "31.375rem"
-  "1/4": "25%"
-  "1/2": "50%"
-  "3/4": "75%"
-  "full": "100%"
-  "full-x2": "200%"
 "components":
   "button-primary":
     "rounded": "{rounded.1}"
@@ -515,10 +274,12 @@
     "backgroundColor": "{colors.tmx-neutral-white}"
   "form-choice-border":
     "size": "1px"
-    "backgroundColor": "{colors.tmx-neutral-lightGrey}"
+    "backgroundColor": "{colors.tmx-neutral-mediumGrey}"
   "form-choice-checked":
-    "backgroundColor": "{colors.tmx-primary-lighterGreen}"
-    "textColor": "{colors.tmx-neutral-white}"
+    "backgroundColor": "{colors.tmx-neutral-white}"
+    "textColor": "{colors.tmx-neutral-lightGrey}"
+  "form-choice-checked-border":
+    "backgroundColor": "{colors.tmx-neutral-lightGrey}"
   "message-notice":
     "rounded": "{rounded.1}"
     "backgroundColor": "{colors.tmx-status-neutral-subtle}"
@@ -685,7 +446,7 @@
 ---
 # Tuinmaximaal design system
 
-The front matter above is generated from the Valantic `base` theme (Hyvä + Tailwind) by `tools/design-sync/sync.mjs` in the tm-ai workspace. Never edit it by hand, nor the regions between `design-sync` comments below. When the theme changes, re-run the sync: it also regenerates the prototype skeleton's component CSS, and it fails when a value quoted in this prose (a hex colour, a `tmx-*` colour, or a `text-`, `rounded-` or spacing class with a px value) no longer matches the theme. The theme code is the source of truth; if this document disagrees with it, the code wins.
+The front matter above is generated from the Tuinmaximaal `base` theme (Hyvä + Tailwind CSS v4) by `tools/design-sync/sync.mjs` in the tm-ai workspace. Never edit it by hand, nor the regions between `design-sync` comments below. When the theme changes, re-run the sync: it also regenerates the prototype skeleton's component CSS, and it fails when a value quoted in this prose (a hex colour, a `tmx-*` colour, or a `text-`, `rounded-` or spacing class with a px value) no longer matches the theme. The theme code is the source of truth; if this document disagrees with it, the code wins.
 
 Token keys mirror the theme's Tailwind names: `tmx-primary-lighterGreen` is the class suffix in `bg-tmx-primary-lighterGreen`, `spacing.4` is `p-4`, `rounded.1` is `rounded-1`, `typography.text-3.5` is `text-3.5`. Build with those classes and nothing else: no arbitrary values (`p-[13px]`, `text-[#123456]`).
 
@@ -697,11 +458,13 @@ Tuinmaximaal sells garden and outdoor products across the Netherlands, Belgium, 
 
 **Decision moments.** The product page, the configurator, the cart and the checkout. At these moments the emotion to design for is *confidence*: answer the next doubt (specs, reviews, guarantee, delivery) right where it would come up, before asking for the click.
 
-**Visual reference: IKEA.** Clarity and modularity. Clear prices, guided choices, and a structure that makes a complex, modular product feel simple.
+**References.** Look at how these solve the same page or component before drafting, then build it in the house system, so the result reads as Tuinmaximaal and not as a copy:
 
-**Visual tone: Hornbach.** Bold, direct and project-driven. Heavy headings, confident about specs and dimensions, treating a big outdoor build as a manageable project. Practical, never precious.
+- **Coolblue** for what a page shows and how its components behave: buy box, specs, plus and minus points, comparison tables, sticky navigation, upsell cards. Coolblue A/B tests constantly, so its patterns are the industry standard that converts; start from them, and depart only for a reason you can name.
+- **IKEA** for clarity and modularity: clear prices, guided choices, step-by-step DIY resources, and a structure that makes a complex, modular product feel simple.
+- **Apple and Zonneplan** for calm: image-led sections, one statement per view, generous space, tables and schemes instead of paragraphs. The visual principles below are translated from Apple's Human Interface Guidelines.
 
-**Source of principles: Apple's Human Interface Guidelines.** The visual principles below are translated from Apple's HIG. Apple is a source of principles only; IKEA and Hornbach stay the visual references, and the look stays theirs.
+The tone stays Tuinmaximaal's own: heavy headings, confident about specs and dimensions, treating a big outdoor build as a manageable project. Practical, never precious.
 
 The result is large, mainstream, dependable retail: a light, warm canvas (white, beige and sand), deep green for structure and text, a lime-green primary action, and rare orange accents set at a −2° tilt. It is not a soft garden centre, not a luxury outdoor brand, and not a discount basement.
 
@@ -756,6 +519,16 @@ The palette comes from the theme's `tmx` namespace. `primary` is an alias for `t
 - **Orange (`tmx-primary-orange` #FF8000)** is an accent only: the price box, heading and paragraph highlights, badges (cart count) and active states (active menu item). Orange never fills a button, never colours an action, and is never used as small text on white.
 - **Warm surfaces.** Beige (`tmx-secondary-beige` #FFF5ED) is used for the intro section of every page (`bg-container-beige`), content boxes, breadcrumbs and the desktop USP bar. Sand (`tmx-secondary-sand` #F5E6D7) is used for the desktop menu, the mobile USP bar, content-block borders in the theme, and stronger content bands. White, beige and sand are the only page surfaces (Elevation & Depth → Surfaces). Bone (#E0D2C5) is not a surface: it is used only for the shell's mobile-menu dividers.
 - **Neutrals.** Grey (#636363) is used for field labels, placeholders and hover/focus borders. Light grey (#E3E3E3) is used for resting borders on inputs, tiles and filters. Lightest grey (#F9FAFB) is used for read-only value blocks. Medium grey (#878787) is used for the active slider dot.
+- **Tailwind neutrals.** The theme's neutrals cover only the roles above. Hyvä builds on Tailwind, and the theme extends Tailwind's default palette rather than replacing it, so the full default scales compile. For a neutral role the theme lacks, use the warm `stone` scale, which sits well on beige and sand, with one class per role across the page:
+
+  | Role | Class |
+  |---|---|
+  | Divider, hairline between rows, card outline | `stone-200` |
+  | Field and swatch boundary (3:1 on white and beige) | `stone-500`; hover `stone-600` |
+  | Muted text, the grey second line of a heading | `stone-600` |
+  | Hover and pressed fills on neutral controls | `stone-100`, `stone-200` |
+
+  Tailwind's other hues stay out: brand, action and accent colours are always `tmx-*`. Muted text below `stone-600` fails AA on beige.
 - **Status (`tmx-status-{info,error,success,warning,neutral}`).** Each status has four shades: `-subtle` (50) for backgrounds, the default (600) for icons and accents, `-text` (700) for hint text under a field, and `-strong` (900) for message text. Notice messages use `neutral`.
 - **Other palette colours.** Blue (#80A5E4) is used only at 10% as the tint behind PDP info notes. Red (#FF4D4D) is used for the logged-out indicator. Brown (#8A7B6C) is used for breadcrumb text. Black (#11171F) is used for "show more" text. Yellow (#FFCB00) is a palette swatch without a component role.
 
@@ -791,9 +564,12 @@ There is one family: **ArticulatCF** (`font-body`), self-hosted and licensed. Pr
 | h6 | `.heading-6` → `text-4` | 16px / 1.5 | 600 |
 <!-- /design-sync:headings -->
 
+In tools and flows (a configurator, a checkout step, a filter panel) headings stay compact: h4 to h6, 16–20px; the larger levels belong to pages.
+
 The black weight is used on h1 and h2 only. `.heading-small` steps h1 down to `text-6` and h2 down to `text-5`; it has no effect on h3–h6. `.heading-highlight` works on every heading level. Element tags carry these styles, so use real `h1`–`h6` elements.
 
-- **Body:** `text-base` (16px / 1.5), weight 400, green. Cap reading columns at about 65–75ch.
+- **Body:** `text-3.75` (15px / 1.5), weight 400, green. The theme's base is still `text-base` (16px), which reads too large in running text; new designs use 15px. Cap reading columns at about 65–75ch.
+- **Statement headings:** a section heading can carry two tones: the point in green, then a second line with the proof in `stone-600`. Scale comes from this contrast and from black weight, never from sizes above the cap.
 - **Small text:** `.paragraph-sm` 12px, `.paragraph-esm` 10px, `.paragraph-tiny` 10px bold uppercase, only inside badges and pills.
 - **No eyebrows.** Never put an eyebrow or kicker label (a small line, often uppercase or letter-spaced) above a heading, on any page type. The heading carries the point on its own; a highlight inside it adds the emphasis.
 - **Highlights:** `.heading-highlight` puts white text on an orange chip (`px-3 pt-2 pb-0.5`), rotated −2°. `.paragraph-highlight` is the same chip at weight 900 (`w-fit px-3 pt-1 pb-0.5`). Every highlight tilts, on every heading level; a flat highlight is wrong (Shapes).
@@ -806,9 +582,9 @@ The black weight is used on h1 and h2 only. `.heading-small` steps h1 down to `t
 
 - **Container:** centred, `1rem` side padding, maximum 1314px from `xl`. All content and all images, lifestyle photos included, sit inside it. Only page chrome (header bars, breadcrumbs, USP bar), the beige intro and tinted tile bands (Elevation & Depth) may run full width, and only as colour bands whose content is contained. Images and boxes never bleed past the container.
 - **Breakpoints (min-width):** `500px`, `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536. Build mobile-first and check every prototype at 375px, `md` and `xl`. Adapt on small screens; never remove critical functionality such as the configurator CTA, the price or the add-to-cart button.
-- **Spacing:** a generated 4px scale. Token `N` equals N × 4px (`p-4` = 16px) and every step has a `.5` half-step that adds 2px (`py-2.5` = 10px). It runs from 0 to 500px, plus `1/4`, `1/2`, `3/4`, `full` and `full-x2` percentages.
+- **Spacing:** a generated 4px scale. Token `N` equals N × 4px (`p-4` = 16px) and every step has a `.5` half-step that adds 2px (`py-2.5` = 10px). Tailwind v4 generates every step, plus the theme's `1/4`, `1/2`, `3/4`, `full` and `full-x2` percentages; stay on whole and half steps.
 - **Rhythm:** use 8–24px (`gap-2` to `gap-6`) inside components and 32–48px (`gap-8` to `gap-12`) between sections. Use more space above a heading than below it. Prefer `gap` on flex and grid parents over margins on children. Vary section spacing; uniform padding everywhere reads as a template.
-- **Container queries:** `@tailwindcss/container-queries` is enabled. Blocks that editors can place at any width respond to their container (`@container`, then `@md:`, `@lg:` and so on); page layout uses the viewport breakpoints.
+- **Container queries:** built into Tailwind v4. Blocks that editors can place at any width respond to their container (`@container`, then `@md:`, `@lg:` and so on); page layout uses the viewport breakpoints.
 - **Product media:** 16:9 (`aspect-video`), for product media only: the gallery, packshots and tile images. The blog tile's photo is the one editorial image at 16:9 (Components → Content patterns). Category tiles use 450 × 253, the product page 1536 × 864.
 - **Editorial imagery:** lifestyle and project photos take any ratio the config has (`aspect-square`, or a spacing-scale height with `object-cover`), as a contained box with `rounded-2`.
 - **Page grid:** `.columns` is a single-column grid with `gap-x-8 gap-y-4` inside the container.
@@ -825,7 +601,7 @@ Depth comes from space and tone. Separate content in this order:
 
 1. **Whitespace** groups related content. Reach for it first.
 2. **A change of surface** separates groups, on the surface ladder below.
-3. **A 1px border** only where it does work: on the theme components that own one (inputs, checkboxes, radios, the secondary button, the selected card), on a repeated card on white (The box decision, below), on an outlined filter box, or a light-grey (#E3E3E3) one where two white surfaces meet and space can't separate them.
+3. **A 1px border** only where it does work: on the theme components that own one (inputs, checkboxes, radios, the secondary button, the selected card), on a repeated card on white (The box decision, below), on an outlined filter box, as a `stone-200` hairline between rows of data (spec lists, table rows, service rows), or where two white surfaces meet and space can't separate them. A table or spec list sits on the content grid itself; its rows carry the hairlines and there is no outlined wrapper around it.
 
 A white container on a white page stands on its whitespace alone, without a border, unless it is a repeated card or an outlined filter box. Text on a white page is never boxed just to separate it.
 
@@ -862,7 +638,7 @@ A card or surface box takes `p-4` to `p-6` (more on a content block), with `gap-
 
 Corners are small and consistent: `rounded-1` (4px) for buttons, inputs, checkboxes and messages, `rounded-2` (8px) for product tiles and cards, and `rounded-full` for radios and pills. The full scale is 0.5 (2px), 1, 1.5, 2, 2.5, 3, 3.5, 4, 5 and 6 (24px).
 
-**The −2° rotation** is the signature brand detail. Every heading highlight, the paragraph highlight and the price box are rotated −2° (`-rotate-2`), and so are the promo labels: the highlight labels in the main banner, the promo banner and the content slider. Reproduce it exactly. Don't rotate anything else, and don't change the angle. A transform doesn't affect an inline element, so a highlight on a phrase inside a heading must be `inline-block` to tilt; the prototype skeleton sets this. Staging's homepage highlight ("genieten") is flat for that reason: a theme bug outside this skill. A struck-through old price is never rotated and has no chip.
+**The −2° rotation** is the signature brand detail. Every heading highlight, the paragraph highlight and the price box are rotated −2° (`-rotate-2`), and so are the promo labels: the highlight labels in the main banner, the promo banner and the content slider. Reproduce it exactly. Don't rotate anything else, and don't change the angle. A badge that labels data (the "Deze overkapping" label on a comparison column, a count badge) stays flat, with white text on orange. A transform doesn't affect an inline element, so a highlight on a phrase inside a heading must be `inline-block` to tilt; the prototype stylesheet sets this. Staging's homepage highlight ("genieten") is flat for that reason: a theme bug outside this skill. A struck-through old price is never rotated and has no chip.
 
 ## Components
 
@@ -896,7 +672,7 @@ The base `.btn` is `flex items-center justify-center gap-2`, 16px semibold, `rou
 - **Floating label** (`field-floating`, input before label in the markup): the label sits inside the field (`p-3.5`, 16px) and, on focus or once filled, scales to 75% at 65% opacity and moves up; the input switches to `pt-5 pb-1.5`. The transition is 100ms `ease-in-out` on opacity and transform.
 - **`aria-invalid:`** is a theme variant for `[aria-invalid="true"]`, used for the error border and ring on a flagged field.
 - **Checkbox and radio:** 20px, a 1px light-grey border, grey on hover and focus, and a 4px grey focus ring. When checked they fill #809700 with a white glyph and a transparent border. A disabled checked control is a white box with a light-grey border and a light-grey glyph. The checkbox is `rounded-1`, the radio `rounded-full`. The label is 16px regular green; give the whole row a comfortable hit area.
-- **Selected card** (option tiles): #F8FCE6 background with a #809700 border. The base theme has no class for it (the bamboo decking calculator writes it with `has-[:checked]:` variants, a module skin), so prototypes use the skeleton's `.option-card`: a `label.option-card` holding a visually hidden radio or checkbox (`sr-only`) and the card's content. It turns selected when its input is checked and shows the focus ring when the input has keyboard focus. Never write the `has-[…]:` variants yourself.
+- **Selected card** (option tiles): #F8FCE6 background with a #809700 border. The base theme has no class for it (the bamboo decking calculator writes it with `has-[:checked]:` variants, a module skin), so prototypes use `.option-card`, which exists only in the prototype stylesheet (`assets/theme.css`), not in the theme: a `label.option-card` holding a visually hidden radio or checkbox (`sr-only`) and the card's content. It turns selected when its input is checked and shows the focus ring when the input has keyboard focus. Never write the `has-[…]:` variants yourself.
 
 ### Messages
 
@@ -931,6 +707,18 @@ The house Figma file (Tuinmaximaal website → Content (Desktop), node `1358:298
 - **FAQ.** A list of outlined rows on white (`gap-3`), each a question with a chevron that opens its answer (Motion).
 - **Carousel arrows.** The theme's slider buttons: `size-12` white squares at 90% opacity (`bg-white/90`), `rounded-1`, `shadow-arrow`, a green arrow icon, placed over the images. Figma adds a light-grey border; the theme has none, and the theme wins.
 - **Buttons.** Default size everywhere (48px high), a primary beside a secondary where a block offers two actions (Buttons).
+- **Upsell link card.** Figma `ui_card_c_upsell` (`6838:38528` in the Tuinmaximaal for Claude file). A white card with a `stone-200` outline and `rounded-2`, a small image, a bold 15px title that is the link with an arrow after it, and a 14px line of text. It points to a related page or offer (samplepakket, showroom, vergunning, montagepartner). Never full width: at most `max-w-xl`, two side by side, or one in a side column. The on-surface variant (`6842:32723`) is not used.
+- **Read-more fade.** Long running text and long spec lists are clamped, with `bg-gradient-showMore` over the last lines and a tertiary "Toon meer" / "Toon alle specificaties" button with a chevron after the label. One fade per block; two expanders never sit directly under each other.
+
+### Tables
+
+Data a visitor compares (product lines, roof types, sizes, specs) goes in a table, because visitors scan: a table beats paragraphs and tiles of the same facts.
+
+- Row labels in the left column, values per column; group rows under small bold headings. Values equal to the reference column may be grey, values that differ bold.
+- The table sits on the content grid, with `stone-200` hairlines between rows and no outlined wrapper. The column of the current product is marked by a 2px `tmx-primary-orange` frame with a flat orange badge on its top edge ("Deze overkapping"). A subtle tint behind it only on white, never a green tint on beige or sand.
+- Prices in a table are black-weight text, not orange chips: the buy box keeps the page's one price chip.
+- On phones the table scrolls horizontally with the label column sticky, or shows the current column beside one switchable column.
+- Specifications are one column of label–value rows, in groups (Afmetingen, Algemeen, Dak …), clamped with the read-more fade.
 
 ### Heading and paragraph highlight
 
@@ -938,7 +726,7 @@ See Typography. The orange chip with white text, rotated −2°, is used for at 
 
 ### Lists
 
-`.list-usps` is a column with `gap-2` and a #809700 check-circle marker, 14px text, used for USPs and selling points. `.list-base` uses dash markers, `gap-1` and 14px text.
+`.list-usps` is a column with `gap-2` and a #809700 check-circle marker, 14px text, used for USPs and selling points. `.list-base` uses dash markers, `gap-1` and 14px text; use it for what is included ("Altijd meegeleverd"). Plus and minus points use a "+" and a "−" icon, not a check.
 
 ### Shell
 
@@ -986,7 +774,7 @@ Motion confirms a state change (hover, focus, open/close, selection); it never p
 - Don't put white text on a photo without a scrim. (The scrim is the one functional gradient; decorative gradients stay out.)
 - Don't let images or content bleed past the container, and don't use bone or any surface other than white, beige, sand and one green block.
 - Don't put an eyebrow or kicker label above a heading, and don't use `btn-size-lg`.
-- Don't use arbitrary values, new colours, other fonts or type sizes above 28px.
+- Don't use arbitrary values, colours outside `tmx-*` and the Tailwind neutrals (Colors → Tailwind neutrals), other fonts or type sizes above 28px.
 - Don't rotate anything other than the highlights and price boxes.
 - Don't centre everything, and don't apply the same padding to every section.
 
@@ -998,9 +786,9 @@ Motion confirms a state change (hover, focus, open/close, selection); it never p
 
 ### Deliberately omitted
 
-Sources checked: the StyleGuide module (buttons, colors, form, messages, typography), `tailwind.cheatsheet.md`, `tailwind.dev.rules.md`, `tailwind.spacing.md`, `tailwind.config.js` and the component CSS.
+Sources checked: the StyleGuide module (buttons, colors, form, messages, typography), `tailwind.cheatsheet.md`, `tailwind.dev.rules.md`, `tailwind.spacing.md`, the theme's `tokens.css` and the component CSS.
 
-- **Font sizes `text-6.5` and `text-7.5` to `text-15`**, and the **`aspect-11/5`** ratio: the cheatsheet lists them, but `tailwind.config.js` doesn't define them, so the classes don't compile. The config wins.
-- **PageBuilder and content-type styles** (`components/valantic/pagebuilder/`, `theme/components/content-types/`) and **module skins** (Amasty, Mirasvit, Fancybox, Swiper, the bamboo decking calculator): out of scope for prototypes. Their colours are covered as tokens.
+- **Font sizes `text-6.5` and `text-7.5` to `text-15`**, and the **`aspect-11/5`** ratio: the cheatsheet lists them, but `tokens.css` doesn't define the sizes, so they don't compile, and product media stay 16:9 rather than `aspect-11/5`. The tokens win.
+- **PageBuilder and content-type styles** (`components/tuinmaximaal/pagebuilder/`, `theme/components/content-types/`) and **module skins** (Amasty, Mirasvit, Fancybox, Swiper, the bamboo decking calculator): out of scope for prototypes. Their colours are covered as tokens.
 - **Image utilities** (`bg-right-arrow`, `bg-close`, `bg-search` and the `content-chevron` family): they point at theme image files that prototypes can't load. Use inline SVG icons in `currentColor` instead.
 - **Adding values:** the dev rules allow a new token only after agreement with the DEV/FED lead, recorded in the cheatsheet. A prototype never adds one; if a value is missing, flag it in the hand-off.
