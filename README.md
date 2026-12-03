@@ -27,6 +27,7 @@ Every change to a skill on `main` publishes a [release](https://github.com/dvana
 
 ```
 npm install
+npx playwright install chromium            # once: the browser for the design skill's checks
 npm run skills:install                      # into $CLAUDE_CONFIG_DIR/skills or ~/.claude/skills
 npm run skills:install -- <skills-dir> ...  # or into the given folders
 npm run skills:check                        # the upload rules the release checks too

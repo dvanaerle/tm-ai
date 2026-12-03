@@ -1,19 +1,33 @@
-// Shared helpers for shoot.mjs and the bento scripts: Playwright is resolved from the current directory, not
-// from this skill folder, so no install is needed where the environment provides it.
+// Shared helpers for shoot.mjs and the bento scripts. Playwright is never bundled: it is resolved from the
+// current directory, then from this skill's own location (a repo that links the skill), then from the global
+// packages, so no install is needed where the environment provides it.
+import { execFileSync } from 'node:child_process';
+import { realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+function resolvePlaywright() {
+  const globalRoot = () => execFileSync('npm', ['root', '-g'], { encoding: 'utf8', shell: true }).trim();
+  const bases = [() => `${process.cwd()}/`, () => realpathSync(import.meta.filename), () => join(globalRoot(), 'noop.js')];
+  for (const base of bases) {
+    try {
+      return createRequire(base()).resolve('playwright');
+    } catch {}
+  }
+  return null;
+}
 
 // With { optional: true } a missing Playwright returns null instead of stopping the script.
 export async function playwright({ optional = false } = {}) {
-  try {
-    const path = createRequire(`${process.cwd()}/`).resolve('playwright');
+  const path = resolvePlaywright();
+  if (path) {
     const mod = await import(pathToFileURL(path).href);
     return mod.chromium ? mod : mod.default;
-  } catch {
-    if (optional) return null;
-    console.error('Playwright not found from this directory. Run from a project that has it, or: npm i -D playwright && npx playwright install chromium');
-    process.exit(1);
   }
+  if (optional) return null;
+  console.error('Playwright not found. Install it once: npm i -D playwright && npx playwright install chromium (or run the checks through a browser tool)');
+  process.exit(1);
 }
 
 export function args(argv = process.argv.slice(2)) {
