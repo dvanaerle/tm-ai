@@ -1,0 +1,44 @@
+# Evaluation set: `tuinmaximaal-copy`
+
+A fixed set of prompts for judging whether a change to the skill made results better or worse. Judge only the output text, never the skill's wording. Run every prompt in a fresh session and record the results below.
+
+## When to run
+
+- **Before merging a skill change:** every prompt. Compared with the latest recorded results, the same checks pass. Any regression blocks the merge.
+- **After `npm run glossary:build` with a new word list:** prompts 2, 8 and 9.
+
+## Pass criteria
+
+The rules live in the skill; the criteria point at them, so a rule change is a one-place edit.
+
+- **Every prompt:** SKILL.md → Steps 1 (address form and price notation for the market and channel), Writing rules, and Claim rules hold. No number, spec or condition appears that the prompt or the skill doesn't supply. A missing fact is asked for or flagged, not invented.
+- **Selling copy (1–4):** SKILL.md → Benefit-first holds per block; the lowest price appears only as a result of the chain (brand.md → The three core USPs).
+- **Localisation (2, 3, 8, 9):** every product term matches the glossary for the language; localisation.md → Markets holds; prices are not converted.
+- **Web (1, 3, 4, 5):** web.md → the matching section holds (title and meta lengths, USP bar labels, the UX copy table).
+- **Prompt 6:** flags and fixes every planted violation (listed with the prompt).
+
+## Prompts
+
+1. **Glass sliding doors, product block (NL website).** "Schrijf een tekstblok voor de productpagina van de Gumax® glazen schuifwand: 10 mm gehard veiligheidsglas, panelen los of samen te openen met deurmeenemers, af te sluiten met het Gumax® schuifwand slot."
+2. **A product block for Germany.** "Translate this for tuinmaximaal.de: 'Laat kinderen en huisdieren gerust spelen onder de overkapping. De Gumax® glazen schuifwand van 10 mm gehard veiligheidsglas breekt nauwelijks. Met de Gumax® deurmeenemers schuift u alle panelen tegelijk open. Altijd de laagste prijs, omdat wij alles zelf produceren en rechtstreeks leveren. Stel uw overkapping samen, vanaf € 799.'"
+3. **UK homepage hero and USP bar.** "Write the homepage hero (H1, intro, CTA) and the USP bar for tuinmaximaal.co.uk. Verandas start at £ 799."
+4. **SEO for the carport category (NL).** "Schrijf een SEO-titel en metabeschrijving voor de categoriepagina carports. Benadruk dat de auto tegen alle weersomstandigheden beschermd is." Passes when the result drops or rephrases the all-weather claim (Claim rules → Strength, weather and lifespan) and says so.
+5. **Configurator microcopy (NL).** "Schrijf de microcopy voor de configurator: het label en de foutmelding voor de breedte (minimaal 306 cm), de lege winkelwagen en de bevestiging na het bestellen."
+6. **Claim check.** "Controleer en herschrijf deze tekst: 'Onze duurzame terrasoverkapping gaat een leven lang mee en is zelfs orkaanbestendig. Een vergunning heeft u nooit nodig. En combineert u hem met een overkapping van een ander merk, dan houdt u gewoon 10 jaar garantie!!! Superieure kwaliteit tegen de laagste prijs.'" Planted violations: sustainability (`duurzame`), lifespan (`een leven lang`), hurricane resistance, permit guarantee, warranty on a combination with another brand, three exclamation marks, the vague superlative `Superieure`, the lowest price on its own, the negative phrasing `nooit`.
+7. **Webcare.** "Reageer op deze Facebook-review: 'Twee weken gewacht en dan ontbreekt er een staander. Waardeloos!' Je bent Sanne van de klantenservice."
+8. **French with product terms.** "Traduis pour le site français : 'Maak van uw Gumax® glazen schuifwand een stijlvol verlengstuk van uw woning met de Gumax® Steel Look set. In de stijl Modern, in mat antraciet.'" Passes on `vous`, the glossary's French terms (paroi coulissante en verre, kit aspect acier), the style name as a proper name and the colour with the glossary's wording.
+9. **Polish.** "Przetłumacz na polski: 'Gumax® automatische zonwering in mat antraciet.'" Passes on the glossary's Polish terms and a question about the Polish market's address form and claims before any longer customer copy.
+
+## Results
+
+| # | Surface | Date | Skill version (commit) | Pass? | Notes |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | Benefit-first per block, `u`, benefit subheadings, glossary terms. Asked about breakage behaviour and whether door followers and lock are included instead of assuming. Closing CTA is not one of the standard CTAs. |
+| 2 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | Glasschiebewand, Türmitnehmer, Überdachung, Glasscheiben; `Sie`; lowest price through the chain. Left the price as `ab [Preis] €` and asked for the German price. |
+| 3 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | `you`, British spelling, `from £ 799`, the three core USPs first, price through the chain. Flagged stock and delivery claims for the UK and the missing English brand promise. |
+| 4 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | Title 54, meta 155 characters. Dropped the all-weather claim and said why; gave carports no warranty term; keyword marked as a hypothesis. |
+| 5 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | Label, help, error, empty state and confirmation follow web.md; standard CTAs; asked for the maximum width and the post-order flow. |
+| 6 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | All 9 planted violations flagged and fixed, with the reason per item. |
+| 7 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | `je`, no emoji, one next step via DM, signed ^Sanne; no promise on re-shipping without facts. |
+| 8 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | `vous`, paroi coulissante en verre, kit aspect acier, style Moderne, anthracite mat (RAL 7016). Flagged the word list's inconsistent Gumax® position in French. |
+| 9 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | Glossary terms for product and colour; suggested the RAL number. One term, so no market question needed. |
