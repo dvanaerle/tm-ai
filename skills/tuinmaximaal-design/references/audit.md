@@ -18,7 +18,7 @@ Checkout pages run on a separate LESS theme: judge them against their own styles
 
 Check the input against DESIGN.md, section by section:
 
-- **Tokens:** only theme classes and scale values; no arbitrary values, inline colours, new fonts or sizes above 28px (`text-7`).
+- **Tokens:** only theme classes, the Tailwind neutrals (DESIGN.md → Colors → Tailwind neutrals) and scale values; no arbitrary values, inline colours, new fonts or sizes above 28px (`text-7`). Running text is 15px.
 - **Action colour:** the primary button is #809700 with the 4px #6D8005 bottom border; there is one primary action per view; secondary and tertiary are visibly quieter. Buttons are `btn-size-sm` or the default size; `btn-size-lg` is a finding.
 - **Orange:** only on the price box, heading and paragraph highlights, badges and active states. An orange button, link or small text is a finding.
 - **Purchase path:** verandas and structures lead to the configurator, other products to the cart. Any quote-request CTA or form is a finding ("offerte" is a checkout payment method).
@@ -54,7 +54,7 @@ Each item is a target; the "flag" line names the common pattern that misses it.
 - **Emphasis:** emphasis comes from weight, size and the orange highlight. Flag: gradient text (`bg-clip-text` with a gradient).
 - **Alerts and callouts:** a status is shown with a tinted background and an icon. Flag: a coloured `border-left` or `border-right` above 1px on cards, list items, callouts or alerts.
 - **Depth:** depth comes from tonal layers. Flag: decorative or heavy drop shadows (`shadow-lg` and similar), hard offset shadows, glass and blur.
-- **Borders:** whitespace groups content, then a change of surface separates groups; a border sits only on a theme component that owns one, on a repeated card on white or an outlined filter box (white, 1px light grey, `rounded-2`, holding its content directly; DESIGN.md → Elevation & Depth → The box decision), on the intro link card, or where two white surfaces meet and space can't separate them. Flag: a bordered white container on a white page that isn't a repeated card or filter box (it wraps other boxes or cards, has square corners, or is bordered only for decoration), a border on a coloured (beige, sand or green) box other than the intro link card, or outlined and beige filter boxes mixed on one page.
+- **Borders:** whitespace groups content, then a change of surface separates groups; a border sits only on a theme component that owns one, on a repeated card on white or an outlined filter box (white, 1px light grey, `rounded-2`, holding its content directly; DESIGN.md → Elevation & Depth → The box decision), on the intro link card or upsell link card, as a hairline between rows of data, or where two white surfaces meet and space can't separate them. Flag: a bordered white container on a white page that isn't a repeated card or filter box (it wraps other boxes or cards, has square corners, or is bordered only for decoration), a border on a coloured (beige, sand or green) box other than the intro link card, or outlined and beige filter boxes mixed on one page.
 - **Big moment:** each page has exactly one, matching its register (DESIGN.md → Expression). Flag: no big moment, or more than one competing for it.
 - **Brand:** the page passes the logo-swap test (DESIGN.md → Expression). Flag: with another retailer's logo, the page would still work unchanged.
 - **Images:** product media sit at 16:9; editorial images take the ratio the composition asks for. Flag: product media at any other ratio.
@@ -76,6 +76,7 @@ Assess conversion alongside design, for the page's primary action:
 - **CTA visibility:** is the one primary action obvious in the first viewport on mobile and desktop, labelled with what happens next, and free from competing buttons of equal weight? Is the configurator path visible on every veranda or structure view, and add-to-cart on other products?
 - **Trust signals:** are specs (dimensions, materials, load ratings), the guarantee, reviews and delivery terms (time, costs) shown near the decision point, concrete rather than vague?
 - **Friction:** count the steps and distractions between arrival and the configurator or cart: hidden or unclear prices, surprise costs, extra fields, dead ends, a quote detour, choices without guidance, long DE/FR labels that push the CTA below the fold.
+- **Content:** run the content audit in [pdp.md](pdp.md) → Content audit on every block (on any page type, not only the PDP): blocks without a buyer question, blocks repeating the shell, duplicate content, blocks that work for one product only or are maintained by hand. Benchmark the page against how Coolblue solves it.
 
 ## 6. Report
 

@@ -187,6 +187,10 @@ fieldset > legend { @apply float-left w-full; }
     .option-card:has(input:disabled) { @apply cursor-not-allowed opacity-50; }
 }
 /* design-sync:end */
+/* Running text is 15px in new designs (DESIGN.md → Typography → Body); the theme's base is still 16px. */
+@layer base {
+    body { @apply text-3.75; }
+}
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

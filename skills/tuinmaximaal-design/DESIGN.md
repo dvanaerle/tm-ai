@@ -697,11 +697,13 @@ Tuinmaximaal sells garden and outdoor products across the Netherlands, Belgium, 
 
 **Decision moments.** The product page, the configurator, the cart and the checkout. At these moments the emotion to design for is *confidence*: answer the next doubt (specs, reviews, guarantee, delivery) right where it would come up, before asking for the click.
 
-**Visual reference: IKEA.** Clarity and modularity. Clear prices, guided choices, and a structure that makes a complex, modular product feel simple.
+**References.** Look at how these solve the same page or component before drafting, then build it in the house system, so the result reads as Tuinmaximaal and not as a copy:
 
-**Visual tone: Hornbach.** Bold, direct and project-driven. Heavy headings, confident about specs and dimensions, treating a big outdoor build as a manageable project. Practical, never precious.
+- **Coolblue** for what a page shows and how its components behave: buy box, specs, plus and minus points, comparison tables, sticky navigation, upsell cards. Coolblue A/B tests constantly, so its patterns are the industry standard that converts; start from them, and depart only for a reason you can name.
+- **IKEA** for clarity and modularity: clear prices, guided choices, step-by-step DIY resources, and a structure that makes a complex, modular product feel simple.
+- **Apple and Zonneplan** for calm: image-led sections, one statement per view, generous space, tables and schemes instead of paragraphs. The visual principles below are translated from Apple's Human Interface Guidelines.
 
-**Source of principles: Apple's Human Interface Guidelines.** The visual principles below are translated from Apple's HIG. Apple is a source of principles only; IKEA and Hornbach stay the visual references, and the look stays theirs.
+The tone stays Tuinmaximaal's own: heavy headings, confident about specs and dimensions, treating a big outdoor build as a manageable project. Practical, never precious.
 
 The result is large, mainstream, dependable retail: a light, warm canvas (white, beige and sand), deep green for structure and text, a lime-green primary action, and rare orange accents set at a −2° tilt. It is not a soft garden centre, not a luxury outdoor brand, and not a discount basement.
 
@@ -756,6 +758,16 @@ The palette comes from the theme's `tmx` namespace. `primary` is an alias for `t
 - **Orange (`tmx-primary-orange` #FF8000)** is an accent only: the price box, heading and paragraph highlights, badges (cart count) and active states (active menu item). Orange never fills a button, never colours an action, and is never used as small text on white.
 - **Warm surfaces.** Beige (`tmx-secondary-beige` #FFF5ED) is used for the intro section of every page (`bg-container-beige`), content boxes, breadcrumbs and the desktop USP bar. Sand (`tmx-secondary-sand` #F5E6D7) is used for the desktop menu, the mobile USP bar, content-block borders in the theme, and stronger content bands. White, beige and sand are the only page surfaces (Elevation & Depth → Surfaces). Bone (#E0D2C5) is not a surface: it is used only for the shell's mobile-menu dividers.
 - **Neutrals.** Grey (#636363) is used for field labels, placeholders and hover/focus borders. Light grey (#E3E3E3) is used for resting borders on inputs, tiles and filters. Lightest grey (#F9FAFB) is used for read-only value blocks. Medium grey (#878787) is used for the active slider dot.
+- **Tailwind neutrals.** The theme's neutrals cover only the roles above. Hyvä builds on Tailwind, and the theme extends Tailwind's default palette rather than replacing it, so the full default scales compile. For a neutral role the theme lacks, use the warm `stone` scale, which sits well on beige and sand, with one class per role across the page:
+
+  | Role | Class |
+  |---|---|
+  | Divider, hairline between rows, card outline | `stone-200` |
+  | Field and swatch boundary (3:1 on white and beige) | `stone-500`; hover `stone-600` |
+  | Muted text, the grey second line of a heading | `stone-600` |
+  | Hover and pressed fills on neutral controls | `stone-100`, `stone-200` |
+
+  Tailwind's other hues stay out: brand, action and accent colours are always `tmx-*`. Muted text below `stone-600` fails AA on beige.
 - **Status (`tmx-status-{info,error,success,warning,neutral}`).** Each status has four shades: `-subtle` (50) for backgrounds, the default (600) for icons and accents, `-text` (700) for hint text under a field, and `-strong` (900) for message text. Notice messages use `neutral`.
 - **Other palette colours.** Blue (#80A5E4) is used only at 10% as the tint behind PDP info notes. Red (#FF4D4D) is used for the logged-out indicator. Brown (#8A7B6C) is used for breadcrumb text. Black (#11171F) is used for "show more" text. Yellow (#FFCB00) is a palette swatch without a component role.
 
@@ -793,7 +805,8 @@ There is one family: **ArticulatCF** (`font-body`), self-hosted and licensed. Pr
 
 The black weight is used on h1 and h2 only. `.heading-small` steps h1 down to `text-6` and h2 down to `text-5`; it has no effect on h3–h6. `.heading-highlight` works on every heading level. Element tags carry these styles, so use real `h1`–`h6` elements.
 
-- **Body:** `text-base` (16px / 1.5), weight 400, green. Cap reading columns at about 65–75ch.
+- **Body:** `text-3.75` (15px / 1.5), weight 400, green. The theme's base is still `text-base` (16px), which reads too large in running text; new designs use 15px. Cap reading columns at about 65–75ch.
+- **Statement headings:** a section heading can carry two tones: the point in green, then a second line with the proof in `stone-600`. Scale comes from this contrast and from black weight, never from sizes above the cap.
 - **Small text:** `.paragraph-sm` 12px, `.paragraph-esm` 10px, `.paragraph-tiny` 10px bold uppercase, only inside badges and pills.
 - **No eyebrows.** Never put an eyebrow or kicker label (a small line, often uppercase or letter-spaced) above a heading, on any page type. The heading carries the point on its own; a highlight inside it adds the emphasis.
 - **Highlights:** `.heading-highlight` puts white text on an orange chip (`px-3 pt-2 pb-0.5`), rotated −2°. `.paragraph-highlight` is the same chip at weight 900 (`w-fit px-3 pt-1 pb-0.5`). Every highlight tilts, on every heading level; a flat highlight is wrong (Shapes).
@@ -825,7 +838,7 @@ Depth comes from space and tone. Separate content in this order:
 
 1. **Whitespace** groups related content. Reach for it first.
 2. **A change of surface** separates groups, on the surface ladder below.
-3. **A 1px border** only where it does work: on the theme components that own one (inputs, checkboxes, radios, the secondary button, the selected card), on a repeated card on white (The box decision, below), on an outlined filter box, or a light-grey (#E3E3E3) one where two white surfaces meet and space can't separate them.
+3. **A 1px border** only where it does work: on the theme components that own one (inputs, checkboxes, radios, the secondary button, the selected card), on a repeated card on white (The box decision, below), on an outlined filter box, as a `stone-200` hairline between rows of data (spec lists, table rows, service rows), or where two white surfaces meet and space can't separate them. A table or spec list sits on the content grid itself; its rows carry the hairlines and there is no outlined wrapper around it.
 
 A white container on a white page stands on its whitespace alone, without a border, unless it is a repeated card or an outlined filter box. Text on a white page is never boxed just to separate it.
 
@@ -862,7 +875,7 @@ A card or surface box takes `p-4` to `p-6` (more on a content block), with `gap-
 
 Corners are small and consistent: `rounded-1` (4px) for buttons, inputs, checkboxes and messages, `rounded-2` (8px) for product tiles and cards, and `rounded-full` for radios and pills. The full scale is 0.5 (2px), 1, 1.5, 2, 2.5, 3, 3.5, 4, 5 and 6 (24px).
 
-**The −2° rotation** is the signature brand detail. Every heading highlight, the paragraph highlight and the price box are rotated −2° (`-rotate-2`), and so are the promo labels: the highlight labels in the main banner, the promo banner and the content slider. Reproduce it exactly. Don't rotate anything else, and don't change the angle. A transform doesn't affect an inline element, so a highlight on a phrase inside a heading must be `inline-block` to tilt; the prototype skeleton sets this. Staging's homepage highlight ("genieten") is flat for that reason: a theme bug outside this skill. A struck-through old price is never rotated and has no chip.
+**The −2° rotation** is the signature brand detail. Every heading highlight, the paragraph highlight and the price box are rotated −2° (`-rotate-2`), and so are the promo labels: the highlight labels in the main banner, the promo banner and the content slider. Reproduce it exactly. Don't rotate anything else, and don't change the angle. A badge that labels data (the "Deze overkapping" label on a comparison column, a count badge) stays flat, with white text on orange. A transform doesn't affect an inline element, so a highlight on a phrase inside a heading must be `inline-block` to tilt; the prototype skeleton sets this. Staging's homepage highlight ("genieten") is flat for that reason: a theme bug outside this skill. A struck-through old price is never rotated and has no chip.
 
 ## Components
 
@@ -931,6 +944,18 @@ The house Figma file (Tuinmaximaal website → Content (Desktop), node `1358:298
 - **FAQ.** A list of outlined rows on white (`gap-3`), each a question with a chevron that opens its answer (Motion).
 - **Carousel arrows.** The theme's slider buttons: `size-12` white squares at 90% opacity (`bg-white/90`), `rounded-1`, `shadow-arrow`, a green arrow icon, placed over the images. Figma adds a light-grey border; the theme has none, and the theme wins.
 - **Buttons.** Default size everywhere (48px high), a primary beside a secondary where a block offers two actions (Buttons).
+- **Upsell link card.** Figma `ui_card_c_upsell` (`6838:38528` in the Tuinmaximaal for Claude file). A white card with a `stone-200` outline and `rounded-2`, a small image, a bold 15px title that is the link with an arrow after it, and a 14px line of text. It points to a related page or offer (samplepakket, showroom, vergunning, montagepartner). Never full width: at most `max-w-xl`, two side by side, or one in a side column. The on-surface variant (`6842:32723`) is not used.
+- **Read-more fade.** Long running text and long spec lists are clamped, with `bg-gradient-showMore` over the last lines and a tertiary "Toon meer" / "Toon alle specificaties" button with a chevron after the label. One fade per block; two expanders never sit directly under each other.
+
+### Tables
+
+Data a visitor compares (product lines, roof types, sizes, specs) goes in a table, because visitors scan: a table beats paragraphs and tiles of the same facts.
+
+- Row labels in the left column, values per column; group rows under small bold headings. Values equal to the reference column may be grey, values that differ bold.
+- The table sits on the content grid, with `stone-200` hairlines between rows and no outlined wrapper. The column of the current product is marked by a 2px `tmx-primary-orange` frame with a flat orange badge on its top edge ("Deze overkapping"). A subtle tint behind it only on white, never a green tint on beige or sand.
+- Prices in a table are black-weight text, not orange chips: the buy box keeps the page's one price chip.
+- On phones the table scrolls horizontally with the label column sticky, or shows the current column beside one switchable column.
+- Specifications are one column of label–value rows, in groups (Afmetingen, Algemeen, Dak …), clamped with the read-more fade.
 
 ### Heading and paragraph highlight
 
@@ -938,7 +963,7 @@ See Typography. The orange chip with white text, rotated −2°, is used for at 
 
 ### Lists
 
-`.list-usps` is a column with `gap-2` and a #809700 check-circle marker, 14px text, used for USPs and selling points. `.list-base` uses dash markers, `gap-1` and 14px text.
+`.list-usps` is a column with `gap-2` and a #809700 check-circle marker, 14px text, used for USPs and selling points. `.list-base` uses dash markers, `gap-1` and 14px text; use it for what is included ("Altijd meegeleverd"). Plus and minus points use a "+" and a "−" icon, not a check.
 
 ### Shell
 
@@ -986,7 +1011,7 @@ Motion confirms a state change (hover, focus, open/close, selection); it never p
 - Don't put white text on a photo without a scrim. (The scrim is the one functional gradient; decorative gradients stay out.)
 - Don't let images or content bleed past the container, and don't use bone or any surface other than white, beige, sand and one green block.
 - Don't put an eyebrow or kicker label above a heading, and don't use `btn-size-lg`.
-- Don't use arbitrary values, new colours, other fonts or type sizes above 28px.
+- Don't use arbitrary values, colours outside `tmx-*` and the Tailwind neutrals (Colors → Tailwind neutrals), other fonts or type sizes above 28px.
 - Don't rotate anything other than the highlights and price boxes.
 - Don't centre everything, and don't apply the same padding to every section.
 

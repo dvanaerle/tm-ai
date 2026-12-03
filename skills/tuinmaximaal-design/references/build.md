@@ -16,10 +16,17 @@ Ask only for what is missing and can't be assumed. Otherwise assume, and write t
 
 > `<!-- PLAN: Question: where does the configurator CTA work best? Goal: start configuring. Audience: returning visitors comparing sizes. Primary action: configurator. N: 3. -->`
 
+Then do the groundwork the variants rest on:
+
+- **Live baseline:** when the surface, or the closest one like it, exists on the live site or staging, walk it first at 390 and 1440 and list what it already does well: its components, photos, info pattern, price display, navigation and bars. Write the list to the rationale. Every variant starts at this level; leaving an item out is a choice the rationale names. A first pass that drops below live costs whole rounds to win back.
+- **Element ledger:** list every element the surface could hold and keep only what answers a visitor's question on this surface (SKILL.md → every block earns its place), before drafting. Variants differ in structure, not in how much they show: each holds only what survived.
+- **References:** look at how Coolblue, and where it fits IKEA, Apple or Zonneplan, solve the same page or component (DESIGN.md → Overview → References). Take their structure and component behaviour, not their look.
+- **Feasibility:** check what the real system supports: the product data, the sibling structure, which content exists. A variant that needs data or structure that doesn't exist is not an option. For a product page, [pdp.md](pdp.md) holds the facts and the content audit; run the audit on every block before drafting.
+
 ## 2. Pick the format
 
 - **HTML** by default: one self-contained file that opens anywhere.
-- **React** when the UI has real state worth judging: configurator steps, filters, a size picker that updates the price. Write it inside the same HTML skeleton, with React and ReactDOM loaded from a CDN (`https://unpkg.com/react@18/umd/react.production.min.js`, `https://unpkg.com/react-dom@18/umd/react-dom.production.min.js`) and JSX through `@babel/standalone` in a `<script type="text/babel">`. Don't use a bare React artifact: it can't load the theme's Tailwind config, so the `tmx-*` classes wouldn't exist. State lives in memory; nothing is saved and no real request or mutation is made.
+- **React** when the UI has real state worth judging: configurator steps, filters, a size picker that updates the price. Write it inside the same HTML skeleton, with React and ReactDOM loaded from a CDN (`https://unpkg.com/react@18/umd/react.production.min.js`, `https://unpkg.com/react-dom@18/umd/react-dom.production.min.js`) and JSX through `@babel/standalone`, pinned to `https://unpkg.com/@babel/standalone@7.26.10/babel.min.js` (the unpinned link loads Babel 8, which hangs the page), in a `<script type="text/babel">`. Don't use a bare React artifact: it can't load the theme's Tailwind config, so the `tmx-*` classes wouldn't exist. State lives in memory; nothing is saved and no real request or mutation is made.
 
 ## 3. Draft structurally different variants
 
@@ -49,6 +56,9 @@ Every variant, bold or not, follows these rules:
 - **No eyebrows:** no eyebrow or kicker label above a heading, on any page type. Uppercase `paragraph-tiny` appears only inside badges and pills.
 - **Buttons:** `btn-size-sm` or the default size only; never `btn-size-lg`. A full-width CTA is `btn btn-primary w-full`.
 - **Tilt:** every heading highlight, paragraph highlight, price box and promo label tilts −2°.
+- **Calm:** one thing in focus per view. Show with product photos and icons, and put an explanation behind an info control; write a sentence only where a picture can't say it. Boldness comes from composition, never from more elements. No prototype notes or labels inside the design itself; those go in the rationale.
+- **Actions:** count the clicks to finish the main task in each variant and put the count in the rationale. An element that adds a click has to earn it. Scrolling is cheap when the next thing peeks into view; a hidden next step is not. Optional choices start empty and are not required; nothing paid is preselected and no measurement is prefilled.
+- **Placement:** in a repeated component (option card, tile, row) every part has one place on every instance: one left edge for the text column, the control and the price on the first line of the name, free space next to an element used before stacking below it, and no empty slot where an optional part (photo, badge) is missing. Give each element's place at phone and desktop a one-line reason in the rationale; a place you can't explain is the finding.
 
 Colour, copy or icon swaps never count as a variant: all variants use the same design system. After drafting, compare them pairwise. If two share the same layout, hierarchy, primary affordance and composition, redo one with an explicit exclusion ("not a two-column split"). Each variant may drop the others' layout entirely; only the page frame is shared.
 
@@ -71,11 +81,11 @@ Start from [../assets/prototype-skeleton.html](../assets/prototype-skeleton.html
 5. Keep the page frame as it is: one green `h-15` bar with the `h-11` logo inside, at every breakpoint, and nothing else: no breadcrumb, menu or USP bar. It doesn't invite reviewers to compare a hand-built shell with production, so they judge the variants. The variant sits below it on white and opens with its own beige intro section (step 3); don't colour `<body>`. Only when the question is about the header, menu or footer, swap the frame for the full shell in [../assets/page-shell.html](../assets/page-shell.html): its header part replaces the frame, its footer goes after `</main>`, and you fill its breadcrumb.
 6. Keep the switcher as is. It shows ← / "B (Sidebar layout)" plus the trade-off / →, cycles with the arrow keys except while an input, select, textarea or contenteditable is focused, and keeps the variant in `?variant=` so a link is shareable and survives a reload. It is prototype chrome: black and pill-shaped, so it reads as separate from the design.
 
-Use only `tmx-*` and the theme's semantic classes, on the scales in DESIGN.md. No arbitrary values (`p-[13px]`, `text-[#123456]`), no inline styles, no new colours. If a value you need doesn't exist, use the nearest token and list the gap in the hand-over. Use inline SVG icons in `currentColor`.
+Use only `tmx-*`, the theme's semantic classes and the Tailwind neutrals in DESIGN.md → Colors → Tailwind neutrals, on the scales in DESIGN.md. No arbitrary values (`p-[13px]`, `text-[#123456]`), no inline styles, no other colours. Tailwind ships a `collapse` utility (`visibility: collapse`), so give an expand pattern its own class name. If a value you need doesn't exist, use the nearest token and list the gap in the hand-over. Use inline SVG icons in `currentColor`.
 
 ## 5. Copy and assets
 
-Follow the delegation rules in SKILL.md. Every text without an approved source is a visible placeholder, e.g. `[PLACEHOLDER: USP about delivery]`. Real prices, dimensions and specs come from the request; otherwise they are placeholders too. Test the longest German or French string the layout will meet: put it in at least one variant.
+Follow SKILL.md → Copy and assets. Every text without an approved source is a visible placeholder, e.g. `[PLACEHOLDER: USP about delivery]`. Real prices, dimensions and specs come from the request or the live site; otherwise they are placeholders too. Images are real: the product gallery, the configurator or the site. Icons are fine; a drawn SVG illustration only stands in for an existing illustration that has no image. Test the longest German or French string the layout will meet: put it in at least one variant.
 
 ## 6. Check before delivering
 
@@ -83,7 +93,7 @@ Follow the delegation rules in SKILL.md. Every text without an approved source i
 - The variants differ in layout, hierarchy, primary affordance or composition, not in colour or copy.
 - Every variant sits below the green logo bar (the full shell only for a question about the header, menu or footer), and the switcher works with buttons and arrow keys and updates `?variant=`.
 - At least one variant is bold, and its trade-off line starts with "Bold:".
-- **Borders:** whitespace and surface changes do the separating. Borders appear only on theme components that own one (inputs, checkboxes, radios, secondary button, selected card), on repeated cards on white, on outlined filter boxes, on the intro link card, or where two white surfaces meet and space can't separate them; any other white container on a white page has none, and cards on a tinted band have none.
+- **Borders:** whitespace and surface changes do the separating. Borders appear only on theme components that own one (inputs, checkboxes, radios, secondary button, selected card), on repeated cards on white, on outlined filter boxes, on the intro link card and upsell link card, as `stone-200` hairlines between rows of data, or where two white surfaces meet and space can't separate them; any other white container on a white page has none, and cards on a tinted band have none.
 - **Big moment:** each variant has exactly one, matching the register: the product photo plus the price box on product surfaces, a large contained image with an orange heading highlight, a large project photo or the intro's image tiles on brand-forward pages.
 - **Containers:** every image and every piece of content sits inside the container; only the beige intro, page chrome and tinted tile bands run full width, as colour bands.
 - **Beige intro:** each whole-page variant opens with the beige first section for its page type, and the background after it is white unless a box or band says otherwise.
@@ -91,6 +101,9 @@ Follow the delegation rules in SKILL.md. Every text without an approved source i
 - **Box decision:** go block by block and name its treatment: card (repeated: outlined on white, borderless on a tinted band), beige box (the one block that needs emphasis) or no box (everything else). No running text boxed on white just to separate it; a content block with an image has the image flush to its half, not a separately rounded image inside padding; no wrapper around everything; no border on a coloured box except the intro link card; nesting one level deep at most, and only with a change of surface.
 - **Price box:** each price chip matches its component in DESIGN.md → Components → Price box (no 16px chip on an image tile, no promo-size chip on a product tile).
 - **Option cards:** selectable cards use `.option-card`; there is no `has-[` in the file.
+- **Live baseline:** every item on the baseline list is in each variant, or the rationale says why not.
+- **Placement, measured:** for each repeated component, run [../scripts/placement.js](../scripts/placement.js) in the page at 390 and 1440 (`placement('<selector>')` via the browser tool's evaluate). Each `drift` entry is fixed or has its reason in the rationale; eyeballed alignment doesn't count.
+- **Actions:** the click count for the main task is in the rationale for each variant.
 - **Scrim:** every piece of white text on a photo sits on the scrim.
 - **Restraint:** no eyebrow or kicker label above any heading, no `btn-size-lg`, and every highlight, price box and promo label tilted −2°.
 - **Images:** list every image in the file with one line each: product media or editorial, its ratio, and its crop. Product media (the gallery, packshots, product and category tile images, a product photo in any card) are 16:9 (`aspect-video`) at every breakpoint and never stretched off it by `size-full object-cover` in a card of another shape. Lifestyle and project photos are editorial: never `aspect-video` or `md:aspect-video` (the blog tile's photo is the one exception, 16:9 as DESIGN.md → Components → Content patterns gives it), but the ratio the composition asks for, inside the container with `rounded-2`. Fix any line that breaks this before delivering.
@@ -99,12 +112,14 @@ Follow the delegation rules in SKILL.md. Every text without an approved source i
 - The primary action is the #809700 button; orange appears only on price, highlight, badge or active elements.
 - Text pairs meet AA contrast, apart from the theme's documented exceptions in DESIGN.md.
 - Each variant meets the craft floor in [audit.md](audit.md) → Craft floor: headings that stand without a label above them, emphasis from weight, size and the orange highlight.
-- Each variant works at 375px, `md` and `xl`, and holds with the long DE/FR string.
-- All copy is delegated or visibly marked as a placeholder.
+- Each variant works at 375px, `md` and `xl`, and holds with the long DE/FR string: screenshots at 390 and 1440, looked at.
+- Every interactive control shows its hover, focus, pressed and loading states, with motion as DESIGN.md → Motion gives it.
+- On a product page, every block passed the content audit in [pdp.md](pdp.md).
+- All copy has a source (request, live site, user) or is visibly marked as a placeholder.
 
 ## 7. Deliver and hand over
 
 - **claude.ai or Desktop:** deliver the file as an HTML artifact.
-- **Claude Code:** write it to `tmp/prototypes/<name>.html` in the workspace and give the path. Before writing, run `git check-ignore -q tmp/prototypes/<name>.html`. Exit code 0 means the path is ignored; 128 means the folder isn't a Git repository, which is fine too. Exit code 1 means Git would pick the file up: write it to `tuinmaximaal-prototypes/` in the system temp folder instead, don't edit the repository's `.gitignore`, and say so in the hand-over. Open the file through a local server if `file://` blocks the CDN.
+- **Claude Code:** write it to the feature's local scratch folder when the repo has one (`.scratch/<feature>/<name>-v1.html`), otherwise to `tmp/prototypes/<name>.html` in the workspace, and give the path. Next to it, write `rationale-v1.md`: per variant, why it is built this way and the evidence (iterate.md → Evidence). Before writing, run `git check-ignore -q <path>`. Exit code 0 means the path is ignored; 128 means the folder isn't a Git repository, which is fine too. Exit code 1 means Git would pick the file up: write it to `tuinmaximaal-prototypes/` in the system temp folder instead, don't edit the repository's `.gitignore`, and say so in the hand-over. Open the file through a local server if `file://` blocks the CDN.
 
-In the hand-over, list each variant as `key (name): trade-off`, explain that `?variant=B` opens a variant directly, and name any missing tokens or placeholder facts. Invite mix-and-match feedback: "I want the header from B with the sidebar from C" is usually the design the user actually wants, and the next round combines it.
+In the hand-over, list each variant as `key (name): trade-off`, explain that `?variant=B` opens a variant directly, and name any missing tokens or placeholder facts. Invite mix-and-match feedback: "I want the header from B with the sidebar from C" is usually the design the user actually wants. Feedback on the result is a new round: continue with [iterate.md](iterate.md).
