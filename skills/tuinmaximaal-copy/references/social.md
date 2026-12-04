@@ -1,6 +1,6 @@
 # Social posts
 
-Write short, personal posts. Mark benefits with ✔️. Hook with one emoji and a question, recognisable moment or benefit. Close with a CTA or reader question, optionally preceded by 👉. Use “link in bio” on Instagram and the link itself on Facebook. Include 3–5 hashtags, always `#tuinmaximaal`.
+Mark benefits with ✔️. Hook with one emoji and a question, recognisable moment or benefit. Close with a CTA or reader question, optionally preceded by 👉. Use “link in bio” on Instagram and the link itself on Facebook. Include 3–5 hashtags, always `#tuinmaximaal`.
 
 | Format | Copy |
 | --- | --- |
