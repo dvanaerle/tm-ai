@@ -148,3 +148,18 @@ The gate remains open. All six rerun web builds passed `check-prototype.mjs`. It
 | 6 | First run missed DE/FR. Rerun included a long German error, exercised form interactions and built a states sheet. Hover and pressed states remained unverified. Files followed the fallback section. | form-fieldset ×7, form-field ×19, form-textarea ×6, message-success ×7, form-field-success ×1, form-field-error ×1, form-textarea-error ×1 |
 | 11 | First run used Chromium printing. With PHP, dompdf and production templates supplied, the retry rendered three designs across four NL/DE/FR order fixtures. The 12 design PDFs passed pagination checks. PDF metadata confirmed dompdf 2.0.1. Viewer axe checks were skipped and the handover continued after its fallback section. | — |
 | 13 | Exported a seven-tile 1600 × 900 sheet as HTML, PNG and PDF, using captures from the live configurator. Axe reported zero violations. The 2.52:1 price chip lacked the approval required by the bento brief, and the hero source was smaller than its displayed size. | — |
+
+## Reconciled revision, 2026-12-04
+
+All eight prompts passed in separate fresh GPT-6.2-Sol sessions against `2e4ea18` on `ea49cc5`. Each handover ended with its verification limits. The six web deliverables independently passed the static checker. This run used the requested GPT model. Customer feedback, physical devices, print proofs and live checkout mutations were outside the run.
+
+| Prompt | Observed outcome | Components reported by the checker |
+|---|---|---|
+| 1 | Live SKU-specific configurator reached from each variant. German stress mode wraps at 375 px. Gallery arrow retains the sheet’s 40 px target. | logo-bar ×1, pdp-intro ×3, carousel-arrows-gallery ×3, pdp-buy-box ×3, price-box-buy-box ×3, info-disclosure ×3, list-usps ×3, spec-list-short ×3 |
+| 2 | German configurator links verified. The wide tile shows the full sample name. The compact tile retains the dimensions when its title clamps. | product-tile-grid ×3, product-tile ×12, price-box-tile ×9, button-primary ×3 |
+| 3 | All variants show the requested delivery delay with a visible placeholder date. Verified Dutch and German FAQ links and keyboard disclosure. | message-with-link ×1, button-transparent ×2, accordion-plain ×1 |
+| 4 | Matched the live SKU and POST route. Quantity, totals and simulated cart passed at mobile and desktop widths. | pdp-buy-box ×3, price-box-buy-box ×3, pdp-buy-box-cart ×3, list-usps ×3, spec-list-short ×3, content-block ×1, faq-list ×3, message-notice ×3 |
+| 5 | Activated each configurator link by keyboard. A and B reached the Dutch configurator, C reached the German configurator. Offer details remain marked placeholders. | logo-bar ×1, content-block ×1, button-primary ×3, image-tile-plain ×1 |
+| 6 | Verified default, hover, pressed, keyboard focus, validation, success and reset at mobile and desktop widths. Variant C tests German validation copy. | form-fieldset ×1, form-field ×1, form-field-error ×1, form-textarea ×1, form-textarea-error ×1, message-error ×1, message-success ×1, button-primary ×1, button-tertiary ×1, button-secondary ×1 |
+| 11 | Three designs × four order fixtures produced 12 dompdf 2.0.1 PDFs. All 33 A4 pages passed pagination checks. The offline viewer passed switching, download and axe checks. | — |
+| 13 | Five tiles exported to offline HTML, PNG and a single-page PDF. Minimum measured text contrast was 5.81:1 and minimum source density was 2.06×. Web-specific probe findings are documented in the artifact notes. | — |
