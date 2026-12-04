@@ -1,4 +1,4 @@
-// Shared helpers for shoot.mjs and the bento scripts. Playwright is never bundled: it is resolved from the
+// Helpers for shoot.mjs. Playwright is never bundled: it is resolved from the
 // current directory, then from this skill's own location (a repo that links the skill), then from the global
 // packages, so no install is needed where the environment provides it.
 import { execFileSync } from 'node:child_process';
@@ -18,26 +18,14 @@ function resolvePlaywright() {
   return null;
 }
 
-// With { optional: true } a missing Playwright returns null instead of stopping the script.
-export async function playwright({ optional = false } = {}) {
+export async function playwright() {
   const path = resolvePlaywright();
   if (path) {
     const mod = await import(pathToFileURL(path).href);
     return mod.chromium ? mod : mod.default;
   }
-  if (optional) return null;
   console.error('Playwright not found. Install it once: npm i -D playwright && npx playwright install chromium (or run the checks through a browser tool)');
   process.exit(1);
-}
-
-export function args(argv = process.argv.slice(2)) {
-  const flags = {};
-  const rest = [];
-  for (let i = 0; i < argv.length; i++) {
-    if (argv[i].startsWith('--')) flags[argv[i].slice(2)] = argv[i + 1]?.startsWith('--') || argv[i + 1] === undefined ? true : argv[++i];
-    else rest.push(argv[i]);
-  }
-  return { flags, rest };
 }
 
 // Long-string stress: puts the longest German product name in the visible variant's first h1 or h2 and returns

@@ -1,11 +1,10 @@
 // Builds a bento: <dir>/source.html -> <dir>/<name>.html (icons and images inline), .png and .pdf.
-// Without Playwright and Chromium it writes the .html only and says so.
 // Usage: node build.mjs <dir> [--name <name>] [--variant <variant>]
 // The canvas size is read from the .sheet element; {{prefix:icon}} comes from <dir>/icons.json.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { args, playwright } from '../lib.mjs';
+import { args, playwright } from './lib.mjs';
 
 const { flags, rest } = args();
 const dir = resolve(rest[0] || '.');
@@ -25,13 +24,8 @@ const html = readFileSync(join(dir, 'source.html'), 'utf8')
 const out = join(dir, `${name}.html`);
 writeFileSync(out, html);
 
-const htmlOnly = (reason) => {
-  console.log(`${name}: -> .html only (${reason}); the PNG and PDF need Playwright with Chromium`);
-  process.exit(0);
-};
-const chromium = (await playwright({ optional: true }))?.chromium;
-if (!chromium) htmlOnly('Playwright not found');
-const browser = await chromium.launch().catch((error) => htmlOnly(error.message.split('\n')[0]));
+const { chromium } = await playwright();
+const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 2400, height: 2400 } });
 await page.goto(pathToFileURL(out).href, { waitUntil: 'networkidle' });
 await page.emulateMedia({ media: 'print' });

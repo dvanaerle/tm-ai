@@ -29,7 +29,7 @@ The branches to settle:
 - **Examples.** What to take from each.
 - **Fixed.** What holds across every variant: content, primary action, product data.
 - **Spread.** One direction, or variants from safe (the baseline plus the change) to bold.
-- **Output.** Web prototype, email, deck or bento; which interactions and states matter.
+- **Output.** Which interactions and states the prototype has to show.
 - **Out of scope.**
 
 ## 4. Write the brief
@@ -55,4 +55,4 @@ Done when the user confirms the brief. Every later round reads it; a change to i
 
 ## Next
 
-Build from the confirmed brief with the output's reference: web, [prototype.md](prototype.md) (a product page adds [pdp.md](pdp.md)); [email.md](email.md); [deck.md](deck.md); or [bento.md](bento/bento.md).
+Build from the confirmed brief with [prototype.md](prototype.md); a product page adds [pdp.md](pdp.md).

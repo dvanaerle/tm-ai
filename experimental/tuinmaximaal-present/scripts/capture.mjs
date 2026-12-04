@@ -18,7 +18,7 @@
 // "element" screenshots that one element instead of the viewport.
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { playwright } from '../lib.mjs';
+import { playwright } from './lib.mjs';
 
 const configPath = resolve(process.argv[2]);
 const config = JSON.parse(readFileSync(configPath, 'utf8'));

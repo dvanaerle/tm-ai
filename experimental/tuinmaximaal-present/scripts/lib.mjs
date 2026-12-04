@@ -1,0 +1,39 @@
+// Shared helpers for the bento scripts. Playwright is never bundled: it is resolved from the
+// current directory, then from this skill's own location (a repo that links the skill), then from the global
+// packages, so no install is needed where the environment provides it.
+import { execFileSync } from 'node:child_process';
+import { realpathSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+function resolvePlaywright() {
+  const globalRoot = () => execFileSync('npm', ['root', '-g'], { encoding: 'utf8', shell: true }).trim();
+  const bases = [() => `${process.cwd()}/`, () => realpathSync(import.meta.filename), () => join(globalRoot(), 'noop.js')];
+  for (const base of bases) {
+    try {
+      return createRequire(base()).resolve('playwright');
+    } catch {}
+  }
+  return null;
+}
+
+export async function playwright() {
+  const path = resolvePlaywright();
+  if (path) {
+    const mod = await import(pathToFileURL(path).href);
+    return mod.chromium ? mod : mod.default;
+  }
+  console.error('Playwright not found. Install it once in the working folder: npm i -D playwright && npx playwright install chromium');
+  process.exit(1);
+}
+
+export function args(argv = process.argv.slice(2)) {
+  const flags = {};
+  const rest = [];
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i].startsWith('--')) flags[argv[i].slice(2)] = argv[i + 1]?.startsWith('--') || argv[i + 1] === undefined ? true : argv[++i];
+    else rest.push(argv[i]);
+  }
+  return { flags, rest };
+}
