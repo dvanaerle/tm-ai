@@ -4,64 +4,59 @@ Agent skills for Tuinmaximaal and Gumax®, the tools that keep them in step with
 
 ## Skills
 
-| Skill | For |
-| --- | --- |
-| [tuinmaximaal-design](skills/tuinmaximaal-design/SKILL.md) | Design in the house style: web prototypes, emails, print, decks and bento sheets; new designs, feedback rounds and reviews |
-| [tuinmaximaal-copy](skills/tuinmaximaal-copy/SKILL.md) | Copy in the brand voice: writing, localisation (DE, FR, EN, PL terms) and review; web, SEO, UX copy, social and webcare |
-| [tuinmaximaal-magento-content](skills/tuinmaximaal-magento-content/SKILL.md) | CMS and category pages, localisation, PageBuilder images and upload paths, email templates, campaigns, SEO/CRO and parity reviews |
-
-Update `tuinmaximaal-magento-content` before retiring `tuinmaximaal-asset-path`. Disable the old workspace skill or unlink its local skills-folder shortcut.
-
-## Personal skills
-
-- [apple-hig](skills/apple-hig/SKILL.md) — Personal skill for responsive web design and reviews using Apple’s Human Interface Guidelines.
+| Skill | For | Download |
+| --- | --- | --- |
+| [tuinmaximaal-design](skills/tuinmaximaal-design/SKILL.md) | Design in the house style: web prototypes, emails, print, decks and bento sheets; new designs, feedback rounds and reviews | [zip](https://github.com/dvanaerle/tm-ai/releases/latest/download/tuinmaximaal-design.zip) |
+| [tuinmaximaal-copy](skills/tuinmaximaal-copy/SKILL.md) | Copy in the brand voice: writing, localisation (DE, FR, EN, PL terms) and review; web, SEO, UX copy, social and webcare | [zip](https://github.com/dvanaerle/tm-ai/releases/latest/download/tuinmaximaal-copy.zip) |
+| [tuinmaximaal-magento-content](skills/tuinmaximaal-magento-content/SKILL.md) | CMS and category pages, localisation, PageBuilder images and upload paths, email templates, campaigns, SEO/CRO and parity reviews | [zip](https://github.com/dvanaerle/tm-ai/releases/latest/download/tuinmaximaal-magento-content.zip) |
+| [apple-hig](skills/apple-hig/SKILL.md) (personal) | Responsive web design and reviews by Apple’s Human Interface Guidelines | [zip](https://github.com/dvanaerle/tm-ai/releases/latest/download/apple-hig.zip) |
 
 ## Install
 
-Every change to a skill on `main` publishes a [release](https://github.com/dvanaerle/tm-ai/releases/latest) with a version number (`vYYYY.MM.DD`) and one zip per skill. Its notes list the zips that changed.
+Claude uses an installed skill whenever a task fits. One the organization shares is already under **Customize → Skills**. For any other, in claude.ai or the desktop app:
 
-**Organization owner (Team plan):** in claude.ai, go to **Organization settings → Plugins & skills**.
+1. Download its zip from the table above.
+2. Open [**Customize → Skills**](https://claude.ai/customize/skills), then **+ Add → Upload skill**.
 
-- New skill: **Add → Upload a skill**, and pick the zip. Everyone in the organization gets it in claude.ai, the desktop app and Claude Code.
-- Update: open the skill in **Inventory** → **Upload new version**, and pick the new zip. **Version history** on the same page rolls back to an earlier version.
-- Optional, for `tuinmaximaal-design`: under **Organization settings → Capabilities**, set network egress to package managers plus specific domains, and add the shop domains (`tuinmaximaal.nl`, the other countries, `gumax.nl`). The skill then fetches the live page and its product photos itself; without them it asks for screenshots and draws photo placeholders.
+   ![Customize → Skills, with the Add menu open on Upload skill](docs/install/1-add-upload-skill.png)
 
-**Team members:** nothing to install. The skills appear under **Customize → Skills**, and Claude uses them when a task fits.
+3. Drop the zip in **Skill file** and click **Upload**.
+
+   ![Upload a skill: drop the zip, then Upload](docs/install/2-drop-zip.png)
+
+Each change on `main` publishes a [release](https://github.com/dvanaerle/tm-ai/releases/latest) whose notes list the changed zips. To update, take the skill's **⋯ → Remove**, then upload the new zip.
 
 **Working on the skills (Claude Code):** link them, so the agent runs this repo's copy:
 
 ```
 npm install
-npx playwright install chromium            # once: the browser for the design skill's checks
-npm run skills:install                      # into $CLAUDE_CONFIG_DIR/skills or ~/.claude/skills
-npm run skills:install -- <skills-dir> ...  # or into the given folders
-npm run skills:check                        # the upload rules the release checks too
+npx playwright install chromium   # once: the browser for the design skill's checks
+npm run skills:install            # links into ~/.claude/skills, or the folders you pass
+npm run skills:check              # the upload rules the release checks too
 ```
 
-The organization's copies load in Claude Code as well, next to your links. To keep only the links, set `"syncClaudeAiSkills": false` in `~/.claude/settings.json`.
+The organization's copies load next to your links. To keep only the links, set `"syncClaudeAiSkills": false` in `~/.claude/settings.json`.
 
 ## Design system sync
 
-The `tuinmaximaal-design` skill's DESIGN.md front matter and generated prose regions, its prototype stylesheet (`assets/theme.css`) and its logo come from the Tuinmaximaal `base` theme (Tailwind CSS v4) in the `ecom2-m2-magento` repo. After a theme change, run:
+`tuinmaximaal-design` takes its DESIGN.md tokens, stylesheet (`assets/theme.css`) and logo from the `base` theme in `ecom2-m2-magento`. After a theme change, run:
 
 ```
 npm run design:sync -- [themePath]   # default: ../ecom2-m2-magento/app/design/frontend/Tuinmaximaal/base
 ```
 
-The sync only reads the theme. It fails when a value quoted in DESIGN.md's prose or a component sheet no longer matches the theme, when a sheet uses a class that produces no CSS, or when the stylesheet stops compiling.
-
 ## Component sheets
 
-The skill's canonical markup lives in `skills/tuinmaximaal-design/components/*.html` and `pages/*.html`, one sheet per reusable unit, with a `<!-- COMPONENT: name -->` marker per variant or state. DESIGN.md references them as `` `@components/x.html` `` (Google's DESIGN.md external references). Classes the theme doesn't have yet live in `tools/design-sync/components.css` (shared) and `tools/design-sync/components/<sheet>.css`, and the sync merges them into `assets/theme.css`.
+`tuinmaximaal-design`'s markup lives in its `components/*.html` and `pages/*.html`, one sheet per reusable unit. Classes the theme lacks go in `tools/design-sync/components.css` (shared) or `tools/design-sync/components/<sheet>.css`; the sync merges them into `assets/theme.css`.
 
 ```
-npm run sheets [-- <sheet>]              # viewable gallery in tmp/components/ (index.html, or <sheet>.html)
+npm run sheets [-- <sheet>]                     # gallery in tmp/components/
 npm run component:add -- <file>.proposal.html   # add a block proposed in a design session
 ```
 
-A design session in any environment (claude.ai, Desktop, Claude Code) can produce a proposal file when you ask it to add a component, section or pattern to the skill (`references/iterate.md` → Proposals for the skill). In a Claude Code session on this repo, ask it to "add this proposal": it runs `component:add`, adds the when-to-use line to DESIGN.md, and opens a PR. `skills:check` fails when a sheet or an `@`-reference is broken, or when DESIGN.md doesn't reference a sheet.
+Ask a design session anywhere to add a component, section or pattern to the skill and it writes a proposal file; in Claude Code on this repo, "add this proposal" adds it and opens a PR.
 
-Left out of DESIGN.md on purpose, after checking the StyleGuide module, `tailwind.cheatsheet.md`, `tailwind.dev.rules.md`, `tailwind.spacing.md`, `tokens.css` and the component CSS:
+Left out of DESIGN.md on purpose:
 
 - **Font sizes `text-6.5` and `text-7.5` to `text-15`**, and **`aspect-11/5`**: the cheatsheet lists them, but `tokens.css` doesn't define them, so they don't compile.
 - **PageBuilder and content-type styles** and **module skins** (Amasty, Mirasvit, Fancybox, Swiper, the bamboo decking calculator): out of scope; their colours are covered as tokens.
@@ -70,16 +65,10 @@ Left out of DESIGN.md on purpose, after checking the StyleGuide module, `tailwin
 
 ## Brand sources and glossary
 
-The `tuinmaximaal-copy` skill follows Marketing-Branding's documents: the brand story, the brandbook extension, the FAB sheet, the social guidelines and Legal's content rules. When Marketing publishes a new version, update the skill's SKILL.md and references to match.
+`tuinmaximaal-copy` follows Marketing-Branding's brand story, brandbook extension, FAB sheet and social guidelines, and Legal's content rules. When one changes, update the skill to match.
 
-The glossaries in `skills/tuinmaximaal-copy/references/glossary/` are generated. To update them, replace the `.xlsx` in `glossary/` with Marketing's newest word list (keep one file there) and run:
-
-```
-npm run glossary:build
-```
-
-[`glossary/aanvullingen.md`](glossary/aanvullingen.md) holds corrections and webshop terms that the word list lacks. The build warns when the word list has caught up with a row; delete that row then. Keep the glossary to brand and product terms, not general vocabulary.
+For a new word list from Marketing, replace the `.xlsx` in `glossary/` (keep one file there) and run `npm run glossary:build`. [`glossary/aanvullingen.md`](glossary/aanvullingen.md) holds the brand and product terms the list lacks or gets wrong; delete a row once the build reports the list has caught up.
 
 ## Evaluations
 
-[evals/tuinmaximaal-design.md](evals/tuinmaximaal-design.md) and [evals/tuinmaximaal-copy.md](evals/tuinmaximaal-copy.md): fixed prompts per skill and the results of each run. Rerun them after a change to the skill.
+[evals/tuinmaximaal-design.md](evals/tuinmaximaal-design.md) and [evals/tuinmaximaal-copy.md](evals/tuinmaximaal-copy.md): fixed prompts per skill, when to run them, and each run's results.
