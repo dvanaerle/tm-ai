@@ -63,6 +63,10 @@ The organization's copies load next to your links. To keep only the links, set `
 
 </details>
 
+## Experimental: tuinmaximaal-design-next
+
+`experimental/tuinmaximaal-design-next` is the reworked design skill on trial: grill → prototype → review → promote, with fewer scripts. `skills:install` links it next to the released skill; call it by name. It isn't released. Until the switch-over, `skills/tuinmaximaal-design` is frozen and the sync, sheet and component tools below write to the experimental copy.
+
 ## Design system sync
 
 `tuinmaximaal-design` takes its DESIGN.md tokens, stylesheet (`assets/theme.css`) and logo from the `base` theme in `ecom2-m2-magento`. After a theme change, run:

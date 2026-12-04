@@ -27,7 +27,7 @@ const { values, positionals } = parseArgs({
 });
 
 const themePath = resolve(positionals[0] ?? process.env.TM_THEME_PATH ?? defaultThemePath);
-const skillDir = resolve(values['skill-dir'] ?? join(workspace, 'skills/tuinmaximaal-design'));
+const skillDir = resolve(values['skill-dir'] ?? join(workspace, 'experimental/tuinmaximaal-design-next'));
 const tailwindDir = join(themePath, 'web/tailwind');
 const read = (file) => readFileSync(join(tailwindDir, file), 'utf8').replace(/\r\n/g, '\n');
 // `theme/…` paths are the theme's own component CSS; the rest live in components/
