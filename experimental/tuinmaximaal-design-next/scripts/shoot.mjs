@@ -32,22 +32,23 @@ const widths = values.widths.split(',').map(Number);
 const registry = live ? null : readFileSync(input, 'utf8').match(/<script type="application\/json" id="prototype-variants">([\s\S]*?)<\/script>/)?.[1];
 const variants = registry ? JSON.parse(registry).map((v) => v.key) : [null];
 
-// Opens what a visitor can open, then lists every element that sticks out past the viewport or its open overlay.
-function openAndMeasure() {
+// Opens what a visitor can open: disclosures, aria-expanded controls, popovers and dialogs.
+function openEverything() {
     document.querySelectorAll('details').forEach((d) => (d.open = true));
     document.querySelectorAll('.disclosure').forEach((d) => d.setAttribute('data-open', ''));
     document.querySelectorAll('[aria-expanded="false"]').forEach((b) => b.offsetParent && b.click());
-    document.querySelectorAll('[popover]').forEach((p) => { try { p.showPopover(); } catch {} });
-    const overlays = [...document.querySelectorAll('dialog, [role="dialog"], [role="alertdialog"], [popover]')];
-    const found = [];
-    for (const overlay of overlays) {
-        if (overlay.tagName === 'DIALOG' && !overlay.open) { try { overlay.show(); } catch {} }
-        const over = overlay.scrollWidth - overlay.clientWidth;
-        if (over > 1) found.push(`${overlay.id ? `#${overlay.id}` : overlay.className || overlay.tagName.toLowerCase()} overflows ${over}px`);
-    }
+    document.querySelectorAll('[popover]').forEach((p) => p.showPopover?.());
+    document.querySelectorAll('dialog:not([open])').forEach((d) => d.show());
+}
+
+// Lists each open overlay that scrolls sideways, and the page when it does.
+function measureOverflow() {
+    const label = (el) => (el.id ? `#${el.id}` : el.className || el.tagName.toLowerCase());
+    const found = [...document.querySelectorAll('dialog, [role="dialog"], [role="alertdialog"], [popover]')]
+        .filter((el) => el.scrollWidth - el.clientWidth > 1)
+        .map((el) => `${label(el)} overflows ${el.scrollWidth - el.clientWidth}px`);
     const page = document.documentElement.scrollWidth - window.innerWidth;
-    if (page > 1) found.push(`page overflows ${page}px with everything open`);
-    return found;
+    return page > 1 ? [...found, `page overflows ${page}px with everything open`] : found;
 }
 
 const { chromium } = await playwright();
@@ -73,8 +74,9 @@ for (const variant of variants) {
         if (overflow > 1) problems++;
         report.push(`${label} @${width}: ${file('')}${overflow > 1 ? ` | horizontal overflow ${overflow}px` : ''}`);
         if (width === Math.min(...widths)) {
-            const found = await page.evaluate(openAndMeasure);
+            await page.evaluate(openEverything);
             await page.waitForTimeout(300);
+            const found = await page.evaluate(measureOverflow);
             await page.screenshot({ path: file('-open'), fullPage: true });
             problems += found.length;
             report.push(`  everything open: ${file('-open')}${found.length ? `\n  ${found.join('\n  ')}` : ' | no overflow'}`);
