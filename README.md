@@ -11,8 +11,6 @@ Agent skills for Tuinmaximaal and Gumax®, the tools that keep them in step with
 | [tuinmaximaal-magento-content](skills/tuinmaximaal-magento-content/SKILL.md) | CMS and category pages, localisation, PageBuilder images and upload paths, email templates, campaigns, SEO/CRO and parity reviews | [zip](https://github.com/dvanaerle/tm-ai/releases/latest/download/tuinmaximaal-magento-content.zip) |
 | [apple-hig](skills/apple-hig/SKILL.md) (personal) | Responsive web design and reviews by Apple’s Human Interface Guidelines | [zip](https://github.com/dvanaerle/tm-ai/releases/latest/download/apple-hig.zip) |
 
-`tuinmaximaal-magento-content` replaces `tuinmaximaal-asset-path`: install it first, then turn the old skill off or unlink it.
-
 ## Install
 
 A skill the organization already shares shows under **Customize → Skills** as created by Tuinmaximaal; Claude uses it when a task fits. Any other skill, in claude.ai or the desktop app:
