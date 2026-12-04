@@ -51,7 +51,7 @@ Three builders briefly listed parent-checkout filenames after the shell reset it
 
 The judge received random artifact IDs, comment-stripped HTML and screenshots. Branches, SHAs, transcripts and condition labels were withheld. Early judging attempts were excluded because the tool either omitted visual inspection or returned oversized PNG payloads as text. Accepted passes used full-page paired desktop and mobile images compressed to JPEG and verified as nine actual image results in each judge transcript. The downsampling reduced the smallest visible details. There were three replicates per cell, so these results support this routing decision for the two tasks and supplied sheets.
 
-Artifacts, probes, transcript inventory and accepted judgments remain under `E:/dev/d.aerle/.ablation-r2-sol`. Reproduce the tally with `node evals/ablation/score.mjs ../../.ablation-r2-sol --ranked`.
+Artifacts, probes, transcript inventory and accepted judgments remain in the local `../../.ablation-r2-sol` workspace. Reproduce the tally there with `node evals/ablation/score.mjs ../../.ablation-r2-sol --ranked`.
 
 ## Verification after pruning
 
@@ -62,4 +62,4 @@ Two fresh GPT-6.2 Sol Medium Fast builds used the shortened skill at 8010626. Th
 | Veranda | 3 variants, 0 errors. Used the PDP intro, buy box, price, USPs and spec blocks. | Passed at 375, 768, 1024 and 1280 px after correcting the initial wide crop and touch target. No unexplained axe violations, console errors or placement drift. | Variant switcher and keyboard navigation passed. The configurator URL returned HTTP 200. Live configuration, price recalculation and checkout were outside the check. |
 | Bamboo | 3 variants, 0 errors. Used the promo price, full-width button and USP blocks. | Passed at the same four widths with no unexplained axe violations, console errors or placement drift. | Each CTA opened the live cart in one step and returned HTTP 200. Automatic insertion was a labelled placeholder. |
 
-The two HTML files, sources, rationales and per-variant logs are under `E:/dev/d.aerle/.ablation-r2-verify/runs/d41baa/out` and `E:/dev/d.aerle/.ablation-r2-verify/runs/85eb80/out`. All 51 repository tests and the skill checks passed. The DESIGN.md linter reported zero errors and eight existing contrast warnings.
+The two HTML files, sources, rationales and per-variant logs are in the local `../../.ablation-r2-verify` workspace, under `runs/d41baa/out` and `runs/85eb80/out`. All 51 repository tests and the skill checks passed. The DESIGN.md linter reported zero errors and eight existing contrast warnings.
