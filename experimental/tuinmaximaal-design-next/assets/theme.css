@@ -1,0 +1,3079 @@
+/* Generated from the Tuinmaximaal base theme by tools/design-sync/sync.mjs. Do not edit by hand.
+   Inline inside <style type="text/tailwindcss"> after @tailwindcss/browser; scripts/new-prototype.mjs does this. */
+
+/* tokens.css */
+@theme {
+    /* colors (51) */
+    --color-tmx-primary-darkGreen: #001A13;
+    --color-tmx-primary-green: #003017;
+    --color-tmx-primary-mediumGreen: #002E21;
+    --color-tmx-primary-orange: #FF8000;
+    --color-tmx-primary-lighterGreen: #809700;
+    --color-tmx-primary-lighterGreenSubtle: #F8FCE6;
+    --color-tmx-primary-lighterGreenSecond: #8BA407;
+    --color-tmx-primary-lightGreen: #6D8005;
+    --color-tmx-primary-blue: #80A5E4;
+    --color-tmx-primary-yellow: #FFCB00;
+    --color-tmx-primary-red: #FF4D4D;
+    --color-tmx-primary-black: #11171F;
+    --color-tmx-primary-brown: #8A7B6C;
+    --color-tmx-secondary-sand: #F5E6D7;
+    --color-tmx-secondary-beige: #FFF5ED;
+    --color-tmx-secondary-bone: #E0D2C5;
+    --color-tmx-neutral-grey: #636363;
+    --color-tmx-neutral-mediumGrey: #878787;
+    --color-tmx-neutral-lightGrey: #E3E3E3;
+    --color-tmx-neutral-lightestGrey: #f9fafb;
+    --color-tmx-neutral-white: #FFFFFF;
+    --color-tmx-neutral-darkGrey: #151A1F;
+    --color-tmx-status-info-subtle: #f0f9ff;
+    --color-tmx-status-info: #0284c7;
+    --color-tmx-status-info-text: #0369a1;
+    --color-tmx-status-info-strong: #0c4a6e;
+    --color-tmx-status-error-subtle: #fef2f2;
+    --color-tmx-status-error: #dc2626;
+    --color-tmx-status-error-text: #b91c1c;
+    --color-tmx-status-error-strong: #7f1d1d;
+    --color-tmx-status-success-subtle: #f0fdf4;
+    --color-tmx-status-success: #16a34a;
+    --color-tmx-status-success-text: #15803d;
+    --color-tmx-status-success-strong: #14532d;
+    --color-tmx-status-warning-subtle: #fffbeb;
+    --color-tmx-status-warning: #d97706;
+    --color-tmx-status-warning-text: #b45309;
+    --color-tmx-status-warning-strong: #78350f;
+    --color-tmx-status-neutral-subtle: #f5f5f5;
+    --color-tmx-status-neutral: #525252;
+    --color-tmx-status-neutral-text: #404040;
+    --color-tmx-status-neutral-strong: #171717;
+    /* textColor (70) */
+    --text-color-body: #003017;
+    --text-color-heading-highlight: #fff;
+    --text-color-showMore: #11171F;
+    --text-color-btn-primary: #fff;
+    --text-color-btn-primary-hover: #fff;
+    --text-color-btn-secondary: #003017;
+    --text-color-btn-secondary-hover: #fff;
+    --text-color-btn-tertiary: #003017;
+    --text-color-btn-tertiary-hover: #809700;
+    --text-color-link: #003017;
+    --text-color-link-main: #809700;
+    --text-color-link-hover: #809700;
+    --text-color-link-secondHover: #8BA407;
+    --text-color-link-text: oklch(49.8% 0.114 119);
+    --text-color-link-textHover: oklch(43.2% 0.096 118.8);
+    --text-color-header-serviceLink: #6D8005;
+    --text-color-header-usps: #F5E6D7;
+    --text-color-header-usps-link: #809700;
+    --text-color-menu: #003017;
+    --text-color-breadcrumbs: #8A7B6C;
+    --text-color-form-label: #636363;
+    --text-color-form-input: #003017;
+    --text-color-form-input-placeholder: #636363;
+    --text-color-form-input-choice-glyph: #fff;
+    --text-color-form-input-choice-glyph-inactive: #E3E3E3;
+    --text-color-form-tooltip-icon: #636363;
+    --text-color-form-tooltip-icon-hover: #636363;
+    --text-color-blog-link: #FF8000;
+    --text-color-tmx-primary-darkGreen: #001A13;
+    --text-color-tmx-primary-green: #003017;
+    --text-color-tmx-primary-mediumGreen: #002E21;
+    --text-color-tmx-primary-orange: #FF8000;
+    --text-color-tmx-primary-lighterGreen: #809700;
+    --text-color-tmx-primary-lighterGreenSubtle: #F8FCE6;
+    --text-color-tmx-primary-lighterGreenSecond: #8BA407;
+    --text-color-tmx-primary-lightGreen: #6D8005;
+    --text-color-tmx-primary-blue: #80A5E4;
+    --text-color-tmx-primary-yellow: #FFCB00;
+    --text-color-tmx-primary-red: #FF4D4D;
+    --text-color-tmx-primary-black: #11171F;
+    --text-color-tmx-primary-brown: #8A7B6C;
+    --text-color-tmx-secondary-sand: #F5E6D7;
+    --text-color-tmx-secondary-beige: #FFF5ED;
+    --text-color-tmx-secondary-bone: #E0D2C5;
+    --text-color-tmx-neutral-grey: #636363;
+    --text-color-tmx-neutral-mediumGrey: #878787;
+    --text-color-tmx-neutral-lightGrey: #E3E3E3;
+    --text-color-tmx-neutral-lightestGrey: #f9fafb;
+    --text-color-tmx-neutral-white: #FFFFFF;
+    --text-color-tmx-neutral-darkGrey: #151A1F;
+    --text-color-tmx-status-info-subtle: #f0f9ff;
+    --text-color-tmx-status-info: #0284c7;
+    --text-color-tmx-status-info-text: #0369a1;
+    --text-color-tmx-status-info-strong: #0c4a6e;
+    --text-color-tmx-status-error-subtle: #fef2f2;
+    --text-color-tmx-status-error: #dc2626;
+    --text-color-tmx-status-error-text: #b91c1c;
+    --text-color-tmx-status-error-strong: #7f1d1d;
+    --text-color-tmx-status-success-subtle: #f0fdf4;
+    --text-color-tmx-status-success: #16a34a;
+    --text-color-tmx-status-success-text: #15803d;
+    --text-color-tmx-status-success-strong: #14532d;
+    --text-color-tmx-status-warning-subtle: #fffbeb;
+    --text-color-tmx-status-warning: #d97706;
+    --text-color-tmx-status-warning-text: #b45309;
+    --text-color-tmx-status-warning-strong: #78350f;
+    --text-color-tmx-status-neutral-subtle: #f5f5f5;
+    --text-color-tmx-status-neutral: #525252;
+    --text-color-tmx-status-neutral-text: #404040;
+    --text-color-tmx-status-neutral-strong: #171717;
+    /* backgroundColor (131) */
+    --background-color-primary-darkGreen: #001A13;
+    --background-color-primary-green: #003017;
+    --background-color-primary-mediumGreen: #002E21;
+    --background-color-primary-orange: #FF8000;
+    --background-color-primary-lighterGreen: #809700;
+    --background-color-primary-lighterGreenSubtle: #F8FCE6;
+    --background-color-primary-lighterGreenSecond: #8BA407;
+    --background-color-primary-lightGreen: #6D8005;
+    --background-color-primary-blue: #80A5E4;
+    --background-color-primary-yellow: #FFCB00;
+    --background-color-primary-red: #FF4D4D;
+    --background-color-primary-black: #11171F;
+    --background-color-primary-brown: #8A7B6C;
+    --background-color-secondary-sand: #F5E6D7;
+    --background-color-secondary-beige: #FFF5ED;
+    --background-color-secondary-bone: #E0D2C5;
+    --background-color-neutral-grey: #636363;
+    --background-color-neutral-mediumGrey: #878787;
+    --background-color-neutral-lightGrey: #E3E3E3;
+    --background-color-neutral-lightestGrey: #f9fafb;
+    --background-color-neutral-white: #FFFFFF;
+    --background-color-neutral-darkGrey: #151A1F;
+    --background-color-status-info-subtle: #f0f9ff;
+    --background-color-status-info: #0284c7;
+    --background-color-status-info-text: #0369a1;
+    --background-color-status-info-strong: #0c4a6e;
+    --background-color-status-error-subtle: #fef2f2;
+    --background-color-status-error: #dc2626;
+    --background-color-status-error-text: #b91c1c;
+    --background-color-status-error-strong: #7f1d1d;
+    --background-color-status-success-subtle: #f0fdf4;
+    --background-color-status-success: #16a34a;
+    --background-color-status-success-text: #15803d;
+    --background-color-status-success-strong: #14532d;
+    --background-color-status-warning-subtle: #fffbeb;
+    --background-color-status-warning: #d97706;
+    --background-color-status-warning-text: #b45309;
+    --background-color-status-warning-strong: #78350f;
+    --background-color-status-neutral-subtle: #f5f5f5;
+    --background-color-status-neutral: #525252;
+    --background-color-status-neutral-text: #404040;
+    --background-color-status-neutral-strong: #171717;
+    --background-color-heading-highlight: #FF8000;
+    --background-color-btn-primary: #809700;
+    --background-color-btn-primary-hover: #6D8005;
+    --background-color-btn-secondary: transparent;
+    --background-color-btn-secondary-hover: #003017;
+    --background-color-btn-tertiary: #fff;
+    --background-color-btn-tertiary-hover: #fff;
+    --background-color-header: #003017;
+    --background-color-header-logo: #003017;
+    --background-color-header-search: #001A13;
+    --background-color-header-cartCount: #FF8000;
+    --background-color-header-customerService: #003017;
+    --background-color-header-mobileSearch: #F5E6D7;
+    --background-color-header-login-loggedOut: #FF4D4D;
+    --background-color-header-login-loggedIn: #6D8005;
+    --background-color-menu: #F5E6D7;
+    --background-color-menu-mobile: #FFF5ED;
+    --background-color-menu-activeMenuItem: #FF8000;
+    --background-color-usps: #FFF5ED;
+    --background-color-usps-mobile: #F5E6D7;
+    --background-color-price: #FF8000;
+    --background-color-category: #FFF5ED;
+    --background-color-breadcrumbs: #FFF5ED;
+    --background-color-sliderDots: #E3E3E3;
+    --background-color-sliderDots-active: #878787;
+    --background-color-pager: #809700;
+    --background-color-amasty-tooltip: #FF8000;
+    --background-color-amasty-header: #003017;
+    --background-color-amasty-sliderPriceDefault: #E3E3E3;
+    --background-color-amasty-sliderPriceActive: #003017;
+    --background-color-mirasvitSearch-suggestions: #E3E3E3;
+    --background-color-mirasvitSearch-suggestionsHover: #8BA407;
+    --background-color-footer: #003017;
+    --background-color-form-input: #fff;
+    --background-color-form-input-error: #fff;
+    --background-color-form-input-success: #fff;
+    --background-color-form-input-choice: #fff;
+    --background-color-form-input-choice-hover: transparent;
+    --background-color-form-input-choice-active: #809700;
+    --background-color-form-input-choice-inactive: #fff;
+    --background-color-container-lighter: #ffffff;
+    --background-color-container: #fafafa;
+    --background-color-container-darker: #f5f5f5;
+    --background-color-container-beige: #FFF5ED;
+    --background-color-tmx-primary-darkGreen: #001A13;
+    --background-color-tmx-primary-green: #003017;
+    --background-color-tmx-primary-mediumGreen: #002E21;
+    --background-color-tmx-primary-orange: #FF8000;
+    --background-color-tmx-primary-lighterGreen: #809700;
+    --background-color-tmx-primary-lighterGreenSubtle: #F8FCE6;
+    --background-color-tmx-primary-lighterGreenSecond: #8BA407;
+    --background-color-tmx-primary-lightGreen: #6D8005;
+    --background-color-tmx-primary-blue: #80A5E4;
+    --background-color-tmx-primary-yellow: #FFCB00;
+    --background-color-tmx-primary-red: #FF4D4D;
+    --background-color-tmx-primary-black: #11171F;
+    --background-color-tmx-primary-brown: #8A7B6C;
+    --background-color-tmx-secondary-sand: #F5E6D7;
+    --background-color-tmx-secondary-beige: #FFF5ED;
+    --background-color-tmx-secondary-bone: #E0D2C5;
+    --background-color-tmx-neutral-grey: #636363;
+    --background-color-tmx-neutral-mediumGrey: #878787;
+    --background-color-tmx-neutral-lightGrey: #E3E3E3;
+    --background-color-tmx-neutral-lightestGrey: #f9fafb;
+    --background-color-tmx-neutral-white: #FFFFFF;
+    --background-color-tmx-neutral-darkGrey: #151A1F;
+    --background-color-tmx-status-info-subtle: #f0f9ff;
+    --background-color-tmx-status-info: #0284c7;
+    --background-color-tmx-status-info-text: #0369a1;
+    --background-color-tmx-status-info-strong: #0c4a6e;
+    --background-color-tmx-status-error-subtle: #fef2f2;
+    --background-color-tmx-status-error: #dc2626;
+    --background-color-tmx-status-error-text: #b91c1c;
+    --background-color-tmx-status-error-strong: #7f1d1d;
+    --background-color-tmx-status-success-subtle: #f0fdf4;
+    --background-color-tmx-status-success: #16a34a;
+    --background-color-tmx-status-success-text: #15803d;
+    --background-color-tmx-status-success-strong: #14532d;
+    --background-color-tmx-status-warning-subtle: #fffbeb;
+    --background-color-tmx-status-warning: #d97706;
+    --background-color-tmx-status-warning-text: #b45309;
+    --background-color-tmx-status-warning-strong: #78350f;
+    --background-color-tmx-status-neutral-subtle: #f5f5f5;
+    --background-color-tmx-status-neutral: #525252;
+    --background-color-tmx-status-neutral-text: #404040;
+    --background-color-tmx-status-neutral-strong: #171717;
+    /* borderColor (115) */
+    --border-color-primary-darkGreen: #001A13;
+    --border-color-primary-green: #003017;
+    --border-color-primary-mediumGreen: #002E21;
+    --border-color-primary-orange: #FF8000;
+    --border-color-primary-lighterGreen: #809700;
+    --border-color-primary-lighterGreenSubtle: #F8FCE6;
+    --border-color-primary-lighterGreenSecond: #8BA407;
+    --border-color-primary-lightGreen: #6D8005;
+    --border-color-primary-blue: #80A5E4;
+    --border-color-primary-yellow: #FFCB00;
+    --border-color-primary-red: #FF4D4D;
+    --border-color-primary-black: #11171F;
+    --border-color-primary-brown: #8A7B6C;
+    --border-color-secondary-sand: #F5E6D7;
+    --border-color-secondary-beige: #FFF5ED;
+    --border-color-secondary-bone: #E0D2C5;
+    --border-color-neutral-grey: #636363;
+    --border-color-neutral-mediumGrey: #878787;
+    --border-color-neutral-lightGrey: #E3E3E3;
+    --border-color-neutral-lightestGrey: #f9fafb;
+    --border-color-neutral-white: #FFFFFF;
+    --border-color-neutral-darkGrey: #151A1F;
+    --border-color-status-info-subtle: #f0f9ff;
+    --border-color-status-info: #0284c7;
+    --border-color-status-info-text: #0369a1;
+    --border-color-status-info-strong: #0c4a6e;
+    --border-color-status-error-subtle: #fef2f2;
+    --border-color-status-error: #dc2626;
+    --border-color-status-error-text: #b91c1c;
+    --border-color-status-error-strong: #7f1d1d;
+    --border-color-status-success-subtle: #f0fdf4;
+    --border-color-status-success: #16a34a;
+    --border-color-status-success-text: #15803d;
+    --border-color-status-success-strong: #14532d;
+    --border-color-status-warning-subtle: #fffbeb;
+    --border-color-status-warning: #d97706;
+    --border-color-status-warning-text: #b45309;
+    --border-color-status-warning-strong: #78350f;
+    --border-color-status-neutral-subtle: #f5f5f5;
+    --border-color-status-neutral: #525252;
+    --border-color-status-neutral-text: #404040;
+    --border-color-status-neutral-strong: #171717;
+    --border-color-btn-primary: #6D8005;
+    --border-color-btn-primary-hover: #6D8005;
+    --border-color-btn-secondary: #003017;
+    --border-color-btn-secondary-hover: #003017;
+    --border-color-btn-tertiary: #fff;
+    --border-color-btn-tertiary-hover: #fff;
+    --border-color-logo: #001A13;
+    --border-color-usps: #F5E6D7;
+    --border-color-menuMobile: #E0D2C5;
+    --border-color-activeMenuItem: #FF8000;
+    --border-color-productTile: #E3E3E3;
+    --border-color-productTile-hover: #003017;
+    --border-color-contentBlock: #F5E6D7;
+    --border-color-currentFilters: #003017;
+    --border-color-filterCard: #E3E3E3;
+    --border-color-searchAutocomplete: #E3E3E3;
+    --border-color-amasty-delimiter: #003017;
+    --border-color-form-input: #E3E3E3;
+    --border-color-form-input-hover: #636363;
+    --border-color-form-input-focus: #636363;
+    --border-color-form-input-error: #dc2626;
+    --border-color-form-input-success: #16a34a;
+    --border-color-form-input-choice: #878787;
+    --border-color-form-input-choice-hover: #636363;
+    --border-color-form-input-choice-focus: #636363;
+    --border-color-form-input-choice-active: #809700;
+    --border-color-form-input-choice-error: #dc2626;
+    --border-color-form-input-choice-inactive: #E3E3E3;
+    --border-color-tmx-primary-darkGreen: #001A13;
+    --border-color-tmx-primary-green: #003017;
+    --border-color-tmx-primary-mediumGreen: #002E21;
+    --border-color-tmx-primary-orange: #FF8000;
+    --border-color-tmx-primary-lighterGreen: #809700;
+    --border-color-tmx-primary-lighterGreenSubtle: #F8FCE6;
+    --border-color-tmx-primary-lighterGreenSecond: #8BA407;
+    --border-color-tmx-primary-lightGreen: #6D8005;
+    --border-color-tmx-primary-blue: #80A5E4;
+    --border-color-tmx-primary-yellow: #FFCB00;
+    --border-color-tmx-primary-red: #FF4D4D;
+    --border-color-tmx-primary-black: #11171F;
+    --border-color-tmx-primary-brown: #8A7B6C;
+    --border-color-tmx-secondary-sand: #F5E6D7;
+    --border-color-tmx-secondary-beige: #FFF5ED;
+    --border-color-tmx-secondary-bone: #E0D2C5;
+    --border-color-tmx-neutral-grey: #636363;
+    --border-color-tmx-neutral-mediumGrey: #878787;
+    --border-color-tmx-neutral-lightGrey: #E3E3E3;
+    --border-color-tmx-neutral-lightestGrey: #f9fafb;
+    --border-color-tmx-neutral-white: #FFFFFF;
+    --border-color-tmx-neutral-darkGrey: #151A1F;
+    --border-color-tmx-status-info-subtle: #f0f9ff;
+    --border-color-tmx-status-info: #0284c7;
+    --border-color-tmx-status-info-text: #0369a1;
+    --border-color-tmx-status-info-strong: #0c4a6e;
+    --border-color-tmx-status-error-subtle: #fef2f2;
+    --border-color-tmx-status-error: #dc2626;
+    --border-color-tmx-status-error-text: #b91c1c;
+    --border-color-tmx-status-error-strong: #7f1d1d;
+    --border-color-tmx-status-success-subtle: #f0fdf4;
+    --border-color-tmx-status-success: #16a34a;
+    --border-color-tmx-status-success-text: #15803d;
+    --border-color-tmx-status-success-strong: #14532d;
+    --border-color-tmx-status-warning-subtle: #fffbeb;
+    --border-color-tmx-status-warning: #d97706;
+    --border-color-tmx-status-warning-text: #b45309;
+    --border-color-tmx-status-warning-strong: #78350f;
+    --border-color-tmx-status-neutral-subtle: #f5f5f5;
+    --border-color-tmx-status-neutral: #525252;
+    --border-color-tmx-status-neutral-text: #404040;
+    --border-color-tmx-status-neutral-strong: #171717;
+    /* ringColor (47) */
+    --ring-color-form-input: #636363;
+    --ring-color-form-input-error: #dc2626;
+    --ring-color-form-input-success: #16a34a;
+    --ring-color-form-input-choice: #636363;
+    --ring-color-form-input-choice-active: #809700;
+    --ring-color-tmx-primary-darkGreen: #001A13;
+    --ring-color-tmx-primary-green: #003017;
+    --ring-color-tmx-primary-mediumGreen: #002E21;
+    --ring-color-tmx-primary-orange: #FF8000;
+    --ring-color-tmx-primary-lighterGreen: #809700;
+    --ring-color-tmx-primary-lighterGreenSubtle: #F8FCE6;
+    --ring-color-tmx-primary-lighterGreenSecond: #8BA407;
+    --ring-color-tmx-primary-lightGreen: #6D8005;
+    --ring-color-tmx-primary-blue: #80A5E4;
+    --ring-color-tmx-primary-yellow: #FFCB00;
+    --ring-color-tmx-primary-red: #FF4D4D;
+    --ring-color-tmx-primary-black: #11171F;
+    --ring-color-tmx-primary-brown: #8A7B6C;
+    --ring-color-tmx-secondary-sand: #F5E6D7;
+    --ring-color-tmx-secondary-beige: #FFF5ED;
+    --ring-color-tmx-secondary-bone: #E0D2C5;
+    --ring-color-tmx-neutral-grey: #636363;
+    --ring-color-tmx-neutral-mediumGrey: #878787;
+    --ring-color-tmx-neutral-lightGrey: #E3E3E3;
+    --ring-color-tmx-neutral-lightestGrey: #f9fafb;
+    --ring-color-tmx-neutral-white: #FFFFFF;
+    --ring-color-tmx-neutral-darkGrey: #151A1F;
+    --ring-color-tmx-status-info-subtle: #f0f9ff;
+    --ring-color-tmx-status-info: #0284c7;
+    --ring-color-tmx-status-info-text: #0369a1;
+    --ring-color-tmx-status-info-strong: #0c4a6e;
+    --ring-color-tmx-status-error-subtle: #fef2f2;
+    --ring-color-tmx-status-error: #dc2626;
+    --ring-color-tmx-status-error-text: #b91c1c;
+    --ring-color-tmx-status-error-strong: #7f1d1d;
+    --ring-color-tmx-status-success-subtle: #f0fdf4;
+    --ring-color-tmx-status-success: #16a34a;
+    --ring-color-tmx-status-success-text: #15803d;
+    --ring-color-tmx-status-success-strong: #14532d;
+    --ring-color-tmx-status-warning-subtle: #fffbeb;
+    --ring-color-tmx-status-warning: #d97706;
+    --ring-color-tmx-status-warning-text: #b45309;
+    --ring-color-tmx-status-warning-strong: #78350f;
+    --ring-color-tmx-status-neutral-subtle: #f5f5f5;
+    --ring-color-tmx-status-neutral: #525252;
+    --ring-color-tmx-status-neutral-text: #404040;
+    --ring-color-tmx-status-neutral-strong: #171717;
+    /* fontSize */
+    --text-3: 0.75rem;
+    --text-3--line-height: 1.5;
+    --text-4: 1rem;
+    --text-4--line-height: 1.5;
+    --text-5: 1.25rem;
+    --text-5--line-height: 1.5;
+    --text-6: 1.5rem;
+    --text-6--line-height: 1.25;
+    --text-7: 1.75rem;
+    --text-7--line-height: 1.25;
+    --text-base: 1rem;
+    --text-base--line-height: 1.5;
+    --text-2\.5: 0.625rem;
+    --text-2\.5--line-height: 1.5;
+    --text-3\.5: 0.875rem;
+    --text-3\.5--line-height: 1.5;
+    --text-3\.75: 0.9375rem;
+    --text-3\.75--line-height: 1.5;
+    --text-4\.5: 1.125rem;
+    --text-4\.5--line-height: 1.5;
+    --text-4\.75: 1.1875rem;
+    --text-4\.75--line-height: 1;
+    --text-5\.5: 1.375rem;
+    --text-5\.5--line-height: 1.5;
+    /* fontFamily */
+    --font-body: ArticulatCF, sans-serif;
+    /* letterSpacing */
+    --tracking-loose: 0.25rem;
+    /* lineHeight */
+    --leading-11: 2.75rem;
+    --leading-12: 3rem;
+    --leading-5\.5: 1.375rem;
+    --leading-7\.5: 1.875rem;
+    /* borderRadius */
+    --radius-1: 0.25rem;
+    --radius-2: 0.5rem;
+    --radius-3: 0.75rem;
+    --radius-4: 1.0rem;
+    --radius-5: 1.25rem;
+    --radius-6: 1.5rem;
+    --radius-0\.5: 0.125rem;
+    --radius-1\.5: 0.375rem;
+    --radius-2\.5: 0.625rem;
+    --radius-3\.5: 0.875rem;
+    /* boxShadow */
+    --shadow-1px: inset 0 0 0 1px #003017;
+    --shadow-arrow: 0 4px 12px 0 rgb(0 0 0 / 0.16);
+    /* screens */
+    --breakpoint-500px: 500px;
+    --breakpoint-sm: 640px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1280px;
+    --breakpoint-2xl: 1536px;
+    /* spacing: numeric keys = default v4 scale (0.25rem steps); only the named ones */
+    --spacing: 0.25rem;
+    --spacing-1\/4: 25%;
+    --spacing-1\/2: 50%;
+    --spacing-3\/4: 75%;
+    --spacing-full: 100%;
+    --spacing-full-x2: 200%;
+}
+
+@utility min-h-screen-25 {
+    min-height: 25vh;
+}
+
+@utility min-h-screen-50 {
+    min-height: 50vh;
+}
+
+@utility min-h-screen-75 {
+    min-height: 75vh;
+}
+
+@utility max-h-0 {
+    max-height: 0;
+}
+
+@utility max-h-screen-25 {
+    max-height: 25vh;
+}
+
+@utility max-h-screen-50 {
+    max-height: 50vh;
+}
+
+@utility max-h-screen-75 {
+    max-height: 75vh;
+}
+
+@utility bg-gradient-showMore {
+    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.00) 0%, #FFFFFF 65%);
+}
+
+@utility bg-right-arrow {
+    background-image: url("../images/right-arrow.svg");
+}
+
+@utility bg-close {
+    background-image: url("../images/close.svg");
+}
+
+@utility bg-search {
+    background-image: url("../images/search.svg");
+}
+
+@utility content-asterisk {
+    --tw-content: "*";
+    content: var(--tw-content);
+}
+
+@utility content-empty {
+    --tw-content: "";
+    content: var(--tw-content);
+}
+
+@utility content-dash {
+    --tw-content: "-";
+    content: var(--tw-content);
+}
+
+@utility content-separator {
+    --tw-content: "|";
+    content: var(--tw-content);
+}
+
+@utility content-chevron {
+    --tw-content: url("../images/chevron.svg");
+    content: var(--tw-content);
+}
+
+@utility content-accordionPlus {
+    --tw-content: url("../images/collapsible-plus.svg");
+    content: var(--tw-content);
+}
+
+@utility content-accordionMinus {
+    --tw-content: url("../images/collapsible-minus.svg");
+    content: var(--tw-content);
+}
+
+@utility content-facebook {
+    --tw-content: url("../images/facebook.png");
+    content: var(--tw-content);
+}
+
+@utility content-pinterest {
+    --tw-content: url("../images/pinterest.png");
+    content: var(--tw-content);
+}
+
+@utility content-sliderArrow {
+    --tw-content: url("../images/slider-arrow.svg");
+    content: var(--tw-content);
+}
+
+@utility content-videoPlayBtn {
+    --tw-content: url("../images/video-play-btn.svg");
+    content: var(--tw-content);
+}
+
+@utility transition-border {
+    transition-property: border-color;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+}
+
+@custom-variant aria-invalid (&[aria-invalid="true"]);
+
+/* container: centred (breakpoints in ascending order, like v3), padding 1rem, max-width per breakpoint (xl and 2xl capped at 1314px) */
+@utility container {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1rem;
+    @media (width >= 500px) {
+        max-width: 500px;
+    }
+    @media (width >= 640px) {
+        max-width: 640px;
+    }
+    @media (width >= 768px) {
+        max-width: 768px;
+    }
+    @media (width >= 1024px) {
+        max-width: 1024px;
+    }
+    @media (width >= 1280px) {
+        max-width: 1314px;
+    }
+    @media (width >= 1536px) {
+        max-width: 1314px;
+    }
+}
+
+/* @tailwindcss/forms, strategy "base" (compiled by sync.mjs) */
+@layer base {
+  [type='text'],input:where(:not([type])),[type='email'],[type='url'],[type='password'],[type='number'],[type='date'],[type='datetime-local'],[type='month'],[type='search'],[type='tel'],[type='time'],[type='week'],[multiple],textarea,select {
+    appearance: none;
+    background-color: #fff;
+    border-color: oklch(55.1% 0.027 264.364);
+    border-width: 1px;
+    border-radius: 0px;
+    padding-top: 0.5rem;
+    padding-right: 0.75rem;
+    padding-bottom: 0.5rem;
+    padding-left: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    --tw-shadow: 0 0 #0000;
+    &:focus {
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+      --tw-ring-inset: var(--tw-empty,/*!*/ /*!*/);
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-color: oklch(54.6% 0.245 262.881);
+      --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+      --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+      box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+      border-color: oklch(54.6% 0.245 262.881);
+    }
+  }
+  input::placeholder,textarea::placeholder {
+    color: oklch(55.1% 0.027 264.364);
+    opacity: 1;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1.5em;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit,::-webkit-datetime-edit-year-field,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-minute-field,::-webkit-datetime-edit-second-field,::-webkit-datetime-edit-millisecond-field,::-webkit-datetime-edit-meridiem-field {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='oklch(55.1%25 0.027 264.364)' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+    print-color-adjust: exact;
+  }
+  [multiple],[size]:where(select:not([size="1"])) {
+    background-image: initial;
+    background-position: initial;
+    background-repeat: unset;
+    background-size: initial;
+    padding-right: 0.75rem;
+    print-color-adjust: unset;
+  }
+  [type='checkbox'],[type='radio'] {
+    appearance: none;
+    padding: 0;
+    print-color-adjust: exact;
+    display: inline-block;
+    vertical-align: middle;
+    background-origin: border-box;
+    user-select: none;
+    flex-shrink: 0;
+    height: 1rem;
+    width: 1rem;
+    color: oklch(54.6% 0.245 262.881);
+    background-color: #fff;
+    border-color: oklch(55.1% 0.027 264.364);
+    border-width: 1px;
+    --tw-shadow: 0 0 #0000;
+  }
+  [type='checkbox'] {
+    border-radius: 0px;
+  }
+  [type='radio'] {
+    border-radius: 100%;
+  }
+  [type='checkbox']:focus,[type='radio']:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    --tw-ring-inset: var(--tw-empty,/*!*/ /*!*/);
+    --tw-ring-offset-width: 2px;
+    --tw-ring-offset-color: #fff;
+    --tw-ring-color: oklch(54.6% 0.245 262.881);
+    --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+    --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+    box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  [type='checkbox']:checked,[type='radio']:checked {
+    border-color: transparent;
+    background-color: currentColor;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  [type='checkbox']:checked {
+    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+    @media (forced-colors: active) {
+      appearance: auto;
+    }
+  }
+  [type='radio']:checked {
+    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+    @media (forced-colors: active) {
+      appearance: auto;
+    }
+  }
+  [type='checkbox']:checked:hover,[type='checkbox']:checked:focus,[type='radio']:checked:hover,[type='radio']:checked:focus {
+    border-color: transparent;
+    background-color: currentColor;
+  }
+  [type='checkbox']:indeterminate {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3e%3cpath stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3e%3c/svg%3e");
+    border-color: transparent;
+    background-color: currentColor;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    @media (forced-colors: active) {
+      appearance: auto;
+    }
+  }
+  [type='checkbox']:indeterminate:hover,[type='checkbox']:indeterminate:focus {
+    border-color: transparent;
+    background-color: currentColor;
+  }
+  [type='file'] {
+    background: unset;
+    border-color: inherit;
+    border-width: 0;
+    border-radius: 0;
+    padding: 0;
+    font-size: unset;
+    line-height: inherit;
+  }
+  [type='file']:focus {
+    outline: 1px solid ButtonText;
+    outline: 1px auto -webkit-focus-ring-color;
+  }
+}
+
+/* typography-utilities.css */
+@utility heading-1 {
+    @apply text-7 font-black;
+    &.heading-small {
+        @apply text-6;
+    }
+}
+@utility heading-2 {
+    @apply text-6 font-black;
+    &.heading-small {
+        @apply text-5;
+    }
+}
+@utility heading-3 {
+    @apply text-5.5 font-bold;
+}
+@utility heading-4 {
+    @apply text-5 font-bold;
+}
+@utility heading-5 {
+    @apply text-4.5 font-bold;
+}
+@utility heading-6 {
+    @apply text-4 font-semibold;
+}
+/* typography.css */
+@layer base {
+    html {
+        @apply antialiased;
+    }
+    body {
+        @apply text-body text-base font-body;
+    }
+    h1 {
+        @apply heading-1;
+    }
+    h2 {
+        @apply heading-2;
+    }
+    h3 {
+        @apply heading-3;
+    }
+    h4 {
+        @apply heading-4;
+    }
+    h5 {
+        @apply heading-5;
+    }
+    h6 {
+        @apply heading-6;
+    }
+    .heading-highlight {
+        @apply px-3 pt-2 pb-0.5 text-heading-highlight bg-heading-highlight;
+        & {
+            transform: rotate(-2deg);
+        }
+    }
+    .paragraph-base {
+        @apply text-base;
+    }
+    .paragraph-sm {
+        @apply text-3;
+    }
+    .paragraph-esm {
+        @apply text-2.5;
+    }
+    .paragraph-tiny {
+        @apply text-2.5 font-bold uppercase;
+    }
+    .paragraph-highlight {
+        @apply w-fit px-3 pt-1 pb-0.5 text-heading-highlight bg-heading-highlight font-black;
+        & {
+            transform: rotate(-2deg);
+        }
+    }
+}
+ul, ol {
+    &.list-base {
+        @apply list-none flex flex-col gap-1;
+        li {
+            @apply flex gap-1.5;
+            .list-text {
+                @apply text-3.5 font-normal leading-6;
+            }
+            &:before {
+                @apply content-dash inline-block size-5 text-center;
+            }
+        }
+    }
+    .product-description .prose &, &.list-usps {
+        @apply list-none flex flex-col gap-2 pl-0;
+        .list-text {
+            @apply text-sm font-normal;
+        }
+        li {
+            @apply my-0;
+            &:before {
+                @apply content-empty size-5;
+                background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjEiIHZpZXdCb3g9IjAgMCAyMCAyMSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9Ikdyb3VwIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTkuOTk5ODQgMTkuMjQ3N0M1LjM5NzM0IDE5LjI0NzcgMS42NjY1IDE1LjUxNjkgMS42NjY1IDEwLjkxNDRDMS42NjY1IDYuMzExODkgNS4zOTczNCAyLjU4MTA1IDkuOTk5ODQgMi41ODEwNUMxNC42MDIzIDIuNTgxMDUgMTguMzMzMiA2LjMxMTg5IDE4LjMzMzIgMTAuOTE0NEMxOC4zMzMyIDE1LjUxNjkgMTQuNjAyMyAxOS4yNDc3IDkuOTk5ODQgMTkuMjQ3N1pNOS4xNjkgMTQuMjQ3N0wxNS4wNjA3IDguMzU1MjJMMTMuODgyMyA3LjE3Njg5TDkuMTY5IDExLjg5MTFMNi44MTE1IDkuNTMzNTZMNS42MzMxNyAxMC43MTE5TDkuMTY5IDE0LjI0NzdaIiBmaWxsPSIjODA5NzAwIi8+CjwvZz4KPC9zdmc+Cg==');
+            }
+        }
+    }
+    &.list-usps {
+        li {
+            @apply flex gap-1.5 pl-0;
+            &:before {
+                @apply inline-block;
+            }
+        }
+    }
+}
+/* button.css */
+@utility btn {
+    @apply px-6 py-2.5 flex items-center justify-center gap-2 text-white text-base text-center font-semibold rounded-1 transition-all;
+    svg {
+        @apply inline-flex;
+    }
+    span {
+        @apply mt-0.5 align-middle;
+    }
+    &:hover {
+        @apply bg-gray-600;
+    }
+    &:focus {
+        @apply outline-hidden border-transparent;
+    }
+    &:disabled, &.--disabled {
+        @apply cursor-not-allowed opacity-50;
+    }
+}
+@utility btn-primary {
+    @apply text-btn-primary bg-btn-primary border-b-4 border-btn-primary;
+    & {
+        @apply pt-3 pb-2;
+    }
+    &:hover, &.--hovered, &:focus, &.--focused {
+        @apply text-btn-primary-hover bg-btn-primary-hover border-btn-primary-hover;
+    }
+}
+@utility btn-secondary {
+    @apply text-btn-secondary bg-btn-secondary border border-btn-secondary;
+    &:hover, &.--hovered, &:focus, &.--focused {
+        @apply text-btn-secondary-hover bg-btn-secondary-hover border-btn-secondary-hover;
+    }
+}
+@utility btn-tertiary {
+    @apply text-btn-tertiary bg-btn-tertiary border border-btn-tertiary;
+    & {
+        @apply p-0;
+    }
+    &:hover, &.--hovered, &:focus, &.--focused {
+        @apply text-btn-tertiary-hover bg-btn-tertiary-hover border-btn-tertiary-hover;
+    }
+}
+@utility btn-size-lg {
+    @apply px-8 py-4.5 text-6;
+    &.btn-primary {
+        @apply pt-5 pb-4;
+    }
+    &.btn-tertiary {
+        @apply p-0;
+    }
+}
+@utility btn-size-default {
+    @apply px-6 py-2.5 text-base;
+    &.btn-primary {
+        @apply pt-3 pb-2;
+    }
+    &.btn-tertiary {
+        @apply p-0;
+    }
+}
+@utility btn-size-sm {
+    @apply px-4 py-1.5 text-base;
+    &.btn-primary {
+        @apply pt-2 pb-1;
+    }
+    &.btn-tertiary {
+        @apply p-0;
+    }
+}
+@utility btm-size-full {
+    @apply w-full;
+}
+/* forms/float_label.css */
+@layer utilities {
+    .field {
+        &.field-floating {
+            @apply relative;
+            .form-input, .form-select {
+                @apply py-3.5 placeholder:!text-transparent placeholder:tracking-normal;
+                &:focus, &:not(:placeholder-shown) {
+                    @apply pt-5 pb-1.5;
+                    & ~ label {
+                        @apply opacity-65;
+                        & {
+                            transform: scale(.75) translateY(-.65rem) translateX(.15rem);
+                        }
+                    }
+                }
+                & ~ label {
+                    @apply max-h-13.5 absolute inset-px right-auto h-full p-3.5 mb-0 text-4 pointer-events-none origin-top-left;
+                    & {
+                        line-height: calc(--spacing(4) * 1.75);
+                    }
+                    & {
+                        transition: opacity .1s ease-in-out, transform .1s ease-in-out;
+                    }
+                }
+            }
+        }
+    }
+}
+/* forms.css */
+@utility icon-asterisk {
+    --tw-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M12 6v12M17.196 9 6.804 15M6.804 9l10.392 6'/%3E%3C/svg%3E");
+    --tw-icon-size: 1em;
+    display: inline-block;
+    width: var(--tw-icon-size);
+    height: var(--tw-icon-size);
+    background-color: currentcolor;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    mask-image: var(--tw-icon);
+}
+@utility field-status-icon {
+    @apply relative;
+    &:has(.form-input), &:has(.form-select), &:has(.form-textarea) {
+        .form-input, .form-select, .form-textarea {
+            @apply pr-12;
+        }
+        &:after {
+            @apply content-empty absolute top-1/2 -translate-y-1/2 right-4 left-auto size-5 bg-current;
+            mask: var(--tw-status-icon) center / contain no-repeat;
+        }
+        &:has(.form-select) {
+            &:after {
+                @apply right-12;
+            }
+        }
+    }
+}
+@utility field-error-icon {
+    --tw-status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M9.99984 1.66667C14.6022 1.66667 18.3332 5.39763 18.3332 10C18.3332 14.6023 14.6022 18.3333 9.99984 18.3333C5.39746 18.3333 1.6665 14.6023 1.6665 10C1.6665 5.39763 5.39746 1.66667 9.99984 1.66667ZM9.99984 3.33334C6.31794 3.33334 3.33317 6.31811 3.33317 10C3.33317 13.6819 6.31794 16.6667 9.99984 16.6667C13.6818 16.6667 16.6665 13.6819 16.6665 10C16.6665 6.31811 13.6818 3.33334 9.99984 3.33334ZM8.23212 7.0537L9.99984 8.82142L11.7676 7.05368C12.093 6.72824 12.6207 6.72824 12.9461 7.05368C13.2715 7.37911 13.2715 7.90676 12.9461 8.23219L11.1783 9.99992L12.9462 11.7678C13.2716 12.0932 13.2716 12.6208 12.9462 12.9463C12.6208 13.2717 12.0931 13.2717 11.7677 12.9463L9.99984 11.1784L8.23204 12.9463C7.9066 13.2717 7.37897 13.2717 7.05353 12.9463C6.7281 12.6208 6.7281 12.0932 7.05353 11.7678L8.82134 9.99992L7.0536 8.23221C6.72817 7.90677 6.72817 7.37914 7.0536 7.0537C7.37905 6.72826 7.90668 6.72826 8.23212 7.0537Z'/%3E%3C/svg%3E");
+    @apply field-status-icon text-tmx-status-error;
+}
+@utility field-success-icon {
+    --tw-status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M9.99984 1.66667C14.6022 1.66667 18.3332 5.39763 18.3332 10C18.3332 14.6023 14.6022 18.3333 9.99984 18.3333C5.39746 18.3333 1.6665 14.6023 1.6665 10C1.6665 5.39763 5.39746 1.66667 9.99984 1.66667ZM9.99984 3.33333C6.31794 3.33333 3.33317 6.3181 3.33317 10C3.33317 13.6819 6.31794 16.6667 9.99984 16.6667C13.6818 16.6667 16.6665 13.6819 16.6665 10C16.6665 6.3181 13.6818 3.33333 9.99984 3.33333ZM12.946 6.98437C13.2714 6.65893 13.7991 6.65893 14.1245 6.98437C14.4249 7.28477 14.448 7.75746 14.1938 8.08437L14.1245 8.16288L9.46942 12.818C9.13699 13.1504 8.61279 13.1742 8.25297 12.8892L8.17302 12.818L5.87492 10.5199C5.54949 10.1945 5.54949 9.66683 5.87492 9.34142C6.17533 9.04096 6.64802 9.01784 6.97492 9.27208L7.05343 9.34142L8.82117 11.1092L12.946 6.98437Z'/%3E%3C/svg%3E");
+    @apply field-status-icon text-tmx-status-success;
+}
+@layer utilities {
+    form, fieldset {
+        @apply flex flex-col gap-4;
+    }
+    fieldset > legend {
+        @apply float-left w-full;
+    }
+    .field {
+        @apply w-full flex flex-col gap-1.5;
+        & > label, & > .label {
+            @apply inline-flex items-center gap-1.5 text-3.5 font-medium text-form-label;
+        }
+        & > .control {
+            @apply relative flex flex-col gap-y-2;
+        }
+        & > .messages {
+            @apply text-3.5 text-tmx-status-error-text;
+        }
+        & > .warning {
+            @apply relative text-3.5 pl-5 text-form-label;
+            &:after {
+                @apply content-empty absolute top-0.5 left-0 size-4 bg-current;
+                mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8.00016 1.33334C11.682 1.33334 14.6668 4.3181 14.6668 8C14.6668 11.6819 11.682 14.6667 8.00016 14.6667C4.31826 14.6667 1.3335 11.6819 1.3335 8C1.3335 4.3181 4.31826 1.33334 8.00016 1.33334ZM8.00016 10C7.63196 10 7.3335 10.2985 7.3335 10.6667C7.3335 11.0349 7.63196 11.3333 8.00016 11.3333C8.36836 11.3333 8.66683 11.0349 8.66683 10.6667C8.66683 10.2985 8.36836 10 8.00016 10ZM8.00016 4C7.65826 4 7.37649 4.25737 7.33798 4.58892L7.3335 4.66667V8.66667C7.3335 9.03487 7.63196 9.33334 8.00016 9.33334C8.34206 9.33334 8.62384 9.07598 8.66234 8.74442L8.66683 8.66667V4.66667C8.66683 4.29848 8.36836 4 8.00016 4Z'/%3E%3C/svg%3E") center / contain no-repeat;
+            }
+        }
+        &.required label, &.field-required label {
+            @apply after:icon-asterisk after:text-3 after:text-tmx-status-error;
+        }
+        &.field-error {
+            &.field-floating {
+                @apply field-error-icon;
+            }
+            &:not(.field-floating) {
+                .control {
+                    @apply field-error-icon;
+                }
+            }
+        }
+        &.password-field {
+            .control:after {
+                @apply !right-16;
+            }
+            &.field-floating {
+                &:after {
+                    @apply !right-16;
+                }
+            }
+        }
+        &.field-success {
+            &.field-floating {
+                @apply field-success-icon;
+            }
+            &:not(.field-floating) {
+                .control {
+                    @apply field-success-icon;
+                }
+            }
+        }
+    }
+    .field-group {
+        @apply flex flex-col gap-0.5;
+    }
+    .field.choice, .field.field-choice, .filter-row {
+        @apply flex flex-row items-center gap-3 cursor-pointer;
+        & > label {
+            @apply mt-px flex items-center gap-0 text-4/6 font-normal text-body cursor-pointer;
+        }
+        & > input {
+            @apply my-1 size-5 cursor-pointer bg-form-input-choice border border-form-input-choice;
+            &[type="checkbox"] {
+                --tw-choice-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3E%3C/svg%3E");
+                @apply rounded-1;
+            }
+            &[type="radio"] {
+                --tw-choice-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3C/svg%3E");
+                @apply rounded-full;
+            }
+            &:focus {
+                box-shadow: none;
+            }
+            &:focus-visible {
+                @apply border-form-input-choice-focus outline outline-2 outline-offset-2 outline-tmx-primary-green;
+            }
+            &:checked, &:checked:is(:hover, :focus) {
+                @apply bg-none bg-form-input-choice-active border-transparent text-form-input-choice-glyph;
+                &::after {
+                    @apply content-empty block size-full bg-current;
+                    mask: var(--tw-choice-glyph) center / contain no-repeat;
+                }
+            }
+            &:disabled {
+                @apply opacity-50 cursor-not-allowed;
+                &:checked {
+                    @apply opacity-100 bg-form-input-choice-inactive border-form-input-choice-inactive text-form-input-choice-glyph-inactive;
+                }
+            }
+        }
+        &:hover > input:not(:disabled, :checked), label:hover & > input:not(:disabled, :checked) {
+            @apply bg-form-input-choice-hover border-form-input-choice-hover;
+        }
+        &.field-error > input:not(:checked) {
+            @apply border-form-input-choice-error;
+        }
+        & > .messages {
+            @apply hidden;
+        }
+    }
+    .filter-row {
+        min-block-size: 36px;
+        & > a {
+            align-self: stretch;
+        }
+    }
+    .form-input, .form-select, .form-textarea {
+        @apply w-full text-4 leading-5.5 font-normal px-3.5 py-2.5 rounded-1 border border-form-input bg-form-input text-form-input placeholder:text-form-input-placeholder/90;
+        &:hover:not(:disabled):is(.control:hover > *, :not(.control > *)) {
+            @apply border-form-input-hover;
+        }
+        &:focus {
+            @apply border-form-input-focus ring-4 ring-form-input/50;
+        }
+        &:disabled {
+            @apply opacity-50;
+        }
+        .field-error & {
+            @apply border-form-input-error;
+            &:focus {
+                @apply ring-form-input-error/20;
+            }
+        }
+        .field-success & {
+            @apply border-form-input-success;
+            &:focus {
+                @apply ring-form-input-success/20;
+            }
+        }
+    }
+    .form-select {
+        @apply pr-13;
+        & {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none'%3E%3Cpath fill='%23003017' fill-rule='evenodd' d='M5.293 7.293a1 1 0 0 1 1.414 0L10 10.586l3.293-3.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 0-1.414Z' clip-rule='evenodd'/%3E%3C/svg%3E");
+            background-size: 1.25em;
+            background-position: right 1rem center;
+        }
+        &.--loading {
+            background-image: unset;
+        }
+    }
+    .webforms {
+        .actions-toolbar {
+            @apply mt-0 pt-0;
+        }
+    }
+}
+/* messages.css */
+.message {
+    @apply flex items-start gap-2 w-full p-3 rounded-1 mb-2 text-3.5 font-normal bg-tmx-status-neutral-subtle text-tmx-status-neutral-strong;
+    & > svg {
+        @apply shrink-0 size-5;
+    }
+    & > span {
+        @apply grow;
+    }
+    &.notice {
+        @apply bg-tmx-status-neutral-subtle text-tmx-status-neutral-strong;
+    }
+    &.error {
+        @apply bg-tmx-status-error-subtle text-tmx-status-error-strong;
+        & > svg {
+            @apply text-tmx-status-error;
+        }
+    }
+    &.success {
+        @apply bg-tmx-status-success-subtle text-tmx-status-success-strong;
+        & > svg {
+            @apply text-tmx-status-success;
+        }
+    }
+    &.info {
+        @apply bg-tmx-status-info-subtle text-tmx-status-info-strong;
+        & > svg {
+            @apply text-tmx-status-info;
+        }
+    }
+    &.warning {
+        @apply bg-tmx-status-warning-subtle text-tmx-status-warning-strong;
+        & > svg {
+            @apply text-tmx-status-warning;
+        }
+    }
+    a {
+        @apply underline;
+    }
+}
+/* product-prices.css */
+@layer utilities {
+    .price-including-tax + .price-excluding-tax {
+        @apply text-sm;
+        &:before {
+            content: attr(data-label) ': ';
+        }
+    }
+    .price-excluding-tax, .price-including-tax {
+        @apply whitespace-nowrap;
+        .price {
+            @apply font-semibold leading-relaxed;
+        }
+    }
+    .price-excluding-tax {
+        @apply block;
+    }
+    .price-container.price-tier_price {
+        @apply flex gap-1;
+    }
+    .price-container.price-tier_price > .price-including-tax + .price-excluding-tax {
+        &:before {
+            content: '(' attr(data-label) ': ';
+        }
+        &:after {
+            content: ')';
+        }
+    }
+    .price-container {
+        @apply block;
+        .price {
+            @apply font-black bg-price text-white block py-1 px-2 -rotate-2;
+        }
+        .price-label {
+            @apply text-sm;
+        }
+    }
+    .price-box {
+        @apply flex items-center gap-x-2;
+        .special-price {
+            @apply order-1;
+        }
+        .old-price {
+            @apply line-through pt-1;
+        }
+        .minimal-price-link {
+            @apply hidden;
+        }
+    }
+    .special-price .price-container .price-label {
+        @apply sr-only;
+    }
+    .old-price, .old-price .price-container {
+        .price-label {
+            @apply sr-only;
+        }
+        .price {
+            @apply font-medium text-base bg-transparent text-current p-0 rotate-0;
+        }
+    }
+    .product-info-main .buy-box-wrapper {
+        .old-price {
+            .price {
+                @apply font-semibold text-4 p-0 text-tmx-primary-green md:text-5;
+            }
+        }
+        .final-price .price {
+            @apply text-5 md:text-6;
+        }
+    }
+}
+/* product-page.css */
+@utility section-background {
+    @apply relative;
+    &:before, &:after {
+        @apply content-empty absolute -z-10 top-0 w-full h-full block bg-inherit;
+    }
+    &:before {
+        @apply -left-full;
+    }
+    &:after {
+        @apply -right-full;
+    }
+}
+@layer utilities {
+    .catalog-product-view {
+        .columns {
+            @apply max-w-full px-0;
+        }
+        .page-main {
+            @apply my-0;
+            .columns-full-width {
+                @apply gap-y-6 md:gap-y-9;
+            }
+        }
+        .breadcrumbs {
+            .items::-webkit-scrollbar {
+                display: none;
+            }
+        }
+    }
+    .product-info-main {
+        .pickup-time, .delivery-time {
+            @apply flex items-center gap-2 text-3.5 text-tmx-primary-green;
+            &:before {
+                @apply content-empty w-6 h-6 block bg-cover;
+            }
+        }
+        .pickup-time {
+            @apply mb-2 md:text-3.75;
+            &:before {
+                background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNoZWNrX2xpbmUgKE1pbmdjdXRlKSIgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzEzNThfMjg2MDYpIj4KPHBhdGggaWQ9IiYjMjMyOyYjMTgzOyYjMTc1OyYjMjI5OyYjMTkwOyYjMTMyOyIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMS4xOTIzIDUuNDY0NzdDMjEuNTgyOCA1Ljg1NTI5IDIxLjU4MjggNi40ODg0NiAyMS4xOTIzIDYuODc4OThMOS45NDkzMiAxOC4xMjJDOS41MTk3NCAxOC41NTE1IDguODIzMjYgMTguNTUxNSA4LjM5MzY4IDE4LjEyMkwyLjgwNzU0IDEyLjUzNThDMi40MTcwMiAxMi4xNDUzIDIuNDE3MDIgMTEuNTEyMSAyLjgwNzU0IDExLjEyMTZDMy4xOTgwNiAxMC43MzExIDMuODMxMjMgMTAuNzMxMSA0LjIyMTc1IDExLjEyMTZMOS4xNzE1IDE2LjA3MTNMMTkuNzc4MSA1LjQ2NDc3QzIwLjE2ODYgNS4wNzQyNCAyMC44MDE4IDUuMDc0MjQgMjEuMTkyMyA1LjQ2NDc3WiIgZmlsbD0iIzhCQTQwNyIvPgo8L2c+CjxkZWZzPgo8Y2xpcFBhdGggaWQ9ImNsaXAwXzEzNThfMjg2MDYiPgo8cmVjdCB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==");
+            }
+        }
+        .delivery-time {
+            @apply md:text-4;
+            &:before {
+                background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9InRydWNrX2xpbmUgKE1pbmdjdXRlKSIgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzEzNThfMjg2MDkpIj4KPHBhdGggaWQ9IiYjMjI5OyYjMTg5OyYjMTYyOyYjMjMxOyYjMTM4OyYjMTgyOyIgZD0iTTE1IDRDMTYuMTA0NiA0IDE3IDQuODk1NDMgMTcgNlY3SDE4LjUxOTRDMTkuMTI2OSA3IDE5LjcwMTYgNy4yNzYxOCAyMC4wODExIDcuNzUwNjFMMjEuNTYxNyA5LjYwMTRDMjEuODQ1NCA5Ljk1NiAyMiAxMC4zOTY2IDIyIDEwLjg1MDhWMTVDMjIgMTYuMTA0NiAyMS4xMDQ2IDE3IDIwIDE3QzIwIDE4LjY1NjkgMTguNjU2OSAyMCAxNyAyMEMxNS4zNDMxIDIwIDE0IDE4LjY1NjkgMTQgMTdIMTBDMTAgMTguNjU2OSA4LjY1Njg1IDIwIDcgMjBDNS4zNDMxNSAyMCA0IDE4LjY1NjkgNCAxN0MyLjg5NTQzIDE3IDIgMTYuMTA0NiAyIDE1VjZDMiA0Ljg5NTQzIDIuODk1NDMgNCA0IDRIMTVaTTcgMTZDNi40NDc3MiAxNiA2IDE2LjQ0NzcgNiAxN0M2IDE3LjU1MjMgNi40NDc3MiAxOCA3IDE4QzcuNTUyMjggMTggOCAxNy41NTIzIDggMTdDOCAxNi40NDc3IDcuNTUyMjggMTYgNyAxNlpNMTcgMTZDMTYuNDQ3NyAxNiAxNiAxNi40NDc3IDE2IDE3QzE2IDE3LjU1MjMgMTYuNDQ3NyAxOCAxNyAxOEMxNy41NTIzIDE4IDE4IDE3LjU1MjMgMTggMTdDMTggMTYuNDQ3NyAxNy41NTIzIDE2IDE3IDE2Wk0xNSA2SDRWMTVINC43NjM4OUM1LjMxMzIxIDE0LjM4NjMgNi4xMTE1IDE0IDcgMTRDNy44MjAxNSAxNCA4LjU2MzQ0IDE0LjMyOTIgOS4xMDUgMTQuODYyNUw5LjIzNjExIDE1SDE0Ljc2MzlMMTQuODc4NyAxNC44Nzg3TDE1IDE0Ljc2MzlWNlpNMTguNTE5NCA5SDE3VjE0QzE3LjgyMDIgMTQgMTguNTYzNCAxNC4zMjkyIDE5LjEwNSAxNC44NjI1TDE5LjIzNjEgMTVIMjBWMTAuODUwOEwxOC41MTk0IDlaIiBmaWxsPSIjOEJBNDA3Ii8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfMTM1OF8yODYwOSI+CjxyZWN0IHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K");
+            }
+        }
+    }
+    .product-content {
+        .accordion-title {
+            @apply w-full mb-3 font-bold text-tmx-primary-green;
+        }
+        .table-wrapper {
+            tr:first-child {
+                th, td {
+                    @apply pt-0;
+                }
+            }
+        }
+        .product-section[data-show-more] {
+            &[data-section-name="product.attributes"] {
+                &:has(.attribute:nth-of-type(5)) {
+                    .product-attributes {
+                        @apply max-h-42 md:max-h-52;
+                    }
+                    .group-shadow {
+                        @apply block;
+                    }
+                    .group-show-more {
+                        @apply flex;
+                    }
+                }
+                .group-shadow, .group-show-more {
+                    @apply hidden;
+                }
+            }
+            .product-description {
+                @apply max-h-42;
+            }
+            .prose {
+                @apply min-w-full;
+                a {
+                    @apply text-tmx-primary-lighterGreenSecond;
+                }
+                ul, ol {
+                    @apply p-0 m-0;
+                    li {
+                        @apply p-0 m-0;
+                    }
+                }
+                em {
+                    @apply flex gap-3 items-center px-3 py-2.5 rounded-1 text-3.5 leading-5.5 not-italic bg-tmx-primary-blue/10;
+                    &:before {
+                        @apply content-empty p-3 min-w-12 h-12 rounded-full block bg-tmx-neutral-white bg-center bg-no-repeat;
+                        background-image: url("data:image/svg+xml,%3Csvg width='24' height='25' viewBox='0 0 24 25' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg id='information_fill (Mingcute)' clip-path='url(%23clip0_1358_28300)'%3E%3Cpath id='&%23229;&%23189;&%23162;&%23231;&%23138;&%23182;' d='M12 2.69238C17.5228 2.69238 22 7.16953 22 12.6924C22 18.2152 17.5228 22.6924 12 22.6924C6.47715 22.6924 2 18.2152 2 12.6924C2 7.16953 6.47715 2.69238 12 2.69238ZM11.99 10.6924H11C10.4477 10.6924 10 11.1401 10 11.6924C10 12.2052 10.386 12.6279 10.8834 12.6857L11 12.6924V17.6824C11 18.203 11.3938 18.6316 11.8999 18.6865L12.01 18.6924H12.5C13.0523 18.6924 13.5 18.2447 13.5 17.6924C13.5 17.3634 13.3411 17.0715 13.0959 16.8892L13 16.8262V11.7024C13 11.1818 12.6061 10.7531 12.1 10.6983L11.99 10.6924ZM12 7.69238C11.4477 7.69238 11 8.1401 11 8.69238C11 9.24466 11.4477 9.69238 12 9.69238C12.5523 9.69238 13 9.24466 13 8.69238C13 8.1401 12.5523 7.69238 12 7.69238Z' fill='%2381A5E4'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_1358_28300'%3E%3Crect width='24' height='24' fill='white' transform='translate(0 0.692383)'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E%0A");
+                    }
+                }
+            }
+            &:has(.disable-show-more) {
+                .product-description {
+                    @apply !max-h-full;
+                }
+                .group-shadow, .group-show-more {
+                    @apply hidden;
+                }
+            }
+            &.active {
+                .product-attributes, .product-description {
+                    @apply !max-h-full;
+                }
+            }
+        }
+        .read-more {
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzEzNThfMjgwMjkpIj4KPHBhdGggZD0iTTEyLjAwMDIgMTMuMTI2NEwxNi45NTAyIDguMTkzMzZMMTguMzY0MiA5LjYwMjVMMTIuMDAwMiAxNS45NDQ2TDUuNjM2MjMgOS42MDI1TDcuMDUwMjMgOC4xOTMzNkwxMi4wMDAyIDEzLjEyNjRaIiBmaWxsPSIjMDAzMDE3Ii8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfMTM1OF8yODAyOSI+CjxyZWN0IHdpZHRoPSIyNCIgaGVpZ2h0PSIyMy45MTc1IiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=");
+            background-size: 1.5em;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        [data-section-name="product-info-faq"] {
+            > div {
+                @apply hidden;
+            }
+        }
+    }
+    [data-product-info-order="1-2-3"] {
+        [data-section-name="product.attributes"] {
+            @apply order-1;
+        }
+        [data-section-name="description"] {
+            @apply order-2;
+        }
+        [data-section-name="product-info-faq"] {
+            @apply order-3;
+        }
+    }
+    [data-product-info-order="1-3-2"] {
+        [data-section-name="product.attributes"] {
+            @apply order-1;
+        }
+        [data-section-name="description"] {
+            @apply order-3;
+        }
+        [data-section-name="product-info-faq"] {
+            @apply order-2;
+        }
+    }
+    [data-product-info-order="2-1-3"] {
+        [data-section-name="product.attributes"] {
+            @apply order-2;
+        }
+        [data-section-name="description"] {
+            @apply order-1;
+        }
+        [data-section-name="product-info-faq"] {
+            @apply order-3;
+        }
+    }
+    [data-product-info-order="2-3-1"] {
+        [data-section-name="product.attributes"] {
+            @apply order-3;
+        }
+        [data-section-name="description"] {
+            @apply order-1;
+        }
+        [data-section-name="product-info-faq"] {
+            @apply order-2;
+        }
+    }
+    [data-product-info-order="3-1-2"] {
+        [data-section-name="product.attributes"] {
+            @apply order-2;
+        }
+        [data-section-name="description"] {
+            @apply order-3;
+        }
+        [data-section-name="product-info-faq"] {
+            @apply order-1;
+        }
+    }
+    [data-product-info-order="3-2-1"] {
+        [data-section-name="product.attributes"] {
+            @apply order-3;
+        }
+        [data-section-name="description"] {
+            @apply order-2;
+        }
+        [data-section-name="product-info-faq"] {
+            @apply order-1;
+        }
+    }
+    .product-service {
+        #html-body & {
+            [data-content-type="row"] {
+                @apply lg:!pl-40;
+                &:first-of-type {
+                    @apply mb-3;
+                    [data-content-type="html"] {
+                        @apply flex gap-3 items-center;
+                    }
+                }
+            }
+            .pagebuilder-column-line {
+                @apply flex-nowrap gap-x-10;
+            }
+            .pagebuilder-column {
+                @apply w-auto basis-auto;
+            }
+            img {
+                @apply object-contain object-bottom flex w-12.5 h-12.5 border rounded-full bg-neutral-50 border-tmx-primary-green lg:mr-0 lg:w-30 lg:h-30 lg:absolute lg:z-10 lg:top-1/2 lg:-translate-y-1/2 lg:left-3.5 lg:border-2;
+            }
+            a {
+                @apply font-semibold underline block mb-2 text-tmx-primary-green lg:text-4 lg:inline-block;
+            }
+            p {
+                @apply font-semibold;
+            }
+            ul {
+                li {
+                    @apply font-medium flex items-center;
+                    &:before {
+                        @apply bg-tmx-primary-lighterGreenSecond content-empty min-w-2 min-h-2 mr-1 text-3.5 rounded-full lg:text-3.75;
+                    }
+                }
+            }
+        }
+    }
+    .product-suggestions {
+        [data-content-type="tuinmaximaal_image_text"] .image-text-items-list {
+            @apply grid-cols-1 gap-2;
+            &.length-2 {
+                @apply grid-cols-1;
+            }
+            .pagebuilder-image-text-content-item {
+                @apply flex;
+            }
+            .image-text-content {
+                @apply bg-tmx-neutral-white border-none p-6 rounded-none rounded-l-lg border-r-0 flex min-h-full items-center flex-1;
+            }
+            .image-text-title {
+                @apply text-5 font-semibold;
+            }
+            .pagebuilder-image-text-image {
+                @apply w-25 sm:w-34.5;
+                img {
+                    @apply size-full min-h-33 object-cover;
+                }
+            }
+        }
+    }
+}
+/* theming.css */
+@layer utilities {
+    .card {
+        @apply p-4 rounded-1 bg-container-lighter shadow-sm;
+    }
+    .card-interactive {
+        &:hover {
+            @apply bg-container;
+        }
+    }
+}
+/* tuinmaximaal/order-line-configurator.css */
+@layer utilities {
+    .olc-card {
+        @apply flex cursor-pointer flex-col border border-form-input bg-tmx-neutral-white hover:border-form-input-hover has-[.field-choice_:focus-visible:not(:checked)]:border-form-input-focus has-[:checked]:border-form-input-choice-active has-[:checked]:ring-1 has-[:checked]:ring-form-input-choice-active has-[:checked]:bg-tmx-primary-lighterGreenSubtle has-[[aria-invalid=true]:not(:checked)]:border-form-input-error has-[.field-choice_:disabled]:cursor-not-allowed has-[.field-choice_:disabled]:opacity-50;
+    }
+    .olc-press:active:not(:disabled, :has(input:disabled)) {
+        @apply scale-[.97];
+    }
+    .olc-card:active:not(:has(.field-choice :disabled)) {
+        @apply scale-[.98];
+    }
+    html:has(dialog[data-olc-slide-out]:modal) {
+        @apply overflow-hidden;
+    }
+    .olc-scroll-hint {
+        @apply relative;
+        &::before {
+            content: '';
+            @apply pointer-events-none absolute inset-x-0 bottom-full h-10 bg-gradient-to-t from-tmx-neutral-white to-transparent;
+        }
+        @supports (animation-timeline: scroll()) {
+            &::before {
+                animation: olc-scroll-hint-fade linear both;
+                animation-timeline: scroll();
+                animation-range: calc(100% - 5rem) 100%;
+            }
+        }
+    }
+    @keyframes olc-scroll-hint-fade {
+        to {
+            opacity: 0;
+        }
+    }
+}
+/* theme/components/category.css */
+.page-products {
+    .page-main {
+        @apply mt-0;
+        .columns {
+            @apply gap-y-0;
+        }
+    }
+    .category-top-bg {
+        @apply pb-4 lg:pb-10 bg-category;
+        .container {
+            &:has(.page-title) {
+                @apply mt-0 mb-1.5 md:mb-3.5;
+            }
+        }
+    }
+    .page.messages {
+        #messages {
+            @apply p-0;
+        }
+    }
+    .catalog-bottom-content .category-cms {
+        > [data-content-type] {
+            &:nth-child(odd) {
+                @apply pb-10;
+            }
+            &:nth-child(even) {
+                @apply py-10;
+            }
+        }
+    }
+    .catalog-bottom-content {
+        @apply gap-x-8 md:grid-cols-3 lg:grid-cols-4 grid;
+        .category-cms {
+            @apply min-w-0 md:col-span-2 lg:col-span-3;
+        }
+        &:before {
+            @apply md:col-span-1 md:content-[''];
+        }
+    }
+    .category-view {
+        @apply flex gap-y-4 md:gap-y-7 flex-col;
+        &:not(:has(.category-description)) {
+            .category-cms {
+                @apply md:pt-2;
+            }
+        }
+    }
+    .toolbar-products {
+        nav.pages {
+            &:has(li:nth-of-type(8)), &:has(li:nth-of-type(9)) {
+                a {
+                    @apply w-9 h-9 500px:w-10 500px:h-10;
+                }
+                ol {
+                    @apply gap-x-0.5 500px:gap-x-2;
+                }
+            }
+        }
+    }
+}
+body:has(.sidebar-main .filters-opened) {
+    @apply max-md:overflow-hidden;
+}
+@media (width < 768px) {
+    .block-filter.filters-opened {
+        transition: opacity 200ms ease-out;
+    }
+    @starting-style {
+        .block-filter.filters-opened {
+            opacity: 0;
+        }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .block-filter.filters-opened > .filter-sheet {
+            transition: translate 200ms ease-out;
+        }
+        @starting-style {
+            .block-filter.filters-opened > .filter-sheet {
+                translate: 0 100%;
+            }
+        }
+    }
+    .block-filter.filters-reopened, .block-filter.filters-reopened > .filter-sheet {
+        transition: none;
+    }
+}
+.filter-bar {
+    position: sticky;
+    inset-block-start: --spacing(29.5);
+    z-index: 30;
+    container-type: inline-size;
+}
+.columns:not(:has(.block-filter)) .filter-bar-button {
+    display: none;
+}
+.filter-bar-label-short {
+    display: none;
+}
+@container (inline-size < 324px) {
+    .filter-bar-label {
+        display: none;
+    }
+    .filter-bar-label-short {
+        display: inline;
+    }
+}
+.catalog-bottom-content {
+    [data-content-type='row'] {
+        [data-element='inner'] {
+            @apply gap-y-10;
+        }
+    }
+}
+.sidebar-main .block-filter {
+    @apply p-0 border-0 bg-transparent max-md:fixed max-md:inset-0 max-md:pt-12 max-md:bg-tmx-primary-black/60 md:h-fit md:[margin-block-start:--spacing(5)];
+    &.filters-opened {
+        z-index: 10000;
+    }
+    .block-title {
+        @apply h-auto mb-0 gap-3 ps-4 pe-2 pt-3 pb-2 md:hidden;
+    }
+    .filter-content {
+        @apply px-4 pt-2 pb-6 md:p-0 max-md:flex-1 max-md:min-h-0 max-md:overflow-y-auto max-md:overscroll-contain;
+    }
+}
+.sidebar-main .filter-option {
+    @apply mb-0 rounded-lg border border-filterCard bg-transparent shadow-none;
+    .filter-options-title {
+        @apply pb-0 border-b-0;
+        &:hover {
+            color: inherit;
+        }
+        .title {
+            @apply font-bold truncate;
+            font-size: inherit;
+            line-height: inherit;
+        }
+        > span:has(> svg) {
+            @apply p-0 border-0 rounded-none text-tmx-primary-green;
+            svg {
+                @apply size-4.5;
+            }
+            path {
+                stroke-width: 2.67;
+            }
+        }
+    }
+}
+.sidebar-main .filter-options-content {
+    .item {
+        @apply py-0;
+        &:hover {
+            color: inherit;
+        }
+        &.amshopby-link-selected {
+            @apply font-bold;
+            color: inherit;
+        }
+    }
+    .filter-row {
+        > input {
+            @apply m-0 size-6;
+        }
+        > a.amshopby-link-selected {
+            color: inherit;
+        }
+        .label {
+            @apply text-3.75;
+        }
+    }
+}
+.sidebar-main .am-filter-state {
+    @apply order-none m-0 p-0 border-0 bg-transparent;
+    &[hidden] {
+        @apply max-md:block;
+    }
+    .items {
+        @apply flex items-center gap-2 flex-wrap mt-2 min-h-8 py-0;
+    }
+    .amshopby-button-wrap:not(:has(*)) {
+        display: none;
+    }
+    .filter-actions {
+        @apply flex basis-full [padding-block-start:--spacing(1)];
+        a {
+            @apply flex items-center gap-x-1 [padding-block-start:--spacing(1)] font-medium;
+            font-size: var(--text-sm);
+            line-height: var(--text-sm--line-height);
+            color: inherit;
+            &:active {
+                color: var(--text-color-link-textHover);
+            }
+            &:focus-visible {
+                outline: 2px solid var(--color-tmx-primary-green);
+                outline-offset: 2px;
+            }
+            &::before {
+                content: "";
+                flex: none;
+                inline-size: 1.25rem;
+                block-size: 1.25rem;
+                position: relative;
+                inset-block-start: -0.125rem;
+                background-color: currentColor;
+                mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M14.1667 4.98301H18.3334V6.64396H16.6667V17.4401C16.6667 17.6603 16.579 17.8716 16.4227 18.0273C16.2664 18.183 16.0544 18.2705 15.8334 18.2705H4.16675C3.94573 18.2705 3.73377 18.183 3.57749 18.0273C3.42121 17.8716 3.33341 17.6603 3.33341 17.4401V6.64396H1.66675V4.98301H5.83342V2.4916C5.83342 2.27135 5.92121 2.06012 6.07749 1.90437C6.23377 1.74863 6.44573 1.66113 6.66675 1.66113H13.3334C13.5544 1.66113 13.7664 1.74863 13.9227 1.90437C14.079 2.06012 14.1667 2.27135 14.1667 2.4916V4.98301ZM15.0001 6.64396H5.00008V16.6096H15.0001V6.64396ZM7.50008 9.13537H9.16675V14.1182H7.50008V9.13537ZM10.8334 9.13537H12.5001V14.1182H10.8334V9.13537ZM7.50008 3.32207V4.98301H12.5001V3.32207H7.50008Z'/%3E%3C/svg%3E") center / contain no-repeat;
+                forced-color-adjust: none;
+            }
+        }
+    }
+}
+.sidebar-main .am_shopby_apply_filters {
+    @apply max-md:static max-md:mt-0;
+}
+.sidebar-main .am-show-button {
+    > div:has(> .am-items) {
+        @apply max-md:hidden;
+    }
+    .filter-actions {
+        @apply shrink-0;
+        a {
+            @apply relative font-medium underline underline-offset-2 text-3.75;
+            color: var(--text-color-link-text);
+            &:active {
+                color: var(--text-color-link-textHover);
+            }
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    color: var(--text-color-link-textHover);
+                }
+            }
+            &:focus-visible {
+                outline: 2px solid var(--color-tmx-primary-green);
+                outline-offset: 2px;
+            }
+            &::after {
+                content: '';
+                position: absolute;
+                inset: min(0px, (100% - 2.75rem) / 2);
+            }
+        }
+    }
+    @apply gap-4 p-4 shadow-none md:rounded-none max-md:pt-3 max-md:border-t max-md:border-tmx-neutral-lightGrey before:absolute before:start-0 before:end-0 before:[inset-block-end:100%] before:[block-size:--spacing(6)] before:bg-gradient-to-b before:from-white/0 before:to-white before:pointer-events-none md:before:hidden;
+}
+.sidebar-main .amshopby-button {
+    @apply text-3.75 w-full gap-x-1 py-3 md:min-w-53 disabled:opacity-75;
+    &:focus {
+        outline-color: transparent;
+    }
+}
+.sidebar-main .am-filter-tooltip {
+    @apply relative block w-auto h-auto;
+    > div {
+        @apply shadow-none cursor-default before:fixed before:[inset-block-start:0] before:start-0 before:bg-black before:opacity-40 before:z-50 before:w-full before:h-full before:cursor-pointer md:after:absolute md:after:w-8 md:after:h-8 md:after:rotate-45 md:after:rounded-sm md:after:bg-white md:after:start-[130%] md:after:[inset-block-start:50%] md:after:-translate-y-1/2 md:after:z-10;
+    }
+    [x-ref="tooltip"] {
+        @apply mt-0 p-0 shadow-none md:absolute [inset-block-start:50%] -translate-y-1/2 start-4 md:start-[150%] z-50 w-[calc(100%-2rem)] md:w-[30rem] overflow-clip;
+    }
+}
+/* theme/components/blog.css */
+.post-holder {
+    .post-description {
+        .mgz-element-inner {
+            @apply p-0;
+        }
+        table {
+            @apply !w-full;
+        }
+    }
+}
+.blog-page-list .page-main {
+    @apply mt-0;
+}
+.blog-intro {
+    @apply bg-tmx-secondary-beige pt-6 pb-10;
+    .page-main-title {
+        @apply mt-0 mb-5;
+    }
+}
+.blog-page-list .columns {
+    padding-block: --spacing(10);
+    row-gap: 0;
+}
+.blog-page-list .toolbar-blog-posts {
+    display: flex;
+    justify-content: center;
+    margin-block-start: --spacing(6);
+    &:not(:has(.pager-list *)) {
+        display: none;
+    }
+}
+.blog-filter {
+    @apply block border border-btn-secondary rounded-1 py-2.5 px-4 bg-btn-secondary text-btn-secondary font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tmx-primary-green active:scale-[0.97] motion-safe:transition-[color,background-color,transform] motion-safe:duration-[160ms] motion-safe:ease-[ease-out];
+    &[aria-current="page"] {
+        @apply text-btn-secondary-hover bg-btn-secondary-hover;
+    }
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            @apply text-btn-secondary-hover bg-btn-secondary-hover;
+        }
+    }
+}
+.post-view .post-content {
+    h2 {
+        @apply font-normal mt-6 mb-1;
+    }
+    h3, h4 {
+        @apply font-normal;
+    }
+    ul {
+        @apply mb-3 ps-10 list-disc;
+    }
+    ol {
+        @apply mb-3 ps-10 list-decimal;
+    }
+    p {
+        @apply mb-3 last:mb-0;
+    }
+    table {
+        td {
+            @apply border p-2;
+        }
+    }
+    .mgz-element-inner:has(table) {
+        @apply overflow-x-auto;
+    }
+    .inner-content.mgz-container {
+        &:has(.mgz-element-column.mgz-col-md-6), &:has(.mgz-element-column.mgz-col-md-4) {
+            @apply gap-x-5 md:flex;
+            &:after, &:before {
+                @apply hidden;
+            }
+        }
+    }
+    a {
+        @apply text-blog-link hover:underline;
+    }
+}
+/* theme/components/post-card.css */
+.post-card-grid {
+    @apply grid gap-5 grid-cols-[repeat(auto-fill,minmax(max(min(100%,17rem),(100%_-_3_*_--spacing(5))/4),1fr))];
+}
+.post-card-grid, .pagebuilder-blog-posts {
+    @apply @container/post-cards;
+}
+.post-card, .pagebuilder-blog-posts-item {
+    @apply relative flex flex-col overflow-clip border border-tmx-neutral-lightGrey rounded-lg bg-tmx-neutral-white text-tmx-primary-mediumGreen active:scale-[0.98] motion-safe:transition-[transform,box-shadow] motion-safe:duration-[160ms] motion-safe:ease-[ease-out];
+    &:has(.post-card__link:focus-visible, .pagebuilder-blog-posts-item__link:focus-visible) {
+        @apply outline outline-2 outline-offset-2 outline-tmx-primary-green;
+    }
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            @apply shadow-md;
+            .post-card__title, .pagebuilder-blog-posts-item__title {
+                @apply underline;
+            }
+        }
+    }
+}
+.post-card__image, .pagebuilder-blog-posts-item__image img {
+    @apply w-full h-auto aspect-video object-cover bg-tmx-secondary-beige;
+}
+.post-card__body, .pagebuilder-blog-posts-item__content {
+    @apply flex grow flex-col items-start gap-2 p-4 @[35.25rem]/post-cards:py-5 @[35.25rem]/post-cards:px-6;
+}
+.post-card__chip, .pagebuilder-blog-posts-item__tag {
+    @apply p-2 rounded-sm bg-tmx-primary-mediumGreen/10 font-medium leading-none;
+    font-size: var(--text-sm);
+}
+.post-card__title, .pagebuilder-blog-posts-item__title {
+    @apply m-0 text-base font-semibold leading-6;
+}
+.post-card__link {
+    @apply text-inherit after:absolute after:inset-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-transparent;
+}
+.pagebuilder-blog-posts-item__link {
+    @apply before:absolute before:inset-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-transparent;
+}
+.pagebuilder-blog-posts-item__tag {
+    @apply relative z-[1] text-inherit;
+}
+.pagebuilder-blog-posts-item__image figure, .pagebuilder-blog-posts-item__text > * {
+    @apply m-0;
+}
+.post-card__excerpt, .pagebuilder-blog-posts-item__text {
+    @apply line-clamp-2 leading-5.5 @[35.25rem]/post-cards:line-clamp-3;
+    font-size: var(--text-sm);
+}
+.post-card__more, .pagebuilder-blog-posts-item__link {
+    @apply inline-flex items-center gap-1 mt-auto text-tmx-primary-green text-3.75 font-semibold leading-5.5 after:size-4 after:bg-[url('../images/btn-link-arrow-right.svg')] after:bg-center after:bg-[length:1rem] after:bg-no-repeat @[35.25rem]/post-cards:pt-2 @[35.25rem]/post-cards:text-base @[35.25rem]/post-cards:leading-6;
+}
+/* Magento_Catalog/templates/product/list/item.phtml */
+@layer components {
+    .product-tile { @apply flex flex-col h-full border border-productTile rounded-2 overflow-hidden transition-colors hover:border-productTile-hover hover:shadow-1px; }
+    .product-tile-info { @apply bg-white flex flex-col grow py-3 px-4; }
+    .product-tile-name { @apply font-semibold text-3.75 lg:text-base line-clamp-3; }
+}
+/* Prototype-only classes (tools/design-sync/components.css), merged into assets/theme.css by sync.mjs.
+   The Magento theme doesn't have them yet: a hand-off lists the ones a design uses as theme work.
+   Convention: a semantic base class carries the look (`image-tile`), parts take the base as prefix
+   (`image-tile-body`), modifiers too (`image-tile-plain`); Tailwind utilities in the markup only
+   place and space things. Shared classes live here; each sheet's own classes live in components/<sheet>.css, merged after this file. */
+/* Theme gap: the 2px green keyboard-focus outline. The theme's .btn is a utility whose :focus hides the outline,
+   so this sits in the utilities layer with a doubled class to outrank it. */
+@layer utilities {
+    .btn.btn:focus-visible { outline: 2px solid var(--color-tmx-primary-green); outline-offset: 2px; }
+}
+@layer components {
+    /* Theme gap: a highlight that rotates on an inline phrase. */
+    .heading-highlight { @apply inline-block; }
+
+    /* A photo the live site can't give: a tinted box at the photo's real ratio (set the ratio with `aspect-*`
+       or let the parent size it), carrying its `[PLACEHOLDER: image, …]` label. */
+    .image-placeholder { @apply flex items-center justify-center bg-tmx-neutral-lightGrey p-4 text-center text-3.5 font-semibold text-tmx-neutral-grey; }
+
+}
+
+@layer components {
+    /* components/accordion.html (and faq.html): Figma's Dynamic/Accordion, a <details> per row.
+       Outlined: 1px light-grey border, rounded-1, 16px across and 12px down; plain: no border, no padding. */
+    .accordion { @apply grid rounded-1 border border-tmx-neutral-lightGrey; grid-template-rows: auto 0fr; transition: grid-template-rows 200ms ease-out; }
+    .accordion[open] { grid-template-rows: auto 1fr; }
+    /* The content opens by grid rows 0fr to 1fr (Motion); browsers without ::details-content just show it. */
+    .accordion::details-content { @apply min-h-0 overflow-hidden; transition: content-visibility 200ms allow-discrete; }
+    .accordion-summary { @apply flex cursor-pointer list-none items-start gap-1.5 rounded-1 px-4 py-3 text-3.75 leading-5.5 font-bold text-tmx-primary-green focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tmx-primary-green; }
+    .accordion-summary::-webkit-details-marker { display: none; }
+    .accordion-title { @apply min-w-0 flex-1 wrap-break-word; }
+    /* items-start with a 1px nudge: the 20px icons sit centred on the title's first 22px line when a long title wraps. */
+    .accordion-icon, .accordion-toggle { @apply mt-px size-5 shrink-0 text-tmx-neutral-grey; }
+    .accordion-toggle { @apply transition-colors duration-200 ease-out; }
+    /* Plus while closed, minus while open: the vertical bar goes. */
+    .accordion[open] .accordion-toggle-bar { @apply hidden; }
+    @media (hover: hover) and (pointer: fine) {
+        .accordion-summary:hover .accordion-toggle { @apply text-tmx-primary-green; }
+    }
+    /* The summary's 12px bottom padding is the gap between title and content. */
+    .accordion-content { @apply px-4 pb-3 text-3.5 leading-5 wrap-break-word text-tmx-neutral-grey; }
+    .accordion-plain { @apply rounded-none border-0; }
+    .accordion-plain .accordion-summary { @apply p-0; }
+    .accordion-plain .accordion-content { @apply px-0 pt-3 pb-0; }
+    @media (prefers-reduced-motion: reduce) {
+        .accordion, .accordion::details-content, .accordion-toggle { transition: none; }
+    }
+}
+
+/* Unlayered, as post-card.css is: a layered rule would lose to it. */
+    /* components/blog-tile.html: no classes of its own; the sync compiles the theme's post-card.css.
+       Its "Lees verder" arrow is a theme-relative url('../images/btn-link-arrow-right.svg') that a prototype can't load:
+       the same icon inlined (the theme's svg, fill #003017). */
+.post-card .post-card__more::after {
+        background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 17'><path d='M9.80473 4.73579L13.5759 8.50702C13.8363 8.76735 13.8363 9.18949 13.5759 9.44982L9.80473 13.2211C9.5444 13.4814 9.12227 13.4814 8.86193 13.2211C8.60153 12.9608 8.60153 12.5386 8.86193 12.2783L11.4951 9.64509H2.66667C2.29848 9.64509 2 9.34662 2 8.97842C2 8.61022 2.29848 8.31175 2.66667 8.31175H11.4951L8.86193 5.6786C8.60153 5.41825 8.60153 4.99614 8.86193 4.73579C9.12227 4.47544 9.5444 4.47544 9.80473 4.73579Z' fill='%23003017'/></svg>");
+    }
+
+/* components/breadcrumbs.html. The nav is the query container: in a page it spans the viewport, so 40rem equals
+   Figma's sm breakpoint (xs below it). The trail's fades and the divider before the current page follow the
+   trail's scroll position (a scroll-driven animation); without support the trail still scrolls, unfaded. */
+@property --breadcrumbs-fade-left { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --breadcrumbs-fade-right { syntax: '<length>'; inherits: false; initial-value: 0px; }
+/* The trail scrolls in row-reverse so it opens scrolled to its end: 0% shows the nearest parents, 100% shows Home. */
+@keyframes breadcrumbs-trail-fade {
+    from { --breadcrumbs-fade-left: --spacing(15); --breadcrumbs-fade-right: 0px; }
+    5% { --breadcrumbs-fade-right: --spacing(15); }
+    95% { --breadcrumbs-fade-left: --spacing(15); }
+    to { --breadcrumbs-fade-left: 0px; --breadcrumbs-fade-right: --spacing(15); }
+}
+@keyframes breadcrumbs-divider {
+    from { opacity: 0; }
+    5%, to { opacity: 1; }
+}
+
+@layer components {
+    .breadcrumbs { @apply @container bg-white text-3.5 leading-5; }
+    .breadcrumbs-row { @apply flex items-center gap-1 px-6 py-3; timeline-scope: --breadcrumbs-trail; }
+    /* xs: one row; the trail scrolls sideways under 60px fades, the current page stays pinned on the right. */
+    .breadcrumbs-trail {
+        @apply -ml-6 flex min-w-0 flex-1 flex-row-reverse items-center overflow-x-auto pl-6;
+        scrollbar-width: none;
+        scroll-timeline: --breadcrumbs-trail inline;
+        animation: breadcrumbs-trail-fade linear both;
+        animation-timeline: --breadcrumbs-trail;
+        mask-image: linear-gradient(to right,
+            transparent calc(var(--breadcrumbs-fade-left) * 0.2), black var(--breadcrumbs-fade-left),
+            black calc(100% - var(--breadcrumbs-fade-right)), transparent calc(100% - var(--breadcrumbs-fade-right) * 0.2));
+    }
+    /* A short trail sits left (the auto margin); a long one overflows to the left, so the trail opens at its end. */
+    .breadcrumbs-list { @apply mr-auto flex shrink-0 items-center gap-1; }
+    .breadcrumbs-list > li { @apply flex shrink-0 items-center gap-1 whitespace-nowrap; }
+    /* The hover underline is a 1px bottom border; -mb-px keeps the row at 44px. */
+    .breadcrumbs-link { @apply -mb-px border-b border-transparent text-tmx-primary-green; }
+    .breadcrumbs-link:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
+    @media (hover: hover) and (pointer: fine) {
+        .breadcrumbs-link:hover { @apply border-current text-link-text; }
+    }
+    .breadcrumbs-separator { @apply size-3 shrink-0 text-tmx-neutral-mediumGrey; }
+    /* The divider shows while the trail's end is cut off; its space stays reserved so scrolling never shifts the row.
+       A long product title truncates at three fifths of the row, so the trail keeps room and nothing overflows the phone. */
+    .breadcrumbs-current { @apply relative max-w-3/5 shrink-0 truncate ps-3 text-tmx-neutral-grey; }
+    .breadcrumbs-current::before {
+        @apply absolute inset-y-0 start-0 border-s border-tmx-neutral-lightGrey opacity-0;
+        content: '';
+        animation: breadcrumbs-divider linear both;
+        animation-timeline: --breadcrumbs-trail;
+    }
+    /* Forced scroll states, only for showing them side by side: at its end (the opening state), mid-scroll, at its start. */
+    .breadcrumbs-trail-end, .breadcrumbs-trail-middle, .breadcrumbs-trail-start { @apply overflow-hidden; animation: none; }
+    .breadcrumbs-trail-end { --breadcrumbs-fade-left: --spacing(15); }
+    .breadcrumbs-trail-middle, .breadcrumbs-trail-start { @apply flex-row justify-start; --breadcrumbs-fade-right: --spacing(15); }
+    .breadcrumbs-trail-middle { @apply justify-center; --breadcrumbs-fade-left: --spacing(15); }
+    :is(.breadcrumbs-trail-middle, .breadcrumbs-trail-start) > .breadcrumbs-list { @apply mr-0; }
+    .breadcrumbs-row:has(.breadcrumbs-trail-end, .breadcrumbs-trail-middle, .breadcrumbs-trail-start) .breadcrumbs-current::before { animation: none; }
+    .breadcrumbs-row:has(.breadcrumbs-trail-middle, .breadcrumbs-trail-start) .breadcrumbs-current::before { @apply opacity-100; }
+    /* The xs back-link form: a chevron and the parent page; the trail takes over from sm. */
+    .breadcrumbs-back { @apply flex w-fit items-center gap-0.5 font-medium text-tmx-primary-green; }
+    .breadcrumbs-back:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
+    .breadcrumbs-back-icon { @apply size-4 shrink-0 text-tmx-neutral-mediumGrey; }
+    @container (width < 40rem) {
+        .breadcrumbs-row:has(.breadcrumbs-back) > :is(.breadcrumbs-trail, .breadcrumbs-current) { @apply hidden; }
+    }
+    /* sm: the whole trail shows and wraps; the current page follows the last chevron. */
+    @container (width >= 40rem) {
+        .breadcrumbs-row { @apply flex-wrap; }
+        .breadcrumbs-trail, .breadcrumbs-list { @apply contents; }
+        .breadcrumbs-current { @apply max-w-full ps-0 whitespace-normal wrap-break-word; }
+        .breadcrumbs-current::before, .breadcrumbs-back { @apply hidden; }
+    }
+}
+
+@layer components {
+    /* components/button.html: Figma's Button (02 Components → Buttons, 1286:12715), the customised Hyvä button.
+       Figma draws every stroke inside the box, so the 1px and 3px outlines are inset rings (no layout effect) and the
+       primary's 4px bottom border comes out of its bottom padding: the sizes stay 36/40/42/46/60px high, as in Figma.
+       .button alone is Size=M; button-s, -l, -xl, -2xl change the size.
+       A label longer than a phone's width wraps inside the button (max-w-full) instead of pushing it off the screen;
+       in a flex row the button doesn't shrink (shrink-0), so it only wraps when it alone is wider than its container. */
+    .button { @apply inline-flex max-w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-1 px-5 py-2.5 text-center text-3.5 leading-5 font-semibold wrap-break-word transition-colors focus:outline-hidden motion-reduce:transition-none; }
+    /* A full-width button fills what its row leaves, so it does shrink beside a sibling. */
+    .button.w-full { @apply shrink; }
+    .button > svg { @apply size-5 shrink-0; }
+    /* Icon=Leading / Trailing: the icon side has 2px less padding (Figma pl-18 pr-20 at M). */
+    .button > svg:first-child:not(:last-child) { @apply -ml-0.5; }
+    .button > svg:last-child:not(:first-child) { @apply -mr-0.5; }
+    .button:disabled, .button[aria-disabled='true'] { @apply cursor-not-allowed opacity-50; }
+
+    /* Size */
+    .button-s { @apply px-4 py-2; }
+    .button-l { @apply text-3.75 leading-5.5 font-bold; }
+    .button-xl { @apply px-6 py-3 text-3.75 leading-5.5 font-bold; }
+    .button-2xl { @apply px-8 py-4 text-4.5 leading-7 font-semibold; }
+    .button-2xl > svg { @apply size-6; }
+
+    /* Icon=Only and Only (Round): square, padding all round, a larger icon from L up. The label goes in aria-label. */
+    .button-icon { @apply p-2.5; }
+    .button-icon.button-s { @apply p-2; }
+    .button-icon.button-xl { @apply p-3; }
+    .button-icon.button-2xl { @apply p-3.5; }
+    .button-icon.button-l > svg, .button-icon.button-xl > svg { @apply size-6; }
+    .button-icon.button-2xl > svg { @apply size-8; }
+    .button-round { @apply rounded-full; }
+
+    /* Style=Primary: secondary #809700 with a secondary-strong #6D8005 bottom border; hover and pressed fill with #6D8005. */
+    .button-primary { @apply border-b-4 border-tmx-primary-lightGreen bg-tmx-primary-lighterGreen pb-1.5 text-white; }
+    .button-primary.button-s { @apply pb-1; }
+    .button-primary.button-xl { @apply pb-2; }
+    .button-primary.button-2xl { @apply pb-3; }
+    .button-primary.button-icon.button-2xl { @apply pb-2.5; }
+    .button-primary:is(:hover, :active, .button-hover, .button-pressed):not(:disabled, [aria-disabled='true']) { @apply bg-tmx-primary-lightGreen; }
+    .button-primary:is(:focus-visible, .button-focus) { @apply ring-4 ring-tmx-primary-lighterGreen/20; }
+
+    /* Style=Secondary: brand #003017 outline; hover, focus and pressed fill it. */
+    .button-secondary { @apply bg-transparent text-tmx-primary-green inset-ring inset-ring-tmx-primary-green; }
+    .button-secondary:is(:hover, :active, :focus-visible, .button-hover, .button-focus, .button-pressed):not(:disabled, [aria-disabled='true']) { @apply bg-tmx-primary-green text-white; }
+    .button-secondary:is(:focus-visible, .button-focus) { @apply ring-4 ring-tmx-primary-green/20; }
+
+    /* Style=Tertiary: muted #636363 on a #E3E3E3 outline; hover and pressed turn the fill white,
+       focus also darkens the outline to #636363 and adds a grey halo (Figma ring #A1A1A1 = neutral-400, no tmx token). */
+    .button-tertiary { @apply bg-transparent text-tmx-neutral-grey inset-ring inset-ring-tmx-neutral-lightGrey; }
+    .button-tertiary:is(:hover, :active, :focus-visible, .button-hover, .button-focus, .button-pressed):not(:disabled, [aria-disabled='true']) { @apply bg-white; }
+    .button-tertiary:is(:focus-visible, .button-focus) { @apply ring-4 ring-neutral-400/50 inset-ring-tmx-neutral-grey; }
+
+    /* Style=Transparent: a link-coloured label (#5C6B08, hover #4B570A); focus and pressed draw a 3px grey outline inside. */
+    .button-transparent { @apply bg-transparent text-link-text; }
+    .button-transparent:is(:hover, :active, :focus-visible, .button-hover, .button-focus, .button-pressed):not(:disabled, [aria-disabled='true']) { @apply text-link-textHover; }
+    .button-transparent:is(:active, :focus-visible, .button-focus, .button-pressed):not(:disabled, [aria-disabled='true']) { @apply inset-ring-3 inset-ring-neutral-400/50; }
+}
+
+@layer components {
+    /* components/buy-box-row.html: the delivery, pick-up and USP rows under the buy box's actions. From PR #277
+       (product-page.css .buy-box-row and its rule for the Page Builder USP items, scoped to .product-info-main there);
+       move to the sync once merged. */
+    /* Icon left, 16px green text, a light-grey line between rows; the first row has neither line nor top padding. */
+    .buy-box-row { @apply flex items-start gap-3 border-t border-tmx-neutral-lightGrey py-3.5 text-4 text-tmx-primary-green; }
+    .buy-box-row:first-child { @apply border-t-0 pt-0; }
+    /* The delivery row: "Bezorgen (i)" with "Controleer uw postcode" on the right of the same line. Where both don't fit
+       (under 18rem of text column, so on a phone) the link would float right on a line of its own; there it moves
+       under the delivery time, left-aligned. The text column is the size container. */
+    .buy-box-row-body { @apply flex min-w-0 flex-1 flex-col; container-type: inline-size; }
+    .buy-box-row-title { @apply flex flex-wrap items-center gap-x-2; }
+    .buy-box-row-action { @apply ms-auto min-h-6 text-end text-3.5; }
+    @container (width < 18rem) {
+        .buy-box-row-title { @apply contents; }
+        .buy-box-row-action { @apply order-last ms-0 mt-1 self-start text-start; }
+    }
+    /* The USP rows come from the CMS block product_buy_box_usp; the last one ends flush with the box's padding. */
+    .buy-box-usps { @apply flex flex-col; }
+    .buy-box-usps > .buy-box-row:first-child { @apply border-t pt-3.5; }
+    .buy-box-usps > .buy-box-row:last-child { @apply pb-0; }
+    .buy-box-usps strong { @apply font-semibold; }
+    .delivery-check .matrix-rate-widget { @apply pb-4; }
+
+    /* The theme's text link (main: typography.css .link), not in the sync yet: olive, semibold, underlined. */
+    .link { @apply relative font-semibold text-link-text underline underline-offset-2; }
+    .link:active { @apply text-link-textHover; }
+    @media (hover: hover) and (pointer: fine) {
+        .link:hover { @apply text-link-textHover; }
+    }
+    .link:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
+}
+
+@layer components {
+    /* components/carousel-arrows.html: the theme's slider buttons (page-builder-blog-posts.css .swiper-button) over a scroll-snap row. */
+    .carousel { @apply relative; container-type: inline-size; }
+    .carousel-track { @apply flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth motion-reduce:scroll-auto; scrollbar-width: none; }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .carousel-track > * { @apply shrink-0 snap-start; }
+    .carousel-arrow { @apply absolute top-1/2 z-10 flex size-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-1 bg-white/90 text-tmx-primary-green shadow-arrow transition-colors hover:bg-white focus:outline-hidden focus-visible:ring-4 focus-visible:ring-form-input/50 motion-reduce:transition-none; }
+    .carousel-arrow > svg { @apply size-5; }
+    .carousel-arrow-prev { @apply left-4; }
+    .carousel-arrow-next { @apply right-4; }
+    .carousel-arrow-next > svg { @apply rotate-180; }
+    /* The theme hides an arrow at the end of the row (.swiper-button-disabled). */
+    .carousel-arrow:disabled { @apply hidden; }
+    /* In a carousel under 30rem (a phone, where swiping is the main way through), the theme's 48px arrows 16px in cover a
+       third of a 16:9 photo: there they are 40px, 8px from the edge. */
+    @container (width < 30rem) {
+        .carousel-arrow { @apply size-10; }
+        .carousel-arrow-prev { @apply left-2; }
+        .carousel-arrow-next { @apply right-2; }
+    }
+}
+
+@layer components {
+    /* components/choice-card.html. Figma Radiobutton in container (1426:30850) and Product Card (6969:1655); the input
+     * inside is form.css's .check-radio. Figma wins over the theme's .olc-card: #E3E3E3 border, rounded-1.5 (container)
+     * or rounded-2 (product card), the selected 2px #809700 drawn as border plus an inner outline so nothing shifts. */
+    .choice-card { @apply flex cursor-pointer flex-col gap-2.5 rounded-1.5 border border-tmx-neutral-lightGrey bg-white p-4 transition-colors motion-reduce:transition-none; }
+    /* Inset in the padded rounded-1.5 card, so a smaller radius than the card (nested corners stay concentric). */
+    .choice-card-media { @apply overflow-hidden rounded-1; }
+    .choice-card-row { @apply flex items-start gap-2.5; }
+    .choice-card-content { @apply flex min-w-0 flex-1 flex-col gap-3; }
+    .choice-card-head { @apply flex items-start gap-2; }
+    .choice-card-text { @apply flex min-w-0 flex-1 flex-col wrap-break-word; }
+    .choice-card-label { @apply text-3.5 leading-5 font-medium text-tmx-primary-green; }
+    .choice-card-hint { @apply text-3.5 leading-5 text-tmx-neutral-grey; }
+    /* 24px tall on a 20px first line: -my-0.5 centres it on that line without pushing the row down. */
+    .choice-card-logo { @apply -my-0.5 h-6 w-9 shrink-0 overflow-hidden rounded-0.5; }
+    /* Too small for its placeholder label: the label stays in the markup, unseen. */
+    .choice-card-logo > .image-placeholder { @apply size-full p-0 text-2.5 leading-none text-transparent; }
+    .choice-card-trailing { @apply text-3.75 leading-5.5 wrap-break-word text-tmx-primary-green; }
+    .choice-card-error { @apply text-3.5 leading-5 text-tmx-status-error-text; }
+
+    .product-card { @apply relative flex cursor-pointer flex-col overflow-hidden rounded-2 border border-tmx-neutral-lightGrey bg-white transition-colors motion-reduce:transition-none; }
+    /* Vertical: the photo is flush with the card's top edge, so the card's clipping rounds it; its own radius would leave
+       notches at the bottom corners. Horizontal: a free-standing thumbnail, rounded-1. */
+    .product-card-media { @apply overflow-hidden; }
+    .product-card-body { @apply flex min-w-0 flex-col gap-3 p-4 wrap-break-word; }
+    .product-card-head { @apply flex flex-col gap-2; }
+    /* items-start: the 20px input and info button sit on the label's first 20px line when the label wraps. */
+    .product-card-row { @apply flex items-start gap-2; }
+    /* The info icon stays 20px; the button grows to a 24px target with a negative margin, so the row doesn't move. */
+    .product-card-row > .input-field-info { @apply -m-0.5 size-6; }
+    /* The label stretches over the card, so a card that is a div (because it holds an info button) still ticks on click. */
+    .product-card-label { @apply min-w-0 flex-1 text-3.5 leading-5 font-semibold text-tmx-primary-green; }
+    .product-card-label::after { @apply absolute inset-0; content: ''; }
+    .product-card-hint, .product-card-trailing { @apply text-3.5 leading-5 text-tmx-neutral-grey; }
+    /* Horizontal: a 16:9 image beside the text; the input sits bottom right after the trailing text. Figma's 160px image
+       left about 90px for the text in a phone-width card, so it is 112px in a card under 24rem and Figma's 160px from
+       24rem (the card is its own size container). */
+    .product-card-horizontal { @apply flex-row items-start gap-3 p-4; container-type: inline-size; }
+    .product-card-horizontal .product-card-media { @apply w-28 shrink-0 rounded-1; }
+    .product-card-horizontal .product-card-media.image-placeholder { @apply p-2 text-3 wrap-anywhere; }
+    @container (width >= 24rem) {
+        .product-card-horizontal .product-card-media { @apply w-40; }
+    }
+    .product-card-horizontal .product-card-body { @apply min-h-22.5 flex-1 justify-between gap-2 p-0; }
+    .product-card-horizontal .product-card-head { @apply gap-1; }
+
+    /* States, shared: hover and keyboard focus darken the border; checked is green on #F8FCE6 with a semibold label;
+     * disabled drops to 50% (the container's logo to 30% on top). */
+    .choice-card:hover, .choice-card:has(:focus-visible), .product-card:hover, .product-card:has(:focus-visible) { @apply border-tmx-neutral-grey; }
+    .choice-card:has(:checked), .product-card:has(:checked) { @apply border-tmx-primary-lighterGreen bg-tmx-primary-lighterGreenSubtle outline-1 -outline-offset-2 outline-tmx-primary-lighterGreen; outline-style: solid; }
+    .choice-card:has(:checked) .choice-card-label { @apply font-semibold; }
+    .product-card .check-radio:focus-visible { box-shadow: none; }
+    .product-card:has([aria-invalid='true']:not(:checked)) { @apply border-tmx-status-error; }
+    .choice-card:has(:disabled), .product-card:has(:disabled) { @apply cursor-not-allowed border-tmx-neutral-lightGrey opacity-50; }
+    .choice-card:has(:disabled) .choice-card-logo { @apply opacity-30; }
+}
+
+@layer components {
+    /* components/content-block.html: one beige box split in half, the photo flush to its edges (the box clips it, so the
+       photo has no radius of its own). The box is its own size container: the halves sit side by side from 40rem of box
+       width (each half is at least 20rem, so the row wraps below that) and stack in source order under it. */
+    .content-block { @apply flex flex-wrap overflow-clip rounded-2 bg-tmx-secondary-beige; container-type: inline-size; }
+    .content-block > * { @apply min-w-0 grow basis-80; }
+    /* Padding 24px on a phone, 48px from 48rem and 80px from 64rem of box width (was md:p-12 xl:p-20 by viewport). */
+    .content-block-body { @apply flex flex-col items-start gap-6 p-6 wrap-break-word; }
+    /* 24px on a phone, 28px from 30rem of box width. */
+    .content-block-title { @apply text-6 font-black text-balance; }
+    /* Stacked (a phone), the photo is 16:9; side by side it fills its half, at least 288px high. */
+    .content-block-media { @apply aspect-video; }
+    .content-block-media > img, .content-block-media > .image-placeholder { @apply size-full object-cover; }
+    @container (width >= 30rem) {
+        .content-block-title { @apply text-7; }
+    }
+    @container (width >= 40rem) {
+        .content-block-media { @apply aspect-auto min-h-72; }
+    }
+    @container (width >= 48rem) {
+        .content-block-body { @apply p-12; }
+    }
+    @container (width >= 64rem) {
+        .content-block-body { @apply p-20; }
+    }
+}
+
+@layer components {
+    /* components/content-card.html: Figma's ui_card_a and ui_card_b. White, rounded-2, a 1px outline; the link's ::after
+       stretches over the card, so the whole card is the hit area. */
+    .content-card { @apply relative flex overflow-clip rounded-2 border bg-white text-body; container-type: inline-size; }
+    .content-card:has(.content-card-link:focus-visible) { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
+    .content-card-text { @apply flex flex-col gap-3 self-stretch wrap-break-word; }
+    /* Figma: Articulat CF Bold 24/32 from sm; 20/28 in a narrow card (the card is its own size container). */
+    .content-card-title { @apply text-5 leading-7 font-bold; }
+    /* Figma: 16/24 (IBM Plex Sans in Figma; the theme has Articulat CF only). */
+    .content-card-copy { @apply text-4 leading-6; }
+    /* Figma's tertiary link button: Articulat CF Bold 15/22, link olive, a 20px arrow 6px after the label. Inline, so
+       the arrow follows the label's last word when the label wraps instead of floating at the right edge. */
+    .content-card-link { @apply inline rounded-1 text-3.75 leading-5.5 font-bold text-link-text after:absolute after:inset-0 focus-visible:outline-none; }
+    .content-card-link > svg { @apply ml-1.5 inline-block size-5 align-middle; }
+    @media (hover: hover) and (pointer: fine) {
+        .content-card:hover .content-card-link { @apply text-link-textHover; }
+    }
+
+    /* ui_card_a: the photo on top at 16:9 (every photo we have is 16:9; Figma's fixed 480px crops it to a tall slice on
+       a phone), the text below with 16px padding, 24px from 30rem of card width. Gray-300 outline. */
+    .content-card-stacked { @apply flex-col border-gray-300; }
+    .content-card-stacked-media { @apply aspect-video w-full shrink-0; }
+    .content-card-stacked-media > img, .content-card-stacked-media > .image-placeholder { @apply size-full object-cover; }
+    .content-card-stacked-body { @apply flex flex-col items-start gap-4 p-4; }
+
+    /* ui_card_b: the text left, a square thumbnail top right. Light-grey outline. Figma's 124px (xs) leaves the text a narrow
+       column in a phone-width card, so the thumbnail is 96px under 24rem of card width, 124px from 24rem, 150px from 30rem. */
+    .content-card-thumb { @apply items-start gap-4 border-tmx-neutral-lightGrey p-4; }
+    /* The body fills the card's height: the link follows the text by 20px, or sits at the bottom beside a taller thumbnail. */
+    .content-card-thumb-body { @apply flex min-w-0 flex-1 flex-col items-start justify-between gap-5 self-stretch; }
+    .content-card-thumb .content-card-copy { @apply text-body/90; }
+    .content-card-thumb-media { @apply size-24 shrink-0 overflow-clip rounded-1; }
+    .content-card-thumb-media > img, .content-card-thumb-media > .image-placeholder { @apply size-full object-cover; }
+    .content-card-thumb-media > .image-placeholder { @apply p-2 text-3 wrap-anywhere; }
+    @container (width >= 24rem) {
+        .content-card-thumb-media { @apply size-31; }
+    }
+    @container (width >= 30rem) {
+        .content-card-title { @apply text-6 leading-8; }
+        .content-card-stacked-body { @apply gap-6 p-6; }
+        .content-card-thumb-media { @apply size-37.5; }
+    }
+}
+
+@layer components {
+    /* components/dropdown.html: Figma Dropdown (open) 1343:44817, Dropdown list 1343:42718, Dropdown list item 1343:42177.
+     * The button is form.css's .input-field-box on a <summary>; the list is a radio group, so it works without a script. */
+    .dropdown-button { @apply min-h-11 cursor-pointer list-none gap-2; }
+    .dropdown-button::-webkit-details-marker { display: none; }
+    .dropdown-button:focus { outline: none; }
+    .dropdown[open] > .dropdown-button { @apply border-tmx-neutral-grey; }
+    .dropdown[open] > .dropdown-button .input-field-chevron { @apply rotate-180; }
+    .dropdown-value { @apply min-w-0 flex-1 truncate text-3.75 leading-5.5 text-tmx-primary-green; }
+    .dropdown-trailing { @apply shrink-0 text-3.75 leading-5.5 whitespace-nowrap text-tmx-neutral-grey; }
+    .dropdown-image { @apply size-6 shrink-0 overflow-hidden rounded-0.5; }
+    .dropdown-image > .image-placeholder { @apply size-full p-0 text-2.5 leading-none text-transparent; }
+
+    /* The open list sits 4px under the button, in the flow; a page that overlays it adds absolute inset-x-0 top-full z-20. */
+    .dropdown-list { @apply mt-1 flex flex-col rounded-2 bg-white p-2 shadow-lg; }
+    .dropdown-item { @apply flex cursor-pointer items-center gap-2 rounded-1 px-3.5 py-2.5 text-3.5 leading-5 text-tmx-primary-green; }
+    .dropdown-item:hover, .dropdown-item:has(:checked) { @apply bg-container; }
+    .dropdown-item:has(:focus-visible) { @apply bg-container outline-2 -outline-offset-2 outline-tmx-neutral-grey; outline-style: solid; }
+    .dropdown-item-name { @apply min-w-0 flex-1 wrap-break-word; }
+    .dropdown-item:has(:checked) .dropdown-item-name { @apply font-semibold; }
+    .dropdown-item-trailing { @apply shrink-0 whitespace-nowrap text-tmx-neutral-grey; }
+    .dropdown-item:has(:disabled) { @apply cursor-not-allowed bg-transparent opacity-50; }
+    .dropdown-item:has(:disabled) .dropdown-item-trailing { @apply text-tmx-primary-green; }
+}
+
+@layer components {
+    /* components/filter-drawer.html: a box for the open drawer on the sheet only. Below md the theme's .block-filter is
+       position: fixed over the whole viewport; `contain: paint` makes this box its containing block, so the drawer shows
+       at a phone's height instead of covering the page. From md the drawer is the sidebar, at a sidebar's width. */
+    .filter-drawer-demo { @apply relative h-160 md:h-auto md:max-w-80; contain: layout paint; }
+}
+
+@layer components {
+    /* components/form.html and components/dropdown.html: the Figma Input field (1331:14308), Textarea input field (1333:20196)
+     * and Dropdown button (1343:22101). The box draws the field; the input inside it is bare, so icons, a prefix and a
+     * dropdown sit in the same box. Figma wins over the theme's .form-input: 15/22 text, the grey focus ring, a warning
+     * state and a triangle error icon. */
+    .input-field { @apply flex w-full flex-col gap-1.5; }
+    .input-field-label { @apply flex items-center gap-1.5 text-3.5 leading-5 font-medium text-tmx-neutral-grey; }
+    .input-field-required .input-field-label { @apply after:icon-asterisk after:text-3 after:text-tmx-status-error; }
+    /* A 20px icon; ::after widens the tap target to 24px without moving it. */
+    .input-field-info { @apply relative flex size-5 shrink-0 after:absolute after:-inset-0.5 cursor-pointer items-center justify-center rounded-full text-tmx-primary-green focus:outline-hidden focus-visible:ring-4 focus-visible:ring-tmx-neutral-mediumGrey/40; }
+    .input-field-info > svg { @apply size-5; }
+    .input-field-hint { @apply text-3.5 leading-5 text-tmx-neutral-grey; }
+
+    /* Figma pads 14/10 inside a 1px inner stroke; CSS borders sit outside the padding, so the box pads 13/9 for the
+     * same 44px height and 14px text inset. */
+    .input-field-box { @apply relative flex w-full items-center gap-1.5 rounded-1 border border-tmx-neutral-lightGrey bg-white px-3.25 py-2.25 text-left transition-shadow motion-reduce:transition-none; }
+    .input-field-box:hover { @apply border-tmx-neutral-grey; }
+    .input-field-box:focus-within { @apply border-tmx-neutral-grey ring-4 ring-tmx-neutral-mediumGrey/40; }
+    .input-field-control { @apply h-6 min-w-0 flex-1 appearance-none rounded-none border-0 bg-transparent bg-none p-0 text-3.75 leading-5.5 font-normal text-tmx-primary-green/90 placeholder:text-tmx-neutral-grey/90; }
+    .input-field-control:focus { box-shadow: none; outline: none; }
+    .input-field-icon { @apply size-6 shrink-0 text-tmx-neutral-grey; }
+    .input-field-status { @apply size-5 shrink-0 text-tmx-status-info; }
+    .input-field-chevron { @apply pointer-events-none size-5 shrink-0 text-tmx-neutral-grey; }
+
+    /* Disabled: the whole field, label and hint included, at 50%. */
+    .input-field:has(.input-field-control:disabled) { @apply opacity-50; }
+    .input-field:has(.input-field-control:disabled) .input-field-box { @apply border-tmx-neutral-lightGrey; }
+    .input-field-control:disabled { @apply cursor-not-allowed; }
+
+    /* Textarea: a 160px box, text from the top. */
+    .input-field-box-textarea { @apply h-40 items-start; }
+    .input-field-box-textarea > .input-field-control { @apply h-full resize-none; }
+
+    /* Native select: the chevron is drawn beside it, so the select drops the base layer's own arrow. */
+    .input-field-box > select.input-field-control { @apply cursor-pointer pr-7 text-tmx-primary-green; }
+    .input-field-box > select.input-field-control + .input-field-chevron { @apply absolute right-3.25; }
+
+    /* Leading text: a grey prefix, then the input in its own bordered part that carries the feedback colour. */
+    .input-field-box-prefixed { @apply gap-0 p-0; }
+    .input-field-prefix { @apply flex shrink-0 items-center self-stretch pr-3 pl-3.25 text-3.75 leading-5.5 text-tmx-neutral-grey; }
+    .input-field-inset { @apply -my-px -mr-px flex min-w-0 flex-1 items-center gap-1.5 self-stretch rounded-r-1 border border-tmx-neutral-lightGrey bg-white py-2.25 pr-3.25 pl-3; }
+
+    /* Leading or trailing dropdown inside the field (country code, unit): value, then a chevron. */
+    .input-field-addon { @apply relative flex shrink-0 items-center; }
+    .input-field-addon > select { @apply h-6 cursor-pointer appearance-none rounded-none border-0 bg-transparent bg-none p-0 pr-6 text-3.75 leading-5.5 text-tmx-primary-green; }
+    .input-field-addon > select:focus { box-shadow: none; outline: none; }
+    .input-field-addon > .input-field-chevron { @apply absolute right-0; }
+
+    /* Feedback: border, focus ring, status icon and hint take the status colour. */
+    .input-field-error .input-field-box, .input-field-error .input-field-inset { @apply border-tmx-status-error; }
+    .input-field-error .input-field-box:focus-within { @apply ring-tmx-status-error/20; }
+    .input-field-error .input-field-status { @apply text-tmx-status-error; }
+    .input-field-error .input-field-hint { @apply text-tmx-status-error-text; }
+    .input-field-warning .input-field-box, .input-field-warning .input-field-inset { @apply border-tmx-status-warning; }
+    .input-field-warning .input-field-box:focus-within { @apply ring-tmx-status-warning/20; }
+    .input-field-warning .input-field-status { @apply text-tmx-status-warning; }
+    .input-field-warning .input-field-hint { @apply text-tmx-status-warning-text; }
+    .input-field-success .input-field-box, .input-field-success .input-field-inset { @apply border-tmx-status-success; }
+    .input-field-success .input-field-box:focus-within { @apply ring-tmx-status-success/20; }
+    .input-field-success .input-field-status { @apply text-tmx-status-success; }
+    .input-field-success .input-field-hint { @apply text-tmx-status-success-text; }
+    .input-field-error .input-field-box-prefixed, .input-field-warning .input-field-box-prefixed, .input-field-success .input-field-box-prefixed { @apply border-tmx-neutral-lightGrey; }
+
+    /* Figma Base/_CheckRadio (1412:30587): checkbox, radio button and check circle at S 16, M 20 (default) and L 24.
+     * Figma wins over the theme's .field.choice input: #E3E3E3 border (not #878787), the grey focus ring (not the green
+     * outline), and the disabled checked box at 50% with a #E3E3E3 glyph. The glyphs are Figma's. */
+    .check-radio { @apply relative m-0 size-5 shrink-0 cursor-pointer appearance-none rounded-1 border border-tmx-neutral-lightGrey bg-white bg-center bg-no-repeat p-0 align-top transition-shadow motion-reduce:transition-none; background-size: 100% 100%; }
+    .check-radio[type='radio'], .check-radio-circle { @apply rounded-full; }
+    .check-radio-sm { @apply size-4; }
+    .check-radio-lg { @apply size-6; }
+    .check-radio:hover:not(:checked, :disabled, [type='checkbox']:indeterminate) { @apply border-tmx-neutral-grey bg-transparent; }
+    .check-radio:focus { box-shadow: none; outline: none; }
+    .check-radio:focus-visible { @apply ring-4 ring-tmx-neutral-mediumGrey/40; }
+    .check-radio:focus-visible:not(:checked, [type='checkbox']:indeterminate) { @apply border-tmx-neutral-grey; }
+    .check-radio:checked, .check-radio[type='checkbox']:indeterminate { @apply border-transparent bg-tmx-primary-lighterGreen; }
+    .check-radio[type='checkbox']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='white' fill-rule='evenodd' d='M14.48 5.12a1 1 0 0 1 .4 1.36l-4.4 8a1 1 0 0 1-1.58.23l-3.6-3.55a1 1 0 1 1 1.4-1.42l2.66 2.62 3.77-6.84a1 1 0 0 1 1.36-.4Z'/%3E%3C/svg%3E"); }
+    .check-radio[type='checkbox']:indeterminate { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath stroke='white' stroke-linecap='round' stroke-width='2' d='M6 10h8'/%3E%3C/svg%3E"); }
+    .check-radio[type='radio']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='4' fill='white'/%3E%3C/svg%3E"); }
+    .check-radio-sm[type='radio']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E"); }
+    .check-radio-lg[type='radio']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5' fill='white'/%3E%3C/svg%3E"); }
+    .check-radio:disabled { @apply cursor-not-allowed opacity-50; }
+    .check-radio:disabled:checked { @apply border-tmx-neutral-lightGrey bg-white; }
+    .check-radio[type='checkbox']:disabled:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23E3E3E3' fill-rule='evenodd' d='M14.48 5.12a1 1 0 0 1 .4 1.36l-4.4 8a1 1 0 0 1-1.58.23l-3.6-3.55a1 1 0 1 1 1.4-1.42l2.66 2.62 3.77-6.84a1 1 0 0 1 1.36-.4Z'/%3E%3C/svg%3E"); }
+    .check-radio[type='radio']:disabled:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%23E3E3E3'/%3E%3C/svg%3E"); }
+
+    /* Figma Checkbox (1420:30806), Radiobutton (1420:31898), Checkcircle (1420:32473) with Text: the input, then label
+     * and hint. M and L 10px apart, S 8px; L sets the label at 15/22. A checked label turns semibold. */
+    .check-field { @apply flex cursor-pointer items-start gap-2.5; }
+    .check-field-sm { @apply gap-2; }
+    /* The box centres on the label's first line: S (16px) drops 2px into the 20px line, L (24px) rises 1px over the 22px line. */
+    .check-field-sm > .check-radio-sm { @apply mt-0.5; }
+    .check-field-lg > .check-radio-lg { @apply -mt-px; }
+    .check-field-text { @apply flex min-w-0 flex-1 flex-col; }
+    .check-field-label { @apply flex items-center gap-1.5 text-3.5 leading-5 font-medium text-tmx-primary-green; }
+    .check-field-lg .check-field-label { @apply text-3.75 leading-5.5; }
+    .check-field:has(:checked) .check-field-label { @apply font-semibold; }
+    .check-field-hint { @apply text-3.5 leading-5 text-tmx-neutral-grey; }
+    .check-field:has(:disabled) { @apply cursor-not-allowed; }
+}
+
+@layer components {
+    /* components/image-tile.html. The tile is its own size container: the content box pads 16px in a phone-width tile,
+       24px from 30rem and 32px from 40rem of tile width (the homepage's 24/32 took the viewport, so a tile in a two-up
+       row at md got 32px in a 350px tile), and the heading is 24px in a narrow tile, the homepage's 28px from 30rem. */
+    .image-tile { @apply relative isolate overflow-hidden rounded-2 text-white; container-type: inline-size; }
+    .image-tile-content { @apply flex min-h-80 flex-col items-start justify-between gap-6 p-4; }
+    .image-tile-media { @apply absolute inset-0 -z-10; }
+    .image-tile-media > img, .image-tile-media > .image-placeholder { @apply size-full object-cover; }
+    /* The placeholder label sits bottom right, clear of the heading, the chip and the action. */
+    .image-tile-media > .image-placeholder { @apply items-end justify-end text-right text-3 wrap-break-word; padding-left: 66%; }
+    /* The scrim is required: white text never sits on a bare photo. */
+    .image-tile-media::before, .image-tile-media::after { @apply absolute inset-0 from-tmx-primary-black/60 via-transparent to-transparent; content: ''; }
+    .image-tile-media::before { @apply bg-gradient-to-br; }
+    .image-tile-media::after { @apply bg-gradient-to-tr; }
+    .image-tile-body { @apply flex flex-col items-start gap-3; }
+    .image-tile-title { @apply text-6 font-black wrap-break-word text-white; }
+    @container (width >= 30rem) {
+        .image-tile-content { @apply p-6; }
+        .image-tile-title { @apply text-7; }
+    }
+    @container (width >= 40rem) {
+        .image-tile-content { @apply min-h-96 p-8; }
+    }
+}
+
+@layer components {
+    /* components/info-disclosure.html: the (i) toggle and the inline panel it opens. From PR #277 (product-page.css, scoped
+       to .product-info-main there); move to the sync once merged. */
+    /* Grey at rest; green on hover, press and while open. ::after widens the tap target to 44px without moving the icon. */
+    .info-toggle { @apply relative grid place-items-center rounded-full text-tmx-neutral-grey transition-colors motion-reduce:transition-none; }
+    .info-toggle::after { content: ""; position: absolute; inset: min(0px, (100% - 44px) / 2); }
+    .info-toggle:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
+    .info-toggle:active, .info-toggle[aria-expanded="true"] { @apply text-tmx-primary-green; }
+    @media (hover: hover) and (pointer: fine) {
+        .info-toggle:hover { @apply text-tmx-primary-green; }
+    }
+
+    /* The panel opens in place: grid rows 0fr → 1fr while data-open is set (Alpine binds it to the toggle). */
+    .disclosure { display: grid; grid-template-rows: 0fr; }
+    /* overflow-clip-margin leaves room for a focus ring at the panel edge. */
+    .disclosure > * { min-height: 0; overflow: clip; overflow-clip-margin: 0.5rem; }
+    .disclosure:not([data-open]) > * { visibility: hidden; }
+    .disclosure[data-open] { grid-template-rows: 1fr; }
+    @media (prefers-reduced-motion: no-preference) {
+        .disclosure { transition: grid-template-rows 280ms cubic-bezier(.65, 0, .35, 1); }
+        .disclosure:not([data-open]) > * { transition: visibility 0s 280ms; }
+    }
+    /* In the price row the panel takes its own line under the chip. */
+    .price-info { @apply basis-full; }
+
+    /* The buy box's small print: CMS text and tables inside a panel, and the second line of a buy-box row. */
+    .buy-box-copy { @apply text-3.5 wrap-break-word text-tmx-neutral-grey; }
+    /* Plain descendant selectors: the build drops the space before a leading :where()/:is() (".x :is(…)" compiles to
+       ".x:is(…)"), so those rules never matched. */
+    .buy-box-copy p + p, .buy-box-copy p + table, .buy-box-copy table + p { @apply mt-2; }
+    .buy-box-copy table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .buy-box-copy th, .buy-box-copy td { @apply border-b border-tmx-neutral-lightGrey py-1 pr-4 text-left align-top; }
+    .buy-box-copy th { @apply font-semibold text-tmx-primary-green; }
+}
+
+@layer components {
+    /* components/link-card.html: the intro link card, the one bordered coloured card (sand on three sides, photo flush right). */
+    .intro-link-card { @apply relative flex overflow-hidden rounded-2 border-2 border-r-0 border-tmx-secondary-sand bg-tmx-secondary-beige; }
+    .intro-link-card:has(.intro-link-card-link:focus-visible) { @apply ring-4 ring-form-input/50; }
+    /* min-w-0 lets a long title wrap instead of pushing the photo past the card edge. */
+    .intro-link-card-body { @apply flex min-w-0 grow flex-col justify-center gap-3 p-6; }
+    /* The theme's size: 16px, 20px from lg. */
+    .intro-link-card-title { @apply text-4 font-bold wrap-break-word text-body lg:text-5; }
+    /* Green at rest; #8BA407 on hover only, it is 2.7:1 on beige. The ::after stretches the link over the card. */
+    .intro-link-card-link { @apply wrap-break-word text-3.75 font-semibold text-tmx-primary-green transition-colors after:absolute after:inset-0 focus-visible:outline-none motion-reduce:transition-none; }
+    .intro-link-card:hover .intro-link-card-link { @apply text-tmx-primary-lighterGreenSecond; }
+    /* Flush on the right edge: the card's overflow-hidden rounds its outer corners only. */
+    .intro-link-card-media { @apply w-25 shrink-0 sm:w-34.5; }
+    .intro-link-card-media > img, .intro-link-card-media > .image-placeholder { @apply size-full min-h-33 object-cover; }
+    .intro-link-card-media > .image-placeholder { @apply p-2 text-3 wrap-anywhere; }
+    /* The arrow is inline after the last word, so it wraps with the label. */
+    .intro-link-card-link > svg { @apply inline size-4 align-middle; }
+
+    /* components/link-card.html: the upsell link card (Figma ui_card_c_upsell): white, a 1px #E3E3E3 outline, text left,
+       a 140px photo flush right at full card height, at least 108px tall. The 36rem cap is the sheet's max-w-xl. */
+    .upsell-link-card { @apply relative flex min-h-27 w-full items-stretch overflow-clip rounded-2 border border-tmx-neutral-lightGrey bg-white transition-colors duration-100 ease-out motion-reduce:transition-none; container-type: inline-size; }
+    /* ui_card_c_upsell-on-surface: on a beige or sand band, no outline. */
+    .upsell-link-card-on-surface { @apply border-0; }
+    @media (hover: hover) and (pointer: fine) {
+        .upsell-link-card:hover { @apply border-stone-400; }
+        .upsell-link-card:hover .upsell-link-card-link { @apply decoration-current; }
+        .upsell-link-card:hover .upsell-link-card-media > * { @apply scale-104; }
+    }
+    .upsell-link-card:active { @apply border-stone-500 bg-stone-50; }
+    /* Keyboard focus: the 2px green outline around the whole card, not around the title. */
+    .upsell-link-card:has(.upsell-link-card-link:focus-visible) { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
+    .upsell-link-card-body { @apply flex min-w-0 flex-1 flex-col justify-center gap-1 p-4; }
+    /* The title is the link: olive, bold, the underline only on hover; its ::after makes the whole card the hit area. */
+    .upsell-link-card-link { @apply wrap-break-word text-3.5 leading-5 font-bold text-link-text underline decoration-transparent underline-offset-2 after:absolute after:inset-0 focus-visible:outline-none; }
+    /* From 30rem of card width: 20px padding and a 15/22 title. */
+    @container (width >= 30rem) {
+        .upsell-link-card-body { @apply p-5; }
+        .upsell-link-card-link { @apply text-3.75 leading-5.5; }
+    }
+    .upsell-link-card-text { @apply wrap-break-word text-3.5 leading-5 text-body/90; }
+    /* Figma's 140px photo, but at most 40% of a card narrower than Figma's 376px xs (on a band, in a sidebar), so the text keeps room. */
+    .upsell-link-card-media { @apply relative w-2/5 max-w-35 shrink-0 overflow-clip bg-stone-100; }
+    .upsell-link-card-media > img, .upsell-link-card-media > .image-placeholder { @apply absolute inset-0 size-full object-cover; }
+    .upsell-link-card-media > .image-placeholder { @apply p-2 text-3 wrap-anywhere; }
+    /* A line drawing: contained on white with 8px padding. */
+    .upsell-link-card-drawing { @apply bg-white; }
+    .upsell-link-card-drawing > img { @apply object-contain p-2; }
+    @media (prefers-reduced-motion: no-preference) {
+        .upsell-link-card-link { transition: text-decoration-color 200ms ease-out; }
+        .upsell-link-card-media > * { transition: scale 400ms cubic-bezier(.2, .7, .2, 1); }
+    }
+    /* Two (or more) cards: 36rem columns, left aligned, stacking without a breakpoint below 22rem each. */
+    .upsell-link-card-pair { @apply grid gap-x-6 gap-y-4; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 36rem)); }
+}
+
+@layer components {
+    /* components/list.html */
+    /* Plus and minus points: .list-usps's column and 14px text, with a 20px "+" or "−" circle instead of the check. */
+    .list-points { @apply flex list-none flex-col gap-2 pl-0; }
+    .list-points > li { @apply flex gap-1.5; }
+    .list-points .list-text { @apply text-3.5 font-normal; }
+    .list-points > li::before { @apply flex size-5 shrink-0 items-center justify-center rounded-full text-3.5 leading-none font-bold text-white; }
+    .list-points-plus::before { @apply bg-tmx-primary-lighterGreen; content: '+'; }
+    .list-points-minus::before { @apply bg-tmx-neutral-grey; content: '\2212'; }
+}
+
+@layer components {
+    /* components/message.html: Figma's Alerts. The theme's .message is the older look (p-3, gap-2, 21px lines, mb-2);
+       this is the Figma version: p-4, gap-3, 14px on a 20px line at 90% opacity, rounded-1, no margin.
+       Color variant: a status tint, the status-strong text and the status icon. Outline variant: no fill, a 1px light-grey
+       border, neutral-text copy, the icon keeps its status colour. The base without a status is the neutral one. */
+    .alert { @apply flex w-full items-start gap-3 rounded-1 bg-tmx-neutral-lightestGrey p-4 text-3.5 leading-5 font-normal text-tmx-primary-black; }
+    .alert > svg { @apply size-5 shrink-0; }
+    .alert > span { @apply min-w-0 grow opacity-90; }
+    .alert a { @apply underline; }
+    .alert-info { @apply bg-tmx-status-info-subtle text-tmx-status-info-strong; }
+    .alert-info > svg { @apply text-tmx-status-info; }
+    .alert-success { @apply bg-tmx-status-success-subtle text-tmx-status-success-strong; }
+    .alert-success > svg { @apply text-tmx-status-success; }
+    .alert-warning { @apply bg-tmx-status-warning-subtle text-tmx-status-warning-strong; }
+    .alert-warning > svg { @apply text-tmx-status-warning; }
+    .alert-error { @apply bg-tmx-status-error-subtle text-tmx-status-error-strong; }
+    .alert-error > svg { @apply text-tmx-status-error; }
+    /* After the statuses, so it wins on fill and text colour. */
+    .alert-outline { @apply border border-tmx-neutral-lightGrey bg-transparent text-tmx-status-neutral-text; }
+}
+
+@layer components {
+    /* components/modal.html. The backdrop is the query container: in a page it spans the viewport, so the
+       container breakpoints equal Figma's (xs below 672px, sm from @2xl, lg from @5xl = 1024px). A query measures the
+       content box, so the backdrop has no inline padding (it would shift each breakpoint by 32px): the modal keeps its
+       16px side margin itself (Figma xs: 328px in a 360px screen) and shrinks from its Figma width to fit. */
+    .modal-backdrop { @apply @container relative flex items-center justify-center bg-tmx-primary-black/40 py-12; }
+    .modal { @apply mx-4 flex min-w-0 shrink grow-0 basis-148 flex-col overflow-hidden rounded-3 bg-white shadow-xl @5xl:basis-200; }
+    .modal-body { @apply flex flex-col items-center gap-4 bg-white p-8 text-center @5xl:flex-row @5xl:items-start @5xl:gap-6 @5xl:text-left; }
+    .modal-icon { @apply size-17 shrink-0 text-tmx-primary-yellow; }
+    .modal-message { @apply flex w-full flex-col gap-2 @5xl:flex-1; }
+    .modal-title { @apply text-5 leading-7 font-semibold text-tmx-primary-black; }
+    .modal-text { @apply text-3.75 leading-5.5 text-tmx-neutral-grey; }
+    .modal-actions { @apply flex flex-col gap-3 bg-tmx-neutral-lightestGrey px-6 py-4 @2xl:flex-row @2xl:justify-end; }
+    .modal-actions > .button { @apply w-full @2xl:w-auto @2xl:flex-1 @5xl:flex-none; }
+}
+
+@layer components {
+    /* components/pagination.html. Figma's breakpoints: xs and sm stack the buttons over the count and the limiter;
+       lg puts the count left, the buttons centred and the limiter right, both sides 180px wide. */
+    /* Figma's 24px side padding leaves 328px in its 376px xs frame, less than its own row of seven buttons (338px):
+       the padding is 24px or 4% of the width, whichever is less, so the row fits a phone. */
+    .pagination { @apply flex flex-wrap items-baseline justify-between gap-4 py-4 text-3.5 leading-5 text-tmx-primary-green lg:flex-nowrap lg:items-center; padding-inline: min(--spacing(6), 4%); container-type: inline-size; }
+    .pagination-nav { @apply order-first flex w-full justify-center lg:order-none lg:w-auto; }
+    .pagination-list { @apply flex items-center gap-2; }
+    .pagination-count { @apply lg:w-45; }
+    /* Figma draws the strokes inside the box: the padding gives up the border's width, so every page is 42px high
+       and the arrows 44px square. */
+    .pagination-page { @apply flex items-center justify-center rounded-1 border border-tmx-neutral-lightGrey px-4.75 py-2.25 text-3.75 leading-5.5 font-bold text-tmx-neutral-grey; }
+    .pagination-page[aria-current='page'] { @apply border-2 border-tmx-primary-lighterGreen bg-tmx-primary-lighterGreenSubtle px-4.5 py-2 text-tmx-primary-green; }
+    .pagination-arrow { @apply flex items-center justify-center rounded-1 border border-tmx-neutral-lightGrey p-2.25 text-tmx-neutral-grey; }
+    .pagination-arrow[aria-disabled='true'] { @apply opacity-50; }
+    .pagination-arrow > svg { @apply size-6; }
+    :is(.pagination-page, .pagination-arrow):focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
+    .pagination-limiter { @apply flex items-baseline justify-end gap-4 lg:w-45; }
+    .pagination-limiter-field { @apply relative w-20; }
+    .pagination-limiter-select { @apply block w-full appearance-none rounded-1 border border-tmx-neutral-lightGrey bg-white bg-none py-2.25 pr-10.25 pl-3.25 text-3.75 leading-5.5 text-tmx-primary-green focus:border-form-input-focus focus:ring-4 focus:ring-form-input/50; }
+    /* Narrower than a phone (a sidebar or a gallery frame): tighter pages and gaps, the arrows stay 44px. */
+    @container (width < 21rem) {
+        .pagination-list { @apply gap-1; }
+        .pagination-page { @apply px-3; }
+        .pagination-page[aria-current='page'] { @apply px-2.75; }
+    }
+    .pagination-limiter-icon { @apply pointer-events-none absolute top-1/2 right-3.5 size-5 -translate-y-1/2 text-tmx-primary-green; }
+}
+
+@layer components {
+    /* pages/pdp.html: the product page layout. */
+
+    /* Intro: the gallery and buy-box row on the beige intro band. */
+    .pdp-intro { @apply bg-container-beige pt-4 pb-4 md:pt-6 md:pb-6; }
+    /* The gallery column (PR #277 product-detail-page.phtml: lg:!sticky lg:top-4 on .gallery-wrapper; move to the sync once
+       merged). In the grid's items-start row it travels down with the buy box and stops at its bottom edge. min-w-0 keeps
+       the carousel track from widening the grid column. */
+    .gallery-wrapper { @apply flex min-w-0 flex-col gap-3 lg:sticky lg:top-4; }
+    .pdp-gallery-main { @apply overflow-hidden rounded-2; }
+    .pdp-gallery-thumbs { @apply hidden grid-cols-6 gap-2 md:grid; }
+    .pdp-gallery-thumb { @apply overflow-hidden rounded-1 border-2 border-transparent transition-colors hover:border-stone-500 focus-visible:ring-4 focus-visible:ring-form-input/50 motion-reduce:transition-none; }
+    .pdp-gallery-thumb[aria-current="true"] { @apply border-tmx-primary-green; }
+    .pdp-gallery-thumb > .image-placeholder { @apply p-1 text-2.5; }
+    /* A stand-in line for a part that has its own sheet (the comment above it names the block). */
+    .pdp-slot { @apply rounded-1 border border-dashed border-stone-300 p-3 text-3.5 text-tmx-neutral-grey; }
+
+    /* Sticky buy bar (v14): white, docked full width at the bottom below 1360px, floating bottom-centre from 1360px with
+       8px corners and the floating shadow, narrow enough to clear the chatbot (right) and the store switcher (left). One
+       row on one centre line: 64 × 36 thumbnail, the H1 word for word on one line, the 15px price chip, one Size=L primary.
+       The container queries below key on the bar's own width. */
+    .pdp-sticky-buy-bar { @apply sticky bottom-0 z-40 w-full border-t border-stone-200 bg-white px-4 pt-2 md:px-6; padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); container-type: inline-size; }
+    @media (min-width: 1360px) {
+        .pdp-sticky-buy-bar { @apply bottom-4 mx-auto rounded-2 border p-2 shadow-arrow; width: min(44rem, 100vw - 49rem); }
+    }
+    .pdp-sticky-buy-bar-inner { @apply mx-auto flex max-w-7xl items-center gap-3; }
+    .pdp-sticky-buy-bar-thumb { @apply aspect-video w-16 flex-none overflow-hidden rounded-1; }
+    .pdp-sticky-buy-bar-thumb > .image-placeholder { @apply size-full p-0.5 text-2.5 leading-tight; }
+    .pdp-sticky-buy-bar-name { @apply min-w-0 flex-1 truncate text-3.75 leading-5 font-semibold; }
+    .pdp-sticky-buy-bar-price { @apply flex-none; }
+    .pdp-sticky-buy-bar-action { @apply flex-none; }
+    /* "Configureer uw …" from 48rem of bar width (the docked bar on a laptop), "Configureer" below that. */
+    .pdp-sticky-buy-bar-long { @apply hidden; }
+    @container (width >= 48rem) {
+        .pdp-sticky-buy-bar-long { @apply inline; }
+        .pdp-sticky-buy-bar-short { @apply hidden; }
+    }
+    /* Phones: no thumbnail; the name over the price on the left, the button on the right. */
+    @container (width < 36rem) {
+        .pdp-sticky-buy-bar-inner { @apply grid gap-x-3 gap-y-0.5; grid-template-columns: minmax(0, 1fr) auto; }
+        .pdp-sticky-buy-bar-thumb { @apply hidden; }
+        .pdp-sticky-buy-bar-name { @apply col-start-1 row-start-1 text-3.5; }
+        .pdp-sticky-buy-bar-price { @apply col-start-1 row-start-2 justify-self-start; }
+        .pdp-sticky-buy-bar-action { @apply col-start-2 row-span-2 row-start-1; }
+    }
+
+    /* Content below the section nav, on white, in the v14 order; scroll-mt keeps a heading clear of the 52px sticky nav. */
+    .pdp-section { @apply scroll-mt-13 bg-white; }
+    /* v14's 80px rhythm from md; a phone gets 48px around and 32px inside a section, so a screen isn't half white space. */
+    .pdp-section-body { @apply flex flex-col gap-8 py-12 md:gap-12 md:py-20; }
+    /* Every section after the first starts on a stone-200 line across the content width. */
+    .pdp-section + .pdp-section .pdp-section-body { @apply border-t border-stone-200; }
+    /* A statement heading's second line: the proof, in stone-600. */
+    .pdp-section-sub { @apply block text-stone-600; }
+    .pdp-section-split { @apply grid gap-8 md:gap-10 lg:grid-cols-12 lg:gap-14; }
+    .pdp-section-main { @apply flex flex-col gap-8 md:gap-10 lg:col-span-7; }
+    .pdp-section-side { @apply flex flex-col gap-8 md:gap-10 lg:col-span-5; }
+}
+/* The bar's chip at 15px: in the utilities layer, after the theme's .price-container .price, so it wins. */
+@layer utilities {
+    .pdp-sticky-buy-bar-price .price { @apply px-1.5 pt-0.5 pb-0 text-3.75 leading-5 tabular-nums; }
+}
+
+@layer components {
+    /* components/popup.html. The backdrop is the query container: in a page it spans the viewport, so the
+       container breakpoint equals Figma's (sm below 1024px, lg from @5xl). A query measures the content box, so the
+       backdrop has no inline padding (it would shift the breakpoint by 32px): the pop-up keeps its 16px side margin
+       itself and shrinks from its Figma width to fit. */
+    .popup-backdrop { @apply @container relative flex items-center justify-center bg-tmx-primary-black/40 py-12; }
+    .popup { @apply relative mx-4 flex min-w-0 shrink grow-0 basis-148 flex-col overflow-hidden rounded-2 bg-white shadow-xl @5xl:basis-220 @5xl:flex-row; }
+    /* Figma sm: a 592×256 photo. Fixed at 256px it fills two thirds of a phone, so the photo is 16:9 up to Figma's 256px. */
+    .popup-media { @apply aspect-video max-h-64 shrink-0 @5xl:aspect-auto @5xl:max-h-none @5xl:w-75; }
+    .popup-media > img, .popup-media > .image-placeholder { @apply size-full object-cover; }
+    .popup-content { @apply flex min-w-0 flex-1 flex-col gap-4 px-6 pt-8 pb-6; }
+    .popup-message { @apply mb-4 flex flex-col gap-2 text-center @5xl:text-left; }
+    /* Figma has no xs: in a phone-wide pop-up (below @md, 448px) the title is 24/32, Figma's 30/36 (text-7) from there. */
+    .popup-title { @apply text-6 leading-8 font-semibold wrap-break-word text-tmx-primary-black @md:text-7 @md:leading-9; }
+    .popup-text { @apply text-3.75 leading-5.5 text-tmx-neutral-grey; }
+    .popup-actions { @apply flex justify-end; }
+    .popup-actions > .button { @apply w-full @5xl:w-auto; }
+    /* The close sits flush in the pop-up's top-right corner, so the pop-up's overflow clips that corner. Figma's 40px
+       grows to 44px below lg, where it is the one control a phone visitor reaches for. */
+    .popup-close { @apply absolute top-0 right-0 flex items-center rounded-bl-2 bg-tmx-primary-orange p-2.5 text-white @5xl:p-2; }
+    .popup-close:focus-visible { @apply outline-2 -outline-offset-4 outline-white; }
+    .popup-close > svg { @apply size-6; }
+}
+
+@layer components {
+    /* components/price-box.html: the promo-label chip, also used on the image tile. */
+    /* In a narrow tile the amount drops whole under "vanaf" rather than breaking beside it; max-w-full keeps the
+       tilted chip inside its column. */
+    .promo-price { @apply inline-flex w-fit max-w-full flex-wrap items-baseline gap-x-1.5 bg-price px-2 py-1.5 text-white -rotate-2; }
+    .promo-price-from { @apply text-3.75 font-semibold md:text-4.75; }
+    .promo-price-amount { @apply min-w-0 text-5 font-black wrap-break-word md:text-6; }
+    /* The struck old price beside a promo chip: flat, no chip, in the surrounding text colour. */
+    .promo-price-old { @apply text-3.75 font-semibold line-through md:text-4.75; }
+}
+/* components/price-box.html → price-box-buy-box: the buy box's price row. From PR #277 (product-page.css and
+   product-prices.css); move to the sync once merged. In the utilities layer, like the theme's own price rules, so they
+   outrank the theme's rule and the utilities on the markup (flex-1 on .final-price), as the unlayered PR CSS does. */
+@layer utilities {
+    /* The chip is 24px at every width (main: 20px, 24px from md), tabular. */
+    .product-info-main .buy-box-wrapper .final-price .price { @apply inline-block px-2 pt-1 pb-0.5 text-6 tabular-nums; }
+    /* The chip column takes what the row leaves; "Incl. btw" with its (i) follows or wraps below (price-row-meta). */
+    .buy-box .price-box { flex: 1 1 0%; min-inline-size: 0; max-inline-size: max-content; }
+    /* A chip never runs past the box: a long amount (or a placeholder) wraps inside it. */
+    .buy-box .final-price { flex: none; max-inline-size: 100%; }
+    .buy-box .final-price .price { overflow-wrap: anywhere; }
+    /* Live, the flex utility on .price-container beats the theme's .price-container { display: block } (the theme puts
+       its component CSS before Tailwind's utilities); in assets/theme.css the order is the other way round, so restate it. */
+    .buy-box .price-container { display: flex; }
+    /* The row: the chip, then "Incl. btw" with its (i) as one group that never breaks; the panel takes the full width
+       below. The row gap clears the chip's −2° tilt when the group wraps under it on a phone. */
+    .buy-box .price-row { @apply flex flex-wrap items-center gap-x-3 gap-y-2; }
+    .buy-box .price-row-meta { @apply inline-flex items-center gap-1 text-3.5 whitespace-nowrap; }
+    .buy-box .price-row > .price-info { @apply basis-full; }
+}
+
+@layer components {
+    /* components/product-tile.html. Theme gap: the tile is a link, so it gets the prototype focus ring. */
+    a.product-tile { @apply focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-form-input/50; }
+    /* On a beige or sand band the change of surface separates the tiles: no resting outline, the green hover stays. */
+    .product-tile-borderless { @apply border-transparent; }
+    /* The theme's dash-prefixed USPs (item.phtml's .product-usp), without its arbitrary before:content-['-']. */
+    .product-tile-usps { @apply flex flex-col gap-1.5 text-3.5; }
+    .product-tile-usp::before { @apply mr-1.5; content: '-'; }
+}
+
+@layer components {
+    /* components/quote.html: a beige surface box holding the quote, beside unboxed running text. The padding follows the
+       box's own width (a percentage of its grid cell): 16px on a phone, growing to 24px at 480px. */
+    .quote { @apply flex flex-col gap-4 rounded-2 bg-tmx-secondary-beige wrap-break-word; padding: clamp(1rem, 5%, 1.5rem); }
+    .quote-text { @apply text-4.5 font-semibold; }
+    .quote-cite { @apply text-3.5 text-stone-600; }
+}
+
+@layer components {
+    /* components/read-more.html: a <details> that shows its content clamped while closed.
+       ::details-content is made visible, the body clamps itself, and the summary (the button) sits below it. */
+    /* Items stretch, so ::details-content (and the body in it) takes the full width; the toggle keeps w-fit. */
+    .read-more { @apply flex flex-col gap-3; }
+    .read-more::details-content { content-visibility: visible; }
+    .read-more-toggle { @apply order-last list-none; }
+    .read-more-toggle::-webkit-details-marker { display: none; }
+    .read-more-body { @apply relative max-h-40 w-full overflow-hidden; }
+    .read-more[open] .read-more-body { @apply max-h-none overflow-visible; }
+    /* The theme's fade over the last lines; gone once open. */
+    .read-more-fade { @apply pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-showMore; }
+    .read-more[open] .read-more-fade, .read-more:not([open]) .read-more-less, .read-more[open] .read-more-more { @apply hidden; }
+    .read-more-chevron { @apply transition-transform duration-200 ease-out motion-reduce:transition-none; }
+    .read-more[open] .read-more-chevron { @apply rotate-180; }
+}
+
+@layer components {
+    /* components/review-card.html: the rating summary pill above the review cards. The radius is half the one-line
+       height (20px), not rounded-full: one line is a pill, and a summary that wraps on a phone becomes a rounded box
+       instead of an oval. The stars and the score stay together; the review count wraps under them. */
+    .review-summary { @apply inline-flex w-fit flex-wrap items-center gap-x-2 gap-y-1 rounded-5 border border-tmx-neutral-lightGrey bg-white px-4 py-2 text-3.5 text-body; }
+    .review-summary-rating { @apply inline-flex items-center gap-2 whitespace-nowrap; }
+    .review-summary-score { @apply text-4 font-bold; }
+    /* Five stars as a mask on an empty span: green up to --review-stars-fill, light grey after it.
+       The size comes from the class; the score is in the label and the text beside it. */
+    .review-stars {
+        @apply block h-4 w-20 shrink-0;
+        --review-stars-fill: 100%;
+        background: linear-gradient(to right, var(--color-tmx-primary-green) var(--review-stars-fill), var(--color-tmx-neutral-lightGrey) var(--review-stars-fill));
+        mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'><path id='s' d='M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401Z'/><use href='%23s' x='20'/><use href='%23s' x='40'/><use href='%23s' x='60'/><use href='%23s' x='80'/></svg>") center / 100% 100% no-repeat;
+    }
+    /* A rating under five, in half stars (each star is 20% of the row). */
+    .review-stars-4-5 { --review-stars-fill: 90%; }
+    .review-stars-4 { --review-stars-fill: 80%; }
+    .review-stars-3-5 { --review-stars-fill: 70%; }
+    .review-stars-3 { --review-stars-fill: 60%; }
+    .review-stars-2-5 { --review-stars-fill: 50%; }
+    .review-stars-2 { --review-stars-fill: 40%; }
+    .review-stars-1-5 { --review-stars-fill: 30%; }
+    .review-stars-1 { --review-stars-fill: 20%; }
+    /* A repeated card: outlined on white. The padding follows the card's own width (a percentage of its grid cell):
+       16px in a phone-wide card, growing to 24px at 480px. */
+    .review-card { @apply flex flex-col gap-3 rounded-2 border border-tmx-neutral-lightGrey bg-white wrap-break-word; padding: clamp(1rem, 5%, 1.5rem); }
+    .review-card-title { @apply text-4 font-semibold text-body; }
+    .review-card-text { @apply text-3.75 text-body; }
+    .review-card-author { @apply mt-auto text-3.5 text-stone-600; }
+}
+
+/* components/section-nav.html: the product page's sticky anchor bar (v14, pdp-cro src-v14 head.html .snav).
+   On phones the track's edge fades follow its scroll position (a scroll-driven animation, as in breadcrumbs.css): no fade
+   on the side it is scrolled to, so the first label reads in full at rest. Without support only the right edge fades. */
+@property --section-nav-fade-left { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --section-nav-fade-right { syntax: '<length>'; inherits: false; initial-value: 2rem; }
+@keyframes section-nav-fade {
+    from { --section-nav-fade-left: 0px; }
+    5%, 95% { --section-nav-fade-left: 1.25rem; --section-nav-fade-right: 2rem; }
+    to { --section-nav-fade-right: 0px; }
+}
+
+@layer components {
+    /* White, one stone-200 hairline under it, also when stuck. */
+    .section-nav { @apply sticky top-0 z-30 border-b border-stone-200 bg-white; }
+    /* Left aligned; it scrolls sideways when the labels don't fit. */
+    .section-nav-track { @apply flex gap-8 overflow-x-auto scroll-smooth motion-reduce:scroll-auto; scrollbar-width: none; }
+    .section-nav-track::-webkit-scrollbar { display: none; }
+    /* Phones: tighter, and a fade at an edge says there is more that way. */
+    @media (max-width: 767px) {
+        .section-nav-track {
+            @apply gap-6;
+            scroll-padding-inline: 2rem;
+            animation: section-nav-fade linear both;
+            animation-timeline: scroll(self inline);
+            mask: linear-gradient(to right, transparent, black var(--section-nav-fade-left), black calc(100% - var(--section-nav-fade-right)), transparent);
+        }
+    }
+    /* 52px tall, 14px semibold grey; hover turns the text green. */
+    .section-nav-link { @apply relative flex h-13 items-center text-3.5 font-semibold whitespace-nowrap text-tmx-neutral-grey no-underline transition-colors duration-100 ease-out motion-reduce:transition-none; }
+    @media (hover: hover) and (pointer: fine) {
+        .section-nav-link:hover { @apply text-tmx-primary-green; }
+    }
+    /* The section in view: green text and a 3px green underline on the bar's bottom edge. */
+    .section-nav-link[aria-current="true"] { @apply text-tmx-primary-green after:absolute after:inset-x-0 after:bottom-0 after:border-t-3 after:border-tmx-primary-green; }
+    /* The ring sits inside the 52px bar, so the sticky edge doesn't clip it. */
+    .section-nav-link:focus-visible { @apply outline-2 -outline-offset-4 outline-tmx-primary-green; }
+}
+
+@layer components {
+    /* components/shell.html → shell-menu: the desktop mega menu, after header/mega-menu/desktop.phtml (PR 273, on main
+       since PR 291). The theme writes these as utilities in the template; move them to the sync once the theme has classes.
+       An item is a button; hover, the open item (aria-expanded="true") and the pressed item get a light green box on the
+       label, never orange. The open item shows a white caret pointing into the panel. */
+    .shell-menu-item { @apply relative flex items-center py-4 text-base font-semibold text-menu focus-visible:outline-hidden xl:py-2; }
+    .shell-menu-item::after { @apply absolute bottom-0 left-1/2 hidden -translate-x-1/2 border-x-8 border-b-8 border-x-transparent border-b-tmx-neutral-white; content: ''; }
+    .shell-menu-item[aria-expanded="true"]::after { @apply block; }
+    .shell-menu-item-label { @apply rounded-sm px-3 py-1 transition-colors duration-200; }
+    .shell-menu-item[aria-expanded="true"] > .shell-menu-item-label { @apply bg-tmx-primary-green/5; }
+    @media (hover: hover) and (pointer: fine) {
+        .shell-menu-item:hover > .shell-menu-item-label { @apply bg-tmx-primary-green/5; }
+    }
+    .shell-menu-item:active > .shell-menu-item-label { @apply bg-tmx-primary-green/10; }
+    .shell-menu-item:focus-visible > .shell-menu-item-label { @apply outline-2 outline-offset-2 outline-current; }
+    /* The open panel: white, full width under the strip, over the page. */
+    .shell-menu-panel { @apply absolute inset-x-0 top-full z-20 bg-tmx-neutral-white; }
+    .shell-menu-group-title { @apply mb-1 text-4 font-semibold text-menu; }
+    .shell-menu-link { @apply block py-0.5 text-3.75 leading-6 text-tmx-neutral-grey hover:text-menu hover:underline active:opacity-70; }
+    .shell-menu-link-subtitle { @apply block text-3.5 leading-5 text-tmx-neutral-grey; }
+    .shell-menu-tile { @apply block active:opacity-70; }
+    .shell-menu-tile-media { @apply aspect-video w-full rounded-2 object-cover; }
+    .shell-menu-tile-title { @apply mt-4 text-4 font-semibold text-menu; }
+    @media (hover: hover) and (pointer: fine) {
+        .shell-menu-tile:hover .shell-menu-tile-title { @apply underline; }
+    }
+    .shell-menu-tile-text { @apply mt-1 text-3.75 leading-5 text-tmx-neutral-grey; }
+    /* Dims the page under the open panel; it sits under the header's stacking context, so the bars stay bright. */
+    .shell-menu-scrim { @apply fixed inset-0 -z-10 bg-tmx-primary-black/20; }
+
+    /* components/shell.html → shell-menu-mobile: the mega menu's full-height drawer, after header/mega-menu/mobile.phtml.
+       A <dialog> opened with showModal(): green header row, sand title bar (the title, or a back button once drilled in),
+       then beige rows with light-grey hairlines and chevrons. Pressed rows get the light green box. */
+    .shell-drawer { @apply m-0 h-dvh max-h-none w-full max-w-none flex-col bg-transparent p-0 backdrop:bg-transparent open:flex; }
+    .shell-drawer-header { @apply h-15 shrink-0 bg-header py-2; }
+    /* The header's Menu, Sluiten and cart: 24px icons on a phone, so the hit area reaches 10px past them (44px tall). */
+    .shell-drawer-action { @apply relative flex items-center gap-x-2 text-3.75 font-semibold text-tmx-neutral-white after:absolute after:-inset-2.5 active:opacity-70; }
+    .shell-drawer-bar { @apply flex h-15 shrink-0 items-center gap-x-4 bg-menu px-4; }
+    .shell-drawer-title { @apply flex min-w-0 flex-1 select-none items-center gap-x-3 text-left text-4 font-semibold leading-5 text-menu; }
+    button.shell-drawer-title { @apply active:opacity-70; }
+    .shell-drawer-body { @apply relative flex-1 overflow-y-auto overscroll-contain bg-menu-mobile; }
+    .shell-drawer-row { @apply relative flex w-full select-none items-center justify-between gap-x-4 px-4 py-3 text-left text-3.75 leading-6 text-menu active:bg-tmx-primary-green/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current; }
+    .shell-drawer-row::after { @apply absolute inset-x-4 bottom-0 h-px bg-tmx-neutral-lightGrey; content: ''; }
+    .shell-drawer-row-subtitle { @apply block text-tmx-neutral-grey; }
+    .shell-drawer-tile { @apply block active:opacity-70; }
+    .shell-drawer-tile-title { @apply mt-2 text-3.75 font-semibold leading-5 text-menu; }
+    /* Two tiles side by side are ~150px wide on a phone: the stand-in's text shrinks and clips, so the tile stays 16:9. */
+    .shell-drawer-tile > .image-placeholder { @apply min-h-0 overflow-clip p-2 text-3 wrap-anywhere; }
+
+    /* components/shell.html → shell-menu-legacy: the old desktop menu (header/menu/desktop.phtml), still rendered on stores
+       without a mega menu tree. Hover and the current page's item (data-active) are the same light green box. */
+    .shell-menu-legacy-item { @apply relative flex items-center rounded-sm px-3 py-1 transition-colors duration-200 hover:bg-tmx-primary-green/5; }
+    .shell-menu-legacy-item[data-active] { @apply bg-tmx-primary-green/5; }
+    .shell-menu-legacy-link { @apply w-full text-base font-semibold text-menu; }
+    .shell-menu-legacy-toggle { @apply rounded-sm p-1 text-gray-500; }
+}
+
+@layer components {
+    /* components/sibling-switcher.html: links between sibling products (size and colour). From PR #277
+       (Tuinmaximaal_SiblingSwitcher, sibling-switcher.phtml, whose look is utility classes on the markup); move to the sync
+       once merged. */
+    .sibling-switcher { @apply grid w-full grid-cols-2 gap-3; }
+
+    /* A size axis: label, then a field-like button that opens the list of siblings with their prices. */
+    .sibling-switcher-field { @apply flex min-w-0 flex-col gap-1.5; container-type: inline-size; }
+    .sibling-switcher-label { @apply text-3.5 font-semibold text-tmx-primary-green; }
+    .sibling-switcher-button { @apply flex min-h-12 w-full grow items-center justify-between gap-2 rounded-1 border border-tmx-neutral-mediumGrey bg-white py-2 pr-3.5 pl-4 text-left text-4 font-semibold text-tmx-primary-green active:bg-tmx-neutral-lightGrey; }
+    /* Half a phone-wide buy box (under 10rem a field): tighter padding and a 15px value, so a value such as
+       "6,06 m" or "Polycarbonaat" keeps its line. The field is the size container. */
+    @container (width < 10rem) {
+        .sibling-switcher-button { @apply gap-1 pr-2 pl-3 text-3.75; }
+    }
+    @media (hover: hover) and (pointer: fine) {
+        .sibling-switcher-button:hover { @apply bg-tmx-neutral-lightestGrey; }
+    }
+    /* Open: the theme keys on :popover-open; data-open shows the same state in a static sheet. */
+    .sibling-switcher-field:has(:popover-open) .sibling-switcher-button,
+    .sibling-switcher-field[data-open] .sibling-switcher-button { @apply border-tmx-primary-green shadow-1px; }
+    .sibling-switcher-value { @apply min-w-0 leading-5 tabular-nums wrap-break-word; }
+    .sibling-switcher-chevron { @apply size-5 flex-none transition-transform motion-reduce:transition-none; }
+    .sibling-switcher-field:has(:popover-open) .sibling-switcher-chevron,
+    .sibling-switcher-field[data-open] .sibling-switcher-chevron { @apply rotate-180; }
+
+    /* Loading (the sibling page is on its way): a spinner replaces the chevron, or follows the colour name. */
+    .sibling-switcher-spinner { @apply hidden size-5 flex-none animate-spin; }
+    @media (prefers-reduced-motion: reduce) {
+        .sibling-switcher-spinner { animation-duration: 6s; }
+    }
+    [data-loading] > * > .sibling-switcher-chevron { @apply hidden; }
+    [data-loading] > * > .sibling-switcher-spinner { @apply block; }
+
+    /* The list: a popover under the button (anchor positioning), centred where the browser lacks it. */
+    .sibling-switcher-options { @apply max-h-84 overflow-auto overscroll-contain rounded-2 border border-tmx-neutral-lightGrey bg-white p-1.5 text-tmx-primary-green shadow-lg; width: min(20rem, 100vw - 2rem); }
+    @supports (position-area: block-end) {
+        .sibling-switcher-options[popover] {
+            inset: auto;
+            margin: 0.375rem 0 0;
+            width: max-content;
+            min-width: anchor-size(width);
+            max-width: calc(100vw - 2rem); /* long values and prices wrap inside a phone's width */
+            max-height: min(21rem, max(50dvh - 3rem, 100% - 0.75rem));
+            position-area: block-end span-inline-end;
+            position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+        }
+    }
+    /* Without the Popover API the button would do nothing: it hides, and the list shows inline. */
+    @supports not selector(:popover-open) {
+        .sibling-switcher-button { display: none; }
+        .sibling-switcher-options { @apply w-full shadow-none; }
+    }
+    /* A static sheet's open state: the list hangs under the field like the anchored popover, over what follows. */
+    .sibling-switcher-field[data-open] { @apply relative; }
+    .sibling-switcher-field[data-open] > .sibling-switcher-options { @apply absolute top-full z-20 mt-1.5 w-max min-w-full; max-width: min(20rem, 100vw - 2rem); }
+    .sibling-switcher-option { @apply grid min-h-11 items-center gap-2 rounded-1 py-1.5 pr-3 pl-2 text-3.75 tabular-nums no-underline focus-visible:bg-tmx-neutral-lightestGrey active:bg-tmx-neutral-lightGrey; grid-template-columns: 1.25rem 1fr auto; }
+    @media (hover: hover) and (pointer: fine) {
+        .sibling-switcher-option:hover { @apply bg-tmx-neutral-lightestGrey; }
+    }
+    .sibling-switcher-option[aria-current] { @apply font-bold; }
+    .sibling-switcher-check { @apply invisible size-4 justify-self-center; }
+    .sibling-switcher-option[aria-current] .sibling-switcher-check { @apply visible; }
+    .sibling-switcher-price { @apply text-right font-semibold whitespace-nowrap; }
+
+    /* The colour axis: the name in the label line, round swatches below it, across both columns. */
+    .sibling-switcher-colour { @apply col-span-2 mt-2 flex flex-col gap-1.5; }
+    .sibling-switcher-colour-line { @apply flex flex-wrap items-baseline gap-x-1.5 text-3.5 leading-5 text-tmx-primary-green; }
+    .sibling-switcher-colour-name { @apply font-semibold; }
+    .sibling-switcher-colour-line .sibling-switcher-spinner { @apply size-4 self-center; }
+    [data-loading] > .sibling-switcher-colour-line .sibling-switcher-spinner { @apply block; }
+    .sibling-switcher-swatches { @apply -ms-1 flex flex-wrap gap-1; }
+    /* A 44px link around a 36px dot; the dot draws the ring. The link keeps a transparent outline for forced colours. */
+    .sibling-switcher-swatch { @apply grid size-11 place-items-center rounded-full focus-visible:outline-transparent; }
+    .sibling-switcher-swatch-dot { @apply size-9 rounded-full border border-tmx-neutral-mediumGrey outline-2 outline-offset-3 outline-transparent; }
+    @media (hover: hover) and (pointer: fine) {
+        .sibling-switcher-swatch:hover .sibling-switcher-swatch-dot { @apply outline-tmx-neutral-mediumGrey; }
+    }
+    .sibling-switcher-swatch[aria-current] .sibling-switcher-swatch-dot { @apply outline-tmx-primary-green; }
+    .sibling-switcher-swatch:focus-visible .sibling-switcher-swatch-dot { @apply ring-7 ring-tmx-neutral-grey/50 outline-tmx-primary-green; }
+    .sibling-switcher-swatch:active .sibling-switcher-swatch-dot { @apply scale-95; }
+    @media (prefers-reduced-motion: no-preference) {
+        .sibling-switcher-swatch-dot { transition: outline-color 150ms ease-out, scale 150ms ease-out; }
+    }
+}
+
+@layer components {
+    /* components/table.html: the comparison table (v14 with the 21b fixes). It sits on the content grid: hairlines between
+       rows, no card or outline around it. Separate borders, so the sticky label column keeps its hairline while the rest
+       scrolls under it. */
+    .compare-table-wrap { @apply flex flex-col gap-3.5; }
+    /* Phones scroll sideways under the sticky label column, which a hairline separates from the values. Chromium doesn't
+       snap table cells, so columns pass under it smoothly; each value column is 160px, so one and a bit fit beside it.
+       pt-4 leaves room for the badge. The cell selectors use `> :is(…)`, never ` :is(…)`: the gallery build (tools/sheets.mjs)
+       minifies the space before a colon away, which turned them into `tbody:is(th, td)` and broke the table there. */
+    .compare-table-scroll { @apply overflow-x-auto pt-4 focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-tmx-primary-green; }
+    .compare-table tr > :is(th, td):not(.compare-table-label) { @apply w-40 min-w-40 md:w-auto md:min-w-0; }
+    .compare-table { @apply w-max table-fixed border-separate border-spacing-0 text-3.5 text-body md:w-full; }
+    /* Rows: a stone-200 hairline on top of each body row; values bold, centred, tabular. */
+    .compare-table tbody > tr > :is(th, td) { @apply border-t border-stone-200 px-3 py-3.5 text-center align-middle text-3.75 leading-6 font-bold tabular-nums; }
+    /* Headers: centred photo, name and tag. Every header has a transparent 2px border, so the framed one lines up. */
+    .compare-table thead th { @apply relative border-2 border-b-0 border-transparent px-3 pt-5 pb-4.5 text-center align-top font-normal; }
+    .compare-table-head { @apply flex flex-col items-center; }
+    .compare-table-head > .image-placeholder, .compare-table-head > img { @apply w-full max-w-60 rounded-1 bg-stone-100 p-2 text-3 wrap-anywhere; }
+    .compare-table-name { @apply mt-3 text-4 font-bold text-balance; }
+    .compare-table-sub { @apply mt-0.5 text-3 text-tmx-neutral-grey text-balance; }
+    /* The label column: grey 14px labels, left. It stays put on phones; its fill hides the columns scrolling beneath it. */
+    .compare-table .compare-table-label { @apply sticky left-0 z-10 w-32 max-w-32 bg-white pl-0 text-left text-3.5 leading-5 font-normal text-tmx-neutral-grey wrap-break-word max-md:border-r md:w-1/4 md:max-w-none; }
+    .compare-table thead .compare-table-label { @apply align-middle text-body; }
+    /* The label column also covers the strip above the table, where the badge pokes out when it scrolls beneath. */
+    .compare-table thead .compare-table-label::before { @apply absolute inset-x-0 bottom-full h-4 bg-inherit; content: ''; }
+    .compare-table-on-beige .compare-table .compare-table-label { @apply bg-tmx-secondary-beige; }
+    /* The table's point: in the corner from md, above the table on phones. */
+    .compare-table-intro { @apply hidden text-4.5 leading-snug font-bold text-balance md:block; }
+    .compare-table-intro-top { @apply font-bold md:hidden; }
+    .compare-table .compare-table-group > :is(th, td) { @apply border-t-0 pt-7 pb-2 text-left text-4 font-bold text-body; }
+    /* Values compared with the current column: equal ones step back in grey and regular weight. */
+    .compare-table .compare-table-same { @apply font-normal text-tmx-neutral-grey; }
+    .compare-table .compare-table-diff { @apply font-bold; }
+    .compare-table .compare-table-price { @apply text-4 font-black; }
+    /* The links row: a link per other product; the current column names itself. */
+    .compare-table .compare-table-links > :is(th, td) { @apply pt-4 pb-5 font-normal; }
+    .compare-table-link { @apply text-3.5 font-semibold text-link-text underline underline-offset-2 hover:text-link-textHover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tmx-primary-green; }
+    .compare-table-here { @apply text-3.5 font-semibold text-tmx-neutral-grey; }
+    /* The current product's column: a 2px orange frame from the header to the links row, the flat badge centred on its
+       top edge. */
+    .compare-table .compare-table-current { @apply border-x-2 border-x-tmx-primary-orange; }
+    .compare-table thead .compare-table-current { @apply rounded-t-2 border-t-2 border-tmx-primary-orange; }
+    .compare-table tbody:last-child tr:last-child .compare-table-current { @apply rounded-b-2 border-b-2 border-b-tmx-primary-orange; }
+    .compare-table-badge { @apply absolute -top-3.25 left-1/2 z-1 w-max -translate-x-1/2 rounded-1 bg-tmx-primary-orange px-2 py-0.5 text-3.5 font-black whitespace-nowrap text-white; }
+    .compare-table-foot { @apply max-w-prose text-3.5 text-tmx-neutral-grey; }
+
+    /* components/table.html → spec-list, spec-list-short: one column of label–value rows in groups, stone-200 hairlines
+       between rows. read-more-specs is the read-more <details> with a taller clamp for the spec list. */
+    .read-more-specs .read-more-body { @apply max-h-60; }
+    .spec-group { @apply grid gap-1; }
+    .spec-group-title { @apply text-4 font-bold; }
+    .spec-row { @apply grid grid-cols-2 gap-4 border-b border-stone-200 py-2 text-3.5; }
+    .spec-row > dd { @apply font-semibold; }
+
+}

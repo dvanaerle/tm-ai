@@ -6,7 +6,7 @@
  * its Use line and each COMPONENT block on white under its marker name. Repo-only; not shipped.
  *
  * Usage: npm run sheets -- [sheet]   (one sheet name, such as image-tile, builds only that one)
- * Then:  node skills/tuinmaximaal-design/scripts/shoot.mjs tmp/components/index.html
+ * Then:  node experimental/tuinmaximaal-design-next/scripts/shoot.mjs tmp/components/index.html
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
@@ -15,7 +15,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { compile } from 'tailwindcss';
 
 const workspace = resolve(import.meta.dirname, '..');
-const skillDir = join(workspace, 'skills/tuinmaximaal-design');
+const skillDir = join(workspace, 'experimental/tuinmaximaal-design-next');
 const out = join(workspace, 'tmp/components');
 const [only] = process.argv.slice(2);
 const read = (file) => readFileSync(join(skillDir, file), 'utf8').replace(/\r\n/g, '\n');
