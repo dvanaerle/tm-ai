@@ -8,8 +8,9 @@ Agent skills for Tuinmaximaal and Gumax®, the tools that keep them in step with
 | --- | --- |
 | [tuinmaximaal-design](skills/tuinmaximaal-design/SKILL.md) | Design in the house style: web prototypes, emails, print, decks and bento sheets; new designs, feedback rounds and reviews |
 | [tuinmaximaal-copy](skills/tuinmaximaal-copy/SKILL.md) | Copy in the brand voice: writing, localisation (DE, FR, EN, PL terms) and review; web, SEO, UX copy, social and webcare |
-| [tuinmaximaal-asset-path](skills/tuinmaximaal-asset-path/SKILL.md) | Upload paths and filenames for CMS assets |
-| [tuinmaximaal-magento-content](skills/tuinmaximaal-magento-content/SKILL.md) | Magento content work in the browser: CMS and category pages, localisation, media, email templates, campaigns, SEO/CRO and parity reviews |
+| [tuinmaximaal-magento-content](skills/tuinmaximaal-magento-content/SKILL.md) | CMS and category pages, localisation, PageBuilder images and upload paths, email templates, campaigns, SEO/CRO and parity reviews |
+
+Update `tuinmaximaal-magento-content` before retiring `tuinmaximaal-asset-path`. Disable the old workspace skill or unlink its local skills-folder shortcut.
 
 ## Personal skills
 

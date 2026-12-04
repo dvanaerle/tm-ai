@@ -14,7 +14,7 @@ For batches, list each source/field/store with its proposed text, then write and
 
 ## Content assets
 
-Settle use, locale, consumers, rights owner and licence/expiry. Layout and component choices follow `tuinmaximaal-design`; path and filename follow `tuinmaximaal-asset-path`. The file arrives prepared for its component (size, crop, format, alt text); inspect it once before upload. Upload, replacement and verification follow [edit.md](edit.md) §5. Retiring an asset needs known consumers and updated links; a shared file outlives the campaign that used it. Product galleries are out of scope.
+Settle use, locale, consumers, rights owner and licence/expiry. Layout and component choices follow `tuinmaximaal-design`. For file preparation and placement follow [PageBuilder media](pagebuilder-media.md). Check alt text before upload. Upload, replacement and verification follow [edit.md](edit.md) §5. Retiring an asset needs known consumers and updated links; a shared file outlives the campaign that used it. Product galleries are out of scope.
 
 ## Search wording
 

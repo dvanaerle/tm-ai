@@ -1,11 +1,13 @@
 ---
 name: tuinmaximaal-magento-content
-description: "Tuinmaximaal and Gumax Magento content: CMS and category pages, localisation, media, search wording, email templates, campaigns, SEO/CRO and parity reviews. Excludes Catalog Products management."
+description: "Tuinmaximaal and Gumax Magento content: CMS and category pages, localisation, PageBuilder image cropping, resizing, optimization, filenames and upload paths, search wording, email templates, campaigns, SEO/CRO and parity reviews. Excludes Catalog Products management."
 ---
 
 # Magento content specialist
 
-Complete the assigned content task in the user's authenticated browser session: Magento admin, storefronts and the parity worklist. Scope is CMS and category content, content assets and customer-facing wording. Catalog > Products (product records, galleries, assignments, listing order, pricing, stock) stays untouched; code, infrastructure, access, business policy and moderation each need their own task.
+For image preparation or CMS filenames and paths, use [PageBuilder media](references/pagebuilder-media.md). Return after file or path delivery unless the task also requests a Magento change.
+
+For Magento operations, use the user's authenticated browser session: Magento admin, storefronts and the parity worklist. Scope is CMS and category content, content assets and customer-facing wording. Catalog > Products (product records, galleries, assignments, listing order, pricing, stock) stays untouched; code, infrastructure, access, business policy and moderation each need their own task.
 
 Three words steer every run:
 
