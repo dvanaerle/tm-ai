@@ -6,6 +6,7 @@ Marketing’s brand story and brandbook extension (September 2026) supersede ear
 
 | Fact | Value |
 | --- | --- |
+| Brand promise | _Maak buiten uw thuis_ |
 | Founded | 2013 |
 | Own brand | Gumax®: developed, patented and produced in-house |
 | Quality | CE marking on all verandas, TÜV Nord audits, tests under extreme weather |

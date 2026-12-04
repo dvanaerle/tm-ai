@@ -6,20 +6,20 @@ Use `tuinmaximaal-magento-content` for placement, rendered checks and measuremen
 
 Answer one reader question per element and lead to the next step.
 
-- One H1 with the main benefit and product search term. Nest subheadings logically and include search terms where natural.
+- One H1 with the main benefit and product search term.
 - Intro of 2–3 sentences covering benefit, proof and next step. Put specs at the end or in a tab.
-- USP bar with check marks and consistent labels. Lead with the three core USP labels from Brand. Retire `Alles modulair`, `Hoge service` and `10 showrooms in Europa`. Add `Alles op voorraad` or `Snelle levering` only with current proof for that market.
+- USP bar with check marks. Lead with the [three core USP labels](brand.md#the-three-core-usps). Retire `Alles modulair`, `Hoge service` and `10 showrooms in Europa`. Add `Alles op voorraad` or `Snelle levering` only with current proof for that market.
 
 ## SEO
 
 - Unique title of about 50–60 characters, ordered search term, benefit, brand.
 - Meta description of about 120–155 characters with a benefit, one proof point and active CTA supported by the page.
 - Mark market keyword choices as hypotheses without search data.
-- Alt text names the product and describes the image and its role. Leave decorative alt text empty. Name the destination in link text.
+- Alt text names the product and the image’s role.
 
 ## UX copy
 
-Use one verb and object per button. Label fields with short nouns. Help text explains what to enter and why. Errors give the problem and remedy without blame. Empty states name what is missing and how to fill it. Confirmations name what happened and the confirmed next step (“U ontvangt een bevestiging per e-mail”).
+Errors give the problem and remedy without blame. Confirmations name what happened and the confirmed next step (“U ontvangt een bevestiging per e-mail”).
 
 ### Standard CTAs
 
