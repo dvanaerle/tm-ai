@@ -6,7 +6,7 @@
  * its Use line and each COMPONENT block on white under its marker name. Repo-only; not shipped.
  *
  * Usage: npm run sheets -- [sheet]   (one sheet name, such as image-tile, builds only that one)
- * Then:  node experimental/tuinmaximaal-web-design/scripts/shoot.mjs tmp/components/index.html
+ * Then:  node skills/tuinmaximaal-design/scripts/shoot.mjs tmp/components/index.html
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
