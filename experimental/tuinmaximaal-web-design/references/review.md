@@ -17,8 +17,15 @@ Done when the report shows a clean page (no overflow, no console errors), or the
 Open every screenshot at full size, each variant, and hold it against:
 
 - **The brief.** The question is answered, the Fixed items are there, every fact matches its source, and the variants differ in structure.
-- **The baseline.** Where the brief says a part holds (the latest product page, the previous version), it looks the same: same blocks, order, spacing and states.
-- **The [checklist](checklist.md)**, every item.
+- **The ledger.** Its Accepted items are all there ([iterate.md](iterate.md)).
+- **The design system:**
+  - every colour, size and spacing is a token or a theme class, and every pattern with a sheet is that sheet's block;
+  - text sizes come from the type scale, and no eyebrow or kicker sits above a heading;
+  - each block takes the box decision and the surfaces DESIGN.md → Elevation & Depth sets;
+  - one primary action per view;
+  - photos are 16:9;
+  - nothing is rounder than `rounded-2`, and the −2° tilt sits only where DESIGN.md → Shapes puts it;
+  - the longest German strings fit at 375.
 
 Done when every screenshot has been held against all three and every miss is fixed, or named in the hand-over with the reason it stays.
 
