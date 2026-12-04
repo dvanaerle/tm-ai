@@ -8,9 +8,8 @@ This file covers the words. Placing them in Magento, checking the rendered page 
 
 - **H1:** the page's main benefit, with the product term the reader searches for. _"Terrasoverkappingen: maak buiten uw thuis"_ or _"Glazen schuifwanden voor een heel jaar buitenleven"_.
 - **Intro:** two or three sentences. Benefit, proof, next step.
-- **Sections:** one benefit per block, with the subheading written as a benefit. Specs go in a table at the end of the page or in a tab.
+- **Sections:** one benefit per block. Specs go in a table at the end of the page or in a tab.
 - **USP bar:** short labels next to a check mark, led by the three core USPs: `Laagste prijs garantie`, `10 jaar garantie`, `Persoonlijke service`. Further slots carry proof points such as `Alles op voorraad` and `Snelle levering`. Use the same labels on every page. The live bar still shows labels the brand has retired (`Alles modulair`, `Hoge service`, `10 showrooms in Europa`): replace those whenever you touch it.
-- **Prices:** the market's notation and from-price from SKILL.md, step 1.
 
 ## SEO
 

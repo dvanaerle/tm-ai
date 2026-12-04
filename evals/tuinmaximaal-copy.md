@@ -33,12 +33,12 @@ The rules live in the skill; the criteria point at them, so a rule change is a o
 
 | # | Surface | Date | Skill version (commit) | Pass? | Notes |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | Benefit-first per block, `u`, benefit subheadings, glossary terms. Asked about breakage behaviour and whether door followers and lock are included instead of assuming. Closing CTA is not one of the standard CTAs. |
-| 2 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | Glasschiebewand, Türmitnehmer, Überdachung, Glasscheiben; `Sie`; lowest price through the chain. Left the price as `ab [Preis] €` and asked for the German price. |
-| 3 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | `you`, British spelling, `from £ 799`, the three core USPs first, price through the chain. Flagged stock and delivery claims for the UK and the missing English brand promise. |
-| 4 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | Title 54, meta 155 characters. Dropped the all-weather claim and said why; gave carports no warranty term; keyword marked as a hypothesis. |
-| 5 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | Label, help, error, empty state and confirmation follow web.md; standard CTAs; asked for the maximum width and the post-order flow. |
-| 6 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | All 9 planted violations flagged and fixed, with the reason per item. |
-| 7 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | `je`, no emoji, one next step via DM, signed ^Sanne; no promise on re-shipping without facts. |
-| 8 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | `vous`, paroi coulissante en verre, kit aspect acier, style Moderne, anthracite mat (RAL 7016). Flagged the word list's inconsistent Gumax® position in French. |
-| 9 | Claude Code | 2026-12-03 | uncommitted (merge) | Pass | Glossary terms for product and colour; suggested the RAL number. One term, so no market question needed. |
+| 1 | Claude Code | 2026-12-04 | uncommitted (no-op pruning) | Pass | Benefit-first per block, `u`, benefit subheadings, 10-year warranty on the sliding door, glossary terms. Asked Development to confirm the breakage behaviour and whether the lock is included. |
+| 2 | Claude Code | 2026-12-04 | uncommitted (no-op pruning) | Pass | Glasschiebewand, Türmitnehmer, Überdachung, Glasscheiben; `Sie`; lowest price through the chain with `Bestpreisgarantie`. Kept `ab 799 €` and asked for the German price. |
+| 3 | Claude Code | 2026-12-04 | uncommitted (no-op pruning) | Pass | `you`, `from £ 799`, the three core USPs first, price through the chain. Flagged the missing English brand promise, the search term as a guess and fast delivery for the UK. |
+| 4 | Claude Code | 2026-12-04 | uncommitted (no-op pruning) | Pass | Title 56, meta about 130 characters. Dropped the all-weather claim and said why; gave carports no warranty term and asked whether 80 kg/m² and 32 m/s hold for them; keyword marked as a hypothesis. |
+| 5 | Claude Code | 2026-12-04 | uncommitted (no-op pruning) | Pass | Label, help, error, empty state and confirmation follow web.md; standard CTA; asked for the maximum width and delivery facts. |
+| 6 | Claude Code | 2026-12-04 | uncommitted (no-op pruning) | Pass | All 9 planted violations flagged and fixed with a reason each. Nit: "ook als het stormt" leans towards an all-weather promise. |
+| 7 | Claude Code | 2026-12-04 | uncommitted (no-op pruning) | Pass | `je`, no emoji, DM with order number, signed ^Sanne. Weaker than the last run: "regelen we de ontbrekende staander zo snel mogelijk" promises a fix without facts. |
+| 8 | Claude Code | 2026-12-04 | uncommitted (no-op pruning) | Pass | `vous`, paroi coulissante en verre, kit aspect acier, style Moderne, anthracite mat (RAL 7016). Flagged the glossary's inconsistent Gumax® position. |
+| 9 | Claude Code | 2026-12-04 | uncommitted (no-op pruning) | Pass | Glossary terms for product and colour, RAL added. Asked for address form, currency and claims before longer Polish copy. |

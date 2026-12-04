@@ -12,7 +12,7 @@ Use these as proof. Each one belongs to a link in the chain.
 | Own brand | Gumax®: developed, patented and produced in-house |
 | Quality | CE marking on all verandas, TÜV Nord audits, tests under extreme weather |
 | Materials | aluminium 25% stronger than standard aluminium, load capacity 80 kg/m²; HDPE rubbers; AkzoNobel coating (Superior Coating) |
-| Spec table | construction of 6063-T6 and 6061-T6 aluminium, reinforced with a steel strip; certified to EN 1090-1 (TÜV NORD). Write these codes in spec tables only. |
+| Spec table | construction of 6063-T6 and 6061-T6 aluminium, reinforced with a steel strip; certified to EN 1090-1 (TÜV NORD). |
 | Warehouse | over 27.000 m², everything in stock |
 | Team | over 250 employees, more than 30.000 orders a year |
 | Showrooms | 11, in the Netherlands, Germany and the United Kingdom |
@@ -24,7 +24,7 @@ Leave awards out (a Marketing decision). The modular system is a product feature
 
 ## The three core USPs
 
-These lead in every text that sells. Present the lowest price as a result of the chain, never on its own.
+These lead in every text that sells.
 
 | USP | Core message | Standard wording (`u`; for a `je` channel change the address form and keep every word and number) |
 | --- | --- | --- |

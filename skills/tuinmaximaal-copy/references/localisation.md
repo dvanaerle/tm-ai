@@ -13,13 +13,11 @@ Dutch is the canonical source for every product term. Load the glossary for the 
 
 ## Markets
 
-The address form and price notation per market are in SKILL.md, step 1. In addition:
-
 | Market | Rules |
 | --- | --- |
-| Germany | Price claims raise suspicion faster here. Always explain the lowest price through the chain, and write `Bestpreisgarantie`, never `billig`. |
+| Germany | Price claims raise suspicion faster here: write `Bestpreisgarantie`, never `billig`. |
 | France, Wallonia | `vous` in every channel, social included. Steel Look becomes _aspect acier_, in French only. |
-| United Kingdom | British spelling (colour, aluminium). Cheap reads as poor quality here: explain the price through the chain. On permits, only refer the reader to the local council. |
+| United Kingdom | British spelling (colour, aluminium). Cheap reads as poor quality here, so the chain carries every price claim. |
 | Flanders | The Dutch rules apply. |
 
 Links stay inside the reader's store: tuinmaximaal.nl, tuinmaximaal.be (Flanders), tuinmaximaal.be/fr/ (Wallonia), tuinmaximaal.de, tuinmaximaal.fr and tuinmaximaal.co.uk.
@@ -28,7 +26,7 @@ Prices are set per market, so a translated amount is never a converted one. Take
 
 ## Writing rules in other languages
 
-Rules 1 to 6 and 8 to 10 of SKILL.md carry over to every language. Rule 7 (lowercase after a colon) is Dutch; follow the target language's convention. The claim rules hold in every market.
+Rules 1 to 6 and 8 to 10 of SKILL.md carry over to every language. Rule 7 (lowercase after a colon) is Dutch; follow the target language's convention.
 
 ## Output
 
