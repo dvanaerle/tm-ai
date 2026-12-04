@@ -1,6 +1,6 @@
 ---
 name: tuinmaximaal-design
-description: Design Tuinmaximaal or Gumax web prototypes, emails, print, decks and bento sheets. Use for design reviews, feedback rounds and new design-system components.
+description: Design Tuinmaximaal or Gumax web prototypes, emails, print, decks and bento sheets. Use for design reviews, feedback rounds and design-system components.
 ---
 
 <!-- Frozen: DESIGN.md, sheets and components change in experimental/tuinmaximaal-web-design until it replaces this skill. -->
@@ -15,18 +15,18 @@ Source prices, specs, proof and photos from the request, user or live shop, keep
 
 ## Output
 
-- **Web prototype** · [build](references/web/build.md); a product page adds [PDP](references/web/pdp.md).
+- **Web prototype** · [web/build](references/web/build.md); a product page adds [web/pdp](references/web/pdp.md).
 - **[Email](references/email.md), [print](references/print.md), [deck](references/deck.md) or [bento](references/bento/bento.md)** · first read the brand sections with `node scripts/design.mjs Overview Colors Typography Shapes`.
 
 ## Job
 
-- **New** · Check the request and the shop, then settle the open design decisions with the user.
-- **Feedback** · Use the previous source and follow [iterate](references/iterate.md). If only the artifact survives, rebuild the source and say so.
-- **Add a component** · Follow [iterate → Proposals for the skill](references/iterate.md#proposals-for-the-skill). When Figma changes a component, follow [components](references/web/components.md).
-- **Review** · Follow [audit](references/web/audit.md) and the output reference.
+- **New** · Check the request and the shop, settle the open design decisions with the user, then follow the output reference.
+- **Feedback** on an earlier version · follow [iterate](references/iterate.md) with the output reference.
+- **Review** · A web page, screenshot or snippet: follow [web/audit](references/web/audit.md). Another output: run its reference's rules and Check on it and report as in [web/audit → Report](references/web/audit.md#6-report).
+- **Add or update a component** · From a prototype or a Figma change: follow [web/components](references/web/components.md).
 
 ## Delivery
 
-Use the closest live page as baseline; if it is unreachable, fetch its markup or use a supplied screenshot. Embed product photos at up to 1600 px on the long side and about 300 KB each. Preserve the crop with a labelled placeholder when the photo is unavailable.
+Write files to the feature's ignored scratch folder (`.scratch/<feature>/` where the repo has one), the workspace's `tmp/prototypes/` or the environment's output folder. In a Git checkout, verify `git check-ignore -q <path>`; if the path is tracked or unignored, use `tuinmaximaal-prototypes/` in the system temp folder.
 
-Deliver the self-contained HTML as an artifact or file. Where the output is native to the environment, include the HTML as source. Put files, decisions, open questions and feedback invitations before the final line. Close with `Not checked here: <skipped checks and fallbacks, or none>`.
+Deliver once every item of the output reference's **Check** holds or is named on the final line. Deliver the self-contained HTML as an artifact or file. Where the output is native to the environment, include the HTML as source. Put files, decisions, open questions and feedback invitations before the final line. Close with `Not checked here: <skipped checks and fallbacks, or none>`.

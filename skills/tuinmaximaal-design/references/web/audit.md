@@ -48,7 +48,7 @@ Rank the findings by impact:
 - **P2 Minor:** craft-floor misses and refine items with a workaround.
 - **P3 Polish:** small inconsistencies. Keep P3 short.
 
-Report in this shape. Every finding has a location, the rule it breaks (its DESIGN.md section or craft-floor item), the impact and a fix in theme classes; a combined issue names each rule.
+Report once every item of steps 2–5 has been checked against the input or marked unverified, in this shape. Every finding has a location, the rule it breaks (its DESIGN.md section or craft-floor item), the impact and a fix in theme classes; a combined issue names each rule.
 
 ```markdown
 **Verdict:** one or two sentences: does it hold the Tuinmaximaal system, and what matters most.
