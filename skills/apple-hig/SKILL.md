@@ -12,6 +12,7 @@ The principles decide what is on screen, where it sits and how it behaves; the p
 - **Quick check**, one element or decision: run the filter and the matching section of [`references/principles.md`](references/principles.md). Done when you have answered with its fate or form fix, the rule and the fix, in a few lines.
 - **Design**, a page, feature, flow or prototype designed or reshaped: follow [`references/design.md`](references/design.md).
 - **Review**, an existing interface to audit or simplify: follow [`references/review.md`](references/review.md).
+- **Maintenance**, refreshing `source/` or editing this skill: follow [`references/maintenance.md`](references/maintenance.md).
 
 Before Design or Review, read `references/principles.md` in full and the crawl date on line 1 of `source/_index.tsv`; when it is over six months old, suggest a refresh to the user and carry on.
 
@@ -34,11 +35,7 @@ Run every element (feature, control, panel, label, line of text) through it.
 
 Every job reports findings in one shape: surfaces, principle, what's wrong, evidence, rule, fix, severity.
 
-- **Rule**: an HIG rule quoted word for word from `source/` with its page, or a web note from the reference, labelled as one.
+- **Rule**: an HIG rule quoted word for word from `source/` (Apple's text behind the reference) with its page, or a web note from the reference, labelled as one. A rule the reference left out may come from `source/` when it holds for any design system.
 - **Fix**: one concrete change to behaviour or structure.
 - **Severity**: **Blocks**, the main task fails or stalls for some people (no keyboard path, a target under 24 px, an error without a remedy); **Hinders**, it gets slower or more error-prone (too many visible choices, a confirmation where undo would do); **Polish**, craft or consistency only.
 - Rank by severity, then by reach (surfaces or traffic touched). One problem on several surfaces is one finding that lists them.
-
-## Source
-
-`source/` is Apple's text behind the reference: open a page for exact wording or a rule the reference left out, carrying over only rules that hold for any design system. To refresh, run `node scripts/crawl.mjs source` from this folder and act on what it prints. After every refresh or edit to this file or `references/`, `node scripts/check-quotes.mjs` must pass.
