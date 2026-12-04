@@ -1,13 +1,13 @@
 # Recovery by observed state
 
-Freeze writes to the entity, then match what you observe:
+Freeze writes to the entity and keep newer edits by others in every retry and rollback, then match what you observe:
 
 | Observed after reload | Action |
 | --- | --- |
 | Proposed content persisted | Continue to the output check; the save is done |
 | Your change persisted, plus markup changes elsewhere in the edited element | Read that element's markup once; accept whitespace and entity normalisation and note it, revert anything else |
 | Old content persisted | Find why (element dialog unsaved, editor reverted); fix the cause, then retry |
-| Mixed or unexpected content | Someone else may be editing: apply only your delta to the current source, keeping their changes |
+| Mixed or unexpected content | Someone else may be editing: apply only your delta to the current source |
 | Source unreadable | Note `save unknown`; hold dependent writes and parity closures; continue independent work |
 | Element keeps reverting | Keep your proposed text in the conversation; hand off as an editor defect or ask the user for one narrow action |
 
@@ -19,7 +19,7 @@ A browser timeout points at the connection first: check the tab with one small r
 
 ## Saved but storefront stale
 
-Confirm URL, store and source owner, then reload once. Still stale → the storefront check stays pending and the caching question goes to its owner. Parity findings stay open while output is stale.
+Confirm URL, store and source owner, then reload once. Still stale → the storefront check stays pending and the caching question is a handoff. Parity findings stay open while output is stale.
 
 ## Media
 
@@ -27,4 +27,4 @@ Upload error but apparent success: fetch the file and compare its fingerprint. M
 
 ## Rollback
 
-Restore only this task's change: the reverse replacements (quick route), the template or baseline (full route), or disabling a new page. Keep newer edits by others. Verify persisted and storefront state again; report the rollback separately and leave the task open.
+Restore only this task's change: the reverse replacements (quick route), the template or baseline (full route), or disabling a new page. Verify persisted and storefront state again; report the rollback separately and leave the task open.
