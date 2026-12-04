@@ -9,3 +9,6 @@ node_modules/
 
 # Local Claude Code settings (personal permissions)
 .claude/settings.local.json
+
+# Local edit scripts
+/.tmp/

@@ -8,12 +8,14 @@
     "skills:check": "node tools/check-skills.mjs",
     "skills:install": "node tools/install.mjs",
     "component:add": "node tools/add-component.mjs",
-    "glossary:build": "node tools/glossary.mjs"
+    "glossary:build": "node tools/glossary.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\""
   },
   "devDependencies": {
     "@google/design.md": "0.4.0",
-    "@tailwindcss/forms": "^0.5.10",
+    "@tailwindcss/forms": "^0.5.11",
     "playwright": "^1.65.2",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "yaml": "^2.9.1"
   }
 }

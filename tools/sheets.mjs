@@ -39,7 +39,9 @@ const allSheets = files.map((file) => {
     const source = read(file);
     const header = source.match(/<!--\s*SHEET:[\s\S]*?-->/)?.[0] ?? '';
     const use = header.match(/Use:\s*(.+)/)?.[1].trim() ?? '';
-    return { file, name: basename(file, '.html'), use, blocks: blocksOf(source.slice(source.indexOf(header) + header.length)) };
+    const gallery = join(workspace, 'tools/design-sync/gallery', basename(file));
+    const extra = existsSync(gallery) ? blocksOf(readFileSync(gallery, 'utf8').replace(/\r\n/g, '\n')) : [];
+    return { file, name: basename(file, '.html'), use, blocks: [...blocksOf(source.slice(source.indexOf(header) + header.length)), ...extra] };
 });
 
 // A page sheet stands in for parts with their own sheet as `<p class="pdp-slot">[PLACEHOLDER: …, marker]</p>`.
@@ -63,6 +65,7 @@ const head = skeleton.slice(skeleton.indexOf('<html'), skeleton.indexOf('</head>
 const logo = read('assets/logo.svg').trim().replace(/<svg\b/, '<svg class="h-11 w-auto" aria-hidden="true"');
 const header = skeleton.match(/<header[\s\S]*?<\/header>/)[0].replace('LOGO_SVG', () => logo);
 
+// The open desktop menu needs room below its strip and a containing block for its fixed scrim.
 const sectionOf = ({ file, name, use, blocks }) => `
 <section id="sheet-${name}" aria-labelledby="sheet-${name}-title" class="space-y-6">
     <header>
@@ -71,7 +74,7 @@ const sectionOf = ({ file, name, use, blocks }) => `
     </header>
 ${blocks.map((block) => `    <div class="space-y-2">
         <p class="text-3 font-semibold text-tmx-neutral-darkGrey">${block.name}</p>
-        <div class="bg-white p-6">
+        <div class="bg-white p-6${block.name === 'shell-menu' ? ' lg:min-h-120 lg:contain-paint' : ''}">
 <!-- COMPONENT: ${block.name} -->
 ${block.markup}
         </div>

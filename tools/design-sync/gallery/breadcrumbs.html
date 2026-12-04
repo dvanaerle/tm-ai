@@ -1,0 +1,49 @@
+<!-- GALLERY: breadcrumbs
+     Repo-only blocks for the component gallery (npm run sheets): forced states and breakpoint views, not build material. -->
+
+<!-- COMPONENT: breadcrumbs-scroll-states
+     Forced xs scroll states, for showing them side by side in a prototype (a live trail gets them from scrolling): at its
+     end (the opening state: Home faded, no divider), mid-scroll (both ends faded) and at its start (the end faded). Each
+     stands in a 376px column so it stays xs at any width.
+     Figma: ui_breadcrumb / Breakpoint=xs, Overflow=Left (1995:1916), Overflow=Center (1995:1915), Overflow=Right (1995:1914). -->
+<div class="flex max-w-94 flex-col gap-4">
+    <nav class="breadcrumbs" aria-label="Kruimelpad, aan het eind">
+        <div class="breadcrumbs-row">
+            <div class="breadcrumbs-trail breadcrumbs-trail-end">
+                <ol class="breadcrumbs-list">
+                    <li><a href="#" class="breadcrumbs-link">Home</a><svg class="breadcrumbs-separator" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.376 8.824a.6.6 0 0 1 0-.848L6.351 6 4.376 4.024a.6.6 0 0 1 .848-.848l2.4 2.4a.6.6 0 0 1 0 .848l-2.4 2.4a.6.6 0 0 1-.848 0Z"/></svg></li>
+                    <li><a href="#" class="breadcrumbs-link">Overkappingen</a><svg class="breadcrumbs-separator" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.376 8.824a.6.6 0 0 1 0-.848L6.351 6 4.376 4.024a.6.6 0 0 1 .848-.848l2.4 2.4a.6.6 0 0 1 0 .848l-2.4 2.4a.6.6 0 0 1-.848 0Z"/></svg></li>
+                    <li><a href="#" class="breadcrumbs-link">Veranda's</a><svg class="breadcrumbs-separator" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.376 8.824a.6.6 0 0 1 0-.848L6.351 6 4.376 4.024a.6.6 0 0 1 .848-.848l2.4 2.4a.6.6 0 0 1 0 .848l-2.4 2.4a.6.6 0 0 1-.848 0Z"/></svg></li>
+                    <li><a href="#" class="breadcrumbs-link">Aluminium veranda's</a><svg class="breadcrumbs-separator" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.376 8.824a.6.6 0 0 1 0-.848L6.351 6 4.376 4.024a.6.6 0 0 1 .848-.848l2.4 2.4a.6.6 0 0 1 0 .848l-2.4 2.4a.6.6 0 0 1-.848 0Z"/></svg></li>
+                </ol>
+            </div>
+            <p class="breadcrumbs-current" aria-current="page">[PLACEHOLDER: titel]</p>
+        </div>
+    </nav>
+    <nav class="breadcrumbs" aria-label="Kruimelpad, halverwege">
+        <div class="breadcrumbs-row">
+            <div class="breadcrumbs-trail breadcrumbs-trail-middle">
+                <ol class="breadcrumbs-list">
+                    <li><a href="#" class="breadcrumbs-link">Home</a><svg class="breadcrumbs-separator" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.376 8.824a.6.6 0 0 1 0-.848L6.351 6 4.376 4.024a.6.6 0 0 1 .848-.848l2.4 2.4a.6.6 0 0 1 0 .848l-2.4 2.4a.6.6 0 0 1-.848 0Z"/></svg></li>
+                    <li><a href="#" class="breadcrumbs-link">Overkappingen</a><svg class="breadcrumbs-separator" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.376 8.824a.6.6 0 0 1 0-.848L6.351 6 4.376 4.024a.6.6 0 0 1 .848-.848l2.4 2.4a.6.6 0 0 1 0 .848l-2.4 2.4a.6.6 0 0 1-.848 0Z"/></svg></li>
+                    <li><a href="#" class="breadcrumbs-link">Veranda's</a><svg class="breadcrumbs-separator" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.376 8.824a.6.6 0 0 1 0-.848L6.351 6 4.376 4.024a.6.6 0 0 1 .848-.848l2.4 2.4a.6.6 0 0 1 0 .848l-2.4 2.4a.6.6 0 0 1-.848 0Z"/></svg></li>
+                    <li><a href="#" class="breadcrumbs-link">Aluminium veranda's</a><svg class="breadcrumbs-separator" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.376 8.824a.6.6 0 0 1 0-.848L6.351 6 4.376 4.024a.6.6 0 0 1 .848-.848l2.4 2.4a.6.6 0 0 1 0 .848l-2.4 2.4a.6.6 0 0 1-.848 0Z"/></svg></li>
+                </ol>
+            </div>
+            <p class="breadcrumbs-current" aria-current="page">[PLACEHOLDER: titel]</p>
+        </div>
+    </nav>
+    <nav class="breadcrumbs" aria-label="Kruimelpad, aan het begin">
+        <div class="breadcrumbs-row">
+            <div class="breadcrumbs-trail breadcrumbs-trail-start">
+                <ol class="breadcrumbs-list">
+                    <li><a href="#" class="breadcrumbs-link">Home</a><svg class="breadcrumbs-separator" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.376 8.824a.6.6 0 0 1 0-.848L6.351 6 4.376 4.024a.6.6 0 0 1 .848-.848l2.4 2.4a.6.6 0 0 1 0 .848l-2.4 2.4a.6.6 0 0 1-.848 0Z"/></svg></li>
+                    <li><a href="#" class="breadcrumbs-link">Overkappingen</a><svg class="breadcrumbs-separator" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.376 8.824a.6.6 0 0 1 0-.848L6.351 6 4.376 4.024a.6.6 0 0 1 .848-.848l2.4 2.4a.6.6 0 0 1 0 .848l-2.4 2.4a.6.6 0 0 1-.848 0Z"/></svg></li>
+                    <li><a href="#" class="breadcrumbs-link">Veranda's</a><svg class="breadcrumbs-separator" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.376 8.824a.6.6 0 0 1 0-.848L6.351 6 4.376 4.024a.6.6 0 0 1 .848-.848l2.4 2.4a.6.6 0 0 1 0 .848l-2.4 2.4a.6.6 0 0 1-.848 0Z"/></svg></li>
+                    <li><a href="#" class="breadcrumbs-link">Aluminium veranda's</a><svg class="breadcrumbs-separator" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.376 8.824a.6.6 0 0 1 0-.848L6.351 6 4.376 4.024a.6.6 0 0 1 .848-.848l2.4 2.4a.6.6 0 0 1 0 .848l-2.4 2.4a.6.6 0 0 1-.848 0Z"/></svg></li>
+                </ol>
+            </div>
+            <p class="breadcrumbs-current" aria-current="page">[PLACEHOLDER: titel]</p>
+        </div>
+    </nav>
+</div>

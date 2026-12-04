@@ -11,6 +11,8 @@ THEME_CSS
 /* Running text is 15px in new designs (DESIGN.md → Typography → Body); the theme's base is still 16px. */
 @layer base {
     body { @apply text-3.75; }
+    /* Long German compounds ("Terrassenüberdachung") must wrap on a phone instead of pushing the page sideways */
+    h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; hyphens: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }

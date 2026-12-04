@@ -655,7 +655,7 @@ The Figma design system (Tuinmaximaal Design System → 02 Components) is the so
 
 ### Buttons
 
-`@components/button.html`: `button-primary`, `button-secondary`, `button-tertiary`, `button-transparent`, `button-sizes`, `button-icon-leading`, `button-icon-trailing`, `button-icon-only`, `button-icon-round`, `button-icon-sizes`, `button-pair`, `button-full-width`, `button-small`, `button-states`.
+`@components/button.html`.
 
 - The primary (#809700 with a #6D8005 bottom border) is the only action colour: one per view.
 - `.button` alone is Figma's Size=M (40px high). S, L, XL and 2XL exist; pick by role, not to make a button stand out.
@@ -664,43 +664,43 @@ The Figma design system (Tuinmaximaal Design System → 02 Components) is the so
 
 ### Forms
 
-`@components/form.html`: `form-field`, `form-field-filled`, `form-field-error`, `form-field-warning`, `form-field-success`, `form-field-disabled`, `form-field-required`, `form-field-icons`, `form-field-prefix`, `form-field-leading-dropdown`, `form-field-trailing-dropdown`, `form-select`, `form-select-error`, `form-textarea`, `form-textarea-error`, `form-checkbox`, `form-checkbox-sizes`, `form-checkbox-info`, `form-radio`, `form-radio-sizes`, `form-check-circle`, `form-fieldset`.
+`@components/form.html`.
 
 - Every field has a visible label above it. An error says what is wrong and how to fix it, under the field, tied to it with `aria-describedby`.
-- Option tiles are choice cards: `@components/choice-card.html` (`choice-card-image`, `choice-card-price`, `choice-card-checkbox-info`, `choice-card-horizontal`, `choice-card-radio`, `choice-card-illustration`, `choice-card-invalid`, `choice-card-disabled`). The classes carry their own checked states; never write `has-[…]:` variants yourself.
-- A custom list that opens under a field (images or icons per option) is the dropdown: `@components/dropdown.html` (`dropdown-closed`, `dropdown-open`, `dropdown-list-images`, `dropdown-list-icons`). A plain choice stays a native select.
+- Option tiles are choice cards: `@components/choice-card.html`. The classes carry their own checked states; never write `has-[…]:` variants yourself.
+- A custom list that opens under a field (images or icons per option) is the dropdown: `@components/dropdown.html`. A plain choice stays a native select.
 
 ### Messages
 
-`@components/message.html`: `message-notice`, `message-info`, `message-success`, `message-warning`, `message-error`, the outlined `message-*-outline` versions, `message-with-link`.
+`@components/message.html`.
 
 - A message is a tinted box without a border; the outline version (1px light grey on white) is for a message that sits on a tinted surface. Never a side stripe.
 - Pick the type by meaning; the notice is neutral.
 
 ### Overlays
 
-`@components/modal.html`: `modal`, `modal-breakpoints`. `@components/popup.html`: `popup-image`, `popup-image-sm`.
+`@components/modal.html`. `@components/popup.html`.
 
 - A modal asks one question with an icon, a title, one or two sentences and two actions; the actions close it.
 - The pop-up is the newsletter sign-up with a photo. Neither opens on page load in a design for a product or category page.
 
 ### Navigation
 
-`@components/breadcrumbs.html`: `breadcrumbs`, `breadcrumbs-back`, `breadcrumbs-scroll-states`. `@components/pagination.html`: `pagination`, `pagination-middle`, `pagination-buttons`.
+`@components/breadcrumbs.html`. `@components/pagination.html`.
 
 - Breadcrumbs sit on white. On phones the trail scrolls sideways with the current page pinned; a single-level page uses the back link.
 - The current page in the pager is outlined green on a pale green fill.
 
 ### Product tile
 
-`@components/product-tile.html`: `product-tile`, `product-tile-long-name`, `product-tile-slider`, `product-tile-grid`, `product-tile-band`.
+`@components/product-tile.html`.
 
 - On white the tile has its light-grey outline; on a beige or sand band it has none (Elevation & Depth → The box decision).
 - The name clamps at 3 lines; in related-product sliders the tile gets a full-width primary button.
 
 ### Price box
 
-`@components/price-box.html`: `price-box-tile`, `price-box-tile-old`, `price-box-promo`, `price-box-promo-old`, `price-box-buy-box`, `price-box-buy-box-old`.
+`@components/price-box.html`.
 
 - The chip scales with its component: pick the block by component (product tile, image tile or promo label, buy box), never from the global `price` token.
 - Every chip is tilted −2°. The old price is never in a chip and never rotated.
@@ -711,23 +711,23 @@ The Figma design system (Tuinmaximaal Design System → 02 Components) is the so
 
 Each pattern is its own sheet.
 
-- **Content block.** `@components/content-block.html`: `content-block`, `content-block-image-left`. The "one block that needs emphasis" with an image: one beige box with the photo flush to its edges, left or right. Never a padded box with a separately rounded image inside it.
-- **Image tile.** `@components/image-tile.html`: `image-tile`, `image-tile-plain`, `image-tile-intro`. A contained lifestyle photo with a heading, a price chip where there is a price, and one primary action. Two or six tiles in the intro are the big moment of a home or category page. The scrim is required: white text never sits on a bare photo.
+- **Content block.** `@components/content-block.html`. The "one block that needs emphasis" with an image: one beige box with the photo flush to its edges, left or right. Never a padded box with a separately rounded image inside it.
+- **Image tile.** `@components/image-tile.html`. A contained lifestyle photo with a heading, a price chip where there is a price, and one primary action. Two or six tiles in the intro are the big moment of a home or category page. The scrim is required: white text never sits on a bare photo.
 - **Intro link card.** `@components/link-card.html#link-card-intro`, three in a row: `link-card-intro-row`. In the beige intro only, and the one bordered coloured card. The link is green; #8BA407 on hover only, because it is 2.7:1 on beige.
 - **Upsell link card.** `@components/link-card.html#link-card-upsell`, a line drawing instead of a photo: `link-card-upsell-drawing`, two side by side: `link-card-upsell-pair`, on a beige or sand surface: `link-card-upsell-on-surface`. It points to a related page or offer (samplepakket, showroom, vergunning, montagepartner) inside the section it belongs to. In running content it stays at most `max-w-xl` wide.
-- **Content card.** `@components/content-card.html`: `content-card-stacked`, `content-card-stacked-row`, `content-card-thumb`, `content-card-thumb-row`. A photo, a title, a line of text and a link: the photo on top, or a thumbnail beside the text.
+- **Content card.** `@components/content-card.html`. A photo, a title, a line of text and a link: the photo on top, or a thumbnail beside the text.
 - **Blog post card.** `@components/blog-tile.html#post-card-grid`: the theme's post card, in a grid that fits up to four columns. Its 16:9 photo is the one editorial photo at that ratio; a post without a photo keeps the empty beige box.
-- **Filter pills.** `@components/filter-pills.html`: `filter-pills`, `filter-pills-blog-intro`. One row of category links above a list; the current one is filled and marked `aria-current`.
-- **Review cards.** `@components/review-card.html`: `review-summary`, `review-card`, `review-card-row`. Shop reviews only: there are no reviews per product.
-- **Quote.** `@components/quote.html`: `quote`, `quote-start`. A beige box beside a column of unboxed running text.
-- **Accordion.** `@components/accordion.html`: `accordion-closed`, `accordion-open`, `accordion-plain`, `accordion-plain-icon`, `accordion-list`. Outlined `rounded-1` rows with a grey plus and minus, 8px apart; the plain version has no box.
-- **FAQ.** `@components/faq.html`: `faq-list`, `faq-item-open`. The accordion with one question per row.
+- **Filter pills.** `@components/filter-pills.html`. One row of category links above a list; the current one is filled and marked `aria-current`.
+- **Review cards.** `@components/review-card.html`. Shop reviews only: there are no reviews per product.
+- **Quote.** `@components/quote.html`. A beige box beside a column of unboxed running text.
+- **Accordion.** `@components/accordion.html`. Outlined `rounded-1` rows with a grey plus and minus, 8px apart; the plain version has no box.
+- **FAQ.** `@components/faq.html`. The accordion with one question per row.
 - **Read-more fade.** `@components/read-more.html#read-more-text` for long running text; long spec lists use Tables → spec list. One fade per block; two expanders never sit directly under each other.
-- **Carousel arrows.** `@components/carousel-arrows.html`: `carousel-arrows-gallery`, `carousel-arrows-row`. Over a row of images only.
+- **Carousel arrows.** `@components/carousel-arrows.html`. Over a row of images only.
 
 ### Tables
 
-`@components/table.html`: `compare-table`, `compare-table-on-beige`, `spec-list`, `spec-list-short`.
+`@components/table.html`.
 
 - Data a visitor compares (product lines, roof types, sizes, specs) goes in a table, because visitors scan: a table beats paragraphs and tiles of the same facts.
 - No outlined wrapper. The current product's column has the orange frame and a flat badge on its top edge ("Deze overkapping"); a tint behind it only on white, never a green tint on beige or sand.
@@ -735,20 +735,20 @@ Each pattern is its own sheet.
 
 ### Filters
 
-`@components/filter-drawer.html`: `filter-drawer-bar`, `filter-drawer-bar-active`, `filter-drawer-group`, `filter-drawer-group-closed`, `filter-drawer-chips`, `filter-drawer-chips-empty`, `filter-drawer-sheet`, `filter-drawer-footer-count`, `filter-drawer-footer-empty`, `filter-drawer-footer-error`.
+`@components/filter-drawer.html`.
 
 - Every filter group is an outlined box. Options that would give no results are hidden, never greyed out, and show no counts.
 - On phones the filters open as a bottom sheet whose footer button says how many results the choice gives.
 
 ### Lists
 
-`@components/list.html`: `list-usps`, `list-base`, `list-plus-minus`.
+`@components/list.html`.
 
 - `.list-usps` (a #809700 check) for USPs and selling points; `.list-base` (a dash) for what is included ("Altijd meegeleverd"); plus and minus points with a green "+" and a grey "−", never a check.
 
 ### Shell
 
-`@components/logo-bar.html`: `logo-bar`. `@components/shell.html`: `shell-header`, `shell-menu`, `shell-menu-mobile`, `shell-menu-mobile-panel`, `shell-menu-legacy`, `shell-usp-bar`, `shell-mobile-search`, `shell-breadcrumbs`, `shell-footer`.
+`@components/logo-bar.html`. `@components/shell.html`.
 
 - Prototypes get the logo bar from the build script; never hand-build it, and never add a breadcrumb under it. The full shell is only for a question about the shell itself (the build reference's `--shell`).
 - **Header:** green with white text and white service links, a dark-green search field, an orange cart-count badge, and a red (logged out) or light-green (logged in) login indicator.
@@ -758,12 +758,12 @@ Each pattern is its own sheet.
 
 ### Product page
 
-`@pages/pdp.html`: `pdp-intro`, `pdp-buy-box`, `pdp-buy-box-direct-add`, `pdp-buy-box-cart`, `pdp-section-nav`, `pdp-sticky-buy-bar`, `pdp-content-order`. The layout of a product page, with the reason for each choice in its comments; [references/web/pdp.md](references/web/pdp.md) holds the facts it has to fit. Its parts have their own sheets:
+`@pages/pdp.html`. The layout of a product page, with the reason for each choice in its comments; [references/web/pdp.md](references/web/pdp.md) holds the facts it has to fit. Its parts have their own sheets:
 
-- **Sibling switcher.** `@components/sibling-switcher.html`: `sibling-switcher`, `sibling-switcher-open`, `sibling-switcher-loading`, `sibling-switcher-colour-loading`. Size and colour are links to sibling products, never options on one product.
-- **Info disclosure.** `@components/info-disclosure.html`: `info-disclosure`, `info-disclosure-open`, `info-disclosure-table`. An ⓘ toggle that opens an explanation in place (price, delivery cost), never a popover over the buy box.
-- **Buy-box rows.** `@components/buy-box-row.html`: `buy-box-rows`, `buy-box-row-delivery`, `buy-box-row-delivery-postcode`, `buy-box-row-delivery-postcode-result`, `buy-box-row-pickup`, `buy-box-row-usps`. Delivery cost comes from the postcode check in the delivery row.
-- **Section nav.** `@components/section-nav.html`: `section-nav`. Anchors only; the active link is green with a green underline.
+- **Sibling switcher.** `@components/sibling-switcher.html`. Size and colour are links to sibling products, never options on one product.
+- **Info disclosure.** `@components/info-disclosure.html`. An ⓘ toggle that opens an explanation in place (price, delivery cost), never a popover over the buy box.
+- **Buy-box rows.** `@components/buy-box-row.html`. Delivery cost comes from the postcode check in the delivery row.
+- **Section nav.** `@components/section-nav.html`. Anchors only; the active link is green with a green underline.
 
 ## Known exceptions
 

@@ -1,21 +1,35 @@
 #!/usr/bin/env node
 /**
- * Static checks on a built prototype: what a pattern can see, so the build checklist doesn't have to.
- * Prints `error` and `warn` lines, the sheet components used (their COMPONENT markers) and a placeholder
- * count; exits 1 on any error.
+ * Static checks on a built prototype, or with --snippet on any markup under review (a block, a template):
+ * the house-style rules in rules.mjs, plus, for a prototype, its structure. Prints `error` and `warn`
+ * lines, each with the rule and its fix, the sheet components used (their COMPONENT markers) and a
+ * placeholder count; exits 1 on any error.
  *
  * Usage: node check-prototype.mjs <prototype.html>
+ *        node check-prototype.mjs --snippet <file.html|.phtml>
  */
 import { readFileSync } from 'node:fs';
+import { lint, variantSections } from './rules.mjs';
 
-const [file] = process.argv.slice(2);
+const snippet = process.argv.includes('--snippet');
+const [file] = process.argv.slice(2).filter((a) => a !== '--snippet');
 if (!file) {
-    console.error('Usage: node check-prototype.mjs <prototype.html>');
+    console.error('Usage: node check-prototype.mjs [--snippet] <file>');
     process.exit(1);
 }
 const html = readFileSync(file, 'utf8');
 const errors = [];
 const warnings = [];
+const report = (findings, prefix = '') => {
+    for (const f of findings) (f.level === 'error' ? errors : warnings).push(`${prefix}${f.rule}: ${f.message}${f.where ? ` · ${f.where}` : ''}${f.count > 1 ? ` (${f.count}×)` : ''}`);
+};
+if (snippet) {
+    report(lint(html));
+    for (const message of errors) console.log(`error ${message}`);
+    for (const message of warnings) console.log(`warn  ${message}`);
+    console.log(`${errors.length} errors, ${warnings.length} warnings`);
+    process.exit(errors.length > 0 ? 1 : 0);
+}
 
 // Variants: 3 by default, at most 5, each named with a trade-off, one of them bold
 const registryText = html.match(/<script type="application\/json" id="prototype-variants">([\s\S]*?)<\/script>/)?.[1];
@@ -31,6 +45,9 @@ const sections = [...html.matchAll(/<section\b[^>]*\bdata-variant=["']([^"']+)["
 for (const key of new Set(sections)) {
     if (!registry.some((entry) => entry.key === key)) errors.push(`section data-variant="${key}" is not in the registry`);
 }
+for (const [tag, key] of html.matchAll(/<section\b[^>]*\bdata-variant=["']([^"']+)["'][^>]*>/g)) {
+    if (/\bclass=["'](?:[^"']*\s)?(?:flex|grid|block|hidden|inline-flex|contents)(?=[\s"'])/.test(tag)) errors.push(`variant ${key}: layout classes on the section; the switcher toggles its display, so wrap the layout in a child`);
+}
 if (registry.length > 1 && !registry.some(({ tradeoff }) => tradeoff?.startsWith('Bold:'))) errors.push('no trade-off starts with "Bold:"');
 
 // Unfilled skeleton markers
@@ -39,15 +56,14 @@ for (const marker of ['PLAN_LINE', 'THEME_CSS', 'HEAD_EXTRA', 'REGISTRY', 'LOGO_
 }
 if (!/<!--\s*PLAN:\s*Question:/.test(html)) errors.push('no PLAN line starting with "Question:"');
 
-// Classes: theme tokens only
-const classes = [...html.matchAll(/\bclass(?:Name)?=(?:"([^"]*)"|'([^']*)'|\{`([^`]*)`\})/g)].flatMap((match) => (match[1] ?? match[2] ?? match[3]).split(/\s+/));
-const flag = (test, message) => {
-    const hits = [...new Set(classes.filter(test))];
-    if (hits.length > 0) errors.push(`${message}: ${hits.slice(0, 8).join(' ')}`);
-};
-flag((name) => name.includes('has-['), 'has-[…] variant (copy the choice card from components/choice-card.html)');
-flag((name) => /-\[[^\]]+\]/.test(name) && !name.includes('has-['), 'arbitrary value');
-flag((name) => name === 'btn-size-lg', 'btn-size-lg');
+// House-style rules, per variant (the skeleton's own frame and switcher are exempt)
+for (const { key, html: section } of variantSections(html)) report(lint(section), `variant ${key}: `);
+
+// The builder moves author styles into <head>. Exempt the embedded theme, not the added styles.
+const head = html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0] ?? '';
+const authorStyles = head.replace(/<style\b[^>]*>[\s\S]*?<\/style>/i, (style) =>
+    style.includes('/* Running text is 15px in new designs') ? '' : style);
+report(lint(authorStyles).filter(({ rule }) => rule === 'inline-style'), 'head: ');
 
 // Opens by double-click: no local fetches or local modules, which file:// blocks
 if (/\bfetch\(\s*["'`](?!https?:)/.test(html) || /XMLHttpRequest/.test(html)) errors.push('fetches a local file: inline the data');

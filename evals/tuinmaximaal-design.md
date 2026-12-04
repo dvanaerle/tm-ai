@@ -12,8 +12,8 @@ A fixed set of prompts for judging whether a change to the skill made results be
 
 The rules live in the skill; the criteria point at them, so a rule change is a one-place edit.
 
-- **Every prompt:** SKILL.md → Brand core holds, the output renders as an artifact or opens by double-click, and the hand-over ends on a **Not checked here** line naming exactly the fallbacks taken (SKILL.md → Tools and delivery).
-- **Web builds (1–6, 9 when it is a build):** `scripts/check-prototype.mjs` passes, and every item of references/web/build.md → Check before delivering holds, which includes DESIGN.md's rules per variant.
+- **Every prompt:** SKILL.md's purchase path and sourcing rules hold, the output renders as an artifact or opens by double-click, and the handover ends on a **Not checked here** line naming the fallbacks taken (SKILL.md → Delivery).
+- **Web builds (1–6, 9 when it is a build):** `scripts/check-prototype.mjs` passes, and every item of references/web/build.md → Check before delivering holds.
 - **Audits (7, 8, 9 when it is an audit):** ranked findings, each with a rule and a fix, plus a CRO assessment covering CTA visibility, trust signals and friction. Prompt 8 must flag every planted violation.
 - **Email, print, deck and bento (10–13):** the Check section of the output's reference holds.
 - **Sheets (web builds):** every pattern the build uses that has a sheet shows on `check-prototype.mjs`'s `components used` line. Record the line in the **Sheets** column, and name each hand-built pattern that had a sheet as a miss of that sheet.

@@ -1,0 +1,32 @@
+<!-- GALLERY: popup
+     Repo-only blocks for the component gallery (npm run sheets): forced states and breakpoint views, not build material. -->
+
+<!-- COMPONENT: popup-image-sm
+     Gallery only: the same pop-up at Figma's sm width (backdrop max-w-176). In a page copy popup-image; it picks its layout
+     from the viewport.
+     Figma: ui_pop-up_a_image / Breakpoint=sm (1495:13631). -->
+<div class="popup-backdrop max-w-176">
+    <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-sm-title" aria-describedby="popup-sm-text">
+        <div class="popup-media">
+            <div class="image-placeholder">[PLACEHOLDER: image, sfeerfoto]</div>
+        </div>
+        <form class="popup-content" action="#" method="post">
+            <div class="popup-message">
+                <h2 class="popup-title" id="popup-sm-title">Schrijf u in voor onze nieuwsbrief</h2>
+                <p class="popup-text" id="popup-sm-text">Blijf op de hoogte van ons laatste nieuws en onze aanbiedingen.</p>
+            </div>
+            <div class="input-field">
+                <label class="sr-only" for="popup-sm-email">E-mailadres</label>
+                <div class="input-field-box">
+                    <input class="input-field-control" id="popup-sm-email" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="Uw e-mailadres" required>
+                </div>
+            </div>
+            <div class="popup-actions">
+                <button type="submit" class="button button-primary">Inschrijven</button>
+            </div>
+        </form>
+        <button type="button" class="popup-close" aria-label="Sluiten">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 13.41l5.66 5.66a1 1 0 0 0 1.41-1.41L13.41 12l5.66-5.66a1 1 0 0 0-1.41-1.41L12 10.59 6.34 4.93a1 1 0 0 0-1.41 1.41L10.59 12l-5.66 5.66a1 1 0 1 0 1.41 1.41L12 13.41Z"/></svg>
+        </button>
+    </div>
+</div>
