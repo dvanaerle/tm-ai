@@ -4,15 +4,13 @@ The source is Marketing's brand story and brandbook extension (September 2026). 
 
 ## Facts
 
-Use these as proof. Each one belongs to a link in the chain.
-
 | Fact | Value |
 | --- | --- |
 | Founded | 2013 |
 | Own brand | Gumax®: developed, patented and produced in-house |
 | Quality | CE marking on all verandas, TÜV Nord audits, tests under extreme weather |
 | Materials | aluminium 25% stronger than standard aluminium, load capacity 80 kg/m²; HDPE rubbers; AkzoNobel coating (Superior Coating) |
-| Spec table | construction of 6063-T6 and 6061-T6 aluminium, reinforced with a steel strip; certified to EN 1090-1 (TÜV NORD). Write these codes in spec tables only. |
+| Spec table | construction of 6063-T6 and 6061-T6 aluminium, reinforced with a steel strip; certified to EN 1090-1 (TÜV NORD). |
 | Warehouse | over 27.000 m², everything in stock |
 | Team | over 250 employees, more than 30.000 orders a year |
 | Showrooms | 11, in the Netherlands, Germany and the United Kingdom |
@@ -24,7 +22,7 @@ Leave awards out (a Marketing decision). The modular system is a product feature
 
 ## The three core USPs
 
-These lead in every text that sells. Present the lowest price as a result of the chain, never on its own.
+These lead in every text that sells.
 
 | USP | Core message | Standard wording (`u`; for a `je` channel change the address form and keep every word and number) |
 | --- | --- | --- |
@@ -37,8 +35,6 @@ Supporting proof points back the core USPs and never outrank them:
 - **Easy to assemble yourself** (supports service): _"U monteert zelf en bespaart montagekosten."_
 - **Everything in stock, fast delivery** (supports price): _"Vandaag besteld, snel en met zorg thuis."_
 - **Proven trust** (supports all three): over 200.000 households, more than 30.000 orders a year, thousands of independent reviews.
-
-Write a USP benefit-first too. The warranty is the feature; peace of mind is the benefit: _"Zo geniet u zorgeloos van uw buitenruimte, in elk seizoen."_
 
 ## Model text
 
@@ -60,4 +56,4 @@ Marketing's "Over ons" text is the reference for tone, structure and word choice
 | Shading Panel colours | slats in five colours; take the names and RAL numbers from the glossary's colour rows, and the colours of a specific panel from the product data |
 | Roof types | opaal polycarbonaat, melkglas, helder glas |
 
-The glossary per language holds every other product term: [nl-de.md](glossary/nl-de.md), [nl-fr.md](glossary/nl-fr.md), [nl-en.md](glossary/nl-en.md), [nl-pl.md](glossary/nl-pl.md). For a term in neither place, ask Marketing.
+Ask Marketing about names absent from the brand tables and glossary.
