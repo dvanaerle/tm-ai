@@ -1,6 +1,6 @@
 # Claim rules
 
-Legal overrides every source. Omit conflicting claims and flag them for Legal. State only the conditions and exclusions listed here.
+Legal overrides every source. State only the conditions and exclusions listed here.
 
 - **Lowest price.** Attribute it to own production, direct delivery and volume. The guarantee covers complete sets of verandas, sliding doors and automatic sun shading found cheaper elsewhere. Voucher of € 50 in NL, BE, FR and DE or £ 50 in the UK.
 - **Warranty.** Ten years on verandas and glass sliding doors. Accessories have shorter terms. Quote other terms only from the brief.
