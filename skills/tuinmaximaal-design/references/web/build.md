@@ -59,7 +59,7 @@ Write `<name>-v1.variants.html` with the PLAN line, the registry and one section
 <section data-variant="A"><div>…</div></section>
 ```
 
-Every pattern that has a sheet (DESIGN.md → Components names each `@components/…` or `@pages/…` file; [components.md](components.md) maps the Figma design system's buttons, fields, dropdowns, breadcrumbs, pagination, cards, accordion, alerts, modals and pop-ups to theirs) comes from it: read the sheet, copy the block whole with its `<!-- COMPONENT: name -->` marker, and change only the content, the placement and the spacing around it. A pattern without a sheet is built from the prose and has no marker. Keep display classes off the `section`; wrap the layout in a child. Extra styles go in a `<style type="text/tailwindcss">` block, using only theme classes in `@apply`: one unknown class stops the whole style block. React's `<script src>` tags and the `text/babel` root go in the same file. Then build:
+Every pattern that has a sheet block comes from it: `node scripts/block.mjs` lists the blocks with their use, `node scripts/block.mjs <marker>…` prints them. Copy each block whole with its `<!-- COMPONENT: name -->` marker, and change only the content, the placement and the spacing around it. A pattern without a sheet is built from the prose and has no marker. Keep display classes off the `section`; wrap the layout in a child. Extra styles go in a `<style type="text/tailwindcss">` block, using only theme classes in `@apply`: one unknown class stops the whole style block. React's `<script src>` tags and the `text/babel` root go in the same file. Then build:
 
 ```
 node scripts/new-prototype.mjs <name>-v1.variants.html            # writes <name>-v1.html

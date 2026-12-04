@@ -1,0 +1,39 @@
+<!-- GALLERY: modal
+     Repo-only blocks for the component gallery (npm run sheets): forced states and breakpoint views, not build material. -->
+
+<!-- COMPONENT: modal-breakpoints
+     Gallery only: the same modal at Figma's sm (backdrop max-w-176) and xs (backdrop max-w-90) widths, side by side.
+     In a page copy the modal block; it picks its layout from the viewport.
+     Figma: ui_modal / Breakpoint=sm (1495:12617), Breakpoint=xs (1495:12616). -->
+<div class="flex flex-wrap items-start gap-6">
+    <div class="modal-backdrop w-full max-w-176">
+        <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modal-sm-title" aria-describedby="modal-sm-text">
+            <div class="modal-body">
+                <svg class="modal-icon" viewBox="0 0 68 68" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M28.07 10.54c2.6-4.62 9.25-4.62 11.86 0L58.9 44.27c2.55 4.53-.73 10.13-5.93 10.13H15.03c-5.2 0-8.48-5.6-5.93-10.13L28.07 10.54ZM37.4 44.2a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 0 1 6.8 0ZM34 17a3.4 3.4 0 0 0-3.4 3.4v10.2a3.4 3.4 0 1 0 6.8 0V20.4A3.4 3.4 0 0 0 34 17Z"/></svg>
+                <div class="modal-message">
+                    <h2 class="modal-title" id="modal-sm-title">[PLACEHOLDER: modal title]</h2>
+                    <p class="modal-text" id="modal-sm-text">[PLACEHOLDER: one or two lines on what happens and what the visitor decides]</p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="button button-secondary">Annuleren</button>
+                <button type="button" class="button button-primary">[PLACEHOLDER: main action]</button>
+            </div>
+        </div>
+    </div>
+    <div class="modal-backdrop w-full max-w-90">
+        <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modal-xs-title" aria-describedby="modal-xs-text">
+            <div class="modal-body">
+                <svg class="modal-icon" viewBox="0 0 68 68" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M28.07 10.54c2.6-4.62 9.25-4.62 11.86 0L58.9 44.27c2.55 4.53-.73 10.13-5.93 10.13H15.03c-5.2 0-8.48-5.6-5.93-10.13L28.07 10.54ZM37.4 44.2a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 0 1 6.8 0ZM34 17a3.4 3.4 0 0 0-3.4 3.4v10.2a3.4 3.4 0 1 0 6.8 0V20.4A3.4 3.4 0 0 0 34 17Z"/></svg>
+                <div class="modal-message">
+                    <h2 class="modal-title" id="modal-xs-title">[PLACEHOLDER: modal title]</h2>
+                    <p class="modal-text" id="modal-xs-text">[PLACEHOLDER: one or two lines on what happens and what the visitor decides]</p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="button button-secondary">Annuleren</button>
+                <button type="button" class="button button-primary">[PLACEHOLDER: main action]</button>
+            </div>
+        </div>
+    </div>
+</div>

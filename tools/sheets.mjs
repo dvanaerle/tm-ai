@@ -39,7 +39,9 @@ const allSheets = files.map((file) => {
     const source = read(file);
     const header = source.match(/<!--\s*SHEET:[\s\S]*?-->/)?.[0] ?? '';
     const use = header.match(/Use:\s*(.+)/)?.[1].trim() ?? '';
-    return { file, name: basename(file, '.html'), use, blocks: blocksOf(source.slice(source.indexOf(header) + header.length)) };
+    const gallery = join(workspace, 'tools/design-sync/gallery', basename(file));
+    const extra = existsSync(gallery) ? blocksOf(readFileSync(gallery, 'utf8').replace(/\r\n/g, '\n')) : [];
+    return { file, name: basename(file, '.html'), use, blocks: [...blocksOf(source.slice(source.indexOf(header) + header.length)), ...extra] };
 });
 
 // A page sheet stands in for parts with their own sheet as `<p class="pdp-slot">[PLACEHOLDER: …, marker]</p>`.
