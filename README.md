@@ -67,7 +67,7 @@ The organization's copies load next to your links. To keep only the links, set `
 
 `tuinmaximaal-design` is split into three skills on trial in `experimental/`. `skills:install` links them next to the released skill; none is released yet.
 
-- `tuinmaximaal-web-design`: Tuinmaximaal web pages in the design system: grill → prototype → review → iterate, ending in a hand-off.
+- `tuinmaximaal-web-design`: Tuinmaximaal web pages in the design system: an interview, then prototypes built from the component sheets.
 - `tuinmaximaal-email`: campaign, service and transactional emails, from a brief to a review page and table HTML; works without Node.
 - `tuinmaximaal-present`: user-invoked; a deck or bento sheet of design work. Desktop only: Node and Playwright.
 

@@ -5,15 +5,17 @@
  *
  * Usage: node evals/ablation/setup.mjs [root] [--conditions A,B,C] [--tasks T1,T2] [--reps 3]
  *        (default root: ../../.ablation beside the repo; every condition carries the scripts, assets and sheets)
+ *        node evals/ablation/setup.mjs [root] --skill Old=<dir> --skill New=<dir> [--tasks …] [--reps …]
+ *        (one condition per --skill: that whole skill folder, to compare two versions of a skill)
  */
 import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 const repo = resolve(import.meta.dirname, '../..');
-const { values: opts, positionals } = parseArgs({ allowPositionals: true, options: { conditions: { type: 'string' }, tasks: { type: 'string' }, reps: { type: 'string', default: '3' } } });
+const { values: opts, positionals } = parseArgs({ allowPositionals: true, options: { conditions: { type: 'string' }, tasks: { type: 'string' }, reps: { type: 'string', default: '3' }, skill: { type: 'string', multiple: true } } });
 const root = resolve(positionals[0] ?? join(repo, '../../.ablation'));
 const skill = join(repo, 'skills/tuinmaximaal-design');
 const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', env: { ...process.env, GIT_AUTHOR_DATE: '2026-12-04T12:00:00Z', GIT_COMMITTER_DATE: '2026-12-04T12:00:00Z' } }).trim();
@@ -41,7 +43,8 @@ const ALL_TASKS = {
     T6: 'Prototype a Tuinmaximaal contact form showing the default, focus, error and success states.',
 };
 const pick = (all, list) => Object.fromEntries(Object.entries(all).filter(([k]) => !list || list.split(',').includes(k)));
-const CONDITIONS = pick(ALL_CONDITIONS, opts.conditions);
+const skills = Object.fromEntries((opts.skill ?? []).map((spec) => [spec.split('=')[0], resolve(spec.slice(spec.indexOf('=') + 1))]));
+const CONDITIONS = opts.skill ? Object.fromEntries(Object.entries(skills).map(([name, dir]) => [name, readdirSync(dir)])) : pick(ALL_CONDITIONS, opts.conditions);
 const TASKS = pick(ALL_TASKS, opts.tasks);
 
 rmSync(root, { recursive: true, force: true });
@@ -50,7 +53,7 @@ for (const [condition, parts] of Object.entries(CONDITIONS)) {
     const dir = join(root, 'src', condition);
     mkdirSync(join(dir, 'design'), { recursive: true });
     writeFileSync(join(dir, 'AGENTS.md'), AGENTS);
-    for (const part of parts) cpSync(join(skill, part), join(dir, 'design', part), { recursive: true });
+    for (const part of parts) cpSync(join(skills[condition] ?? skill, part), join(dir, 'design', part), { recursive: true });
     git(dir, 'init', '-q', '-b', 'main');
     git(dir, 'add', '-A');
     git(dir, '-c', 'user.name=eval', '-c', 'user.email=eval@example.invalid', 'commit', '-q', '-m', 'Workspace');

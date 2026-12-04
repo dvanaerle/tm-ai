@@ -533,21 +533,6 @@ Each sheet's comments as they stood before the trim: Figma nodes, theme template
      Plus and minus points: a "+" and a "−" icon, not a check. Pluses first, in one list or two side by side. -->
 ```
 
-### components/logo-bar.html
-
-```html
-<!-- SHEET: logo-bar
-     Use: DESIGN.md → Components → Shell.
-     Theme classes: container, and the shell colour token bg-header.
-     Prototype-only classes (tools/design-sync/components.css): image-placeholder, as the logo's stand-in in this sheet only.
-     Source: assets/prototype-skeleton.html, the page frame every prototype gets; the full shell is components/shell.html.
-     new-prototype.mjs writes this bar into every prototype and replaces LOGO_SVG
-     with the real logo (assets/logo.svg at h-11 w-auto). The grey box below stands in for that logo here. -->
-<!-- COMPONENT: logo-bar
-     The single green bar every prototype opens with, h-15 with the logo at h-11 at every breakpoint:
-     centred on phones and tablets, left from lg. Swap it for the full shell only when the question is about the shell. -->
-```
-
 ### components/message.html
 
 ```html
