@@ -1,9 +1,9 @@
 ---
-name: tuinmaximaal-design-next
-description: Experimental rework of tuinmaximaal-design. Use only when the user names tuinmaximaal-design-next, for Tuinmaximaal or Gumax designs - web prototypes, emails, print, decks, bento sheets, reviews and new components.
+name: tuinmaximaal-web-design
+description: Design Tuinmaximaal or Gumax web pages, sections and components in the house system. Use for new web designs and prototypes, feedback rounds, design audits of existing pages, hand-offs and new components; also emails, decks and bento sheets.
 ---
 
-# Tuinmaximaal design
+# Tuinmaximaal web design
 
 Design for Tuinmaximaal and Gumax. Start each job at its entry below; every reference ends by naming the next one.
 
@@ -18,11 +18,10 @@ Every fact on a design comes from one of these sources, the user or the live sho
 
 ## Start here
 
-- **A new design** (web, email, print, deck or bento): [grill.md](references/grill.md).
+- **A new design** (web, email, deck or bento): [grill.md](references/grill.md).
 - **Feedback on a design:** [iterate.md](references/iterate.md), from the previous version's source. If only the built file survives, rebuild the source and say so.
 - **Audit an existing page, screenshot or snippet:** [audit.md](references/audit.md).
 - **The user accepts a design, or asks to add a component:** [promote.md](references/promote.md).
-- **Figma changed a component:** [figma.md](references/figma.md).
 
 ## Delivery
 

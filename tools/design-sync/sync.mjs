@@ -17,6 +17,7 @@ import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { compile } from 'tailwindcss';
 import { lint } from '@google/design.md/linter';
+import { skillDir as defaultSkillDir } from '../design-skill.mjs';
 
 const workspace = resolve(import.meta.dirname, '../..');
 const defaultThemePath = resolve(workspace, '../ecom2-m2-magento/app/design/frontend/Tuinmaximaal/base');
@@ -27,7 +28,7 @@ const { values, positionals } = parseArgs({
 });
 
 const themePath = resolve(positionals[0] ?? process.env.TM_THEME_PATH ?? defaultThemePath);
-const skillDir = resolve(values['skill-dir'] ?? join(workspace, 'experimental/tuinmaximaal-design-next'));
+const skillDir = resolve(values['skill-dir'] ?? defaultSkillDir);
 const tailwindDir = join(themePath, 'web/tailwind');
 const read = (file) => readFileSync(join(tailwindDir, file), 'utf8').replace(/\r\n/g, '\n');
 // `theme/…` paths are the theme's own component CSS; the rest live in components/

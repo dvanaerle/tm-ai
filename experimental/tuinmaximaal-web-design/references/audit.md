@@ -29,7 +29,7 @@ Check the input against every section of DESIGN.md and every visual principle's 
 ## 4. Refine checklist
 
 - **Polish:** same-role text styled the same, consistent icon sizes, image ratios fixed so nothing shifts, consistent terminology and capitalisation.
-- **Harden:** the longest German and French strings fit (text runs 30–40% longer than Dutch): buttons grow with their label, flex and grid children can shrink (`min-w-0`), long product names clamp or wrap without breaking the layout. Prices, dates and numbers use the market's format.
+- **Harden:** text fits at the lengths DESIGN.md → Design principles → Multi-country sets: buttons grow with their label, flex and grid children can shrink (`min-w-0`), long product names clamp or wrap without breaking the layout. Prices, dates and numbers use the market's format (`tuinmaximaal-copy` → Market, when installed).
 - **Adapt to mobile:** the layout holds at every breakpoint; nothing depends on hover; multi-column layouts stack in a sensible order.
 
 ## 5. CRO lens
@@ -37,7 +37,7 @@ Check the input against every section of DESIGN.md and every visual principle's 
 - **CTA visibility:** is the one primary action obvious in the first viewport on mobile and desktop, labelled with what happens next, without competing buttons of equal weight? Does it follow the purchase path?
 - **Trust signals:** are specs, the guarantee, the shop score and delivery terms (time, costs) shown near the decision point, concrete rather than vague?
 - **Friction:** count the steps and distractions between arrival and the configurator or cart: hidden or unclear prices, surprise costs, extra fields, dead ends, a quote detour, choices without guidance, long DE/FR labels that push the CTA below the fold.
-- **Content:** run [pdp.md → Content audit](pdp.md#content-audit) on every block, on any page type. Benchmark the page against how Coolblue solves it.
+- **Content:** run [block-audit.md](block-audit.md) on every block. Benchmark the page against how Coolblue solves it.
 
 ## 6. Report
 

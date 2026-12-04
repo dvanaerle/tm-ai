@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 /**
- * Adds a proposal from a design session to the design skill's sheets (experimental/tuinmaximaal-design-next until the switch-over): the block goes into
+ * Adds a proposal from a design session to the design skill's sheets (tools/design-skill.mjs names its folder): the block goes into
  * components/<sheet>.html (pages/<sheet>.html for a page sheet that already lives there), its
  * classes into tools/design-sync/components/<sheet>.css, then the sync, the sheet checks and the
  * gallery run. The DESIGN.md line is the one manual step: the script prints it with its section.
- * The proposal format is in experimental/tuinmaximaal-design-next/references/promote.md (until the switch-over).
+ * The proposal format is in the skill's references/promote.md.
  *
  * Usage: npm run component:add -- <name>.proposal.html
  */
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { skillDir } from './design-skill.mjs';
 
 const workspace = resolve(import.meta.dirname, '..');
-const skillDir = join(workspace, 'experimental/tuinmaximaal-design-next');
 const [input] = process.argv.slice(2);
 if (!input) {
     console.error('Usage: npm run component:add -- <name>.proposal.html');

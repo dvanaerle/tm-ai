@@ -4,7 +4,7 @@ The shop and data constraints a design has to fit.
 
 ## Markets
 
-Tuinmaximaal sells in the Netherlands, Belgium, Germany, France and the UK; Gumax is the own brand. Layouts carry German and French strings (DESIGN.md → Design principles → Multi-country).
+Tuinmaximaal sells in the Netherlands, Belgium, Germany, France and the UK; Gumax is the own brand.
 
 ## Purchase path
 

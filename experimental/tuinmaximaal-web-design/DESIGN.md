@@ -596,7 +596,7 @@ Motion confirms a state change: 100–300ms, ease-out or ease-in-out, on transfo
 
 ## Components
 
-Implementations live as sheets in `components/` and `pages/`; the rules below are what markup can't show, and the one place that says when to use each sheet (a sheet's `Use:` line points back here). Where Figma and the live theme differ, the sheets follow Figma and the difference is theme work ([references/figma.md](references/figma.md)).
+Implementations live as sheets in `components/` and `pages/`; the rules below are what markup can't show, and the one place that says when to use each sheet (a sheet's `Use:` line points back here). Where Figma and the live theme differ, the sheets follow Figma and the difference is theme work.
 
 ### Buttons
 
@@ -659,7 +659,7 @@ Implementations live as sheets in `components/` and `pages/`; the rules below ar
 
 ### Product page
 
-`@pages/pdp.html` holds the layout and its reasons; [PRODUCT.md](PRODUCT.md) holds the product facts and [references/pdp.md](references/pdp.md) the content audit. Its parts:
+`@pages/pdp.html` holds the layout and its reasons; [PRODUCT.md](PRODUCT.md) holds the product facts and [references/pdp.md](references/pdp.md) what the page is for; every block passes [references/block-audit.md](references/block-audit.md). Its parts:
 
 - **Sibling switcher.** `@components/sibling-switcher.html`. Size and colour link to sibling products.
 - **Info disclosure.** `@components/info-disclosure.html`. An ⓘ toggle that explains in place, under the line it belongs to.

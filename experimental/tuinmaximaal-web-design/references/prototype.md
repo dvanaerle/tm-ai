@@ -28,7 +28,7 @@ Write `<name>-v1.variants.html`: the registry and one section per variant (the h
 
 Without Node, fill `assets/prototype-skeleton.html` by hand: the theme from `assets/theme.css`, the logo from `assets/logo.svg`, the registry and the sections.
 
-The switcher shows from two variants up: ←/→ or the number keys, and `?variant=B` keeps the choice across reloads. Where the user asks for the evidence, a switcher toggle shows each block's source and grade ([iterate.md → Evidence](iterate.md#evidence)).
+The switcher shows from two variants up: ←/→ or the number keys, and `?variant=B` keeps the choice across reloads.
 
 Done when the build opens and every registry entry has its section.
 
