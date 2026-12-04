@@ -8,7 +8,7 @@ import { test } from 'node:test';
 const root = join(import.meta.dirname, '../..');
 const skills = [
     { dir: 'skills/tuinmaximaal-design', purchasePath: 'SKILL.md' },
-    { dir: 'experimental/tuinmaximaal-design-next', purchasePath: 'PRODUCT.md' },
+    { dir: 'experimental/tuinmaximaal-web-design', purchasePath: 'PRODUCT.md' },
 ].filter(({ dir }) => existsSync(join(root, dir)));
 
 for (const { dir, purchasePath } of skills) {

@@ -63,9 +63,9 @@ The organization's copies load next to your links. To keep only the links, set `
 
 </details>
 
-## Experimental: tuinmaximaal-design-next
+## Experimental: tuinmaximaal-web-design
 
-`experimental/tuinmaximaal-design-next` is the reworked design skill on trial: grill → prototype → review → promote, with fewer scripts. `skills:install` links it next to the released skill; call it by name. It isn't released. Until the switch-over, `skills/tuinmaximaal-design` is frozen and the sync, sheet and component tools below write to the experimental copy.
+`experimental/tuinmaximaal-web-design` is the reworked design skill on trial, scoped to web design: grill → prototype → review → promote, plus audits of existing pages. `skills:install` links it next to the released skill. It isn't released. Until the switch-over, `skills/tuinmaximaal-design` is frozen and the sync, sheet and component tools below write to the folder [`tools/design-skill.mjs`](tools/design-skill.mjs) names; releasing it is a `git mv` to `skills/` plus that one path.
 
 ## Design system sync
 
@@ -83,6 +83,8 @@ npm run design:sync -- [themePath]   # default: ../ecom2-m2-magento/app/design/f
 npm run sheets [-- <sheet>]                     # gallery in tmp/components/
 npm run component:add -- <file>.proposal.html   # add a block proposed in a design session
 ```
+
+When Figma changes a component, rebuild its sheet with [tools/design-sync/FIGMA.md](tools/design-sync/FIGMA.md).
 
 Ask a design session anywhere to add a component, section or pattern to the skill and it writes a proposal file; in Claude Code on this repo, "add this proposal" adds it and opens a PR.
 

@@ -10,28 +10,23 @@
      .button alone is Size=M and inline-flex: no w-fit needed. With an icon, wrap the label in a <span>; an icon-only button takes aria-label. -->
 
 <!-- COMPONENT: button-primary
-     One per view. Verandas and structures: the configurator; every other product: the cart.
-     Figma: Button / Size=M, Style=Primary, Icon=None (1287:11236). -->
+     One per view. Verandas and structures: the configurator; every other product: the cart. -->
 <a href="#" class="button button-primary">Stel nu samen</a>
 
 <!-- COMPONENT: button-secondary
-     The second action, or the main one where a primary would be a second green button.
-     Figma: Button / Size=M, Style=Secondary, Icon=None (1287:11460). -->
+     The second action, or the main one where a primary would be a second green button. -->
 <a href="#" class="button button-secondary">Bekijk alle veranda's</a>
 
 <!-- COMPONENT: button-tertiary
-     A quiet action on white: filters, "meer laden", cancel.
-     Figma: Button / Size=M, Style=Tertiary, Icon=None (6732:35748). -->
+     A quiet action on white: filters, "meer laden", cancel. -->
 <button type="button" class="button button-tertiary">Annuleren</button>
 
 <!-- COMPONENT: button-transparent
-     A link-weight action with no box, such as "Lees verder" with a trailing arrow; replaces the theme's link-like btn-tertiary.
-     Figma: Button / Size=M, Style=Transparent, Icon=Trailing (1287:13274). -->
+     A link-weight action with no box, such as "Lees verder" with a trailing arrow; replaces the theme's link-like btn-tertiary. -->
 <a href="#" class="button button-transparent"><span>Lees verder</span><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.293 3.293a1 1 0 0 1 1.414 0l6 6a1 1 0 0 1 0 1.414l-6 6a1 1 0 0 1-1.414-1.414L14.586 11H3a1 1 0 1 1 0-2h11.586l-4.293-4.293a1 1 0 0 1 0-1.414Z"/></svg></a>
 
 <!-- COMPONENT: button-sizes
-     Every style in S, M, L, XL and 2XL (36, 40, 42, 46 and 60px high). M is the default; L and XL switch to a 15px bold label, 2XL to 18px.
-     Figma: Button / Size=S|M|L|XL|2XL, Style=Primary|Secondary|Tertiary|Transparent, Icon=None (e.g. 1286:12714, 1287:11236, 1287:11243, 1287:11250, 1287:11257). -->
+     Every style in S, M, L, XL and 2XL (36, 40, 42, 46 and 60px high). M is the default; L and XL switch to a 15px bold label, 2XL to 18px. -->
 <div class="grid gap-4">
     <div class="flex flex-wrap items-center gap-3">
         <button type="button" class="button button-primary button-s">Bestellen S</button>
@@ -64,8 +59,7 @@
 </div>
 
 <!-- COMPONENT: button-icon-leading
-     An icon that says what the action does, before the label. Icon 20px (24px at 2XL), 6px gap.
-     Figma: Button / Size=M, Icon=Leading, Style=Primary|Secondary|Tertiary|Transparent (1287:11912, 1287:12137, 6732:35750, 1287:12612). -->
+     An icon that says what the action does, before the label. Icon 20px (24px at 2XL), 6px gap. -->
 <div class="flex flex-wrap items-center gap-3">
     <button type="button" class="button button-primary"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 1a1 1 0 0 0 0 2h1.22l.305 1.222a.997.997 0 0 0 .01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 0 0 0-2H6.414l1-1H14a1 1 0 0 0 .894-.553l3-6A1 1 0 0 0 17 3H6.28l-.31-1.243A1 1 0 0 0 5 1H3ZM16 16.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM6.5 18a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg><span>In winkelwagen</span></button>
     <button type="button" class="button button-secondary"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 1a1 1 0 0 0 0 2h1.22l.305 1.222a.997.997 0 0 0 .01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 0 0 0-2H6.414l1-1H14a1 1 0 0 0 .894-.553l3-6A1 1 0 0 0 17 3H6.28l-.31-1.243A1 1 0 0 0 5 1H3ZM16 16.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM6.5 18a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg><span>In winkelwagen</span></button>
@@ -74,8 +68,7 @@
 </div>
 
 <!-- COMPONENT: button-icon-trailing
-     An icon after the label: an arrow for "go on" or "go to".
-     Figma: Button / Size=M, Icon=Trailing, Style=Primary|Secondary|Tertiary|Transparent (1287:13268, 1287:13270, 6732:35752, 1287:13274). -->
+     An icon after the label: an arrow for "go on" or "go to". -->
 <div class="flex flex-wrap items-center gap-3">
     <a href="#" class="button button-primary"><span>Bekijk alles</span><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.293 3.293a1 1 0 0 1 1.414 0l6 6a1 1 0 0 1 0 1.414l-6 6a1 1 0 0 1-1.414-1.414L14.586 11H3a1 1 0 1 1 0-2h11.586l-4.293-4.293a1 1 0 0 1 0-1.414Z"/></svg></a>
     <a href="#" class="button button-secondary"><span>Bekijk alles</span><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.293 3.293a1 1 0 0 1 1.414 0l6 6a1 1 0 0 1 0 1.414l-6 6a1 1 0 0 1-1.414-1.414L14.586 11H3a1 1 0 1 1 0-2h11.586l-4.293-4.293a1 1 0 0 1 0-1.414Z"/></svg></a>
@@ -84,8 +77,7 @@
 </div>
 
 <!-- COMPONENT: button-icon-only
-     A square icon button where the icon says it all; the label goes in aria-label. 40px at M; 24px icon from L, 32px at 2XL.
-     Figma: Button / Size=M, Icon=Only, Style=Primary|Secondary|Tertiary|Transparent (1287:14568, 1287:14570, 6732:35754, 1287:14574). -->
+     A square icon button where the icon says it all; the label goes in aria-label. 40px at M; 24px icon from L, 32px at 2XL. -->
 <div class="flex flex-wrap items-center gap-3">
     <button type="button" class="button button-primary button-icon" aria-label="Foto's bekijken"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4 3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H4Zm12 12H4l4-8 3 6 2-4 3 6Z"/></svg></button>
     <button type="button" class="button button-secondary button-icon" aria-label="Foto's bekijken"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4 3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H4Zm12 12H4l4-8 3 6 2-4 3 6Z"/></svg></button>
@@ -94,8 +86,7 @@
 </div>
 
 <!-- COMPONENT: button-icon-round
-     The round icon button: the same sizes as button-icon-only, fully rounded.
-     Figma: Button / Size=M, Icon=Only (Round), Style=Primary|Secondary|Tertiary|Transparent (1287:15668, 1287:15670, 6732:35756, 1287:15674). -->
+     The round icon button: the same sizes as button-icon-only, fully rounded. -->
 <div class="flex flex-wrap items-center gap-3">
     <button type="button" class="button button-primary button-icon button-round" aria-label="Foto's bekijken"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4 3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H4Zm12 12H4l4-8 3 6 2-4 3 6Z"/></svg></button>
     <button type="button" class="button button-secondary button-icon button-round" aria-label="Foto's bekijken"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4 3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H4Zm12 12H4l4-8 3 6 2-4 3 6Z"/></svg></button>
@@ -104,8 +95,7 @@
 </div>
 
 <!-- COMPONENT: button-icon-sizes
-     Icon-only and round in every size (36, 40, 44, 48 and 60px square), shown in Secondary.
-     Figma: Button / Style=Secondary, Icon=Only|Only (Round), Size=S…2XL (e.g. 1287:14562, 1287:14570, 1287:14578, 1287:15662, 1287:15670, 1287:15678). -->
+     Icon-only and round in every size (36, 40, 44, 48 and 60px square), shown in Secondary. -->
 <div class="grid gap-4">
     <div class="flex flex-wrap items-center gap-3">
         <button type="button" class="button button-secondary button-s button-icon" aria-label="Foto's bekijken (S)"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4 3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H4Zm12 12H4l4-8 3 6 2-4 3 6Z"/></svg></button>
@@ -124,21 +114,18 @@
 </div>
 
 <!-- COMPONENT: button-pair
-     A block that offers two actions: primary beside secondary, wrapping on narrow screens.
-     Figma: Button / Size=M, Style=Primary (1287:11236) and Style=Secondary (1287:11460). -->
+     A block that offers two actions: primary beside secondary, wrapping on narrow screens. -->
 <div class="flex flex-wrap gap-3">
     <a href="#" class="button button-primary">Stel nu samen</a>
     <a href="#" class="button button-secondary">Bekijk alle veranda's</a>
 </div>
 
 <!-- COMPONENT: button-full-width
-     The product page's main action: a full-width primary with a leading cart icon, Size=L.
-     Figma: Button / Size=L, Style=Primary, Icon=Leading (1287:11914). -->
+     The product page's main action: a full-width primary with a leading cart icon, Size=L. -->
 <button type="submit" class="button button-primary button-l w-full"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 1a1 1 0 0 0 0 2h1.22l.305 1.222a.997.997 0 0 0 .01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 0 0 0-2H6.414l1-1H14a1 1 0 0 0 .894-.553l3-6A1 1 0 0 0 17 3H6.28l-.31-1.243A1 1 0 0 0 5 1H3ZM16 16.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM6.5 18a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg><span>In winkelwagen</span></button>
 
 <!-- COMPONENT: button-small
-     Size=S: only where a default button doesn't fit, such as a dense filter row.
-     Figma: Button / Size=S, Style=Primary (1286:12714) and Style=Tertiary (6732:35738). -->
+     Size=S: only where a default button doesn't fit, such as a dense filter row. -->
 <div class="flex flex-wrap gap-3">
     <button type="button" class="button button-primary button-s">Toepassen</button>
     <button type="button" class="button button-tertiary button-s">Wissen</button>

@@ -17,8 +17,7 @@
      (grey, or the status colour at 20% on a field with feedback). -->
 
 <!-- COMPONENT: form-field
-     The default text field: label, the box, a hint under it. Drop the hint when there is nothing to add.
-     Figma: Input field / Type=Default, State=Placeholder, Feedback=None, Label=True, Hint text=True (1331:19521) -->
+     The default text field: label, the box, a hint under it. Drop the hint when there is nothing to add. -->
 <div class="input-field">
     <label class="input-field-label" for="form-field-name">Naam</label>
     <div class="input-field-box">
@@ -28,8 +27,7 @@
 </div>
 
 <!-- COMPONENT: form-field-filled
-     The same box with an entered value: green text at 90%.
-     Figma: Input field / Type=Default, State=Filled, Feedback=None (1331:19621) -->
+     The same box with an entered value: green text at 90%. -->
 <div class="input-field">
     <label class="input-field-label" for="form-field-filled">Naam</label>
     <div class="input-field-box">
@@ -39,8 +37,7 @@
 
 <!-- COMPONENT: form-field-error
      .input-field-error: red border, the red triangle in the field, the message in red under it. aria-invalid and
-     aria-describedby tie the message to the input; the message names the fix. Focus draws a red ring at 20%.
-     Figma: Input field / Type=Default, State=Filled, Feedback=Error (1331:29687); focus 1331:29667 -->
+     aria-describedby tie the message to the input; the message names the fix. Focus draws a red ring at 20%. -->
 <div class="input-field input-field-error">
     <label class="input-field-label" for="form-field-error">E-mailadres</label>
     <div class="input-field-box">
@@ -53,8 +50,7 @@
 
 <!-- COMPONENT: form-field-warning
      .input-field-warning: the value is accepted but worth a second look. Orange border, the orange alert circle, the note
-     in orange under the field. A plain hint is form-field's grey hint, not this.
-     Figma: Input field / Type=Default, State=Filled, Feedback=Warning (1331:32469); focus 1331:32389 -->
+     in orange under the field. A plain hint is form-field's grey hint, not this. -->
 <div class="input-field input-field-warning">
     <label class="input-field-label" for="form-field-warning">Postcode</label>
     <div class="input-field-box">
@@ -65,8 +61,7 @@
 </div>
 
 <!-- COMPONENT: form-field-success
-     .input-field-success: a field that passed validation. Green border, the green check circle, the note in green.
-     Figma: Input field / Type=Default, State=Filled, Feedback=Success (1331:36815); focus 1331:36735 -->
+     .input-field-success: a field that passed validation. Green border, the green check circle, the note in green. -->
 <div class="input-field input-field-success">
     <label class="input-field-label" for="form-field-success">E-mailadres</label>
     <div class="input-field-box">
@@ -78,8 +73,7 @@
 </div>
 
 <!-- COMPONENT: form-field-disabled
-     The whole field at 50%, label and hint included. A dimmed hint fails contrast, so a disabled field drops its hint.
-     Figma: Input field / Type=Default, State=Disabled, Feedback=None (1331:19541) -->
+     The whole field at 50%, label and hint included. A dimmed hint fails contrast, so a disabled field drops its hint. -->
 <div class="input-field">
     <label class="input-field-label" for="form-field-disabled">Postcode</label>
     <div class="input-field-box">
@@ -88,8 +82,7 @@
 </div>
 
 <!-- COMPONENT: form-field-required
-     Not in Figma: .input-field-required draws the theme's red asterisk after the label; the input still carries required.
-     Mark the optional fields instead ("(optioneel)") when most fields are required. -->
+     Not in -->
 <div class="input-field input-field-required">
     <label class="input-field-label" for="form-field-required">Naam</label>
     <div class="input-field-box">
@@ -99,8 +92,7 @@
 
 <!-- COMPONENT: form-field-icons
      A leading icon (24px grey) says what goes in; the trailing help icon (20px info blue) and the label's info button
-     open an explanation. Both icons are optional; use them only when they help.
-     Figma: Input field / Type=Default, Leading icon=True, Trailing icon=True (1331:19527); Label Icon (6892:6966) -->
+     open an explanation. Both icons are optional; use them only when they help. -->
 <div class="input-field">
     <div class="flex items-center gap-1.5">
         <label class="input-field-label" for="form-field-icons">Afmeting</label>
@@ -117,8 +109,7 @@
 </div>
 
 <!-- COMPONENT: form-field-prefix
-     Leading text: a fixed start the shopper doesn't type (https://, €). The input part carries the feedback border.
-     Figma: Input field / Type=Leading text, State=Placeholder (1331:19537) -->
+     Leading text: a fixed start the shopper doesn't type (https://, €). The input part carries the feedback border. -->
 <div class="input-field">
     <label class="input-field-label" for="form-field-prefix">Website</label>
     <div class="input-field-box input-field-box-prefixed">
@@ -130,8 +121,7 @@
 </div>
 
 <!-- COMPONENT: form-field-leading-dropdown
-     A short choice before the value, such as the country code before a phone number. Each select has its own label.
-     Figma: Input field / Type=Leading dropdown, State=Placeholder (1331:19529) -->
+     A short choice before the value, such as the country code before a phone number. Each select has its own label. -->
 <div class="input-field">
     <label class="input-field-label" for="form-field-phone">Telefoonnummer (optioneel)</label>
     <div class="input-field-box gap-3">
@@ -149,8 +139,7 @@
 </div>
 
 <!-- COMPONENT: form-field-trailing-dropdown
-     A unit after the value.
-     Figma: Input field / Type=Trailing dropdown, State=Placeholder (1331:19533) -->
+     A unit after the value. -->
 <div class="input-field">
     <label class="input-field-label" for="form-field-length">Lengte</label>
     <div class="input-field-box gap-3.5">
@@ -168,8 +157,7 @@
 <!-- COMPONENT: form-select
      A native select in the dropdown box: value 15/22 green, grey chevron 20px. The first option asks the question.
      Error, warning and success work as on form-field (border and hint colour; no status icon in a dropdown).
-     The open list with images, icons or trailing text: components/dropdown.html.
-     Figma: Dropdown button / Type=Default, Trailing text=False, State=Default, Feedback=None (1343:24202) -->
+     The open list with images, icons or trailing text: components/dropdown.html. -->
 <div class="input-field input-field-required">
     <label class="input-field-label" for="form-select-topic">Onderwerp</label>
     <div class="input-field-box">
@@ -182,8 +170,7 @@
     </div>
 </div>
 
-<!-- COMPONENT: form-select-error
-     Figma: Dropdown button / Type=Default, State=Default, Feedback=Error (1343:27140) -->
+<!-- COMPONENT: form-select-error -->
 <div class="input-field input-field-error">
     <label class="input-field-label" for="form-select-error">Onderwerp</label>
     <div class="input-field-box">
@@ -197,8 +184,7 @@
 </div>
 
 <!-- COMPONENT: form-textarea
-     A 160px box. Feedback works as on form-field, without an icon.
-     Figma: Textarea input field / State=Placeholder, Feedback=None, Label=True, Hint text=True (1333:21029); filled 1333:21041 -->
+     A 160px box. Feedback works as on form-field, without an icon. -->
 <div class="input-field">
     <label class="input-field-label" for="form-textarea-question">Uw vraag</label>
     <div class="input-field-box input-field-box-textarea">
@@ -207,8 +193,7 @@
     <p class="input-field-hint" id="form-textarea-question-hint">Gaat uw vraag over een bestelling? Noem dan uw ordernummer.</p>
 </div>
 
-<!-- COMPONENT: form-textarea-error
-     Figma: Textarea input field / State=Filled, Feedback=Error, Label=True, Hint text=True (1333:21043) -->
+<!-- COMPONENT: form-textarea-error -->
 <div class="input-field input-field-error">
     <label class="input-field-label" for="form-textarea-error">Uw vraag</label>
     <div class="input-field-box input-field-box-textarea">
@@ -219,10 +204,7 @@
 
 <!-- COMPONENT: form-checkbox
      M (20px), the default: unchecked, checked, with a hint, disabled unchecked, disabled checked. The label is 14/20
-     medium, semibold once checked. Indeterminate is not in Figma: a script sets input.indeterminate and the box shows a
-     white dash on green.
-     Figma: Checkbox / Size=M, Text=Label and Label + Hint text, State=Default and Disabled (1420:31241, 1420:31247,
-     1420:31349, 1420:31277, 1420:31283) -->
+     medium, semibold once checked. Indeterminate is not in -->
 <div class="flex flex-col gap-3">
     <label class="check-field">
         <input class="check-radio" type="checkbox" name="options[]" value="1">
@@ -250,8 +232,7 @@
 </div>
 
 <!-- COMPONENT: form-checkbox-sizes
-     S (16px, 8px gap) for dense lists such as filters, L (24px, 15/22 label) for a single consent line. Unchecked, then checked.
-     Figma: Checkbox / Size=S and L, Text=Label + Hint text (1420:31045, 1420:31051, 1420:31599, 1420:31611) -->
+     S (16px, 8px gap) for dense lists such as filters, L (24px, 15/22 label) for a single consent line. Unchecked, then checked. -->
 <div class="grid gap-3 sm:grid-cols-2">
     <label class="check-field check-field-sm">
         <input class="check-radio check-radio-sm" type="checkbox" name="sizes[]" value="s1">
@@ -285,8 +266,7 @@
 
 <!-- COMPONENT: form-checkbox-info
      An info button after the label opens an explanation. A button can't sit inside a label, so the row is a div and
-     the label points at the input with for/id.
-     Figma: Checkbox / Size=M, Text=Label + Hint text, Info icon=True (6931:1066) -->
+     the label points at the input with for/id. -->
 <div class="check-field">
     <input class="check-radio" type="checkbox" id="form-checkbox-info" name="assembly" value="1" aria-describedby="form-checkbox-info-hint">
     <div class="check-field-text">
@@ -301,8 +281,7 @@
 </div>
 
 <!-- COMPONENT: form-radio
-     One choice from a few: a fieldset with a legend. M radios with the green dot; the last option is disabled.
-     Figma: Radiobutton / Size=M, Text=Label + Hint text (1420:31898 set; checked default 1420:32115) -->
+     One choice from a few: a fieldset with a legend. M radios with the green dot; the last option is disabled. -->
 <fieldset>
     <legend class="heading-6">[PLACEHOLDER: question]</legend>
     <div class="flex flex-col gap-3">
@@ -331,8 +310,7 @@
 </fieldset>
 
 <!-- COMPONENT: form-radio-sizes
-     S and L radios, checked and unchecked; a disabled checked radio keeps a pale dot.
-     Figma: Radiobutton / Size=S and L, Text=Label (1420:31898 set) -->
+     S and L radios, checked and unchecked; a disabled checked radio keeps a pale dot. -->
 <fieldset>
     <legend class="heading-6">[PLACEHOLDER: question]</legend>
     <div class="grid gap-3 sm:grid-cols-3">
@@ -353,8 +331,7 @@
 
 <!-- COMPONENT: form-check-circle
      A checkbox drawn round with a check: for picking several items in a visual list (extras, colours). It is a checkbox,
-     so it toggles on its own; never use it for one-of-many.
-     Figma: Checkcircle / Size=M, Text=Label (1420:32473 set; checked 1420:32690) -->
+     so it toggles on its own; never use it for one-of-many. -->
 <div class="flex flex-col gap-3">
     <label class="check-field">
         <input class="check-radio check-radio-circle" type="checkbox" name="extras[]" value="1" checked>

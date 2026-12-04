@@ -1,0 +1,101 @@
+{
+    "components/accordion.html": {
+        "accordion-closed": "Dynamic/Accordion, closed (642:7370).",
+        "accordion-open": "Opened (642:7411).",
+        "accordion-plain-icon": "Dynamic/Accordion with Icon/Outline/speakerphone (642:7392).",
+        "accordion-plain": "Dynamic/Accordion, plain (642:7404)."
+    },
+    "components/breadcrumbs.html": {
+        "breadcrumbs": "ui_breadcrumb / Breakpoint=sm, Overflow=None (1995:1920); Breakpoint=xs, Overflow=Left (1995:1916), Overflow=Center (1995:1915), Overflow=Right (1995:1914).",
+        "breadcrumbs-back": "ui_breadcrumb / Breakpoint=xs, Overflow=None (1995:1917); Breakpoint=sm, Overflow=None (1995:1920)."
+    },
+    "components/button.html": {
+        "button-primary": "Button / Size=M, Style=Primary, Icon=None (1287:11236).",
+        "button-secondary": "Button / Size=M, Style=Secondary, Icon=None (1287:11460).",
+        "button-tertiary": "Button / Size=M, Style=Tertiary, Icon=None (6732:35748).",
+        "button-transparent": "Button / Size=M, Style=Transparent, Icon=Trailing (1287:13274).",
+        "button-sizes": "Button / Size=S|M|L|XL|2XL, Style=Primary|Secondary|Tertiary|Transparent, Icon=None (e.g. 1286:12714, 1287:11236, 1287:11243, 1287:11250, 1287:11257).",
+        "button-icon-leading": "Button / Size=M, Icon=Leading, Style=Primary|Secondary|Tertiary|Transparent (1287:11912, 1287:12137, 6732:35750, 1287:12612).",
+        "button-icon-trailing": "Button / Size=M, Icon=Trailing, Style=Primary|Secondary|Tertiary|Transparent (1287:13268, 1287:13270, 6732:35752, 1287:13274).",
+        "button-icon-only": "Button / Size=M, Icon=Only, Style=Primary|Secondary|Tertiary|Transparent (1287:14568, 1287:14570, 6732:35754, 1287:14574).",
+        "button-icon-round": "Button / Size=M, Icon=Only (Round), Style=Primary|Secondary|Tertiary|Transparent (1287:15668, 1287:15670, 6732:35756, 1287:15674).",
+        "button-icon-sizes": "Button / Style=Secondary, Icon=Only|Only (Round), Size=S…2XL (e.g. 1287:14562, 1287:14570, 1287:14578, 1287:15662, 1287:15670, 1287:15678).",
+        "button-pair": "Button / Size=M, Style=Primary (1287:11236) and Style=Secondary (1287:11460).",
+        "button-full-width": "Button / Size=L, Style=Primary, Icon=Leading (1287:11914).",
+        "button-small": "Button / Size=S, Style=Primary (1286:12714) and Style=Tertiary (6732:35738)."
+    },
+    "components/choice-card.html": {
+        "choice-card-image": "Product Card / Position=Vertical, State=Default and Active, Show hint text=True (6969:1109, 6969:1228)",
+        "choice-card-price": "Product Card / Position=Vertical, Show hint text=True, Show trailing text=True, Show image=True (6969:1201)",
+        "choice-card-checkbox-info": "Product Card / Position=Vertical, Show info icon=True (6969:1201, Info icon 6985:1573)",
+        "choice-card-horizontal": "Product Card / Position=Horizontal, State=Default and Active (6969:1604, 6969:1634)",
+        "choice-card-radio": "Radiobutton in container / Show hint text=True, Show trailing text=True, Show image=True, State=Default, Active and Disabled (1426:31782, 1426:31802, 1426:31812); hover 1426:31792, focus 1426:31822",
+        "choice-card-illustration": "Radiobutton in container / Media=True (Media 6915:713)",
+        "choice-card-disabled": "Product Card / Position=Vertical, State=Disabled (6969:1238)"
+    },
+    "components/content-card.html": {
+        "content-card-stacked": "ui_card_a / breakpoint=xs, sm, lg (3238:3094, 3238:3095, 3238:3096).",
+        "content-card-thumb": "ui_card_b / breakpoint=xs, sm, lg (3238:3344, 3238:3345, 3238:3346)."
+    },
+    "components/dropdown.html": {
+        "dropdown-open": "Dropdown (open) / Type=Default, Trailing text=True (1343:44915)",
+        "dropdown-closed": "Dropdown button / Type=Leading image, Trailing text=True, State=Default, Feedback=None (1343:22101 set)",
+        "dropdown-list-images": "Dropdown list / Type=Leading image, Trailing text=False (1343:42962); item 1343:42194, selected 1343:42431",
+        "dropdown-list-icons": "Dropdown list item / Type=Leading icon, Trailing text=True, State=Default and Selected (1343:42283, 1343:42437)"
+    },
+    "components/faq.html": {
+        "faq-list": "ui_accordion_a_simple, outlined rows (642:7370).",
+        "faq-item-open": "Opened (642:7411)."
+    },
+    "components/form.html": {
+        "form-field": "Input field / Type=Default, State=Placeholder, Feedback=None, Label=True, Hint text=True (1331:19521)",
+        "form-field-filled": "Input field / Type=Default, State=Filled, Feedback=None (1331:19621)",
+        "form-field-error": "Input field / Type=Default, State=Filled, Feedback=Error (1331:29687); focus 1331:29667",
+        "form-field-warning": "Input field / Type=Default, State=Filled, Feedback=Warning (1331:32469); focus 1331:32389",
+        "form-field-success": "Input field / Type=Default, State=Filled, Feedback=Success (1331:36815); focus 1331:36735",
+        "form-field-disabled": "Input field / Type=Default, State=Disabled, Feedback=None (1331:19541)",
+        "form-field-required": ".input-field-required draws the theme's red asterisk after the label; the input still carries required. Mark the optional fields instead (\"(optioneel)\") when most fields are required.",
+        "form-field-icons": "Input field / Type=Default, Leading icon=True, Trailing icon=True (1331:19527); Label Icon (6892:6966)",
+        "form-field-prefix": "Input field / Type=Leading text, State=Placeholder (1331:19537)",
+        "form-field-leading-dropdown": "Input field / Type=Leading dropdown, State=Placeholder (1331:19529)",
+        "form-field-trailing-dropdown": "Input field / Type=Trailing dropdown, State=Placeholder (1331:19533)",
+        "form-select": "Dropdown button / Type=Default, Trailing text=False, State=Default, Feedback=None (1343:24202)",
+        "form-select-error": "Dropdown button / Type=Default, State=Default, Feedback=Error (1343:27140)",
+        "form-textarea": "Textarea input field / State=Placeholder, Feedback=None, Label=True, Hint text=True (1333:21029); filled 1333:21041",
+        "form-textarea-error": "Textarea input field / State=Filled, Feedback=Error, Label=True, Hint text=True (1333:21043)",
+        "form-checkbox": "a script sets input.indeterminate and the box shows a white dash on green. Figma: Checkbox / Size=M, Text=Label and Label + Hint text, State=Default and Disabled (1420:31241, 1420:31247, 1420:31349, 1420:31277, 1420:31283)",
+        "form-checkbox-sizes": "Checkbox / Size=S and L, Text=Label + Hint text (1420:31045, 1420:31051, 1420:31599, 1420:31611)",
+        "form-checkbox-info": "Checkbox / Size=M, Text=Label + Hint text, Info icon=True (6931:1066)",
+        "form-radio": "Radiobutton / Size=M, Text=Label + Hint text (1420:31898 set; checked default 1420:32115)",
+        "form-radio-sizes": "Radiobutton / Size=S and L, Text=Label (1420:31898 set)",
+        "form-check-circle": "Checkcircle / Size=M, Text=Label (1420:32473 set; checked 1420:32690)"
+    },
+    "components/link-card.html": {
+        "link-card-upsell": "ui_card_c_upsell / breakpoint=xs, sm, lg (6838:38543, 6838:38536, 6838:38529).",
+        "link-card-upsell-on-surface": "ui_card_c_upsell-on-surface / breakpoint=xs, sm, lg (6842:32736, 6842:32730, 6842:32724)."
+    },
+    "components/message.html": {
+        "message-notice": "Alerts / Style=Neutral, Variant=Color (6814:5239).",
+        "message-info": "Alerts / Style=Info, Variant=Color (6814:5240).",
+        "message-success": "Alerts / Style=Success, Variant=Color (6814:5241).",
+        "message-warning": "Alerts / Style=Warning, Variant=Color (6819:2840).",
+        "message-error": "Alerts / Style=Error, Variant=Color (6814:5242).",
+        "message-notice-outline": "Alerts / Style=Default, Variant=Outline (6819:2832).",
+        "message-info-outline": "Alerts / Style=Info, Variant=Outline (6819:2827).",
+        "message-success-outline": "Alerts / Style=Success, Variant=Outline (6819:2822).",
+        "message-warning-outline": "Alerts / Style=Warning, Variant=Outline (6819:2811).",
+        "message-error-outline": "Alerts / Style=Error, Variant=Outline (6819:2817).",
+        "message-with-link": "Alerts / Style=Warning, Variant=Color (6819:2840) shows the semibold value."
+    },
+    "components/modal.html": {
+        "modal": "ui_modal / Breakpoint=lg (1495:12615), Breakpoint=sm (1495:12617), Breakpoint=xs (1495:12616)."
+    },
+    "components/pagination.html": {
+        "pagination": "ui_pagination / Breakpoint=lg, Overflow=True (1495:7514); Breakpoint=sm, Overflow=True (1495:7516); Breakpoint=xs, Overflow=True (1495:7551).",
+        "pagination-middle": "ui_pagination / Breakpoint=lg, Overflow=False (1943:11405); Breakpoint=sm, Overflow=False (1943:11419); Breakpoint=xs, Overflow=False (1943:11434).",
+        "pagination-buttons": "ui_pagination / Breakpoint=lg, Overflow=True (1495:7514), item count hidden."
+    },
+    "components/popup.html": {
+        "popup-image": "ui_pop-up_a_image / Breakpoint=lg (1495:13628), Breakpoint=sm (1495:13631)."
+    }
+}

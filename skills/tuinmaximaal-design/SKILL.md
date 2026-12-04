@@ -3,7 +3,7 @@ name: tuinmaximaal-design
 description: Design Tuinmaximaal or Gumax web prototypes, emails, print, decks and bento sheets. Use for design reviews, feedback rounds and new design-system components.
 ---
 
-<!-- Frozen: DESIGN.md, sheets and components change in experimental/tuinmaximaal-design-next until it replaces this skill. -->
+<!-- Frozen: DESIGN.md, sheets and components change in experimental/tuinmaximaal-web-design until it replaces this skill. -->
 
 # Tuinmaximaal design
 
