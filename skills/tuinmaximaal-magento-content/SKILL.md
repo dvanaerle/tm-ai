@@ -20,7 +20,6 @@ Magento work runs in the user's signed-in browser. Catalog > Products (product r
 - Admin, storefront and worklist URLs come from the open tabs. Admin URL keys are per action, not per record: start from a link read on the page, swap its ID segment (`block_id/<id>`, `page_id/<id>`, category `id/<id>`) to open other records of that type, and keep the admin path out of notes.
 - Store views, codes and IDs: **Stores > All Stores**, read once per session.
 - `~/.codex/magento-content/environment.json` holds the paths of the product-fact, terminology and custom-variable workbooks and the handover, plus the parity worklist URL when no tab has it open. Read it when the task needs one of these; when both tab and file lack it, ask the user.
-- On an expired login, ask the user to sign in in the same browser.
 
 ## Lean reads
 
@@ -97,12 +96,11 @@ For an exact spelling, punctuation, approved wording/link/alt or small metadata 
 
 ## Rules
 
-- Proceed without asking when source, blast radius, wording and recovery are known. Ask only for what blocks the next step and finish independent work meanwhile. A missing companion skill or access holds only the part that needs it: name it and continue the rest.
+- Proceed without asking when source, blast radius, wording and recovery are known. Ask only for what blocks the next step and finish independent work meanwhile.
 - Copy and localisation follow `tuinmaximaal-copy`; layout follows `tuinmaximaal-design`, built from deployed theme components. A quick-route fix needs neither.
 - One writer and one edit in flight per entity, all its changes in one save cycle.
 - Preserve commercial and transactional conditions, warranty limits, technical qualifications, URL keys, identifiers, variables, directives, template placeholders and technical names. Write `Gumax®` with exactly one ®.
 - Test forms, CTAs and messages up to the submit, order or send step and report that limit; customer messages stay unsent and forms unsubmitted.
-- Diagnose stale output or editor trouble through reads only.
 
 ## Report
 

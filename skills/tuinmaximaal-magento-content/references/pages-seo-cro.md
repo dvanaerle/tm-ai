@@ -12,7 +12,7 @@ Lead with the most relevant benefit, back it with verified product facts, end on
 
 ## SEO
 
-Use Search Console/query data when available; otherwise label keyword choices as hypotheses. Read the rendered head with one page script (`title`, meta description, `h1`, canonical, robots) rather than the admin field. Title and description: true to the visible page, each keyword once. Alt text describes the image's role; decorative images keep `alt=""`. Staging index controls stay as they are. New structured data matches visible content and current Google eligibility.
+Use Search Console/query data when available; otherwise label keyword choices as hypotheses. Read the rendered head with one page script (`title`, meta description, `h1`, canonical, robots) rather than the admin field. Title and description: true to the visible page, each keyword once. Staging index controls stay as they are. New structured data matches visible content and current Google eligibility.
 
 ## CRO
 
