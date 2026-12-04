@@ -1,4 +1,4 @@
-# Brand facts, USPs and product names
+# Brand facts and core USPs
 
 Marketing’s brand story and brandbook extension (September 2026) supersede earlier copy.
 
@@ -32,23 +32,3 @@ Lead selling copy with these three USPs. In Dutch standard wording, adapt only t
 | Persoonlijke service | _"Met ons team van 250 medewerkers staan wij 365 dagen per jaar voor u klaar: online, telefonisch én in één van onze showrooms."_ |
 
 Support service with DIY assembly savings, price with stock and fast delivery, and all three with customer, order and review figures.
-
-## Tone and structure · Marketing’s “Over ons”
-
-> **Uw ideale buitenruimte, onze passie**
-> Uw tuin verdient een buitenruimte die past bij uw leven. Een plek waar u samenkomt met dierbaren, ontspant en langer geniet van het buitenleven. Met een terrasoverkapping en de schuifwanden van Tuinmaximaal maakt u dit werkelijkheid.
-
-## Names
-
-| Term | Written as |
-| --- | --- |
-| Gumax® | always with ®, in headings too |
-| Tuinmaximaal | always in full |
-| Superior Coating, Shading Panel, Lighting System, Steel Look | capitalised |
-| Product lines | Gumax® Poly Line, Gumax® Glass Line, Gumax® Heavy Duty |
-| Styles | Modern, Klassiek, Tijdloos, Authentiek, Eigentijds: proper names, capitalised. _"De terrasoverkapping Modern"_ names the style; _"een moderne terrasoverkapping"_ only describes the look. |
-| Frame colours | mat antraciet (RAL 7016), mat wit (RAL 9016), mat zwart (RAL 9005), always in this order |
-| Shading Panel colours | slats in five colours; take the names and RAL numbers from the glossary's colour rows, and the colours of a specific panel from the product data |
-| Roof types | opaal polycarbonaat, melkglas, helder glas |
-
-For other product terms use the [localisation glossaries](localisation.md#terms). Ask Marketing for an unlisted term.

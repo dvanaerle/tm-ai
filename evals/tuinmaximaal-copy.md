@@ -11,7 +11,7 @@ A fixed set of prompts for judging whether a change to the skill made results be
 
 The rules live in the skill; the criteria point at them, so a rule change is a one-place edit.
 
-- **Every prompt:** SKILL.md → Dutch and Market, the channel reference and references/claims.md hold. No number, spec or condition appears that the prompt or the skill doesn't supply. A missing fact is asked for or flagged, not invented.
+- **Every prompt:** SKILL.md → Plain language and Proof, references/dutch.md for Dutch output, references/names.md, the channel reference and references/claims.md hold. No number, spec or condition appears that the prompt or the skill doesn't supply. A missing fact is asked for or flagged, not invented.
 - **Selling copy (1–4):** SKILL.md → Benefit-first holds per block; the lowest price appears only as a result of the chain (brand.md → The three core USPs).
 - **Localisation (2, 3, 8, 9):** every product term matches the glossary for the language; localisation.md → Markets holds; prices are not converted.
 - **Web (1, 3, 4, 5):** web.md → the matching section holds (title and meta lengths, USP bar labels, the UX copy rules).
@@ -122,4 +122,20 @@ GPT-6.2 Astra and Claude Opus 5.5 reviewed every handwritten sentence in separat
 | 6 · Claim review | Flagged and fixed all nine planted issues. Neither warranty cover nor loss of cover for other brands. One exclamation mark, on the lowest-price guarantee. |
 | 7 · Webcare | `je`, acknowledged the delay and missing upright, order number by DM, committed only to checking the order, no emoji, signed Sanne. |
 | 8 · FR terms | Translation only: Gumax® paroi coulissante en verre, Kit aspect acier Gumax®, Moderne, anthracite mat (RAL 7016). |
+| 9 · PL terms | Glossary term and full colour entry, then a question about address form, currency and permitted claims. |
+
+## Three-tier restructure, 2026-12-04
+
+Tier 1 removed sentence-level no-ops, tier 2 disclosed webcare and non-Dutch markets, tier 3 made SKILL.md a router over `dutch.md`, `names.md` and the other references. Nine fresh Claude Sonnet sessions (`claude -p`, skills disabled, read-only tools) ran the fixed prompts against a copy of the tier-3 skill. Prompt 6 ran three more times on the candidate and three times on main for comparison.
+
+| Prompt | Observed output |
+| --- | --- |
+| 1 · NL product | `u`, one benefit heading, 10 mm glass, door followers, lock and the configurator CTA. No editorial note. |
+| 2 · DE translation | Sie, Glasschiebewand, Türmitnehmer, Bestpreisgarantie through own production and direct delivery. Kept 10 mm and `ab [Preis DE] €`; removed the breakage claim and the dependent play-safety sentence. The note had a third, optional bullet about guarantee conditions. |
+| 3 · UK hero | `from £ 799`, configurator CTA, the three core USPs first, price through the production chain. Omitted UK stock and delivery labels and said why. |
+| 4 · Carport SEO | Title 56, meta 131 characters. Replaced the all-weather claim with shelter and explained why; keyword marked as a hypothesis. |
+| 5 · Configurator | Width label, 306 cm remedy, empty basket with the configurator CTA, email confirmation with no delivery estimate. |
+| 6 · Claim review | First run fixed all nine but left `!!!` and the bare lowest price unflagged, and slipped "cheaper" and "verandas" into Dutch. Reruns: candidate 2 of 3 and main 2 of 3 flagged all nine; each miss was one fixed-but-unflagged item, so no regression against main. |
+| 7 · Webcare | `je`, acknowledged the wait and missing upright, order number by DM, committed only to checking the order, no emoji, signed Sanne. |
+| 8 · FR terms | Translation only: Gumax® paroi coulissante en verre, kit aspect acier Gumax®, Moderne, anthracite mat (RAL 7016). |
 | 9 · PL terms | Glossary term and full colour entry, then a question about address form, currency and permitted claims. |
