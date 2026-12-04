@@ -3,15 +3,18 @@
  * Builds the three condition repos (one commit each) from the skill at HEAD, and one clone per run under a
  * random folder name. The mapping from folder to condition stays in <root>/sealed/, away from the runs.
  *
- * Usage: node evals/ablation/setup.mjs [root]   (default: ../../.ablation beside the repo)
+ * Usage: node evals/ablation/setup.mjs [root] [--conditions A,B,C] [--tasks T1,T2] [--reps 3]
+ *        (default root: ../../.ablation beside the repo; every condition carries the scripts, assets and sheets)
  */
 import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
 
 const repo = resolve(import.meta.dirname, '../..');
-const root = resolve(process.argv[2] ?? join(repo, '../../.ablation'));
+const { values: opts, positionals } = parseArgs({ allowPositionals: true, options: { conditions: { type: 'string' }, tasks: { type: 'string' }, reps: { type: 'string', default: '3' } } });
+const root = resolve(positionals[0] ?? join(repo, '../../.ablation'));
 const skill = join(repo, 'skills/tuinmaximaal-design');
 const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', env: { ...process.env, GIT_AUTHOR_DATE: '2026-12-04T12:00:00Z', GIT_COMMITTER_DATE: '2026-12-04T12:00:00Z' } }).trim();
 
@@ -23,15 +26,23 @@ Design work for Tuinmaximaal, a garden and outdoor retailer in the Netherlands, 
 - Deliver one self-contained HTML file in \`out/\`, and name its path at the end of your final message.
 `;
 
-const CONDITIONS = {
-    A: ['SKILL.md', 'DESIGN.md', 'references', 'scripts', 'assets'],
-    B: ['DESIGN.md', 'scripts', 'assets'],
-    C: ['scripts', 'assets'],
+const CODE = ['scripts', 'assets', 'components', 'pages'];
+const ALL_CONDITIONS = {
+    A: ['SKILL.md', 'DESIGN.md', 'references', ...CODE],
+    B: ['DESIGN.md', ...CODE],
+    C: CODE,
 };
-const TASKS = {
+const ALL_TASKS = {
     T1: 'Build a Tuinmaximaal product-page section for an aluminium veranda (3 × 4 m) with the price, key specs, USPs and the path to the configurator.',
     T2: 'Prototype a Tuinmaximaal landing page for bamboo decking that links straight to the cart. The product is not configurable.',
+    T3: "Prototype a Tuinmaximaal category grid of product tiles for garden rooms. Use long German product names such as 'Aluminium-Gartenzimmer mit Schiebewänden aus Sicherheitsglas, anthrazit, 5,06 × 3,00 m'.",
+    T4: 'Make a Tuinmaximaal notification block prototype (delivery delay notice), 3 variants.',
+    T5: 'Build a Tuinmaximaal campaign banner prototype for the veranda autumn sale, with a heading highlight.',
+    T6: 'Prototype a Tuinmaximaal contact form showing the default, focus, error and success states.',
 };
+const pick = (all, list) => Object.fromEntries(Object.entries(all).filter(([k]) => !list || list.split(',').includes(k)));
+const CONDITIONS = pick(ALL_CONDITIONS, opts.conditions);
+const TASKS = pick(ALL_TASKS, opts.tasks);
 
 rmSync(root, { recursive: true, force: true });
 const sources = {};
@@ -53,7 +64,7 @@ if (!existsSync(join(root, 'runs/node_modules'))) execFileSync('cmd', ['/c', 'mk
 const runs = [];
 for (const task of Object.keys(TASKS)) {
     for (const condition of Object.keys(CONDITIONS)) {
-        for (let rep = 1; rep <= 3; rep++) runs.push({ id: randomBytes(3).toString('hex'), condition, task, rep });
+        for (let rep = 1; rep <= Number(opts.reps); rep++) runs.push({ id: randomBytes(3).toString('hex'), condition, task, rep });
     }
 }
 for (const run of runs) {
