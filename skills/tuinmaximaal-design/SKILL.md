@@ -19,12 +19,10 @@ Source prices, specs, proof and photos from the request, user or live shop, keep
 ## Job
 
 - **New** · Check the request and the shop, then settle the open design decisions with the user.
-- **Feedback** · Use the previous source and follow [iterate](references/iterate.md). If only the artifact survives, rebuild the source and say so.
-- **Add a component** · Follow [iterate → Proposals for the skill](references/iterate.md#proposals-for-the-skill). When Figma changes a component, follow [components](references/web/components.md).
+- **Feedback** · Follow [iterate](references/iterate.md).
+- **Add or update a component** · From a prototype or a Figma change: follow [components](references/web/components.md).
 - **Review** · Follow [audit](references/web/audit.md) and the output reference.
 
 ## Delivery
-
-Use the closest live page as baseline; if it is unreachable, fetch its markup or use a supplied screenshot. Embed product photos at up to 1600 px on the long side and about 300 KB each. Preserve the crop with a labelled placeholder when the photo is unavailable.
 
 Deliver the self-contained HTML as an artifact or file. Where the output is native to the environment, include the HTML as source. Put files, decisions, open questions and feedback invitations before the final line. Close with `Not checked here: <skipped checks and fallbacks, or none>`.

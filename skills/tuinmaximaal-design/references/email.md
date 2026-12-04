@@ -19,7 +19,7 @@ Emails are built in MJML (the `tm-mjml` repo, or the `.phtml` templates in Magen
 
 ## Prototype
 
-An email has more combinations than variants (address types, footer, company block, copy, width). Build one review page that compiles the real MJML and shows the email in an iframe per combination, with a switcher per axis (`?address=…&footer=…&width=375`) instead of the 3–5 variant cap. It opens by double-click: compile beforehand and inline the images as data URIs.
+An email has more combinations than variants (address types, footer, company block, copy, width). Build one review page that compiles the real MJML and shows the email in an iframe per combination, with a switcher per axis (`?address=…&footer=…&width=375`) instead of the 3–5 variant cap. It opens by double-click: compile beforehand and inline the images as data URIs, sized as in [web/build.md → Build](web/build.md#build).
 
 Without the MJML compiler, write each email as the table HTML MJML would output, with inline styles. Every email review is a browser preview, so the hand-over says "Preview: a developer builds it in MJML and checks it in Outlook and Gmail".
 

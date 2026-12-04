@@ -4,7 +4,7 @@
  * components/<sheet>.html (pages/<sheet>.html for a page sheet that already lives there), its
  * classes into tools/design-sync/components/<sheet>.css, then the sync, the sheet checks and the
  * gallery run. The DESIGN.md line is the one manual step: the script prints it with its section.
- * The proposal format is in skills/tuinmaximaal-design/references/iterate.md → Proposals for the skill.
+ * The proposal format is in skills/tuinmaximaal-design/references/web/components.md → Proposals for the skill.
  *
  * Usage: npm run component:add -- <name>.proposal.html
  */
