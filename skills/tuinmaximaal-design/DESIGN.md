@@ -651,7 +651,7 @@ Motion confirms a state change (hover, focus, open/close, selection); it never p
 
 Component implementations live as HTML sticker sheets in `components/` and `pages/`: one file per reusable unit, with a `<!-- COMPONENT: name -->` marker per variant or state. Read each file before use. Copy a block whole, keep its marker, and change only the content, the placement and the spacing around it. Each sheet's header names its theme classes and its prototype-only classes. The rules below are what markup can't show.
 
-The Figma design system (Tuinmaximaal Design System → 02 Components) is the source for the components it has: buttons, inputs, checkboxes and radios, dropdowns, breadcrumbs, pagination, cards, accordion, alerts, modals and pop-ups. Where Figma and the live theme differ, the sheets follow Figma and the difference is theme work; [references/web/components.md](references/web/components.md) maps each Figma component to its sheet block and lists the differences.
+The Figma design system (Tuinmaximaal Design System → 02 Components) is the source for the components it has: buttons, inputs, checkboxes and radios, dropdowns, breadcrumbs, pagination, cards, accordion, alerts, modals and pop-ups. Where Figma and the live theme differ, the sheets follow Figma and the difference is theme work; [references/web/components.md](references/web/components.md) covers Figma provenance, intentional differences and sheet updates.
 
 ### Buttons
 

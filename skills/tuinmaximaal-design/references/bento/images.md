@@ -19,16 +19,16 @@
 }
 ```
 
-`steps` run in order (`click`, `fill` with `value`, `wait` in ms); `element` screenshots one element instead of the viewport, which gives a panel you can bleed off a tile. Explore an unfamiliar page first with a short script that logs headings, images and buttons per step; selectors guessed blind waste runs.
+`steps` run in order (`click`, `fill` with `value`, `wait` in ms); `element` screenshots one element instead of the viewport, which gives a panel you can bleed off a tile. Explore an unfamiliar page first with a short script that logs headings, images and buttons per step.
 
 ## Full-size originals
 
-A page often shows a thumbnail of a larger asset. Read the `<img>` `currentSrc` and try the CDN's size parameter (`?w=1800`) or the URL without it; product photos frequently exist at 1500+ px behind a 400 px thumbnail.
+Read the `<img>` `currentSrc` and try the CDN's size parameter (`?w=1800`) or the URL without it; product photos frequently exist at 1500+ px behind a 400 px thumbnail.
 
 ## A large photo library
 
 - `node scripts/bento/contact-sheet.mjs <folder> [prefix] [out.png]` lays out every JPG whose name starts with `prefix` as a numbered grid; read it to choose.
-- `node scripts/bento/resize.mjs <out-dir> <file>...` copies the chosen originals at 2400 px on the long side (they are often 15+ MB).
+- `node scripts/bento/resize.mjs <out-dir> <file>...` copies the chosen originals at 2400 px on the long side.
 - Check orientation: a portrait photo suits a tall tile without cropping away the subject.
 - Library paths given by people often carry annotations ("(read only)") that are not part of the folder name; list the parent folder when a path fails.
 

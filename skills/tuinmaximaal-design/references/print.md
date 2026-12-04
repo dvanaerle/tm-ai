@@ -1,6 +1,6 @@
 # Print: A4 documents
 
-Order confirmations, receipts and invoices are rendered to PDF by dompdf (2.x) in Magento. dompdf is a limited CSS engine, so the design system arrives as values and tables.
+Order confirmations, receipts and invoices are rendered to PDF by dompdf (2.x) in Magento.
 
 ## Translate the tokens
 
@@ -12,14 +12,14 @@ Order confirmations, receipts and invoices are rendered to PDF by dompdf (2.x) i
 
 ## Content
 
-- Minimal and spacious: use the width, keep it calm. A document is read, not browsed.
+- Use the full content width for a spacious layout.
 - Data and patterns come only from the existing templates and the order data; nothing is invented (SKILL.md → Sourced content). The lowest-price-guarantee label stays: it is the main USP.
 - Company details top right, the logo top left at a size that holds on paper.
 - Tables match the email's table style, so the confirmation mail and its PDF read as one family.
 
 ## Prototype
 
-Render the real PDF with dompdf and review it in a viewer page that shows the actual pages (pdf.js), switched with `?variant=` and the arrow keys. A browser render of the HTML is not the PDF: what dompdf draws is the design.
+Render the real PDF with dompdf and review it in a viewer page that shows the actual pages (pdf.js), switched with `?variant=` and the arrow keys.
 
 Without PHP and dompdf, deliver the A4 pages as HTML written within the limits above (tables, values, white pages), one page box per page, as the template draft for the developer. Open the hand-over with "Browser preview: a developer renders the real PDF with dompdf", and list the page checks below as not checked.
 

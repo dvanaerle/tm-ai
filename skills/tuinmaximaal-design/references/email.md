@@ -1,12 +1,12 @@
 # Email: transactional and marketing mail
 
-Emails are built in MJML (the `tm-mjml` repo, or the `.phtml` templates in Magento where they live today). Mail clients know no Tailwind and no theme classes, so the design system arrives as values.
+Emails are built in MJML (the `tm-mjml` repo, or the `.phtml` templates in Magento where they live today).
 
 ## Translate the tokens
 
 - **Values, not classes:** every colour, size and radius from DESIGN.md goes in as an inline hex or px value (`rounded-1` → 4px, `text-3.75` → 15px).
-- **Font:** Open Sans, then Arial and Helvetica. ArticulatCF comes from Adobe Fonts and doesn't load in mail. Open Sans has no 900, so headings use 800.
-- **Widths:** 600px, checked at a true 375px viewport as well.
+- **Font:** Open Sans, then Arial and Helvetica. Use 800 for headings.
+- **Width:** 600px.
 - **The −2° tilt:** Outlook and Gmail drop CSS transforms, so the price box and highlights get a flat fallback that still reads as the brand chip.
 - **Primary button:** the 4px #6D8005 bottom border is drawn so Outlook keeps it. White on #809700 is DESIGN.md's documented exception.
 - **Limits:** at most three columns side by side in one MJML section (four 50% columns break Outlook); keep the HTML under about 100 KB, where Gmail clips.
@@ -25,7 +25,7 @@ Without the MJML compiler, write each email as the table HTML MJML would output,
 
 ## Check
 
-- Every axis combination renders at 600 and 375 without overflow.
+- Every axis combination renders at 600px and in a true 375px viewport without overflow.
 - Contrast meets AA apart from DESIGN.md's documented exceptions; headings that fail at their size go up a step rather than change colour.
-- The flat fallback of every tilted element still reads correctly.
-- Every element of the live email is present, or its absence is a Voorstel in the rationale.
+- Check every tilted element with transforms disabled.
+- Company details are mandatory. Record any other proposed omission from the live email as a Voorstel in the rationale.
