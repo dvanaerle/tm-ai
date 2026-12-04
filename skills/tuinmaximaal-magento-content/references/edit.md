@@ -35,7 +35,7 @@ Keep code casing and keep channels distinct; a display value may break inside `t
 
 ## 5. Media and PDFs
 
-- **New asset:** path and filename from `tuinmaximaal-asset-path`; confirm type, locale and consumers.
+- **New asset:** confirm placement via [PageBuilder media](pagebuilder-media.md#placement) and identify consumers.
 - **Replacement:** fingerprint the original by URL (page script: `fetch` it, report size, type and short SHA-256). Prefer **upload-and-switch**: upload under a new name, repoint the content, and the old file stays as recovery. Overwriting the same path needs a user-held copy and known consumers.
 - **Verify:** fetch the file on each storefront host and match its fingerprint to the intended one; view changed images/PDF pages once. Check each market's link destination separately, since identical block HTML can point one market wrong.
 - Technical and legal PDFs keep the source owner's requirements; a newer file still needs that owner's substance.

@@ -67,7 +67,11 @@ jobs:
               changed=$(ls skills)
             fi
             for skill in $changed; do
-              if [ -d "skills/$skill" ]; then echo "- \`$skill.zip\`"; fi
+              if [ -d "skills/$skill" ]; then
+                echo "- \`$skill.zip\`"
+              else
+                echo "- Retire \`$skill\` from existing installations after updating the listed skills."
+              fi
             done
             echo
             echo "In claude.ai: Organization settings → Plugins & skills → open the skill → Upload new version."
