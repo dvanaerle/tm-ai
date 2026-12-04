@@ -1,12 +1,12 @@
-# Audit: review a page, screenshot or snippet
+# Audit: judge an existing page, screenshot or snippet
 
-<!-- The craft floor and the refine checklist are adapted from Impeccable v4.4.0 by Paul Bakaus (Apache-2.0). Modified for Tuinmaximaal; see ../../NOTICE.md for what changed. -->
+<!-- The craft floor and the refine checklist are adapted from Impeccable v4.4.0 by Paul Bakaus (Apache-2.0). Modified for Tuinmaximaal; see ../NOTICE.md for what changed. -->
 
 Apply fixes only on request.
 
 ## 1. Read the input
 
-- **Snippet or file:** run `node scripts/check-prototype.mjs --snippet <file>`, then read the markup for what the check can't see.
+- **Snippet or file:** read the markup against DESIGN.md and the sheets; render it with `node scripts/shoot.mjs <file>` or a browser tool to see it.
 - **Screenshot:** estimate colours and sizes against the palette and scale, and name the token you think was meant.
 - **URL:** capture it with `node scripts/shoot.mjs <url>` or a browser tool; without a browser, ask for a screenshot.
 
@@ -16,7 +16,7 @@ Checkout pages are judged against their own theme, and DESIGN.md's known excepti
 
 ## 2. Design system
 
-Check the input against every section of DESIGN.md and every visual principle's flag, and each component against its sheet. Done when every section and every sheet the page uses has been checked. A wrong purchase path (SKILL.md → Brand core) is always P0. A pattern that has a sheet but is built differently, without its `COMPONENT` marker or with other classes, is P2, fixed with the sheet's block.
+Check the input against every section of DESIGN.md and every visual principle's flag, and each component against its sheet. Done when every section and every sheet the page uses has been checked. A wrong purchase path ([PRODUCT.md](../PRODUCT.md) → Purchase path) is always P0. A pattern that has a sheet but is built differently, without its `COMPONENT` marker or with other classes, is P2, fixed with the sheet's block.
 
 ## 3. Craft floor
 

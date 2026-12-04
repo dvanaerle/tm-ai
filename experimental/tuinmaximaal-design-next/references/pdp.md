@@ -2,19 +2,14 @@
 
 ## What the PDP is for
 
-The visitor arrives after filtering a category and checks the fit. The PDP explains, the configurator chooses: foundation, walls, lighting and glass get a line or a table row, and selection and the configured price stay in the configurator.
+The visitor arrives after filtering a category and checks the fit. The PDP explains and the configurator chooses; the catalogue, the purchase path and the proof that exists are in [PRODUCT.md](../PRODUCT.md).
 
 The PDP also replaces the separate product-information pages, so it carries landing-page depth: montage, montagepartners, manuals, videos, comparison with the other lines. Each of those blocks still passes the content audit below.
 
-## Product data
-
-- **H1** · The catalogue name, verbatim, wrapping.
-- **Every size and colour is its own simple product with its own URL** (a sibling SKU). Width, depth and colour pickers are links between siblings, and a pick loads the sibling page. Product data comes from Akeneo, and that structure doesn't change: a design that needs new attributes or a configurable product is not feasible.
-- **Proof that exists:** the shop score from Klantenvertellen, specs, guarantee, manuals, information and assembly videos, the samplepakket (no colour samples), 10 showrooms. There are no reviews per product.
-
 ## Layout
 
-Run `node scripts/block.mjs pdp-intro pdp-content-order` and choose the buy box from `pages/pdp.html` that matches the purchase path.
+Run `node scripts/block.mjs pdp-intro pdp-content-order` and choose the buy box from `pages/pdp.html` that matches the purchase path. Without Node, read the same markers in that file.
+
 ## Content audit
 
 Before a block goes on the page, answer for it:

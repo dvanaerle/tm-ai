@@ -493,7 +493,7 @@ Expression comes from composing the existing tokens: sparingly on product surfac
 
 ## Colors
 
-The palette is the theme's `tmx` namespace; `primary` is an alias for `tmx-primary-lighterGreen`.
+The palette is the theme's `tmx` namespace; `primary` is an alias for `tmx-primary-lighterGreen`. Every colour in a design is one of these tokens, or a `stone` role or tint named below, by class; a hex value or a near-match is an invented colour.
 
 - **Green (`tmx-primary-green`)** is structure: body text, the header, the footer, links and secondary buttons. Body text is green.
 - **Lighter green (`tmx-primary-lighterGreen` #809700)** is the one action colour: the primary button, checked controls, selected cards, link hover and the USP checks. **Light green (`tmx-primary-lightGreen` #6D8005)** is its shadow: the primary button's 4px bottom border and its hover fill.
@@ -586,7 +586,7 @@ Cards and boxes take `p-4` to `p-6`, with `gap-3` to `gap-4` between cards. Nest
 
 ## Shapes
 
-`rounded-1` for buttons, inputs, checkboxes and messages; `rounded-2` for tiles and cards; `rounded-full` for radios.
+`rounded-1` for buttons, inputs, checkboxes and messages; `rounded-2` for tiles and cards; `rounded-full` for radios, filter pills and count badges. Every other surface (a panel, a modal, an image, a box) stays at or under `rounded-2` (8px); the mobile filter sheet's top corners are the one exception.
 
 **The −2° tilt** (`-rotate-2`) is the signature detail, exactly on heading and paragraph highlights, price boxes and promo labels (the main banner, the promo banner, the content slider). A badge that labels data ("Deze overkapping" on a comparison column, a count) stays flat, white on orange. A struck-through old price is flat, without a chip.
 
@@ -596,7 +596,7 @@ Motion confirms a state change: 100–300ms, ease-out or ease-in-out, on transfo
 
 ## Components
 
-Implementations live as sheets in `components/` and `pages/`; the rules below are what markup can't show. Where Figma and the live theme differ, the sheets follow Figma and the difference is theme work ([references/web/components.md](references/web/components.md)).
+Implementations live as sheets in `components/` and `pages/`; the rules below are what markup can't show. Where Figma and the live theme differ, the sheets follow Figma and the difference is theme work ([references/promote.md → When Figma changes](references/promote.md#when-figma-changes)).
 
 ### Buttons
 
@@ -659,7 +659,7 @@ Implementations live as sheets in `components/` and `pages/`; the rules below ar
 
 ### Product page
 
-`@pages/pdp.html` holds the layout and its reasons; [references/web/pdp.md](references/web/pdp.md) holds the product facts. Its parts:
+`@pages/pdp.html` holds the layout and its reasons; [PRODUCT.md](PRODUCT.md) holds the product facts and [references/pdp.md](references/pdp.md) the content audit. Its parts:
 
 - **Sibling switcher.** `@components/sibling-switcher.html`. Size and colour link to sibling products.
 - **Info disclosure.** `@components/info-disclosure.html`. An ⓘ toggle that explains in place, under the line it belongs to.
