@@ -1,10 +1,10 @@
 # What the shop can show
 
-The shop and data constraints a design has to fit. DESIGN.md decides how things look; this file decides what exists. Company and brand facts (showroom count, USPs, guarantees, service hours) live in the `tuinmaximaal-copy` skill's `references/brand.md`; without that skill, ask for them during the grill.
+The shop and data constraints a design has to fit.
 
 ## Markets
 
-Tuinmaximaal sells in the Netherlands, Belgium, Germany, France and the UK; Gumax is the own brand. Every layout carries German and French strings, 30–40% longer than Dutch.
+Tuinmaximaal sells in the Netherlands, Belgium, Germany, France and the UK; Gumax is the own brand. Layouts carry German and French strings (DESIGN.md → Design principles → Multi-country).
 
 ## Purchase path
 

@@ -52,3 +52,7 @@ The interview is done when you can predict the user's answer to the next questio
 ```
 
 Done when the user confirms the brief. Every later round reads it; a change to it is the user's call, recorded in the brief with its date.
+
+## Next
+
+Build from the confirmed brief with the output's reference: web, [prototype.md](prototype.md) (a product page adds [pdp.md](pdp.md)); [email.md](email.md); [print.md](print.md); [deck.md](deck.md); or [bento.md](bento/bento.md).

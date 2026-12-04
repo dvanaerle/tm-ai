@@ -16,17 +16,21 @@ The question decides the shape:
 
 ## House constraints
 
-- Every value comes from [DESIGN.md](../DESIGN.md), and every pattern with a sheet comes from that sheet, `COMPONENT` marker included. List the blocks with `node scripts/block.mjs` and print the ones you need with `node scripts/block.mjs <marker>…`, or read `components/*.html` and `pages/*.html` directly; change content, placement and surrounding spacing. A value the scales lack goes in the hand-over as theme work.
-- Facts come from the brief; anything missing is a visible `[PLACEHOLDER: …]`. Optional choices stay empty and paid extras unselected; the primary action follows the purchase path in [PRODUCT.md](../PRODUCT.md).
+- Every value comes from [DESIGN.md](../DESIGN.md), and every pattern with a sheet comes from that sheet, `COMPONENT` marker included. List the blocks with `node scripts/block.mjs` and print the ones you need with `node scripts/block.mjs <marker>…`, or read `components/*.html` and `pages/*.html` directly; change content, placement and surrounding spacing.
+- Facts come from the brief, gaps as `[PLACEHOLDER: …]`. Optional choices start empty and paid extras unselected; the primary action follows [PRODUCT.md → Purchase path](../PRODUCT.md#purchase-path).
 - Product photos at up to 1600 px on the long side and about 300 KB each; without a photo, a labelled placeholder that keeps the crop. A live photo replaces `.image-placeholder` with an `<img>`.
 
 ## Build
 
-Write `<name>-v1.variants.html`: the registry and one section per variant (the header of `scripts/new-prototype.mjs` shows the format), then `node scripts/new-prototype.mjs <name>-v1.variants.html`. It inlines the theme, the logo bar and the switcher; edit the variants file and rebuild, never the output. Put nothing above `<main>`; `--shell <breadcrumb>` swaps in the full header and footer, for a question about the shell only.
+Build from `BRIEF.md`; what the build needs and the brief lacks goes back to the user as a question.
+
+Write `<name>-v1.variants.html`: the registry and one section per variant (the header of `scripts/new-prototype.mjs` shows the format), then `node scripts/new-prototype.mjs <name>-v1.variants.html`. It inlines the theme, the logo bar and the switcher; every change goes into the variants file, then rebuild. Your sections start at `<main>`; `--shell <breadcrumb>` swaps in the full header and footer, for a question about the shell only.
 
 Without Node, fill `assets/prototype-skeleton.html` by hand: the theme from `assets/theme.css`, the logo from `assets/logo.svg`, the registry and the sections.
 
-The switcher shows from two variants up: ←/→ or the number keys, and `?variant=B` keeps the choice across reloads.
+The switcher shows from two variants up: ←/→ or the number keys, and `?variant=B` keeps the choice across reloads. Where the user asks for the evidence, a switcher toggle shows each block's source and grade ([iterate.md → Evidence](iterate.md#evidence)).
+
+Done when the build opens and every registry entry has its section.
 
 ## Files
 

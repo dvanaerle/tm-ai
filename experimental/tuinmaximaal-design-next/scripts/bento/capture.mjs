@@ -1,5 +1,21 @@
-// Screenshots of a live product at 2x, driven by a JSON config (see references/bento/images.md).
+// Screenshots of a live product at 2x, driven by a JSON config (used from references/bento/images.md).
 // Usage: node capture.mjs <config.json>
+//
+// The config ("out" is relative to the config file; "settle" in ms, default 3000; "locale", default en-GB):
+// {
+//   "out": "<dir>/assets/screens",
+//   "dismiss": "#CybotCookiebotDialogBodyButtonDecline",
+//   "hide": "#CybotCookiebotDialog, .chat-widget",
+//   "shots": [
+//     { "name": "desktop", "url": "https://example.com/app", "viewport": [1440, 900] },
+//     { "name": "mobile", "url": "https://example.com/app", "viewport": [390, 844], "mobile": true },
+//     { "name": "drawer", "url": "https://example.com/app", "viewport": [1440, 1000],
+//       "steps": [{ "click": "main [role=radio]" }, { "click": "role=button[name=/Next/]" }, { "click": "role=button[name=/overview/i]" }],
+//       "element": "dialog[open]" }
+//   ]
+// }
+// "steps" run in order: "click" (with "force"), "fill" with "value", then "wait" in ms (default 2500).
+// "element" screenshots that one element instead of the viewport.
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { playwright } from '../lib.mjs';

@@ -1,10 +1,14 @@
-# Promote: an accepted block becomes a component
+# Promote: hand off the accepted design, and turn its reusable blocks into components
 
 <!-- The proposal shape follows anthropics/knowledge-work-plugins (design-system, extend); see ../NOTICE.md. -->
 
-## When
+## Hand-off to implementation
 
-At the hand-off of a prototype, and whenever the user asks to add a component, section or pattern, list as candidates:
+List the changes against the live page in two groups: design decisions from the ledger, and incidental differences (copy, labels, button texts, data). Implementation takes the first group; the second stays as on the live site unless the user approves it. Name the **theme work**: the prototype-only classes the design uses (each sheet's header lists them) and every value DESIGN.md → Layout → Missing values flags.
+
+## Candidates
+
+At the hand-off, and whenever the user asks to add a component, section or pattern, list as candidates:
 
 - each accepted block without a `COMPONENT` marker that could recur on other pages: a new sheet, or a new block in an existing one;
 - each block the ledger tags `sheet` (copied faithfully, and the sheet itself was wrong): a fix to that sheet.
@@ -38,9 +42,3 @@ Done when every field is filled and the block uses only theme classes and its ow
 ## Adding it
 
 In Claude Code in the skill's repository, "add this proposal" runs `npm run component:add -- <file>`: the block goes into its sheet, its classes into the design-sync CSS, and the script prints the DESIGN.md line to place by hand. Elsewhere, hand the proposal file to the skill's maintainer.
-
-## When Figma changes
-
-The sheets follow **Tuinmaximaal Design System** (`ObDA0mHQgfb4iIb7YexV85`), page **02 Components**, wherever it covers the pattern; otherwise the live theme. Each sheet's header names its Figma nodes and its differences from the live theme, which are theme work. Map an untokenised Figma colour to the nearest theme token.
-
-Rebuild the affected sheet from its node (for alerts, start at the Alerts page node `6792:663`): `get_metadata` on the page, `get_design_context` and `get_screenshot` per component set, then compare a screenshot of the sheet (`npm run sheets -- <sheet>`, then `scripts/shoot.mjs`) with Figma's before replacing the block. Keep the marker names, so every `@components/…#marker` reference keeps working.

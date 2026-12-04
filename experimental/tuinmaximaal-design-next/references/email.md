@@ -9,7 +9,7 @@ Emails are built in MJML (the `tm-mjml` repo, or the `.phtml` templates in Magen
 - **Width:** 600px.
 - **The −2° tilt:** Outlook and Gmail drop CSS transforms, so the price box and highlights get a flat fallback that still reads as the brand chip.
 - **Primary button:** the 4px #6D8005 bottom border is drawn so Outlook keeps it.
-- **Limits:** at most three columns side by side in one MJML section; keep the HTML under about 100 KB, where Gmail clips.
+- **Limits:** up to three columns side by side in one MJML section; the HTML stays under about 100 KB, where Gmail clips.
 
 ## MJML structure
 
@@ -34,9 +34,13 @@ An email has more combinations than variants (address types, footer, company blo
 
 Without the MJML compiler, write each email as the table HTML MJML would output, with inline styles. Every email review is a browser preview, so the hand-over says "Preview: a developer builds it in MJML and checks it in Outlook and Gmail".
 
+Done when every axis combination opens in the review page.
+
 ## Check
 
 - Every axis combination renders at 600px and in a true 375px viewport without overflow.
-- Contrast meets AA apart from DESIGN.md's documented exceptions; headings that fail at their size go up a step rather than change colour.
-- Check every tilted element with transforms disabled.
+- Contrast meets AA apart from DESIGN.md's documented exceptions; a heading that fails at its size goes up a step and keeps its colour.
+- Every tilted element still reads with transforms disabled.
 - Company details are mandatory. Record any other proposed omission from the live email as a Voorstel in the rationale.
+
+Done when every item holds for every combination, or the miss is in the hand-over. Feedback starts a round in [iterate.md](iterate.md).
