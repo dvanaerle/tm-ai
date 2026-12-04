@@ -4,8 +4,6 @@ The source is Marketing's brand story and brandbook extension (September 2026). 
 
 ## Facts
 
-Use these as proof. Each one belongs to a link in the chain.
-
 | Fact | Value |
 | --- | --- |
 | Founded | 2013 |
@@ -38,8 +36,6 @@ Supporting proof points back the core USPs and never outrank them:
 - **Everything in stock, fast delivery** (supports price): _"Vandaag besteld, snel en met zorg thuis."_
 - **Proven trust** (supports all three): over 200.000 households, more than 30.000 orders a year, thousands of independent reviews.
 
-Write a USP benefit-first too. The warranty is the feature; peace of mind is the benefit: _"Zo geniet u zorgeloos van uw buitenruimte, in elk seizoen."_
-
 ## Model text
 
 Marketing's "Over ons" text is the reference for tone, structure and word choice:
@@ -60,4 +56,4 @@ Marketing's "Over ons" text is the reference for tone, structure and word choice
 | Shading Panel colours | slats in five colours; take the names and RAL numbers from the glossary's colour rows, and the colours of a specific panel from the product data |
 | Roof types | opaal polycarbonaat, melkglas, helder glas |
 
-The glossary per language holds every other product term: [nl-de.md](glossary/nl-de.md), [nl-fr.md](glossary/nl-fr.md), [nl-en.md](glossary/nl-en.md), [nl-pl.md](glossary/nl-pl.md). For a term in neither place, ask Marketing.
+Ask Marketing about names absent from the brand tables and glossary.

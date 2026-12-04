@@ -1,7 +1,5 @@
 # Localisation
 
-Write for a market, not for a dictionary. The reader in Hamburg or Leeds gets copy that reads as if it were written there: benefit-first, in the brand voice, with the approved terms.
-
 ## Terms
 
 Dutch is the canonical source for every product term. Load the glossary for the language in play: [nl-de.md](glossary/nl-de.md), [nl-fr.md](glossary/nl-fr.md), [nl-en.md](glossary/nl-en.md) or [nl-pl.md](glossary/nl-pl.md).
@@ -15,21 +13,18 @@ Dutch is the canonical source for every product term. Load the glossary for the 
 
 | Market | Rules |
 | --- | --- |
-| Germany | Price claims raise suspicion faster here: write `Bestpreisgarantie`, never `billig`. |
+| Germany | For the chain-backed lowest-price promise use the approved term `Bestpreisgarantie`. |
 | France, Wallonia | `vous` in every channel, social included. Steel Look becomes _aspect acier_, in French only. |
 | United Kingdom | British spelling (colour, aluminium). Cheap reads as poor quality here, so the chain carries every price claim. |
 | Flanders | The Dutch rules apply. |
 
 Links stay inside the reader's store: tuinmaximaal.nl, tuinmaximaal.be (Flanders), tuinmaximaal.be/fr/ (Wallonia), tuinmaximaal.de, tuinmaximaal.fr and tuinmaximaal.co.uk.
 
-Prices are set per market, so a translated amount is never a converted one. Take each market's own price from the brief, or flag it when it is missing.
+Prices are set per market, so a translated amount is never a converted one. Take each market's own price from the brief, or use a placeholder and ask for it.
 
-## Writing rules in other languages
-
-Rules 1 to 6 and 8 to 10 of SKILL.md carry over to every language. Rule 7 (lowercase after a colon) is Dutch; follow the target language's convention.
+Use local grammar and colon casing.
 
 ## Output
 
 - Keep placeholders, variables, HTML and Magento directives exactly as they are.
-- Return the translation only. When a term is missing or ambiguous, add one short note that says what to decide.
-- Before returning, check that every Tuinmaximaal and Gumax® term matches the glossary.
+- Check each claim in the translated copy. Omit disputed claims pending Legal confirmation. Return the translation only. Append one short question only for an unresolved term or market decision. For Polish term requests, supply the translation and ask for address form, currency and permitted claims before longer copy.
