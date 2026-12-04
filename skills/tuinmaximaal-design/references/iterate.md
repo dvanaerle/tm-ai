@@ -2,7 +2,7 @@
 
 ## Files
 
-Everything lives in the feature's local scratch folder (`.scratch/<feature>/` where the repo has one; see web/build.md → Deliver):
+Everything lives in the delivery folder (SKILL.md → Delivery):
 
 - One file per round, `-vN` in the name (`<name>-vN.variants.html` and its build for the web). The previous version stays untouched.
 - `DECISIONS.md`: one line per decision, under **Accepted**, **Rejected** or **Open**, each with the version it was made in.
@@ -11,10 +11,10 @@ Everything lives in the feature's local scratch folder (`.scratch/<feature>/` wh
 ## Each round
 
 1. **Read the ledger** before touching the design. Every accepted item, and every element of the live baseline the previous rationale records, holds in the new version unless the user changes it.
-2. **Split the feedback into numbered items**, one per point, with screenshots tied to the item they belong to. A remark ("the badge, not angled, white text") is an item too, and so is every example the user attaches: the report says where it shows in the new version. Tag each item `rule` when the skill already said it and the last version missed it, `sheet` when the version copied a sheet block faithfully and the block itself was wrong, `new` when nothing covered it. Where an item is ambiguous, ask before building.
+2. **Split the feedback into numbered items**, one per point, with screenshots tied to the item they belong to. A remark ("the badge, not angled, white text") is an item too, and so is every example the user attaches: the report says where it shows in the new version. Tag each item `rule` when the skill already said it and the last version missed it, `sheet` when the version copied a sheet block faithfully and the block itself was wrong, `new` when nothing covered it. Where an item is ambiguous, ask before building. Done when every point, remark and attachment has a numbered, tagged item.
 3. **Build the version** from the previous source; if only the artifact survives, rebuild the source and say so. On a product page, run the content audit in [web/pdp.md](web/pdp.md) → Content audit on each new or changed block.
-4. **Check for regressions:** go through the ledger's Accepted list and confirm each item in the new version; the product name, the primary action and every element an earlier round brought back are the usual casualties.
-5. **Verify** as the output's reference checks it. For web, follow [Check before delivering](web/build.md#check-before-delivering) with placement selectors for the changed repeated components. When a prototype has interaction, keep a states sheet (`?variant=states`): every control in default, hover, focus, pressed, success, error and disabled, side by side.
+4. **Check for regressions** against the ledger's Accepted list; the product name, the primary action and every element an earlier round brought back are the usual casualties. Done when every Accepted item is confirmed in the new version.
+5. **Verify** with the output reference's Check; for web, [web/build.md → Check](web/build.md#check) with placement selectors for the changed repeated components.
 6. **Report** as the checklist: each item with its tag, what changed, where to see it. An item not done says why. Then a separate **My own calls (veto any)** list for every change the user didn't ask for. Then the open questions.
 
    Own calls stay small: polish inside an item the user handed over ("use your recommendation"). Removing or reworking an element the user accepted, or one the live baseline has, is a **Voorstel**: it goes in the rationale with its reason and stays out of the design until the user says yes.

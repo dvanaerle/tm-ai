@@ -11,7 +11,7 @@ At the hand-off of a feedback project ([iterate.md](../iterate.md#hand-off-to-im
 - each accepted block without a `COMPONENT` marker that could recur on other pages (a `new` item), as a new sheet or a new block in an existing sheet;
 - each `sheet` item, as a fix to that sheet.
 
-For each one the user says yes to, write one proposal file, `<name>.proposal.html`, beside the version's files and deliver it as in [build.md → Deliver](build.md#deliver):
+For each one the user says yes to, write one proposal file, `<name>.proposal.html`, beside the version's files:
 
 ```html
 <!-- PROPOSAL: <sheet name>
