@@ -13,7 +13,7 @@ Start from the closest live page or, for a new section, the page it will sit on.
 ## Check before delivering
 
 - Run `node scripts/check-prototype.mjs <file>`. Resolve errors and use its component list to check reuse.
-- Run `node scripts/shoot.mjs <file>` with `--placement <selector>` for repeated components. Review desktop and mobile screenshots for hierarchy, crop and interaction states. Check the longest localised heading and fix or explain drift.
+- Run `node scripts/shoot.mjs <file>` with `--placement <selector>` for repeated components. Review desktop and mobile screenshots for hierarchy, crop and interaction states. Render the longest DE or FR string in at least one delivered variant. Fix or explain drift. Exercise the primary action in each variant and verify its destination against the live purchase path.
 - With a browser tool in place of Playwright, check overflow, console, axe and `scripts/placement.js`. Without a browser, complete the static check and report the visual checks still open.
 - In the rationale, record the live baseline, focal point, click count, image crop and trade-off for each variant.
 

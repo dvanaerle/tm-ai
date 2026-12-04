@@ -2,7 +2,7 @@
 
 <!-- The craft floor and the refine checklist are adapted from Impeccable v4.4.0 by Paul Bakaus (Apache-2.0). Modified for Tuinmaximaal; see ../../NOTICE.md for what changed. -->
 
-An audit judges existing work against DESIGN.md, a craft floor and a CRO lens, and reports findings ranked by impact. It documents and recommends; it changes nothing unless the user asks for fixes.
+Apply fixes only on request.
 
 ## 1. Read the input
 
@@ -28,10 +28,6 @@ Check the input against every section of DESIGN.md, including the flag line of e
 - **Category page** (Elevation & Depth → Category grid): a grid area, filter box, FAQ or SEO text that departs from it.
 
 ## 3. Craft floor
-
-Each item is a target; the "flag" line names the common pattern that misses it.
-
-**Verify on the result:**
 
 - **Contrast** (Colors → Contrast): on coloured surfaces, secondary text is tinted from the surface or the text colour, never a neutral grey.
 - **Spacing, type and motion:** Layout → Rhythm, Typography and Motion, as written.
@@ -68,8 +64,6 @@ Each item is a target; the "flag" line names the common pattern that misses it.
 
 ## 5. CRO lens
 
-Assess conversion alongside design, for the page's primary action:
-
 - **CTA visibility:** is the one primary action obvious in the first viewport on mobile and desktop, labelled with what happens next, and free from competing buttons of equal weight? Is the configurator path visible on every veranda or structure view, and add-to-cart on other products?
 - **Trust signals:** are specs (dimensions, materials, load ratings), the guarantee, reviews and delivery terms (time, costs) shown near the decision point, concrete rather than vague?
 - **Friction:** count the steps and distractions between arrival and the configurator or cart: hidden or unclear prices, surprise costs, extra fields, dead ends, a quote detour, choices without guidance, long DE/FR labels that push the CTA below the fold.
@@ -82,9 +76,7 @@ Rank the findings by impact:
 - **P0 Blocking:** the visitor can't reach or complete the primary action, or the page misleads (wrong purchase path, quote CTA, hidden price).
 - **P1 Major:** a brand-system break customers see (orange action, off-system colours, broken component patterns), an AA failure outside the known exceptions, or broken mobile layout.
 - **P2 Minor:** craft-floor misses and refine items with a workaround.
-- **P3 Polish:** small inconsistencies. Keep P3 short; noise hides what matters.
-
-Use this structure:
+- **P3 Polish:** small inconsistencies. Keep P3 short.
 
 ```markdown
 **Verdict:** one or two sentences: does it hold the Tuinmaximaal system, and what matters most.

@@ -1,32 +1,8 @@
 # Web: Figma components and their sheets
 
-The Figma file **Tuinmaximaal Design System** (`ObDA0mHQgfb4iIb7YexV85`), page **02 Components**, holds the customised Hyvä components the Magento theme will be built from. Each one has a reusable HTML block in a component sheet, built with the skill's own theme stylesheet (`assets/theme.css`). Where Figma and the live theme differ, **Figma wins**: the sheet follows Figma and the difference is theme work (the list at the end).
+## Sources
 
-Use the nearest theme token where a Figma value lacks a match. Sheets without a Figma source, such as the price box, product tile, tables and PDP parts, follow the live theme.
-
-## Index
-
-| Figma page → component (node) | Sheet |
-|---|---|
-| Buttons → Button (1286:12715), Base/_Button (1286:12548) | `button.html` |
-| Input → Input field (1331:14308) | `form.html` |
-| Input → Textarea input field (1333:20196) | `form.html` |
-| Checkboxes and radiobuttons → Checkbox, Radiobutton (1420:31898), Checkcircle (1420:32473) | `form.html` |
-| Checkboxes and radiobuttons → Product Card (6969:1109), Radiobutton in container | `choice-card.html` |
-| Dropdowns → Dropdown button (1343:24202) | `form.html` |
-| Dropdowns → Dropdown (open) (1343:44817), Dropdown list (1343:42962) | `dropdown.html` |
-| Breadcrumbs → ui_breadcrumb (1995:1921) | `breadcrumbs.html` |
-| Pagination → ui_pagination (1495:7515) | `pagination.html` |
-| Cards → ui_card_a (3238:3097) | `content-card.html` |
-| Cards → ui_card_b (3238:3347) | `content-card.html` |
-| Cards → ui_card_c_upsell (6838:38528) | `link-card.html` |
-| Cards → ui_card_c_upsell-on-surface (6842:32723) | `link-card.html` |
-| Accordion → ui_accordion_a_simple (2255:4447), Dynamic/Accordion (642:7370) | `accordion.html`, `faq.html` |
-| Alerts → Alerts (6792:663) | `message.html` |
-| Modals → ui_modal (1495:12618) | `modal.html` |
-| Pop-Ups → ui_pop-up_a_image (1495:13634) | `popup.html` |
-
-Each block's comment names its exact Figma variant and node id. Not in Figma, kept from the theme: `form-field-required`, `choice-card-invalid`, `link-card-intro`, the checkbox's indeterminate state.
+Use the Figma sheet wherever **Tuinmaximaal Design System** (`ObDA0mHQgfb4iIb7YexV85`), page **02 Components**, covers the pattern. Otherwise use the live-theme sheet. Report a sheet’s intentional divergence from live as theme work. Map an untokenised Figma colour to the nearest theme token.
 
 ## Figma vs the live theme (theme work)
 
@@ -45,4 +21,4 @@ The sheets use prototype-only classes for these; the theme's own classes stay as
 
 ## When Figma changes
 
-Rebuild the affected sheet from its node: `get_metadata` on the page, `get_design_context` and `get_screenshot` per component set, then compare the sheet's screenshot (`npm run sheets -- <sheet>`, `shoot.mjs`) with Figma's before replacing the block. Keep the marker names, so every `@components/…#marker` reference keeps working.
+For the alerts sheet (`message.html`), start at Alerts node `6792:663`. Rebuild the affected sheet from its node: `get_metadata` on the page, `get_design_context` and `get_screenshot` per component set, then compare the sheet's screenshot (`npm run sheets -- <sheet>`, `shoot.mjs`) with Figma's before replacing the block. Keep the marker names, so every `@components/…#marker` reference keeps working.

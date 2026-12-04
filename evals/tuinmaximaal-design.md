@@ -131,3 +131,20 @@ Fifth iteration, plug and play (PR #2): Claude Code gate in fresh subagent sessi
 | 12 | claude.ai | 2026-12-03 | 8c9a09e | Pass | Native Claude Slides deck in the house style, sources per slide; the skill now allows the environment's own output types. |
 
 The user's verdict on the claude.ai designs: on-brand, not yet good designs; design quality is a separate track.
+
+## Fresh-context verification, 2026-12-04
+
+Eight pre-merge prompts ran in separate Claude Code sessions against working-tree copies of the skill on `fcda34f`. Prompts 1–6 and 11 received independent fresh retries while the instructions and harness were being corrected. Retries had a canonical Windows path and access to live-page tools. The print retry had the Magento OrderPdf templates, PHP and dompdf available from the outset. The final web handover-order edit postdates these snapshots.
+
+The gate remains open. All six rerun web builds passed `check-prototype.mjs`. Its sheet markers and zero errors establish static coverage only. No user feedback round or visual preference comparison was scored.
+
+| Prompt | Observed outcome | Sheets reported on retry |
+|---|---|---|
+| 1 | First run skipped DE/FR. Rerun used five live photos, a sourced price and the live configurator URL. German passed a runtime substitution check but the delivered variants remained Dutch. The handover continued after its fallback section. | pdp-intro ×2, carousel-arrows-gallery ×3, pdp-buy-box ×2, price-box-buy-box ×3, buy-box-rows ×3, spec-list-short ×3, pdp-sticky-buy-bar ×2 |
+| 2 | First run invented catalogue names. Rerun used live products and the supplied German example. The example had a labelled photo placeholder. Filter controls were static and interaction states remained unverified. | link-card-intro-row ×3, filter-drawer-bar ×3, filter-drawer-group ×4, filter-drawer-group-closed ×14, product-tile-grid ×2, list-usps ×3, pagination-buttons ×3, product-tile-band ×1 |
+| 3 | First run missed the live baseline in a permission-limited session. Rerun reached the shop and fixed drift on a German date label, but substituted a pickup closure for the requested delivery delay. | pdp-intro ×1, pdp-buy-box ×1, price-box-buy-box ×1, buy-box-rows ×1, message-warning ×1, message-info ×1, spec-list-short ×1 |
+| 4 | First run skipped DE/FR. Rerun included a German product name and passed 24 cart, quantity and disclosure checks. Its handover put questions and file paths after the fallback section. | pdp-intro ×1, price-box-buy-box ×3, form-field ×3, pdp-buy-box-cart ×3, buy-box-row-delivery ×3, buy-box-row-usps ×3, section-nav ×1, list-usps ×2, spec-list-short ×3, link-card-upsell ×2, compare-table ×2, product-tile ×7, button-transparent ×9, faq-list ×3, pdp-sticky-buy-bar ×3, product-tile-long-name ×1, image-tile ×1, compare-table-on-beige ×1, link-card-upsell-on-surface ×1 |
+| 5 | First run omitted the language check. Rerun rendered a German stress-test file, but the configurator button linked to `#` and files and feedback followed the fallback section. | button-primary ×1, content-block ×1, image-tile ×1 |
+| 6 | First run missed DE/FR. Rerun included a long German error, exercised form interactions and built a states sheet. Hover and pressed states remained unverified. Files followed the fallback section. | form-fieldset ×7, form-field ×19, form-textarea ×6, message-success ×7, form-field-success ×1, form-field-error ×1, form-textarea-error ×1 |
+| 11 | First run used Chromium printing. With PHP, dompdf and production templates supplied, the retry rendered three designs across four NL/DE/FR order fixtures. The 12 design PDFs passed pagination checks. PDF metadata confirmed dompdf 2.0.1. Viewer axe checks were skipped and the handover continued after its fallback section. | — |
+| 13 | Exported a seven-tile 1600 × 900 sheet as HTML, PNG and PDF, using captures from the live configurator. Axe reported zero violations. The 2.52:1 price chip lacked the approval required by the bento brief, and the hero source was smaller than its displayed size. | — |
