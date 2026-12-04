@@ -83,6 +83,19 @@ test('check-prototype --snippet: exits 1 on the sloppy block and names each rule
     assert.match(run.stdout, /quote-cta/);
 });
 
+test('check-prototype: hard-coded color moved into the head is still an error', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'tm-proto-head-'));
+    const source = join(dir, 'p-v1.variants.html');
+    const output = join(dir, 'p-v1.html');
+    const style = '<style type="text/tailwindcss">.example { color: #123456; }</style>';
+    writeFileSync(source, `${fixture('variants-clean.variants.html')}\n${style}`);
+    execFileSync('node', [join(skill, 'scripts/new-prototype.mjs'), source]);
+    assert.ok(readFileSync(output, 'utf8').split('</head>')[0].includes(style));
+    const run = spawnSync('node', [join(skill, 'scripts/check-prototype.mjs'), output], { encoding: 'utf8' });
+    assert.equal(run.status, 1, run.stdout);
+    assert.match(run.stdout, /head: inline-style/);
+});
+
 test('tilt: -rotate-2 on a theme highlight doubles the tilt', () => {
     assert.ok(errors('<span class="heading-highlight -rotate-2">x</span>').includes('tilt'));
 });

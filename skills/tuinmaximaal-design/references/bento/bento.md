@@ -2,7 +2,7 @@
 
 A **bento** is one page of large tiles, each tile one idea told mostly by an image or a real piece of UI. Reference style: the Pixelmator bento on bentogrids.com. Read [style.md](style.md) before the first layout; every step below assumes it.
 
-Keep the local material (brief, notes, images, builds) in a folder of its own, `<dir>`, outside version control unless the user says otherwise. The scripts in `scripts/bento/` (paths from this skill's folder) need Playwright resolvable from the current directory: run them from a project that has it, or `npm i -D playwright` in `<dir>` once. Without Playwright, `build.mjs` writes only the HTML: that sheet is the deliverable, and the PNG and axe checks in steps 4–6 go under not checked (SKILL.md → Tools and delivery).
+Keep the local material (brief, notes, images, builds) in a folder of its own, `<dir>`, outside version control unless the user says otherwise. The scripts in `scripts/bento/` (paths from this skill's folder) need Playwright resolvable from the current directory: run them from a project that has it, or `npm i -D playwright` in `<dir>` once. Without Playwright, `build.mjs` writes only the HTML: that sheet is the deliverable, and the PNG and axe checks in steps 4–6 go under not checked (SKILL.md → Delivery).
 
 ## Steps
 

@@ -59,6 +59,12 @@ if (!/<!--\s*PLAN:\s*Question:/.test(html)) errors.push('no PLAN line starting w
 // House-style rules, per variant (the skeleton's own frame and switcher are exempt)
 for (const { key, html: section } of variantSections(html)) report(lint(section), `variant ${key}: `);
 
+// The builder moves author styles into <head>. Exempt the embedded theme, not the added styles.
+const head = html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0] ?? '';
+const authorStyles = head.replace(/<style\b[^>]*>[\s\S]*?<\/style>/i, (style) =>
+    style.includes('/* Running text is 15px in new designs') ? '' : style);
+report(lint(authorStyles).filter(({ rule }) => rule === 'inline-style'), 'head: ');
+
 // Opens by double-click: no local fetches or local modules, which file:// blocks
 if (/\bfetch\(\s*["'`](?!https?:)/.test(html) || /XMLHttpRequest/.test(html)) errors.push('fetches a local file: inline the data');
 if (/<script[^>]*type=["']module["'][^>]*src=["'](?!https?:)/.test(html) || /\bimport\s*\(\s*["'`]\.{0,2}\//.test(html)) errors.push('loads a local module: inline it');

@@ -14,7 +14,7 @@ Check scripts take the version as an argument and live in one place, never one c
 
 ## Each round
 
-1. **Read the ledger** before touching the design. Every accepted item holds in the new version unless the user changes it, and so does every item on the live baseline list (web/build.md → Shape).
+1. **Read the ledger** before touching the design. Every accepted item holds in the new version unless the user changes it, and so does every item on the live baseline list (web/build.md → Check before delivering).
 2. **Split the feedback into numbered items**, one per point, with screenshots tied to the item they belong to. A remark ("the badge, not angled, white text") is an item too, and so is every example the user attaches: the report says where it shows in the new version. Tag each item `rule` when the skill already said it and the last version missed it, `sheet` when the version copied a sheet block faithfully and the block itself was wrong, `new` when nothing covered it. Where an item is ambiguous, ask before building.
 3. **Build the version** from the previous one. On a product page, run the content audit in [web/pdp.md](web/pdp.md) → Content audit on each new or changed block. Where the user asks "should we even keep this?", give a recommendation with the reason.
 4. **Check for regressions:** go through the ledger's Accepted list and confirm each item in the new version; the product name, the primary action and every element an earlier round brought back are the usual casualties.

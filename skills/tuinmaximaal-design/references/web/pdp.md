@@ -1,23 +1,20 @@
 # Product page (PDP)
 
-Facts about the product page that the design has to fit. Each one cost a prototype round when it was missed.
-
 ## What the PDP is for
 
-The visitor arrives from a category page, usually after filtering, and validates this product. The PDP explains and reassures; the configurator chooses. Foundation, walls, lighting, glass type and style are picked in the configurator, so the PDP explains them in a line or a table row and links on, without pickers, configurator-like option grids or an all-in price calculator. A veranda's one action is the configurator, its only buy path (SKILL.md → Brand core).
+The visitor arrives after filtering a category and checks the fit. Explain foundation, walls, lighting and glass in a line or a table row. Leave selection and the configured price to the configurator.
 
 The PDP also replaces the separate product-information pages, so it carries landing-page depth: montage, montagepartners, manuals, videos, comparison with the other lines. Each of those blocks still passes the content audit below.
 
 ## Product data
 
-- **The H1 is the catalogue name**, e.g. "Moderne terrasoverkapping in mat antraciet van 6.06 x 4 meter met glazen dak". It is long and stays as it is: design for it (it wraps, balanced), and leave out an extra product line, model or SKU line.
+- **H1** · Use the catalogue name verbatim and let it wrap. It already identifies the product.
 - **Every size and colour is its own simple product with its own URL** (a sibling SKU). Width, depth and colour pickers are links between siblings, and a pick loads the sibling page. Product data comes from Akeneo, and that structure doesn't change: a design that needs new attributes or a configurable product is not feasible.
 - **Proof that exists:** the shop score from Klantenvertellen (already in the header), specs, guarantee, manuals, information and assembly videos, the samplepakket (no colour samples), 10 showrooms. There are no reviews per product.
-- **Real images only**, from the product gallery, the configurator or the site. Icons are fine; a drawn SVG illustration only stands in for an existing illustration that has no image.
 
 ## Layout
 
-The layout is the sheet `pages/pdp.html` (DESIGN.md → Components → Product page): the beige intro with the gallery and buy box, the section nav, the sticky buy bar and the content order, with the reason for each choice in its comments. Read it before building a product page.
+Run `node scripts/block.mjs pdp-intro pdp-content-order` and choose the matching buy box from `pages/pdp.html` using the purchase path in [SKILL.md](../../SKILL.md).
 
 ## Content audit
 

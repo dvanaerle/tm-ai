@@ -2,15 +2,7 @@
 
 The Figma file **Tuinmaximaal Design System** (`ObDA0mHQgfb4iIb7YexV85`), page **02 Components**, holds the customised Hyvä components the Magento theme will be built from. Each one has a reusable HTML block in a component sheet, built with the skill's own theme stylesheet (`assets/theme.css`). Where Figma and the live theme differ, **Figma wins**: the sheet follows Figma and the difference is theme work (the list at the end).
 
-## Use them in a prototype
-
-1. `node scripts/block.mjs` lists every block with its use; `node scripts/block.mjs <marker>…` prints those blocks with their sheet's notes.
-2. Copy the block whole, with its `<!-- COMPONENT: marker -->`. Change only the content, the placement and the spacing around it. The build inlines `assets/theme.css`, which defines every class the blocks use.
-3. `check-prototype.mjs` lists the blocks a build copied (`components used`). A Figma component that a variant shows but that isn't on the list was hand-built: replace it with the block.
-
-A difference between a sheet and the live site (white breadcrumbs, 40px buttons, the new alerts) is the Figma design the theme will follow: in a live-baseline comparison, name it as theme work, not as a fault. A Figma colour without a theme token uses the nearest token; never add a hex value.
-
-A component without a Figma source (the price box, product tile, tables, the PDP parts) keeps the sheet built from the live theme; DESIGN.md → Components lists them all.
+Use the nearest theme token where a Figma value lacks a match. Sheets without a Figma source, such as the price box, product tile, tables and PDP parts, follow the live theme.
 
 ## Index
 

@@ -44,6 +44,7 @@ Text sets:
   - One judge call per task sees all 9 of that task's deliverables, in shuffled order. It ranks them 1–9 on brand fidelity (logo-swap test) and craft (one focal point, hierarchy, calm spacing, sound mobile layout).
   - Ranks 1–3 score 2, ranks 4–6 score 1, ranks 7–9 score 0.
   - Each task is judged twice with different shuffles, and Q is the mean of the two.
+  - The first pass records J1 and J2 alongside its ranking. The second pass records an independent ranking. Score with `node evals/ablation/score.mjs <root> --ranked`.
   - Ranking replaces round 1's absolute J3 and J4, which gave every run the same score.
 
 ## Prune rule
