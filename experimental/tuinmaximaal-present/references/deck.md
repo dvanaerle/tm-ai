@@ -18,4 +18,4 @@ Argue the stakeholder case from problem and evidence to an ask. For Figma or Pow
 - **Numbers in a chart are data labels.** Their size follows the data they label, in one weight; a bigger value gets the bigger font.
 - **Every data slide carries a source label**: source · period · n (e.g. "Hotjar · 11 nov – 1 dec · 3 weken, laagseizoen"). Notes stay very short: what the speaker says, one source line and the caveats.
 - **Claims match the evidence.** "Pakt aan", not "lost op", for an effect nobody measured. Compare like with like: prototype against prototype, production against production; a before/after across a launch, a season or a tracking change proves nothing. The argument is UX; build cost and feasibility belong to another meeting.
-- **House style:** white slides, beige cards, green text; the title in ArticulatCF 900 at 52px with one orange highlight rotated −2°, the key sentence 500 at 34px under it.
+- **Design system:** white slides, beige cards, green text; the title in ArticulatCF 900 at 52px with one orange highlight rotated −2°, the key sentence 500 at 34px under it.
