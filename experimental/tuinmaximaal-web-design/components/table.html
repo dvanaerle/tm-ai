@@ -1,0 +1,195 @@
+<!-- SHEET: table
+     Use: DESIGN.md → Components → Tables.
+     Theme classes: bg-gradient-showMore (inside .read-more-fade).
+     Prototype-only classes (tools/design-sync/components/table.css): compare-table, compare-table-wrap, compare-table-scroll,
+     compare-table-intro, compare-table-intro-top, compare-table-label, compare-table-head, compare-table-name,
+     compare-table-sub, compare-table-group, compare-table-current, compare-table-badge, compare-table-same, compare-table-diff,
+     compare-table-price, compare-table-links, compare-table-link, compare-table-here, compare-table-foot,
+     compare-table-on-beige, read-more-specs, spec-group, spec-group-title, spec-row; image-placeholder (shared); from
+     tools/design-sync/components/read-more.css: read-more, read-more-body, read-more-fade, read-more-toggle, read-more-more,
+     read-more-less, read-more-chevron; from tools/design-sync/components/button.css: button, button-transparent.
+     Source: the comparison table of the accepted PDP prototype: no card or outline around it, the 2px orange frame around the
+     current column from the header to the links row, the flat badge centred on its top edge, and a transparent 2px border on
+     every other header so the photos and names line up. The spec list's toggle is the Figma Transparent button
+     (button.html#button-transparent, Size=M), not the theme's .btn-tertiary. -->
+
+<!-- COMPONENT: compare-table
+     Product lines, roof types or sizes side by side: Daksoorten and Vergelijken on the product page. The corner holds the
+     table's one-line point (above the table on phones). Values are bold and centred; a value equal to the current column's
+     steps back in grey (compare-table-same). The last row links to each other product; the current column says
+     "Deze overkapping" there. Phones scroll it sideways under the sticky label column. -->
+<div class="compare-table-wrap">
+    <p class="compare-table-intro-top">[PLACEHOLDER: the table's point in one line, e.g. same size and colour, another line]</p>
+    <div class="compare-table-scroll" role="region" tabindex="0" aria-labelledby="compare-table-caption">
+        <table class="compare-table">
+            <caption id="compare-table-caption" class="sr-only">[PLACEHOLDER: what the table compares]</caption>
+            <thead>
+                <tr>
+                    <th scope="col" class="compare-table-label"><span class="compare-table-intro">[PLACEHOLDER: the table's point in one line]</span></th>
+                    <th scope="col" class="compare-table-current">
+                        <span class="compare-table-badge">Deze overkapping</span>
+                        <span class="compare-table-head">
+                            <span class="image-placeholder aspect-video">[PLACEHOLDER: image, current product]</span>
+                            <span class="compare-table-name">[PLACEHOLDER: current product]</span>
+                            <span class="compare-table-sub">[PLACEHOLDER: one-line tag]</span>
+                        </span>
+                    </th>
+                    <th scope="col">
+                        <span class="compare-table-head">
+                            <span class="image-placeholder aspect-video">[PLACEHOLDER: image, product two]</span>
+                            <span class="compare-table-name">[PLACEHOLDER: product two]</span>
+                            <span class="compare-table-sub">[PLACEHOLDER: one-line tag]</span>
+                        </span>
+                    </th>
+                    <th scope="col">
+                        <span class="compare-table-head">
+                            <span class="image-placeholder aspect-video">[PLACEHOLDER: image, product three]</span>
+                            <span class="compare-table-name">[PLACEHOLDER: product three]</span>
+                            <span class="compare-table-sub">[PLACEHOLDER: one-line tag]</span>
+                        </span>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row" class="compare-table-label">Prijs</th>
+                    <td class="compare-table-current compare-table-price">[PLACEHOLDER: price]</td>
+                    <td class="compare-table-price">[PLACEHOLDER: price]</td>
+                    <td class="compare-table-price">[PLACEHOLDER: price]</td>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr class="compare-table-group">
+                    <th scope="rowgroup" class="compare-table-label">Afmetingen</th>
+                    <td class="compare-table-current"></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="compare-table-label">[PLACEHOLDER: spec label]</th>
+                    <td class="compare-table-current">[PLACEHOLDER: value]</td>
+                    <td class="compare-table-same">[PLACEHOLDER: same value]</td>
+                    <td class="compare-table-diff">[PLACEHOLDER: other value]</td>
+                </tr>
+                <tr>
+                    <th scope="row" class="compare-table-label">[PLACEHOLDER: spec label]</th>
+                    <td class="compare-table-current">[PLACEHOLDER: value]</td>
+                    <td class="compare-table-diff">[PLACEHOLDER: other value]</td>
+                    <td class="compare-table-diff">[PLACEHOLDER: other value]</td>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr class="compare-table-group">
+                    <th scope="rowgroup" class="compare-table-label">Dak</th>
+                    <td class="compare-table-current"></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="compare-table-label">[PLACEHOLDER: spec label]</th>
+                    <td class="compare-table-current">[PLACEHOLDER: value]</td>
+                    <td class="compare-table-diff">[PLACEHOLDER: other value]</td>
+                    <td class="compare-table-same">[PLACEHOLDER: same value]</td>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr class="compare-table-links">
+                    <th scope="row" class="compare-table-label"><span class="sr-only">Bekijken</span></th>
+                    <td class="compare-table-current"><span class="compare-table-here">Deze overkapping</span></td>
+                    <td><a href="#" class="compare-table-link">Bekijk [PLACEHOLDER: product two]</a></td>
+                    <td><a href="#" class="compare-table-link">Bekijk [PLACEHOLDER: product three]</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="compare-table-foot">[PLACEHOLDER: footnote, e.g. prices incl. btw, in the same size and colour]. Grijze waarden zijn gelijk aan deze overkapping.</p>
+</div>
+
+<!-- COMPONENT: compare-table-on-beige
+     The same table on a beige band: the sticky label column takes the band's fill. No tint behind the current column here. -->
+<div class="compare-table-on-beige bg-tmx-secondary-beige p-6">
+    <div class="compare-table-scroll">
+        <table class="compare-table">
+            <thead>
+                <tr>
+                    <th scope="col" class="compare-table-label"><span class="sr-only">Eigenschap</span></th>
+                    <th scope="col" class="compare-table-current"><span class="compare-table-badge">Deze overkapping</span>[PLACEHOLDER: current product]</th>
+                    <th scope="col">[PLACEHOLDER: product two]</th>
+                    <th scope="col">[PLACEHOLDER: product three]</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row" class="compare-table-label">Prijs</th>
+                    <td class="compare-table-current compare-table-price">[PLACEHOLDER: price]</td>
+                    <td class="compare-table-price">[PLACEHOLDER: price]</td>
+                    <td class="compare-table-price">[PLACEHOLDER: price]</td>
+                </tr>
+                <tr>
+                    <th scope="row" class="compare-table-label">[PLACEHOLDER: spec label]</th>
+                    <td class="compare-table-current">[PLACEHOLDER: value]</td>
+                    <td class="compare-table-same">[PLACEHOLDER: same value]</td>
+                    <td class="compare-table-diff">[PLACEHOLDER: other value]</td>
+                </tr>
+                <tr>
+                    <th scope="row" class="compare-table-label">[PLACEHOLDER: spec label]</th>
+                    <td class="compare-table-current">[PLACEHOLDER: value]</td>
+                    <td class="compare-table-diff">[PLACEHOLDER: other value]</td>
+                    <td class="compare-table-same">[PLACEHOLDER: same value]</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- COMPONENT: spec-list
+     The product's specifications: one column of label–value rows in groups (Afmetingen, Algemeen, Dak …), clamped with the
+     read-more fade. The clamp is the read-more sheet's <details>: no JS, the summary is placed below the body by CSS. -->
+<details class="read-more read-more-specs">
+    <summary class="read-more-toggle button button-transparent w-fit">
+        <span class="read-more-more">Toon alle specificaties</span>
+        <span class="read-more-less">Toon minder</span>
+        <svg class="read-more-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="read-more-body">
+        <div class="grid max-w-xl gap-6">
+            <section class="spec-group">
+                <h3 class="spec-group-title">Afmetingen</h3>
+                <dl>
+                    <div class="spec-row"><dt>[PLACEHOLDER: spec label]</dt><dd>[PLACEHOLDER: value]</dd></div>
+                    <div class="spec-row"><dt>[PLACEHOLDER: spec label]</dt><dd>[PLACEHOLDER: value]</dd></div>
+                    <div class="spec-row"><dt>[PLACEHOLDER: spec label]</dt><dd>[PLACEHOLDER: value]</dd></div>
+                </dl>
+            </section>
+            <section class="spec-group">
+                <h3 class="spec-group-title">Algemeen</h3>
+                <dl>
+                    <div class="spec-row"><dt>[PLACEHOLDER: spec label]</dt><dd>[PLACEHOLDER: value]</dd></div>
+                    <div class="spec-row"><dt>[PLACEHOLDER: spec label]</dt><dd>[PLACEHOLDER: value]</dd></div>
+                    <div class="spec-row"><dt>[PLACEHOLDER: spec label]</dt><dd>[PLACEHOLDER: value]</dd></div>
+                </dl>
+            </section>
+            <section class="spec-group">
+                <h3 class="spec-group-title">Dak</h3>
+                <dl>
+                    <div class="spec-row"><dt>[PLACEHOLDER: spec label]</dt><dd>[PLACEHOLDER: value]</dd></div>
+                    <div class="spec-row"><dt>[PLACEHOLDER: spec label]</dt><dd>[PLACEHOLDER: value]</dd></div>
+                </dl>
+            </section>
+        </div>
+        <div class="read-more-fade"></div>
+    </div>
+</details>
+
+<!-- COMPONENT: spec-list-short
+     Four rows or fewer fit without a clamp: the same groups and rows, no fade and no toggle. -->
+<div class="grid max-w-xl gap-6">
+    <section class="spec-group">
+        <h3 class="spec-group-title">Algemeen</h3>
+        <dl>
+            <div class="spec-row"><dt>[PLACEHOLDER: spec label]</dt><dd>[PLACEHOLDER: value]</dd></div>
+            <div class="spec-row"><dt>[PLACEHOLDER: spec label]</dt><dd>[PLACEHOLDER: value]</dd></div>
+            <div class="spec-row"><dt>[PLACEHOLDER: spec label]</dt><dd>[PLACEHOLDER: value]</dd></div>
+        </dl>
+    </section>
+</div>

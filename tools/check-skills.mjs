@@ -17,9 +17,10 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join, relative, resolve, sep } from 'node:path';
 
-const root = resolve(import.meta.dirname, '../skills');
+// experimental/ holds skills on trial: not released, but held to the same rules
+const roots = ['../skills', '../experimental'].map((dir) => resolve(import.meta.dirname, dir)).filter((dir) => existsSync(dir));
 const errors = [];
-for (const entry of readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory())) {
+for (const [root, entry] of roots.flatMap((root) => readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => [root, e]))) {
     const file = join(root, entry.name, 'SKILL.md');
     if (!existsSync(file)) {
         errors.push(`${entry.name}: no SKILL.md`);

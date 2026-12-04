@@ -1,6 +1,6 @@
 # Full editing route
 
-Adds to the quick route in SKILL.md; its checks still apply.
+Adds to [quick-route.md](quick-route.md); its scripts and checks still apply.
 
 ## 1. Resolve the active source
 
@@ -20,7 +20,7 @@ Done when the output is tied to one source and its blast radius is known. When t
 
 ## 3. Edit and save
 
-Edit through the admin UI, one Page Builder element at a time, and save as in quick route steps 3–4. Use simple markup and deployed classes; a text change keeps the element's existing markup apart from the text. When the editor rewrote HTML, read the changed element's markup once. Check headings, alt text, link targets and metadata where they changed.
+Use simple markup and deployed classes; a text change keeps the element's existing markup apart from the text. Check headings, alt text, link targets and metadata where they changed.
 
 ## 4. Custom variables
 

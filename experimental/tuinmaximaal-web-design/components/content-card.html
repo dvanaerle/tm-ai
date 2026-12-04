@@ -1,0 +1,116 @@
+<!-- SHEET: content-card
+     Use: DESIGN.md → Components → Content patterns.
+     Theme classes: none.
+     Prototype-only classes (tools/design-sync/components/content-card.css; image-placeholder from components.css): content-card,
+     content-card-text, content-card-title, content-card-copy, content-card-link, content-card-stacked, content-card-stacked-media,
+     content-card-stacked-body, content-card-thumb, content-card-thumb-body, content-card-thumb-media, image-placeholder.
+     Source: Figma Tuinmaximaal Design System → 02 Components → Cards (ui_card_a 3238:3097, ui_card_b 3238:3347). Both sets
+     have one property, breakpoint (xs 376px, sm 640px, lg 1024px wide); the sheet follows them with a container query on the
+     card. Figma wins over the theme's .btn-tertiary for the link (Bold 15/22 olive and a 20px arrow, not semibold 16px green).
+     The link's ::after stretches over the card, so the whole card is the hit area; keep other links out of it.
+     A live photo replaces the .image-placeholder div with <img src="…" alt="">. -->
+
+<!-- COMPONENT: content-card-stacked
+     A card that leads with a photo: a theme, a collection or an inspiration story, in a row of two or three.
+     The photo is 16:9; title, copy and the link with the arrow below it. -->
+<article class="content-card content-card-stacked">
+    <div class="content-card-stacked-media">
+        <div class="image-placeholder">[PLACEHOLDER: image, garden scene]</div>
+    </div>
+    <div class="content-card-stacked-body">
+        <div class="content-card-text">
+            <h3 class="content-card-title">[PLACEHOLDER: card title]</h3>
+            <p class="content-card-copy">[PLACEHOLDER: two or three sentences on what the page offers]</p>
+        </div>
+        <a href="#" class="content-card-link">
+            <span>[PLACEHOLDER: link label, e.g. Bekijk alle tuinhuizen]</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+        </a>
+    </div>
+</article>
+
+<!-- COMPONENT: content-card-stacked-row
+     Stacked cards side by side: one column, two from md, three from lg. Each card stays one link. -->
+<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <!-- repeat the content-card-stacked block per card -->
+    <article class="content-card content-card-stacked">
+        <div class="content-card-stacked-media">
+            <div class="image-placeholder">[PLACEHOLDER: image, card one]</div>
+        </div>
+        <div class="content-card-stacked-body">
+            <div class="content-card-text">
+                <h3 class="content-card-title">[PLACEHOLDER: card title]</h3>
+                <p class="content-card-copy">[PLACEHOLDER: two or three sentences on what the page offers]</p>
+            </div>
+            <a href="#" class="content-card-link">
+                <span>[PLACEHOLDER: link label]</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+            </a>
+        </div>
+    </article>
+    <article class="content-card content-card-stacked">
+        <div class="content-card-stacked-media">
+            <div class="image-placeholder">[PLACEHOLDER: image, card two]</div>
+        </div>
+        <div class="content-card-stacked-body">
+            <div class="content-card-text">
+                <h3 class="content-card-title">[PLACEHOLDER: card title]</h3>
+                <p class="content-card-copy">[PLACEHOLDER: two or three sentences on what the page offers]</p>
+            </div>
+            <a href="#" class="content-card-link">
+                <span>[PLACEHOLDER: link label]</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+            </a>
+        </div>
+    </article>
+</div>
+
+<!-- COMPONENT: content-card-thumb
+     A text-led card with a small square photo top right: a guide, a service or a related page.
+     16px padding and gap; the thumbnail is 96px in a card under 24rem (a phone), 124px from 24rem and 150px from 30rem of
+     card width (Figma xs keeps 124px, which leaves the text a 170px column on a phone); the link sits at the bottom. -->
+<article class="content-card content-card-thumb">
+    <div class="content-card-thumb-body">
+        <div class="content-card-text">
+            <h3 class="content-card-title">[PLACEHOLDER: card title]</h3>
+            <p class="content-card-copy">[PLACEHOLDER: two or three sentences on what the page offers]</p>
+        </div>
+        <a href="#" class="content-card-link">
+            <span>[PLACEHOLDER: link label, e.g. Bekijk nu]</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+        </a>
+    </div>
+    <div class="content-card-thumb-media">
+        <div class="image-placeholder">[PLACEHOLDER: image, square]</div>
+    </div>
+</article>
+
+<!-- COMPONENT: content-card-thumb-row
+     Thumbnail cards side by side: one column, two from lg. -->
+<div class="grid gap-6 lg:grid-cols-2">
+    <!-- repeat the content-card-thumb block per card -->
+    <article class="content-card content-card-thumb">
+        <div class="content-card-thumb-body">
+            <div class="content-card-text">
+                <h3 class="content-card-title">[PLACEHOLDER: card title]</h3>
+                <p class="content-card-copy">[PLACEHOLDER: two or three sentences on what the page offers]</p>
+            </div>
+            <a href="#" class="content-card-link">
+                <span>[PLACEHOLDER: link label]</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+            </a>
+        </div>
+        <div class="content-card-thumb-media">
+            <div class="image-placeholder">[PLACEHOLDER: image, square]</div>
+        </div>
+    </article>
+    <article class="content-card content-card-thumb">
+        <div class="content-card-thumb-body">
+            <div class="content-card-text">
+                <h3 class="content-card-title">[PLACEHOLDER: card title]</h3>
+                <p class="content-card-copy">[PLACEHOLDER: two or three sentences on what the page offers]</p>
+            </div>
+            <a href="#" class="content-card-link">
+                <span>[PLACEHOLDER: link label]</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+            </a>
+        </div>
+        <div class="content-card-thumb-media">
+            <div class="image-placeholder">[PLACEHOLDER: image, square]</div>
+        </div>
+    </article>
+</div>

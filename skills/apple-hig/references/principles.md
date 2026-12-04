@@ -1,13 +1,31 @@
-# The design principles in practice
+# The yardstick
+
+A **walk** takes a surface past the eight principles, then every element on it through the simplicity filter.
+
+## The simplicity filter
+
+Run every element (feature, control, panel, label, line of text) through it.
+
+**Fate**, whether and where it appears:
+
+1. **Purpose**: "Prioritize your app's most important features by aligning with how people want to use it" (`design-principles`). An element that serves neither the product's purpose nor a person's need on this surface is **out**; rate the rest main task, secondary or rare.
+2. **Progressive disclosure**: "Use progressive disclosure to make layouts cleaner and easier to interact with" (`layout`). Frequent and important is **visible** beside its content; occasional is **one step away** (menu, disclosure, panel); rare goes to **settings**. "Simplicity isn't minimalism": hiding what people need fails as much as clutter. When you can't tell how often people use it, ask the user.
+
+**Form**, for what stays; each "no" is a finding with its fix:
+
+3. **Words**: "Choose exactly the words you need to convey a concept or label a control" (`design-principles`).
+4. **Hierarchy**: one primary thing per surface, the rest clearly secondary. "Establish hierarchy" (`design-principles`).
+5. **Familiarity**: "Once you establish a behavior or appearance for an element, apply it throughout your design." (`design-principles`)
+
+## The eight principles
 
 Each rule is Apple's headline, quoted with its page in `source/`; after the colon, how it lands on a responsive website. A web note marks a point Apple's text doesn't make.
 
-## Purpose: "Make something meaningful."
+### Purpose: "Make something meaningful."
 
 - "Consider each screen's purpose" (`writing`): the most important information first; a screen with more than one idea splits across steps.
-- "Aim to provide default settings that give the best experience to the largest number of people." (`settings`)
 
-## Agency: "Let people do things their own way."
+### Agency: "Let people do things their own way."
 
 - "Present content modally only when there's a clear benefit." (`modality`): critical information, confirming the last action, a short scoped task, or deep focus. Everything else stays inline, in a popover or in a side panel.
 - "Aim to keep modal tasks simple, short, and streamlined." (`modality`): no navigation inside a dialog.
@@ -15,18 +33,17 @@ Each rule is Apple's headline, quoted with its page in `source/`; after the colo
 - "Let people undo multiple times." "Help people predict the results of undo and redo as much as possible." (`undo-and-redo`): name it ("Undo Move"), and reveal what changed when it happened out of view.
 - "Provide undo and redo buttons only when necessary." (`undo-and-redo`): on touch there is no keyboard shortcut, so a visible undo is usually necessary there.
 - "Warn people when they initiate a task that can cause data loss that's unexpected and irreversible." (`feedback`): only then. When people delete what they chose to delete, offer undo instead: "Avoid displaying alerts for common, undoable actions, even when they're destructive." (`alerts`)
-- "Prefer letting people undo a drag-and-drop operation." (`drag-and-drop`)
 - "Let people do other things in your app or game while they wait for content to load." (`loading`)
 - Onboarding: "design a flow that's fast, fun, and optional." "Postpone nonessential setup flows or customization steps." (`onboarding`)
 
-## Responsibility: "Act in people's best interest."
+### Responsibility: "Act in people's best interest."
 
 - "Be fully transparent about what your product does and why." (`design-principles`): an action's label says what it will do; anything that happens out of sight is reported.
 - "Only collect what your product needs to function" (`design-principles`); "Get information from the system whenever possible." (`entering-data`): ask for nothing the site can know or derive.
 - "Request permission only when your app clearly needs access to the data or resource." (`privacy`): ask for location, notifications or the clipboard from the action that needs it, at the moment it needs it.
 - "Take privacy into consideration before displaying search history." (`searching`)
 
-## Familiarity: "Build on what people know."
+### Familiarity: "Build on what people know."
 
 - "Build language patterns." (`writing`): one word per concept, one casing per element type, the same step labels throughout a flow.
 - "Write for how people use each device." (`writing`): "tap" on touch, "click" with a pointer; neutral verbs ("choose", "select") where both apply.
@@ -38,10 +55,10 @@ Each rule is Apple's headline, quoted with its page in `source/`; after the colo
 - "Show something as soon as possible." "Clearly communicate that content is loading and how long it might take to complete." (`loading`)
 - "If search is important, give it a primary position in your app or view." "Clearly display the current scope of a search." "Provide suggestions to make searching easier." (`searching`)
 
-## Flexibility: "Adapt to diverse contexts and needs."
+### Flexibility: "Adapt to diverse contexts and needs."
 
 - "Keep functionality the same as size classes change" (`layout`): every function exists at every width; only how much shows at once changes.
-- "Determine layout based on size classes, not device type or orientation." (`layout`): break on available width (container or media queries); check narrow and wide, short and tall.
+- "Determine layout based on size classes, not device type or orientation." (`layout`): break on available width (container or media queries); check **the three widths**, 390, 820 and 1440 px (phone, tablet, desktop), short and tall.
 - "Support larger text sizes." (`accessibility`): "give people the option to enlarge text by at least 200 percent".
 - "Strive to meet color contrast minimum standards." (`accessibility`): 4.5:1 for body text, 3:1 for large or bold text, in every theme the site offers.
 - "Convey information with more than color alone." (`accessibility`)
@@ -53,7 +70,7 @@ Each rule is Apple's headline, quoted with its page in `source/`; after the colo
 - "Exclude purely decorative images from VoiceOver." (`voiceover`): `alt=""` for decoration.
 - "Use titles and headings to help people navigate your information hierarchy." "Inform VoiceOver when visible content or layout changes occur." (`voiceover`): a unique page title, a real heading outline, reading order equal to DOM order, live regions for updates.
 
-## Simplicity: "Be clear and direct."
+### Simplicity: "Be clear and direct."
 
 - "Order content by relative importance." "Group related items to clearly express related information or functions." (`layout`): the most important near the top and leading side; group with space first, a container or line only when space isn't enough.
 - "Differentiate controls from content." (`layout`): web note: controls look and behave visibly different from content; the design system decides how.
@@ -66,14 +83,13 @@ Each rule is Apple's headline, quoted with its page in `source/`; after the colo
 - "Avoid bloating your help content by explaining how standard components or patterns work." (`offering-help`): "If you need a lot of text to describe a control, consider simplifying your interface design."
 - Tooltips: "Describe only the control that people indicate interest in." "In general, avoid repeating a control's name in its tooltip." "Be brief." (`offering-help`): at most 60–75 characters.
 
-## Craft: "Care about every detail."
+### Craft: "Care about every detail."
 
-- "Add motion purposefully, supporting the experience without overshadowing it." (`motion`)
 - "Make motion optional." (`motion`): nothing is conveyed by motion alone; honour `prefers-reduced-motion`.
-- "In apps, generally avoid adding motion to UI interactions that occur frequently." "Let people cancel motion." (`motion`): input never waits for an animation.
+- "In apps, generally avoid adding motion to UI interactions that occur frequently." "Let people cancel motion." (`motion`): input takes effect at once, mid-animation included.
 - "Preview your app on multiple devices, using different size classes, localizations, and text sizes." (`layout`): include the longest translation.
 
-## Delight: "Make it human."
+### Delight: "Make it human."
 
 - "Identify the emotion you want to inspire." (`design-principles`): name it for the project and let it shape tone and motion.
 - "Don't mistake delight for decoration." (`design-principles`): delight never slows the task down.

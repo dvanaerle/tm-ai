@@ -15,11 +15,10 @@ Answer one reader question per element and lead to the next step.
 - Unique title of about 50–60 characters, ordered search term, benefit, brand.
 - Meta description of about 120–155 characters with a benefit, one proof point and active CTA supported by the page.
 - Mark market keyword choices as hypotheses without search data.
-- Alt text names the product and the image’s role.
 
 ## UX copy
 
-Errors give the problem and remedy without blame. Confirmations name what happened and the confirmed next step (“U ontvangt een bevestiging per e-mail”).
+Errors state the problem and the remedy in neutral terms. Confirmations name what happened and the confirmed next step (“U ontvangt een bevestiging per e-mail”).
 
 ### Standard CTAs
 

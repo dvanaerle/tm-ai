@@ -63,6 +63,16 @@ The organization's copies load next to your links. To keep only the links, set `
 
 </details>
 
+## Experimental: the design skill's successors
+
+`tuinmaximaal-design` is split into three skills on trial in `experimental/`. `skills:install` links them next to the released skill; none is released yet.
+
+- `tuinmaximaal-web-design`: web design in the house system: grill → prototype → review → promote, plus audits of existing pages.
+- `tuinmaximaal-email`: campaign, service and transactional emails, from a brief to a review page and table HTML; works without Node.
+- `tuinmaximaal-present`: user-invoked; a deck or bento sheet of design work. Desktop only: Node and Playwright.
+
+Until the switch-over, `skills/tuinmaximaal-design` is frozen. The sync, sheet and component tools below write to the web-design folder [`tools/design-skill.mjs`](tools/design-skill.mjs) names; releasing it is a `git mv` to `skills/` plus that one path.
+
 ## Design system sync
 
 `tuinmaximaal-design` takes its DESIGN.md tokens, stylesheet (`assets/theme.css`) and logo from the `base` theme in `ecom2-m2-magento`. After a theme change, run:
@@ -79,6 +89,8 @@ npm run design:sync -- [themePath]   # default: ../ecom2-m2-magento/app/design/f
 npm run sheets [-- <sheet>]                     # gallery in tmp/components/
 npm run component:add -- <file>.proposal.html   # add a block proposed in a design session
 ```
+
+When Figma changes a component, rebuild its sheet with [tools/design-sync/FIGMA.md](tools/design-sync/FIGMA.md).
 
 Ask a design session anywhere to add a component, section or pattern to the skill and it writes a proposal file; in Claude Code on this repo, "add this proposal" adds it and opens a PR.
 

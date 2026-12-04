@@ -1,0 +1,304 @@
+<!-- SHEET: choice-card
+     Use: DESIGN.md → Components → Forms.
+     Theme classes: heading-6.
+     Prototype-only classes (tools/design-sync/components/choice-card.css; check-radio, check-radio-circle and input-field-info
+     from form.css, image-placeholder from components.css): choice-card, choice-card-media, choice-card-row, choice-card-content,
+     choice-card-head, choice-card-text, choice-card-label, choice-card-hint, choice-card-logo, choice-card-trailing,
+     choice-card-error, product-card, product-card-media, product-card-body, product-card-head, product-card-row,
+     product-card-label, product-card-hint, product-card-trailing, product-card-horizontal, check-radio, input-field-info,
+     image-placeholder.
+     Source: Figma Tuinmaximaal Design System → 02 Components → Checkboxes and radiobuttons (Radiobutton in container 1426:30850,
+     Product Card 6969:1655). Figma wins over the theme's .olc-card (OrderLineConfigurator): a #E3E3E3 border, the container at
+     rounded-1.5 with 16px padding, the product card at rounded-2 with a full-bleed 16:9 image and a semibold label, the
+     selected card #F8FCE6 with a 2px #809700 border.
+     A card is a <label> around the input, so everything in it is a span. A card with an info button is a div: a button
+     can't sit inside a label, and the product card's label stretches over the card so a click anywhere still ticks it.
+     Hover and keyboard focus darken the border to #636363 (CSS states); the container's radio also shows its focus ring. -->
+
+<!-- COMPONENT: choice-card-image
+     One choice from several, each with a photo: the vertical product card, 16:9 image full bleed. The first is selected. -->
+<fieldset class="flex min-w-0 flex-col gap-3">
+    <legend class="heading-6">[PLACEHOLDER: question]</legend>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <label class="product-card">
+            <span class="product-card-media image-placeholder aspect-video">[PLACEHOLDER: image, option 1]</span>
+            <span class="product-card-body">
+                <span class="product-card-head">
+                    <span class="product-card-row">
+                        <input class="check-radio" type="radio" name="choice-card-image" value="1" checked>
+                        <span class="product-card-label">[PLACEHOLDER: option name]</span>
+                    </span>
+                    <span class="product-card-hint">[PLACEHOLDER: caption]</span>
+                </span>
+            </span>
+        </label>
+        <label class="product-card">
+            <span class="product-card-media image-placeholder aspect-video">[PLACEHOLDER: image, option 2]</span>
+            <span class="product-card-body">
+                <span class="product-card-head">
+                    <span class="product-card-row">
+                        <input class="check-radio" type="radio" name="choice-card-image" value="2">
+                        <span class="product-card-label">[PLACEHOLDER: option name]</span>
+                    </span>
+                    <span class="product-card-hint">[PLACEHOLDER: caption]</span>
+                </span>
+            </span>
+        </label>
+    </div>
+</fieldset>
+
+<!-- COMPONENT: choice-card-price
+     A product choice with its "starting from" price as the trailing text: 14/20 regular grey, never the orange sticker
+     (that is the summary total's). "Vanaf" only when the prices behind it differ; no price line when none is available. -->
+<fieldset class="flex min-w-0 flex-col gap-3">
+    <legend class="heading-6">[PLACEHOLDER: question]</legend>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <label class="product-card">
+            <span class="product-card-media image-placeholder aspect-video">[PLACEHOLDER: image, product 1]</span>
+            <span class="product-card-body">
+                <span class="product-card-head">
+                    <span class="product-card-row">
+                        <input class="check-radio" type="radio" name="choice-card-price" value="1">
+                        <span class="product-card-label">[PLACEHOLDER: product name]</span>
+                    </span>
+                    <span class="product-card-hint">[PLACEHOLDER: caption]</span>
+                </span>
+                <span class="product-card-trailing">Vanaf [PLACEHOLDER: price]</span>
+            </span>
+        </label>
+        <label class="product-card">
+            <span class="product-card-media image-placeholder aspect-video">[PLACEHOLDER: image, product 2]</span>
+            <span class="product-card-body">
+                <span class="product-card-head">
+                    <span class="product-card-row">
+                        <input class="check-radio" type="radio" name="choice-card-price" value="2" checked>
+                        <span class="product-card-label">[PLACEHOLDER: product name]</span>
+                    </span>
+                    <span class="product-card-hint">[PLACEHOLDER: caption]</span>
+                </span>
+                <span class="product-card-trailing">[PLACEHOLDER: price] [PLACEHOLDER: unit, e.g. per wand]</span>
+            </span>
+        </label>
+    </div>
+</fieldset>
+
+<!-- COMPONENT: choice-card-checkbox-info
+     Options the shopper may combine: checkboxes. The info button (only when the Info text has content) sits at the end of
+     the label row and opens the Info text's slide-out; aria-controls names the slide-out's dialog id. -->
+<fieldset class="flex min-w-0 flex-col gap-3">
+    <legend class="heading-6">[PLACEHOLDER: question]</legend>
+    <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
+        <div class="product-card">
+            <div class="product-card-media image-placeholder aspect-video">[PLACEHOLDER: image, option 1]</div>
+            <div class="product-card-body">
+                <div class="product-card-head">
+                    <div class="product-card-row">
+                        <input class="check-radio" type="checkbox" id="choice-card-checkbox-info-1" name="choice-card-checkbox-info[]" value="1" checked>
+                        <label class="product-card-label" for="choice-card-checkbox-info-1">[PLACEHOLDER: option name]</label>
+                        <button type="button" class="input-field-info relative z-10" aria-haspopup="dialog" aria-label="Meer informatie over [PLACEHOLDER: option name]">
+                            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1.67a8.33 8.33 0 1 1 0 16.66 8.33 8.33 0 0 1 0-16.66Zm0 1.66a6.67 6.67 0 1 0 0 13.34 6.67 6.67 0 0 0 0-13.34Zm0 5c.46 0 .83.38.83.84v4.27A.83.83 0 0 1 10.42 15h-.41a.84.84 0 0 1-.84-.84V10a.83.83 0 0 1 0-1.67H10Zm0-2.5a.83.83 0 1 1 0 1.67.83.83 0 0 1 0-1.67Z"/></svg>
+                        </button>
+                    </div>
+                    <p class="product-card-hint">[PLACEHOLDER: caption]</p>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-card-media image-placeholder aspect-video">[PLACEHOLDER: image, option 2]</div>
+            <div class="product-card-body">
+                <div class="product-card-head">
+                    <div class="product-card-row">
+                        <input class="check-radio" type="checkbox" id="choice-card-checkbox-info-2" name="choice-card-checkbox-info[]" value="2">
+                        <label class="product-card-label" for="choice-card-checkbox-info-2">[PLACEHOLDER: option name]</label>
+                        <button type="button" class="input-field-info relative z-10" aria-haspopup="dialog" aria-label="Meer informatie over [PLACEHOLDER: option name]">
+                            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1.67a8.33 8.33 0 1 1 0 16.66 8.33 8.33 0 0 1 0-16.66Zm0 1.66a6.67 6.67 0 1 0 0 13.34 6.67 6.67 0 0 0 0-13.34Zm0 5c.46 0 .83.38.83.84v4.27A.83.83 0 0 1 10.42 15h-.41a.84.84 0 0 1-.84-.84V10a.83.83 0 0 1 0-1.67H10Zm0-2.5a.83.83 0 1 1 0 1.67.83.83 0 0 1 0-1.67Z"/></svg>
+                        </button>
+                    </div>
+                    <p class="product-card-hint">[PLACEHOLDER: caption]</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</fieldset>
+
+<!-- COMPONENT: choice-card-horizontal
+     A compact product choice in a list: 160px 16:9 image left, name and caption, the trailing text (price) bottom left
+     and the checkbox bottom right. -->
+<fieldset class="flex min-w-0 flex-col gap-3">
+    <legend class="heading-6">[PLACEHOLDER: question]</legend>
+    <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+        <label class="product-card product-card-horizontal">
+            <span class="product-card-media image-placeholder aspect-video">[PLACEHOLDER: image, product 1]</span>
+            <span class="product-card-body">
+                <span class="product-card-head">
+                    <span class="product-card-label">[PLACEHOLDER: product name]</span>
+                    <span class="product-card-hint">[PLACEHOLDER: caption]</span>
+                </span>
+                <span class="product-card-row">
+                    <span class="product-card-trailing flex-1">[PLACEHOLDER: price]</span>
+                    <input class="check-radio" type="checkbox" name="choice-card-horizontal[]" value="1">
+                </span>
+            </span>
+        </label>
+        <label class="product-card product-card-horizontal">
+            <span class="product-card-media image-placeholder aspect-video">[PLACEHOLDER: image, product 2]</span>
+            <span class="product-card-body">
+                <span class="product-card-head">
+                    <span class="product-card-label">[PLACEHOLDER: product name]</span>
+                    <span class="product-card-hint">[PLACEHOLDER: caption]</span>
+                </span>
+                <span class="product-card-row">
+                    <span class="product-card-trailing flex-1">[PLACEHOLDER: price]</span>
+                    <input class="check-radio" type="checkbox" name="choice-card-horizontal[]" value="2" checked>
+                </span>
+            </span>
+        </label>
+    </div>
+</fieldset>
+
+<!-- COMPONENT: choice-card-radio
+     A text option in a bordered container: payment, delivery or assembly method. Label, hint, an optional logo top right
+     and an optional trailing line (price, delivery time). The first is selected, the last disabled. -->
+<fieldset class="flex min-w-0 flex-col gap-3">
+    <legend class="heading-6">[PLACEHOLDER: question, e.g. Hoe wilt u betalen?]</legend>
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <label class="choice-card">
+            <span class="choice-card-row">
+                <input class="check-radio" type="radio" name="choice-card-radio" value="1" checked>
+                <span class="choice-card-content">
+                    <span class="choice-card-head">
+                        <span class="choice-card-text">
+                            <span class="choice-card-label">[PLACEHOLDER: method]</span>
+                            <span class="choice-card-hint">[PLACEHOLDER: hint]</span>
+                        </span>
+                        <span class="choice-card-logo"><span class="image-placeholder">[PLACEHOLDER: image, logo]</span></span>
+                    </span>
+                    <span class="choice-card-trailing">[PLACEHOLDER: trailing text, e.g. Gratis]</span>
+                </span>
+            </span>
+        </label>
+        <label class="choice-card">
+            <span class="choice-card-row">
+                <input class="check-radio" type="radio" name="choice-card-radio" value="2">
+                <span class="choice-card-content">
+                    <span class="choice-card-head">
+                        <span class="choice-card-text">
+                            <span class="choice-card-label">[PLACEHOLDER: method]</span>
+                            <span class="choice-card-hint">[PLACEHOLDER: hint]</span>
+                        </span>
+                        <span class="choice-card-logo"><span class="image-placeholder">[PLACEHOLDER: image, logo]</span></span>
+                    </span>
+                    <span class="choice-card-trailing">[PLACEHOLDER: trailing text]</span>
+                </span>
+            </span>
+        </label>
+        <label class="choice-card">
+            <span class="choice-card-row">
+                <input class="check-radio" type="radio" name="choice-card-radio" value="3" disabled>
+                <span class="choice-card-content">
+                    <span class="choice-card-head">
+                        <span class="choice-card-text">
+                            <span class="choice-card-label">[PLACEHOLDER: method, not available]</span>
+                            <span class="choice-card-hint">[PLACEHOLDER: why not]</span>
+                        </span>
+                        <span class="choice-card-logo"><span class="image-placeholder">[PLACEHOLDER: image, logo]</span></span>
+                    </span>
+                    <span class="choice-card-trailing">[PLACEHOLDER: trailing text]</span>
+                </span>
+            </span>
+        </label>
+    </div>
+</fieldset>
+
+<!-- COMPONENT: choice-card-illustration
+     The configurator draws its own illustration (board direction, number of posts) instead of a photo: the container with
+     its media slot, 16:9 at rounded-2 inside the padding. The first card is selected. -->
+<fieldset class="flex min-w-0 flex-col gap-3">
+    <legend class="heading-6">[PLACEHOLDER: question]</legend>
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <label class="choice-card">
+            <span class="choice-card-media image-placeholder aspect-video" aria-hidden="true">[PLACEHOLDER: illustration, option 1]</span>
+            <span class="choice-card-row">
+                <input class="check-radio" type="radio" name="choice-card-illustration" value="1" checked>
+                <span class="choice-card-content">
+                    <span class="choice-card-text">
+                        <span class="choice-card-label">[PLACEHOLDER: option name]</span>
+                        <span class="choice-card-hint">[PLACEHOLDER: caption]</span>
+                    </span>
+                </span>
+            </span>
+        </label>
+        <label class="choice-card">
+            <span class="choice-card-media image-placeholder aspect-video" aria-hidden="true">[PLACEHOLDER: illustration, option 2]</span>
+            <span class="choice-card-row">
+                <input class="check-radio" type="radio" name="choice-card-illustration" value="2">
+                <span class="choice-card-content">
+                    <span class="choice-card-text">
+                        <span class="choice-card-label">[PLACEHOLDER: option name]</span>
+                        <span class="choice-card-hint">[PLACEHOLDER: caption]</span>
+                    </span>
+                </span>
+            </span>
+        </label>
+    </div>
+</fieldset>
+
+<!-- COMPONENT: choice-card-invalid
+     Not in Figma; kept from the configurator. A required group the shopper skipped: aria-invalid on every input gives the
+     cards a red border; the error under the group names the fix and every input points at it with aria-describedby. -->
+<fieldset class="flex min-w-0 flex-col gap-3">
+    <legend class="heading-6">[PLACEHOLDER: question]</legend>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <label class="product-card">
+            <span class="product-card-media image-placeholder aspect-video">[PLACEHOLDER: image, product 1]</span>
+            <span class="product-card-body">
+                <span class="product-card-row">
+                    <input class="check-radio" type="radio" name="choice-card-invalid" value="1" required aria-invalid="true" aria-describedby="choice-card-invalid-err">
+                    <span class="product-card-label">[PLACEHOLDER: product name]</span>
+                </span>
+            </span>
+        </label>
+        <label class="product-card">
+            <span class="product-card-media image-placeholder aspect-video">[PLACEHOLDER: image, product 2]</span>
+            <span class="product-card-body">
+                <span class="product-card-row">
+                    <input class="check-radio" type="radio" name="choice-card-invalid" value="2" required aria-invalid="true" aria-describedby="choice-card-invalid-err">
+                    <span class="product-card-label">[PLACEHOLDER: product name]</span>
+                </span>
+            </span>
+        </label>
+    </div>
+    <p id="choice-card-invalid-err" class="choice-card-error">Kies een product</p>
+</fieldset>
+
+<!-- COMPONENT: choice-card-disabled
+     An option the configuration can't use: the input is disabled and the whole card drops to 50%. The second card is disabled. -->
+<fieldset class="flex min-w-0 flex-col gap-3">
+    <legend class="heading-6">[PLACEHOLDER: question]</legend>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <label class="product-card">
+            <span class="product-card-media image-placeholder aspect-video">[PLACEHOLDER: image, option 1]</span>
+            <span class="product-card-body">
+                <span class="product-card-head">
+                    <span class="product-card-row">
+                        <input class="check-radio" type="radio" name="choice-card-disabled" value="1" checked>
+                        <span class="product-card-label">[PLACEHOLDER: option name]</span>
+                    </span>
+                    <span class="product-card-hint">[PLACEHOLDER: caption]</span>
+                </span>
+            </span>
+        </label>
+        <label class="product-card">
+            <span class="product-card-media image-placeholder aspect-video">[PLACEHOLDER: image, option 2]</span>
+            <span class="product-card-body">
+                <span class="product-card-head">
+                    <span class="product-card-row">
+                        <input class="check-radio" type="radio" name="choice-card-disabled" value="2" disabled>
+                        <span class="product-card-label">[PLACEHOLDER: option name, not available]</span>
+                    </span>
+                    <span class="product-card-hint">[PLACEHOLDER: why not]</span>
+                </span>
+            </span>
+        </label>
+    </div>
+</fieldset>

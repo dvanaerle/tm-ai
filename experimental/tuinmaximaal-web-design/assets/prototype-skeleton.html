@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- PLAN: PLAN_LINE -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTOTYPE · Tuinmaximaal</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+<style type="text/tailwindcss">
+THEME_CSS
+/* Running text is 15px in new designs (DESIGN.md → Typography → Body); the theme's base is still 16px. */
+@layer base {
+    body { @apply text-3.75; }
+    /* Long German compounds ("Terrassenüberdachung") must wrap on a phone instead of pushing the page sideways */
+    h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; hyphens: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+</style>
+HEAD_EXTRA
+</head>
+<body>
+<!-- PROTOTYPE: throwaway, not production code -->
+
+<script type="application/json" id="prototype-variants">
+REGISTRY
+</script>
+
+<!-- ===== Page frame: one green bar, h-15 with the logo at h-11 at every breakpoint. Shared by every variant; keep it.
+     Only for a question about the header, menu or footer: swap it for the full shell in page-shell.html. ===== -->
+<header class="bg-header">
+    <div class="container flex items-center justify-center lg:justify-start h-15">
+        <a href="#" aria-label="Tuinmaximaal, naar de startpagina">
+            LOGO_SVG
+        </a>
+    </div>
+</header>
+
+<main class="pb-28">
+VARIANTS
+</main>
+
+<!-- ===== Prototype switcher: tool chrome, not part of the design. Keep it as is: ←/→ or 1–9 switch, ?variant= keeps the choice. ===== -->
+<div id="prototype-switcher" class="fixed inset-x-4 bottom-4 z-50 mx-auto w-fit max-w-full flex items-center gap-2 rounded-full bg-tmx-primary-black text-white shadow-arrow p-1.5 font-body">
+    <button type="button" data-step="-1" class="flex items-center justify-center size-11 shrink-0 rounded-full hover:bg-tmx-neutral-darkGrey focus:outline-hidden focus-visible:ring-4 focus-visible:ring-tmx-neutral-lightGrey" aria-label="Vorige variant">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+    </button>
+    <div class="min-w-0 px-2 text-center" aria-live="polite">
+        <p data-label class="text-3.5 font-semibold"></p>
+        <p data-tradeoff class="text-3 text-tmx-neutral-lightGrey line-clamp-2 md:line-clamp-none"></p>
+    </div>
+    <button type="button" data-step="1" class="flex items-center justify-center size-11 shrink-0 rounded-full hover:bg-tmx-neutral-darkGrey focus:outline-hidden focus-visible:ring-4 focus-visible:ring-tmx-neutral-lightGrey" aria-label="Volgende variant">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+</div>
+<script>
+(() => {
+    const variants = JSON.parse(document.getElementById('prototype-variants').textContent);
+    const bar = document.getElementById('prototype-switcher');
+    const rule = document.head.appendChild(document.createElement('style'));
+    const readParam = () => {
+        try { return new URL(location.href).searchParams.get('variant'); } catch { return null; }
+    };
+    let current = Math.max(0, variants.findIndex((v) => v.key.toUpperCase() === (readParam() || '').toUpperCase()));
+    if (variants.length < 2) bar.hidden = true;
+
+    // Works for static sections and for sections a React root renders later.
+    function show(index, updateUrl) {
+        current = (index + variants.length) % variants.length;
+        const { key, name, tradeoff } = variants[current];
+        rule.textContent = `[data-variant]:not([data-variant="${key}"]) { display: none !important; }`;
+        bar.querySelector('[data-label]').textContent = name ? `${key} · ${name}` : key;
+        bar.querySelector('[data-tradeoff]').textContent = tradeoff || '';
+        if (!updateUrl) return;
+        try {
+            const url = new URL(location.href);
+            url.searchParams.set('variant', key);
+            history.replaceState(null, '', url);
+        } catch { /* sandboxed artifact: keep the variant in memory */ }
+    }
+
+    bar.querySelectorAll('[data-step]').forEach((button) => {
+        button.addEventListener('click', () => show(current + Number(button.dataset.step), true));
+    });
+    document.addEventListener('keydown', (event) => {
+        if (variants.length < 2 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.target.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+        const number = Number(event.key);
+        if (number >= 1 && number <= variants.length) show(number - 1, true);
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') show(current + (event.key === 'ArrowRight' ? 1 : -1), true);
+        else return;
+        event.preventDefault();
+    });
+    show(current, false);
+})();
+</script>
+</body>
+</html>

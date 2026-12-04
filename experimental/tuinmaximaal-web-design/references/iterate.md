@@ -1,0 +1,30 @@
+# Iterate: rounds of feedback
+
+## Files
+
+In the scratch folder ([prototype.md → Files](prototype.md#files)), beside `BRIEF.md`:
+
+- One file per round, `-vN` in the name (`<name>-vN.variants.html` and its build for the web). The previous version stays untouched.
+- `DECISIONS.md`, the **ledger**: one line per decision under **Accepted**, **Rejected** or **Open**, each with the version it was made in.
+
+## Each round
+
+1. **Read the ledger and the brief** before touching the design. Every accepted item, and every part of the baseline the brief says holds, stays in the new version unless the user changes it.
+2. **Split the feedback into numbered items**, one per point, with each screenshot tied to its item. A remark ("the badge, not angled, white text") is an item, and so is every example the user attaches: the report says where it shows in the new version. Tag each item `rule` when the skill already said it and the last version missed it, `sheet` when the version copied a sheet faithfully and the sheet itself was wrong, `new` when nothing covered it. Ask before building where an item is ambiguous.
+3. **Build the version** from the previous one. "The header from B with the buy box from C" is a version too, and so is a new set of variants around the direction the user liked. Run [block-audit.md](block-audit.md) on each new or changed block. Done when every item has a change in the new version or a reason it has none.
+4. **Check for regressions** against the ledger's Accepted list, item by item; the product name, the primary action and every element an earlier round brought back are the usual casualties. Done when every Accepted item is in the new version.
+5. **Review** with [review.md](review.md). When the prototype has interaction, keep a states view (`?variant=states`): every control in default, hover, focus, pressed, success, error and disabled, side by side.
+6. **Report** as a checklist: each item with its tag, what changed and where to see it; an item not done says why. Then a separate **My own calls (veto any)** list for every change the user didn't ask for, then the open questions.
+
+   Own calls stay small: polish inside an item the user handed over ("use your recommendation"). Removing or reworking an element the user accepted, or one the baseline has, is a **Voorstel**: it goes in the report with its reason, and the design keeps the element until the user says yes.
+7. **Update the ledger**: new accepted and rejected items, and answered questions.
+
+When a round runs in a subagent, its prompt holds `BRIEF.md`, the ledger, the numbered items and the previous version's path, and its report is the checklist.
+
+## Evidence
+
+Every choice that claims a conversion effect names its source and its grade: an A/B test with numbers, published research such as Baymard, or a judgement call.
+
+## Next
+
+The next feedback starts another round. When the user accepts the design, hand it off with [promote.md](promote.md).

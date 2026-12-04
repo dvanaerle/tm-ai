@@ -1,0 +1,84 @@
+<!-- SHEET: pagination
+     Use: DESIGN.md → Components → Navigation.
+     Theme classes: none.
+     Prototype-only classes (tools/design-sync/components/pagination.css): pagination, pagination-nav, pagination-list,
+     pagination-count, pagination-page, pagination-arrow, pagination-limiter, pagination-limiter-field,
+     pagination-limiter-select, pagination-limiter-icon.
+     Source: Figma Tuinmaximaal Design System → 02 Components → Pagination (ui_pagination 1495:7515). Figma wins over the
+     theme's pager (bg-pager, a solid lighterGreen current page): Figma's current page is lighterGreenSubtle with a 2px
+     lighterGreen border and green text; the other pages and the arrows are outlined light grey with grey bold numbers.
+     Breakpoints are Figma's: xs below 640px, sm from 640px, lg from 1024px. -->
+
+<!-- COMPONENT: pagination
+     Under a product or blog list on its first page: the previous arrow is disabled (50%), the pages run 1, 2, 3, …, last.
+     xs drops page 3. Below lg the buttons sit centred over the count and the limiter; from lg the count is left, the
+     buttons centred and the limiter right. Figma defines no hover; focus is the green 2px outline. -->
+<div class="pagination">
+    <p class="pagination-count">Artikelen 1 tot 10 van 100</p>
+    <nav class="pagination-nav" aria-label="Paginering">
+        <ul class="pagination-list">
+            <li><span class="pagination-arrow" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.649 17.649a1.2 1.2 0 0 1-1.698 0l-4.8-4.8a1.2 1.2 0 0 1 0-1.698l4.8-4.8a1.2 1.2 0 1 1 1.698 1.698L8.897 10.8H18a1.2 1.2 0 1 1 0 2.4H8.897l2.752 2.751a1.2 1.2 0 0 1 0 1.698Z"/></svg><span class="sr-only">Vorige pagina</span></span></li>
+            <li><a href="#" class="pagination-page" aria-current="page"><span class="sr-only">Pagina</span>1</a></li>
+            <li><a href="#" class="pagination-page"><span class="sr-only">Pagina</span>2</a></li>
+            <li class="max-sm:hidden"><a href="#" class="pagination-page"><span class="sr-only">Pagina</span>3</a></li>
+            <li><span class="pagination-page">…</span></li>
+            <li><a href="#" class="pagination-page"><span class="sr-only">Pagina</span>10</a></li>
+            <li><a href="#" class="pagination-arrow"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.351 6.351a1.2 1.2 0 0 1 1.698 0l4.8 4.8a1.2 1.2 0 0 1 0 1.698l-4.8 4.8a1.2 1.2 0 1 1-1.698-1.698l2.752-2.751H6a1.2 1.2 0 1 1 0-2.4h9.103l-2.752-2.751a1.2 1.2 0 0 1 0-1.698Z"/></svg><span class="sr-only">Volgende pagina</span></a></li>
+        </ul>
+    </nav>
+    <div class="pagination-limiter">
+        <label for="pagination-limiter-1">Toon</label>
+        <div class="pagination-limiter-field">
+            <select id="pagination-limiter-1" class="pagination-limiter-select">
+                <option selected>10</option>
+                <option>20</option>
+                <option>50</option>
+            </select>
+            <svg class="pagination-limiter-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.293 7.293a1 1 0 0 1 1.414 0L10 10.586l3.293-3.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 0-1.414Z"/></svg>
+        </div>
+    </div>
+</div>
+
+<!-- COMPONENT: pagination-middle
+     On a later page: both arrows active, the current page first and the next ones after it (4, 5, 6, 7, 8); xs drops the last. -->
+<div class="pagination">
+    <p class="pagination-count">Artikelen 31 tot 40 van 100</p>
+    <nav class="pagination-nav" aria-label="Paginering, pagina 4">
+        <ul class="pagination-list">
+            <li><a href="#" class="pagination-arrow"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.649 17.649a1.2 1.2 0 0 1-1.698 0l-4.8-4.8a1.2 1.2 0 0 1 0-1.698l4.8-4.8a1.2 1.2 0 1 1 1.698 1.698L8.897 10.8H18a1.2 1.2 0 1 1 0 2.4H8.897l2.752 2.751a1.2 1.2 0 0 1 0 1.698Z"/></svg><span class="sr-only">Vorige pagina</span></a></li>
+            <li><a href="#" class="pagination-page" aria-current="page"><span class="sr-only">Pagina</span>4</a></li>
+            <li><a href="#" class="pagination-page"><span class="sr-only">Pagina</span>5</a></li>
+            <li><a href="#" class="pagination-page"><span class="sr-only">Pagina</span>6</a></li>
+            <li><a href="#" class="pagination-page"><span class="sr-only">Pagina</span>7</a></li>
+            <li class="max-sm:hidden"><a href="#" class="pagination-page"><span class="sr-only">Pagina</span>8</a></li>
+            <li><a href="#" class="pagination-arrow"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.351 6.351a1.2 1.2 0 0 1 1.698 0l4.8 4.8a1.2 1.2 0 0 1 0 1.698l-4.8 4.8a1.2 1.2 0 1 1-1.698-1.698l2.752-2.751H6a1.2 1.2 0 1 1 0-2.4h9.103l-2.752-2.751a1.2 1.2 0 0 1 0-1.698Z"/></svg><span class="sr-only">Volgende pagina</span></a></li>
+        </ul>
+    </nav>
+    <div class="pagination-limiter">
+        <label for="pagination-limiter-2">Toon</label>
+        <div class="pagination-limiter-field">
+            <select id="pagination-limiter-2" class="pagination-limiter-select">
+                <option selected>10</option>
+                <option>20</option>
+                <option>50</option>
+            </select>
+            <svg class="pagination-limiter-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.293 7.293a1 1 0 0 1 1.414 0L10 10.586l3.293-3.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 0-1.414Z"/></svg>
+        </div>
+    </div>
+</div>
+
+<!-- COMPONENT: pagination-buttons
+     Only the buttons, without the count and the limiter (a blog list): Figma's showItemCount off. -->
+<div class="pagination justify-center">
+    <nav class="pagination-nav" aria-label="Paginering blog">
+        <ul class="pagination-list">
+            <li><span class="pagination-arrow" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.649 17.649a1.2 1.2 0 0 1-1.698 0l-4.8-4.8a1.2 1.2 0 0 1 0-1.698l4.8-4.8a1.2 1.2 0 1 1 1.698 1.698L8.897 10.8H18a1.2 1.2 0 1 1 0 2.4H8.897l2.752 2.751a1.2 1.2 0 0 1 0 1.698Z"/></svg><span class="sr-only">Vorige pagina</span></span></li>
+            <li><a href="#" class="pagination-page" aria-current="page"><span class="sr-only">Pagina</span>1</a></li>
+            <li><a href="#" class="pagination-page"><span class="sr-only">Pagina</span>2</a></li>
+            <li class="max-sm:hidden"><a href="#" class="pagination-page"><span class="sr-only">Pagina</span>3</a></li>
+            <li><span class="pagination-page">…</span></li>
+            <li><a href="#" class="pagination-page"><span class="sr-only">Pagina</span>10</a></li>
+            <li><a href="#" class="pagination-arrow"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.351 6.351a1.2 1.2 0 0 1 1.698 0l4.8 4.8a1.2 1.2 0 0 1 0 1.698l-4.8 4.8a1.2 1.2 0 1 1-1.698-1.698l2.752-2.751H6a1.2 1.2 0 1 1 0-2.4h9.103l-2.752-2.751a1.2 1.2 0 0 1 0-1.698Z"/></svg><span class="sr-only">Volgende pagina</span></a></li>
+        </ul>
+    </nav>
+</div>
