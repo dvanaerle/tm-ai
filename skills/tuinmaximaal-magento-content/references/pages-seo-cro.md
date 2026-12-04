@@ -8,7 +8,7 @@ Settle audience, market, product, intent and conversion destination from the req
 
 ## Compose
 
-Lead with the most relevant benefit, back it with verified product facts, end on a clear next step to the existing configurator, cart, contact or info flow.
+Back each benefit with verified product facts; the closing next step links an existing configurator, cart, contact or info flow.
 
 ## SEO
 

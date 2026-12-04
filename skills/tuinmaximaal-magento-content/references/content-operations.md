@@ -14,8 +14,8 @@ For batches, list each source/field/store with its proposed text, then write and
 
 ## Search wording
 
-Use available query, internal-search and crawl evidence; note data dates and coverage. For synonyms: check the search engine's behaviour, store/language scope and expected results; keep distinct products distinct. Verify with a few representative queries in the affected store and watch for over-broad matches. Navigation labels keep their targets and hierarchy.
+Use available query, internal-search and crawl evidence; note data dates and coverage. For synonyms: check the search engine's behaviour, store/language scope and expected results; keep distinct products distinct. Verify with a few representative queries in the affected store and watch for over-broad matches. Navigation labels keep their targets and hierarchy. Search ranking and placements are a handoff.
 
 ## Email templates and system wording
 
-Find the active template, its store, locale and variables, and edit its content fields; labels in code are a handoff. Verify the saved source plus the admin preview with sample data (subject, links, variables, narrow width). An unavailable preview is a reported limitation, and the template stays unverified.
+Find the active template, its store, locale and variables, and edit its content fields; labels in code, template selection and delivery rules are a handoff. Verify the saved source plus the admin preview with sample data (subject, links, variables, narrow width). An unavailable preview is a reported limitation, and the template stays unverified.

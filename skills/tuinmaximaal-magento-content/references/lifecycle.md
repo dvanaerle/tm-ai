@@ -8,6 +8,8 @@ Inventory within the assigned sites, stores and surfaces: stale facts, missing t
 
 Name owner, affected pages/blocks/assets/messages, dependencies, success criteria, and publish/expiry/review dates with timezone.
 
+The `scheduled` stage is done when saved, start/end and the timezone Magento shows persisted, previews checked across the blast radius, and the activation check assigned to an owner with a date.
+
 Production release:
 
 1. Compare staging and production content side by side per entity; reconcile edits made on production meanwhile, and map IDs, URLs, variables and assets, since each environment has its own.
@@ -23,4 +25,4 @@ At campaign end or review date, recheck facts, translations, assets and links; r
 
 ## Measurement
 
-Before a material optimisation, define question, baseline period, pages/stores and metric (CTA progression, internal-search success, organic landing performance), with source, definition and tracking gaps. After a comparable period, compare like segments and account for seasonality, campaigns and tracking changes; report values, uncertainty and attribution limits. Analytics is read-only. Claim gains only from measured data; without data, deliver the content plus a measurement handoff.
+Before a material optimisation, define question, baseline period, pages/stores and metric (CTA progression, internal-search success, organic landing performance), with source, definition and tracking gaps. After a comparable period, compare like segments and account for seasonality, campaigns and tracking changes; report values, uncertainty and attribution limits. Analytics is read-only; instrumentation and experiments are a handoff. Claim gains only from measured data; without data, deliver the content plus a measurement handoff.
