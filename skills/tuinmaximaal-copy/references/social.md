@@ -1,21 +1,12 @@
 # Social posts
 
-## Every post
+Write short, personal posts. Mark benefits with ✔️. Hook with one emoji and a question, recognisable moment or benefit. Close with a CTA or reader question, optionally preceded by 👉. Use “link in bio” on Instagram and the link itself on Facebook. Include 3–5 hashtags, always `#tuinmaximaal`.
 
-| Part | Rule |
+| Format | Copy |
 | --- | --- |
-| Opening line | One emoji and a hook: a question, a recognisable moment or the benefit. |
-| Close | A CTA or a question to the reader. On Instagram 'link in bio', on Facebook the link itself. |
-| Emojis | ✔️ before benefits; optionally 👉 before the CTA. |
-| Hashtags | Three to five, always including `#tuinmaximaal` in lowercase. |
+| Inspiration | Evoke the experience in 2–3 sentences. |
+| Product | Open with the benefit. Limit to four benefits. |
+| How-to | Number the steps in working order, at the length needed. |
+| Promotion | Benefit, period and link, briefly. |
 
-## Form per post type
-
-| Type | Form |
-| --- | --- |
-| Inspiration | Two or three sentences that make the experience tangible. |
-| Product | Open with the benefit; at most four benefits with ✔️. |
-| How-to and DIY | As long as needed, with numbered steps in the order the reader does them. |
-| Promotion | Short: the benefit, the period and the link. |
-
-Instagram, Facebook and TikTok alternate inspiration, tips, products, promotions and a look behind the scenes. LinkedIn carries company news: new showrooms, how products are developed and tested, the people and vacancies.
+Alternate inspiration, tips, products, promotions and behind-the-scenes posts on Instagram, Facebook and TikTok. Use LinkedIn for company news, showrooms, development and testing, people and vacancies.

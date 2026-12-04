@@ -1,6 +1,6 @@
 # Brand facts, USPs and product names
 
-The source is Marketing's brand story and brandbook extension (September 2026). Where an older text differs, this file is current.
+Marketing’s brand story and brandbook extension (September 2026) supersede earlier copy.
 
 ## Facts
 
@@ -14,31 +14,25 @@ The source is Marketing's brand story and brandbook extension (September 2026). 
 | Warehouse | over 27.000 m², everything in stock |
 | Team | over 250 employees, more than 30.000 orders a year |
 | Showrooms | 11, in the Netherlands, Germany and the United Kingdom |
-| Service | advice 365 days a year, weekends included, by chat, email and phone; online configurator and assembly videos |
+| Service | advice 365 days a year, weekends included, by chat, email and phone; online configurator |
 | Assembly | user-friendly kit with all parts, step-by-step manual and assembly videos; assembly partners for those who prefer help |
 | Customers | over 200.000 households in Europe; thousands of independent reviews |
 
-Leave awards out (a Marketing decision). The modular system is a product feature, not a USP: use it on product pages, where the reader expands a veranda with sliding doors, sun shading or lighting.
+Omit awards. Reserve modularity for product features such as adding sliding doors, shading or lighting.
 
 ## The three core USPs
 
-These lead in every text that sells.
+Lead selling copy with these three USPs. In Dutch standard wording, adapt only the address form.
 
-| USP | Core message | Standard wording (`u`; for a `je` channel change the address form and keep every word and number) |
-| --- | --- | --- |
-| Laagste prijs garantie | We develop, produce and deliver ourselves, without middlemen, so we offer the lowest price. | _"Voor uw droomoverkapping betaalt u bij ons de laagste prijs. Hoe dat kan? Onder ons eigen merk Gumax® ontwikkelen, produceren en leveren wij alles zelf, zonder tussenschakels. Dat voordeel ziet u terug in onze prijzen én in onze laagsteprijsgarantie."_ |
-| 10 jaar garantie | We develop and test everything ourselves, so we stand behind it for ten years. | _"Daarom laten wij onze aluminium constructies uitvoerig controleren met tests onder extreme weersinvloeden. Ook wordt ons productieproces streng geauditeerd door TÜV Nord. Alle terrasoverkappingen zijn bovendien voorzien van een CE-markering. Die zekerheid bevestigen wij met 10 jaar garantie."_ |
-| Persoonlijke service | Help at every moment, from the first idea to the last screw. | _"Met ons team van 250 medewerkers staan wij 365 dagen per jaar voor u klaar: online, telefonisch én in één van onze showrooms."_ |
+| USP | Standard wording |
+| --- | --- |
+| Laagste prijs garantie | _"Voor uw droomoverkapping betaalt u bij ons de laagste prijs. Hoe dat kan? Onder ons eigen merk Gumax® ontwikkelen, produceren en leveren wij alles zelf, zonder tussenschakels. Dat voordeel ziet u terug in onze prijzen én in onze laagsteprijsgarantie."_ |
+| 10 jaar garantie | _"Daarom laten wij onze aluminium constructies uitvoerig controleren met tests onder extreme weersinvloeden. Ook wordt ons productieproces streng geauditeerd door TÜV Nord. Alle terrasoverkappingen zijn bovendien voorzien van een CE-markering. Die zekerheid bevestigen wij met 10 jaar garantie."_ |
+| Persoonlijke service | _"Met ons team van 250 medewerkers staan wij 365 dagen per jaar voor u klaar: online, telefonisch én in één van onze showrooms."_ |
 
-Supporting proof points back the core USPs and never outrank them:
+Support service with DIY assembly savings, price with stock and fast delivery, and all three with customer, order and review figures.
 
-- **Easy to assemble yourself** (supports service): _"U monteert zelf en bespaart montagekosten."_
-- **Everything in stock, fast delivery** (supports price): _"Vandaag besteld, snel en met zorg thuis."_
-- **Proven trust** (supports all three): over 200.000 households, more than 30.000 orders a year, thousands of independent reviews.
-
-## Model text
-
-Marketing's "Over ons" text is the reference for tone, structure and word choice:
+## Tone and structure · Marketing’s “Over ons”
 
 > **Uw ideale buitenruimte, onze passie**
 > Uw tuin verdient een buitenruimte die past bij uw leven. Een plek waar u samenkomt met dierbaren, ontspant en langer geniet van het buitenleven. Met een terrasoverkapping en de schuifwanden van Tuinmaximaal maakt u dit werkelijkheid.
@@ -48,7 +42,7 @@ Marketing's "Over ons" text is the reference for tone, structure and word choice
 | Term | Written as |
 | --- | --- |
 | Gumax® | always with ®, in headings too |
-| Tuinmaximaal | always in full, never `TM` or `Tuinmax` |
+| Tuinmaximaal | always in full |
 | Superior Coating, Shading Panel, Lighting System, Steel Look | capitalised |
 | Product lines | Gumax® Poly Line, Gumax® Glass Line, Gumax® Heavy Duty |
 | Styles | Modern, Klassiek, Tijdloos, Authentiek, Eigentijds: proper names, capitalised. _"De terrasoverkapping Modern"_ names the style; _"een moderne terrasoverkapping"_ only describes the look. |
@@ -56,4 +50,4 @@ Marketing's "Over ons" text is the reference for tone, structure and word choice
 | Shading Panel colours | slats in five colours; take the names and RAL numbers from the glossary's colour rows, and the colours of a specific panel from the product data |
 | Roof types | opaal polycarbonaat, melkglas, helder glas |
 
-Ask Marketing about names absent from the brand tables and glossary.
+For other product terms use the [localisation glossaries](localisation.md#terms). Ask Marketing for an unlisted term.
