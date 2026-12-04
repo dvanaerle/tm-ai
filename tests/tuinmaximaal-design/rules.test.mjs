@@ -106,3 +106,12 @@ test('purchase-path: a configurator action beside a cart action warns; either al
     assert.ok(!warns(configurator).includes('purchase-path'));
     assert.ok(!warns(cart).includes('purchase-path'));
 });
+
+test('block.mjs prints a block by marker with its sheet notes, and fails on an unknown marker', () => {
+    const script = join(import.meta.dirname, '../../skills/tuinmaximaal-design/scripts/block.mjs');
+    const out = execFileSync('node', [script, 'button-primary'], { encoding: 'utf8' });
+    assert.match(out, /<!-- SHEET: button/);
+    assert.match(out, /<!-- COMPONENT: button-primary/);
+    assert.doesNotMatch(out, /COMPONENT: button-secondary/);
+    assert.equal(spawnSync('node', [script, 'no-such-block']).status, 1);
+});
