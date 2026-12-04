@@ -6,7 +6,7 @@ Parts of [references/checklist.md](references/checklist.md) (the craft floor and
 
 - Original work: https://github.com/pbakaus/impeccable
 - Copyright 2025 Paul Bakaus
-- Licence: Apache License 2.0; the full text is in [LICENSE-impeccable.txt](LICENSE-impeccable.txt)
+- Licence: Apache License 2.0; the full text is in [LICENSE-Apache-2.0.txt](LICENSE-Apache-2.0.txt)
 - Source files: `reference/craft-floor.md` (Verify and Refuse), `reference/audit.md`, `reference/polish.md`, `reference/harden.md` and `reference/adapt.md`
 
 Our changes:
@@ -23,7 +23,7 @@ Our changes:
 
 ## Other sources
 
-Adapted, condensed and rewritten for Tuinmaximaal; none of their scripts or tooling is used. Like our own text, the adapted parts follow one writing standard: every step ends on a completion criterion (the grill's end is every branch answered or listed as open), rules are stated as the target rather than a ban, and each rule has one home (Coolblue in DESIGN.md → Overview → References, long strings in DESIGN.md → Multi-country, the review and the audit in one checklist).
+Adapted, condensed and rewritten for Tuinmaximaal; none of their scripts or tooling is used. The Apache-2.0 sources share the licence text in [LICENSE-Apache-2.0.txt](LICENSE-Apache-2.0.txt). Like our own text, the adapted parts follow one writing standard: every step ends on a completion criterion (the grill's end is every branch answered or listed as open), rules are stated as the target rather than a ban, and each rule has one home (Coolblue in DESIGN.md → Overview → References, long strings in DESIGN.md → Multi-country, the review and the audit in one checklist).
 
 | Source | Licence | Used in |
 |---|---|---|

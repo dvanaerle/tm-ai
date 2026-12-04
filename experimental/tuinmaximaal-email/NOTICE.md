@@ -1,6 +1,6 @@
 # Notice
 
-Adapted, condensed and rewritten for Tuinmaximaal; none of their scripts or tooling is used.
+Adapted, condensed and rewritten for Tuinmaximaal; none of their scripts or tooling is used. The Apache-2.0 source's licence text is in [LICENSE-Apache-2.0.txt](LICENSE-Apache-2.0.txt).
 
 | Source | Licence | Used in |
 |---|---|---|
