@@ -20,7 +20,7 @@ Every fact on a design comes from one of these sources, the user or the live sho
 
 - **A new design** (web, email, print, deck or bento): [grill.md](references/grill.md).
 - **Feedback on a design:** [iterate.md](references/iterate.md), from the previous version's source. If only the built file survives, rebuild the source and say so.
-- **Audit an existing page, screenshot or snippet:** [review.md](references/review.md).
+- **Audit an existing page, screenshot or snippet:** [audit.md](references/audit.md).
 - **The user accepts a design, or asks to add a component:** [promote.md](references/promote.md).
 - **Figma changed a component:** [figma.md](references/figma.md).
 

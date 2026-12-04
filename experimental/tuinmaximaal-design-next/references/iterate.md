@@ -21,6 +21,10 @@ In the scratch folder ([prototype.md → Files](prototype.md#files)), beside `BR
 
 When a round runs in a subagent, its prompt holds `BRIEF.md`, the ledger, the numbered items and the previous version's path, and its report is the checklist.
 
+## Evidence
+
+Every choice that claims a conversion effect names its source and a grade: an A/B test with numbers, research such as Baymard, or a judgement call. Free pages of paywalled test libraries (Evidoo, GoodUI) scramble the numbers for non-members: cite only that a test exists. Coolblue's patterns count as tested practice. Where the user asks for it, the prototype shows the evidence per block behind a toggle in the switcher.
+
 ## Next
 
 The next feedback starts another round. When the user accepts the design, hand it off with [promote.md](promote.md).

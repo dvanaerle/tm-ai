@@ -23,3 +23,7 @@ The feedback table in a project's brief overrides any of these rules. The patter
 - **Pill cloud** for a long list (all components, all integrations, all languages): lift the few items the sheet is about, white with a shadow.
 - **Activity calendar** for "how much work"; **terminal** with real test names for "quality"; **feature card** over the photo for an accessibility or other key claim, in the audience's words.
 - **Reusable parts shown as parts**: render the real button, checkbox, radio, quantity stepper, price label and notice, captioned in the audience's words rather than code names. **One variable line with a colour picker** for "change it in one place".
+
+## Text
+
+- Plain words for a non-technical audience.
