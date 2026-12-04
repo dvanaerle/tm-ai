@@ -15,7 +15,8 @@ Agent skills for Tuinmaximaal and Gumax®, the tools that keep them in step with
 
 Claude and ChatGPT use an installed skill whenever a task fits. Download its zip from the table above, then upload it. Each change on `main` publishes a [release](https://github.com/dvanaerle/tm-ai/releases/latest) whose notes list the changed zips; to update, delete the skill and upload the new zip.
 
-### Claude (claude.ai or the desktop app)
+<details>
+<summary><b>Claude</b> (claude.ai or the desktop app)</summary>
 
 A skill the organization shares is already under **Customize → Skills**. For any other:
 
@@ -29,7 +30,10 @@ A skill the organization shares is already under **Customize → Skills**. For a
 
 To delete: the skill's **⋯ → Remove**.
 
-### ChatGPT
+</details>
+
+<details>
+<summary><b>ChatGPT</b></summary>
 
 1. Open [**Skills**](https://chatgpt.com/skills), then **Add → Upload from your computer**.
 
@@ -41,7 +45,10 @@ To delete: the skill's **⋯ → Remove**.
 
 To delete: the skill's **⋯ → Delete**.
 
-### Claude Code, from this repo
+</details>
+
+<details>
+<summary><b>Claude Code</b>, from this repo</summary>
 
 To work on the skills, link them, so the agent runs this repo's copy:
 
@@ -53,6 +60,8 @@ npm run skills:check              # the upload rules the release checks too
 ```
 
 The organization's copies load next to your links. To keep only the links, set `"syncClaudeAiSkills": false` in `~/.claude/settings.json`.
+
+</details>
 
 ## Design system sync
 
