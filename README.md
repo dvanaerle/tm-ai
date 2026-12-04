@@ -28,12 +28,6 @@ A skill the organization already shares shows under **Customize → Skills** as 
 
 To update, take the skill's **⋯ → Remove**, then upload the new zip. Each change on `main` publishes a [release](https://github.com/dvanaerle/tm-ai/releases/latest) whose notes list the zips that changed.
 
-**Organization owner (Team plan):** share a skill with everyone, in claude.ai, the desktop app and Claude Code, under **Organization settings → Plugins & skills**:
-
-- New skill: **Add → Upload a skill**, and pick the zip.
-- Update: open the skill in **Inventory** → **Upload new version**. **Version history** on the same page rolls back.
-- For `tuinmaximaal-design`, under **Organization settings → Capabilities**, set network egress to package managers plus specific domains, and add the shop domains (`tuinmaximaal.nl`, the other countries, `gumax.nl`). The skill then fetches the live page and its product photos itself; without them it asks for screenshots and draws photo placeholders.
-
 **Working on the skills (Claude Code):** link them, so the agent runs this repo's copy:
 
 ```
