@@ -1,0 +1,44 @@
+<!-- SHEET: faq
+     Use: DESIGN.md → Components → Content patterns.
+     Theme classes: none.
+     Prototype-only classes (tools/design-sync/components/accordion.css): accordion, accordion-summary, accordion-title, accordion-toggle,
+     accordion-toggle-bar, accordion-content.
+     Source: Figma Tuinmaximaal Design System → 02 Components → Accordion (2255:4447; rows 642:7370 closed, 642:7411 open).
+     No JS: each row is a <details>, built from the accordion sheet (components/accordion.html); hover and focus are described there. -->
+
+<!-- COMPONENT: faq-list
+     Below the grid or the product sections, on white: one outlined row per question, gap-2. All rows start closed.
+     Figma: ui_accordion_a_simple, outlined rows (642:7370). -->
+<div class="grid gap-2">
+    <details class="accordion">
+        <summary class="accordion-summary">
+            <span class="accordion-title">[PLACEHOLDER: question]</span>
+            <svg class="accordion-toggle" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" aria-hidden="true"><path d="M3.333 10h13.334"/><path class="accordion-toggle-bar" d="M10 3.333v13.334"/></svg>
+        </summary>
+        <p class="accordion-content">[PLACEHOLDER: answer]</p>
+    </details>
+    <details class="accordion">
+        <summary class="accordion-summary">
+            <span class="accordion-title">[PLACEHOLDER: question]</span>
+            <svg class="accordion-toggle" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" aria-hidden="true"><path d="M3.333 10h13.334"/><path class="accordion-toggle-bar" d="M10 3.333v13.334"/></svg>
+        </summary>
+        <p class="accordion-content">[PLACEHOLDER: answer]</p>
+    </details>
+    <details class="accordion">
+        <summary class="accordion-summary">
+            <span class="accordion-title">[PLACEHOLDER: question]</span>
+            <svg class="accordion-toggle" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" aria-hidden="true"><path d="M3.333 10h13.334"/><path class="accordion-toggle-bar" d="M10 3.333v13.334"/></svg>
+        </summary>
+        <p class="accordion-content">[PLACEHOLDER: answer]</p>
+    </details>
+</div>
+
+<!-- COMPONENT: faq-item-open
+     One row, open (the open attribute): the minus toggle and the answer under the question. Figma: Opened (642:7411). -->
+<details class="accordion" open>
+    <summary class="accordion-summary">
+        <span class="accordion-title">[PLACEHOLDER: question]</span>
+        <svg class="accordion-toggle" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" aria-hidden="true"><path d="M3.333 10h13.334"/><path class="accordion-toggle-bar" d="M10 3.333v13.334"/></svg>
+    </summary>
+    <p class="accordion-content">[PLACEHOLDER: answer, one to three sentences, with a link where the live answer has one]</p>
+</details>

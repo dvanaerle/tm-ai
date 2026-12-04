@@ -1,0 +1,282 @@
+<!-- SHEET: shell
+     Use: DESIGN.md → Components → Shell.
+     Theme classes: container, paragraph-sm, and the shell colour tokens bg-header, bg-header-logo, border-logo, bg-header-search,
+     bg-header-cartCount, bg-header-login-loggedOut, bg-header-login-loggedIn, bg-menu, text-menu, bg-menu-mobile,
+     bg-usps, bg-usps-mobile, bg-header-mobileSearch, bg-footer.
+     Prototype-only classes (tools/design-sync/components/shell.css): shell-menu-item, shell-menu-item-label, shell-menu-panel,
+     shell-menu-group-title, shell-menu-link, shell-menu-link-subtitle, shell-menu-tile, shell-menu-tile-media, shell-menu-tile-title,
+     shell-menu-tile-text, shell-menu-scrim, shell-drawer, shell-drawer-header, shell-drawer-action, shell-drawer-bar,
+     shell-drawer-title, shell-drawer-body, shell-drawer-row, shell-drawer-row-subtitle, shell-drawer-tile, shell-drawer-tile-title,
+     shell-menu-legacy-item, shell-menu-legacy-link, shell-menu-legacy-toggle (the theme writes these as template utilities);
+     image-placeholder (shared), as the logo's stand-in in this sheet only; from tools/design-sync/components/form.css:
+     input-field, input-field-box, input-field-control, input-field-icon; from tools/design-sync/components/breadcrumbs.css:
+     breadcrumbs, breadcrumbs-row, breadcrumbs-trail, breadcrumbs-list, breadcrumbs-link, breadcrumbs-separator, breadcrumbs-current.
+     Source: the menus after the theme's header/mega-menu/desktop.phtml and mobile.phtml (header.phtml renders them when the store has a mega menu tree) and, for shell-menu-legacy, header/menu/desktop.phtml; the drawer's hairlines are light grey. The mobile search is the Figma input field (form.html#form-field-icons) and the
+     breadcrumbs are breadcrumbs.html#breadcrumbs, not the theme's form input and brown-on-beige bar. The other blocks after assets/page-shell.html, from the
+     theme's header.phtml, customer-menu.phtml and footer.css; page-shell.html carries shell-menu closed.
+     In a prototype the blocks replace the skeleton's page-frame <header> in this order: shell-header, shell-menu, shell-usp-bar,
+     shell-mobile-search, shell-breadcrumbs, then <main>, then shell-footer. The grey logo box stands in for LOGO_SVG, which the build
+     fills with assets/logo.svg at h-11 w-auto; never hand-build the logo. -->
+
+<!-- COMPONENT: shell-header
+     Green, h-15 with the logo at h-11 at every breakpoint. From lg the logo hangs as a tab over the menu below it,
+     so shell-menu always follows. Logged in: swap bg-header-login-loggedOut for bg-header-login-loggedIn. -->
+<header class="relative z-40 bg-header text-white">
+    <div class="container relative flex items-center gap-6 h-15">
+        <button type="button" class="lg:hidden shell-drawer-action" aria-haspopup="dialog">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            Menu
+        </button>
+        <a href="#" class="absolute inset-x-0 z-10 mx-auto w-fit lg:relative lg:mx-0 lg:self-start lg:bg-header-logo lg:border-2 lg:border-t-0 lg:border-logo lg:rounded-b lg:px-6 lg:pt-4 lg:pb-6 lg:-mb-6.5" aria-label="Tuinmaximaal, naar de startpagina">
+            <span class="image-placeholder h-11 aspect-97/60 p-0 text-2.5">LOGO_SVG</span>
+        </a>
+        <div class="hidden lg:flex grow items-center justify-between gap-2 bg-header-search rounded-1 px-3.5 py-2.5 text-3.5">
+            <span>Waar bent u naar op zoek?</span>
+            <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        </div>
+        <ul class="hidden lg:flex items-center gap-6 text-3.5 font-semibold">
+            <li><a href="#">Showrooms</a></li>
+            <li><a href="#">Contact</a></li>
+            <li>
+                <a href="#" class="relative flex items-center gap-1">
+                    <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                    <span>Inloggen</span>
+                    <span class="absolute top-0 left-3.5 size-2 rounded-full bg-header-login-loggedOut" aria-hidden="true"></span>
+                </a>
+            </li>
+        </ul>
+        <a href="#" class="relative ml-auto lg:ml-0 shrink-0 after:absolute after:-inset-2.5" aria-label="Winkelwagen, 1 artikel">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>
+            <span class="absolute -top-1.5 -right-1.5 flex items-center justify-center size-4 rounded-full bg-header-cartCount text-2.5 font-bold" aria-hidden="true">1</span>
+        </a>
+    </div>
+</header>
+
+<!-- COMPONENT: shell-menu
+     The desktop mega menu: a sand strip of button items, shown here with "Veranda" open. Hover, the open item and the pressed
+     item (green/10) get the light green box on the label, never orange; the open item's white caret points into the panel.
+     The panel is white: four columns of link groups, up to two of them 16:9 tiles. The scrim dims the page (black/20) and
+     closes the menu on click. The gallery gives the fixed scrim its own preview area. The outer z-30 div stands in for the
+     header's stacking context: keep it, or the scrim covers the strip. Closed: aria-expanded="false" everywhere, and drop
+     the panel and the scrim. -->
+<div class="relative z-30">
+    <div class="relative bg-menu">
+        <div class="container hidden lg:block">
+            <nav aria-label="Hoofdmenu">
+                <ul class="flex flex-wrap justify-end gap-x-1">
+                    <li class="flex"><button type="button" class="shell-menu-item" aria-controls="mega-menu-panel-1" aria-expanded="false"><span class="shell-menu-item-label">Terrasoverkapping</span></button></li>
+                    <li class="flex"><button type="button" class="shell-menu-item" aria-controls="mega-menu-panel-2" aria-expanded="false"><span class="shell-menu-item-label">Schuifwand</span></button></li>
+                    <li class="flex"><button type="button" class="shell-menu-item" aria-controls="mega-menu-panel-3" aria-expanded="false"><span class="shell-menu-item-label">Carport</span></button></li>
+                    <li class="flex">
+                        <button type="button" class="shell-menu-item" aria-controls="mega-menu-panel-4" aria-expanded="true"><span class="shell-menu-item-label">Veranda</span></button>
+                        <div id="mega-menu-panel-4" class="shell-menu-panel">
+                            <div class="container grid grid-cols-4 gap-x-6 py-6">
+                                <div class="flex flex-col gap-y-4">
+                                    <div>
+                                        <p class="shell-menu-group-title">[PLACEHOLDER: groepsnaam]</p>
+                                        <ul class="flex flex-col">
+                                            <li><a href="#" class="shell-menu-link">[PLACEHOLDER: link]</a></li>
+                                            <li><a href="#" class="shell-menu-link">[PLACEHOLDER: link]</a></li>
+                                            <li><a href="#" class="shell-menu-link">[PLACEHOLDER: link]</a></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <p class="shell-menu-group-title">[PLACEHOLDER: groepsnaam]</p>
+                                        <ul class="flex flex-col">
+                                            <li><a href="#" class="shell-menu-link">[PLACEHOLDER: link]</a></li>
+                                            <li><a href="#" class="shell-menu-link">[PLACEHOLDER: link]</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-y-4">
+                                    <div>
+                                        <p class="shell-menu-group-title">[PLACEHOLDER: groepsnaam]</p>
+                                        <ul class="flex flex-col">
+                                            <li><a href="#" class="shell-menu-link">[PLACEHOLDER: link]<span class="shell-menu-link-subtitle">[PLACEHOLDER: ondertitel]</span></a></li>
+                                            <li><a href="#" class="shell-menu-link">[PLACEHOLDER: link]<span class="shell-menu-link-subtitle">[PLACEHOLDER: ondertitel]</span></a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <a href="#" class="shell-menu-tile">
+                                    <div class="image-placeholder shell-menu-tile-media">[PLACEHOLDER: image, veranda in een tuin]</div>
+                                    <p class="shell-menu-tile-title">[PLACEHOLDER: tegeltitel]</p>
+                                    <p class="shell-menu-tile-text">[PLACEHOLDER: tegeltekst]</p>
+                                </a>
+                                <a href="#" class="shell-menu-tile">
+                                    <div class="image-placeholder shell-menu-tile-media">[PLACEHOLDER: image, showroom]</div>
+                                    <p class="shell-menu-tile-title">[PLACEHOLDER: tegeltitel]</p>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="flex"><button type="button" class="shell-menu-item" aria-controls="mega-menu-panel-5" aria-expanded="false"><span class="shell-menu-item-label">Zonwering</span></button></li>
+                    <li class="flex"><button type="button" class="shell-menu-item" aria-controls="mega-menu-panel-6" aria-expanded="false"><span class="shell-menu-item-label">Serre</span></button></li>
+                    <li class="flex"><button type="button" class="shell-menu-item" aria-controls="mega-menu-panel-7" aria-expanded="false"><span class="shell-menu-item-label">Verlichting</span></button></li>
+                </ul>
+                <div class="shell-menu-scrim" aria-hidden="true"></div>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- COMPONENT: shell-menu-mobile
+     Below lg: the mega menu's full-height drawer, a <dialog> the shell-header's Menu button opens with showModal(); shown
+     open here: the open attribute plus relative keep this static copy in flow; drop both when showModal() opens it full
+     screen. Green header row with Sluiten, the logo and the cart; a sand bar with the title and the account link; beige rows with light-grey hairlines. A row with a chevron
+     drills into a panel (see shell-menu-mobile-panel); the main level ends in up to two 16:9 tiles. -->
+<nav class="lg:hidden" aria-label="Hoofdmenu">
+    <dialog open class="shell-drawer relative" aria-label="Hoofdmenu">
+        <div class="shell-drawer-header">
+            <div class="container relative flex h-full items-center justify-between">
+                <button type="button" class="shell-drawer-action">
+                    <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                    Sluiten
+                </button>
+                <a href="#" class="absolute inset-x-0 mx-auto w-fit" aria-label="Tuinmaximaal, naar de startpagina">
+                    <span class="image-placeholder h-11 aspect-97/60 p-0 text-2.5">LOGO_SVG</span>
+                </a>
+                <button type="button" class="shell-drawer-action relative ml-auto" aria-label="Winkelwagen, 1 artikel" aria-haspopup="dialog">
+                    <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>
+                    <span class="flex min-h-6 min-w-6 items-center justify-center rounded-full bg-header-cartCount text-sm font-bold leading-none tabular-nums" aria-hidden="true">1</span>
+                </button>
+            </div>
+        </div>
+        <div class="shell-drawer-bar">
+            <p class="shell-drawer-title">Menu</p>
+            <a href="#" class="relative flex shrink-0 items-center text-menu after:absolute after:-inset-2.5" aria-label="Inloggen">
+                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            </a>
+        </div>
+        <section class="shell-drawer-body">
+            <ul>
+                <!-- repeat per menu item; each row drills into that item's panel -->
+                <li><button type="button" class="shell-drawer-row" aria-controls="mega-menu-mobile-panel-1">Terrasoverkapping<svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></li>
+                <li><button type="button" class="shell-drawer-row" aria-controls="mega-menu-mobile-panel-2">Schuifwand<svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></li>
+                <li><button type="button" class="shell-drawer-row" aria-controls="mega-menu-mobile-panel-4">Veranda<svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></li>
+                <li><button type="button" class="shell-drawer-row" aria-controls="mega-menu-mobile-panel-5">Zonwering<svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></li>
+            </ul>
+            <div class="grid grid-cols-2 gap-4 px-4 py-6">
+                <a href="#" class="shell-drawer-tile">
+                    <div class="image-placeholder shell-menu-tile-media">[PLACEHOLDER: image, veranda in een tuin]</div>
+                    <p class="shell-drawer-tile-title">[PLACEHOLDER: tegeltitel]</p>
+                </a>
+                <a href="#" class="shell-drawer-tile">
+                    <div class="image-placeholder shell-menu-tile-media">[PLACEHOLDER: image, showroom]</div>
+                    <p class="shell-drawer-tile-title">[PLACEHOLDER: tegeltitel]</p>
+                </a>
+            </div>
+        </section>
+    </dialog>
+</nav>
+
+<!-- COMPONENT: shell-menu-mobile-panel
+     The same drawer drilled into "Veranda": the sand bar's title becomes a back button with a chevron-left. Groups either
+     drill again (chevron row), list their links inline, or are a single link; link rows may carry a grey subtitle. -->
+<nav class="lg:hidden" aria-label="Hoofdmenu">
+    <dialog open class="shell-drawer relative" aria-label="Hoofdmenu">
+        <div class="shell-drawer-header">
+            <div class="container relative flex h-full items-center justify-between">
+                <button type="button" class="shell-drawer-action">
+                    <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                    Sluiten
+                </button>
+                <a href="#" class="absolute inset-x-0 mx-auto w-fit" aria-label="Tuinmaximaal, naar de startpagina">
+                    <span class="image-placeholder h-11 aspect-97/60 p-0 text-2.5">LOGO_SVG</span>
+                </a>
+                <button type="button" class="shell-drawer-action relative ml-auto" aria-label="Winkelwagen, 1 artikel" aria-haspopup="dialog">
+                    <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>
+                    <span class="flex min-h-6 min-w-6 items-center justify-center rounded-full bg-header-cartCount text-sm font-bold leading-none tabular-nums" aria-hidden="true">1</span>
+                </button>
+            </div>
+        </div>
+        <div class="shell-drawer-bar">
+            <button type="button" class="shell-drawer-title">
+                <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+                <span class="sr-only">Terug naar Menu:</span>
+                <span class="line-clamp-2">Veranda</span>
+            </button>
+            <a href="#" class="relative flex shrink-0 items-center text-menu after:absolute after:-inset-2.5" aria-label="Inloggen">
+                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            </a>
+        </div>
+        <section id="mega-menu-mobile-panel-4" class="shell-drawer-body">
+            <ul>
+                <li><button type="button" class="shell-drawer-row" aria-controls="mega-menu-mobile-panel-41">[PLACEHOLDER: groepsnaam]<svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></li>
+                <li><a href="#" class="shell-drawer-row"><span>[PLACEHOLDER: link]<span class="shell-drawer-row-subtitle">[PLACEHOLDER: ondertitel]</span></span></a></li>
+                <li><a href="#" class="shell-drawer-row">[PLACEHOLDER: link]</a></li>
+            </ul>
+        </section>
+    </dialog>
+</nav>
+
+<!-- COMPONENT: shell-menu-legacy
+     The old desktop menu (header/menu/desktop.phtml): stores without a mega menu tree still render it. Sand strip, links
+     with a grey chevron that opens a plain dropdown; hover and the current page's item (data-active) are the light green box. -->
+<div class="relative bg-menu">
+    <div class="container hidden lg:flex lg:justify-end">
+        <nav class="relative" aria-label="Menu">
+            <ul class="flex w-full flex-wrap items-center gap-x-1 py-4 xl:py-2">
+                <li class="shell-menu-legacy-item">
+                    <a href="#" class="shell-menu-legacy-link">Terrasoverkapping</a>
+                    <button type="button" class="shell-menu-legacy-toggle" aria-expanded="false"><svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg><span class="sr-only">Toon submenu voor Terrasoverkapping</span></button>
+                </li>
+                <li class="shell-menu-legacy-item"><a href="#" class="shell-menu-legacy-link">Carport</a></li>
+                <li class="shell-menu-legacy-item" data-active="true"><a href="#" class="shell-menu-legacy-link" aria-current="page">Veranda</a></li>
+                <li class="shell-menu-legacy-item"><a href="#" class="shell-menu-legacy-link">Zonwering</a></li>
+                <li class="shell-menu-legacy-item"><a href="#" class="shell-menu-legacy-link">Serre</a></li>
+            </ul>
+        </nav>
+    </div>
+</div>
+
+<!-- COMPONENT: shell-usp-bar
+     Beige on desktop, sand on mobile. One USP on phones, all of them from lg. -->
+<div class="bg-usps-mobile lg:bg-usps">
+    <ul class="container flex justify-center lg:justify-between gap-6 py-3 text-3.5">
+        <li class="flex items-center gap-2"><svg class="size-5 shrink-0 text-tmx-primary-lighterGreen" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Laagste prijs</strong> garantie</span></li>
+        <li class="hidden lg:flex items-center gap-2"><svg class="size-5 shrink-0 text-tmx-primary-lighterGreen" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Hoge</strong> service</span></li>
+        <li class="hidden lg:flex items-center gap-2"><svg class="size-5 shrink-0 text-tmx-primary-lighterGreen" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>10 jaar</strong> garantie</span></li>
+        <li class="hidden lg:flex items-center gap-2"><span>[PLACEHOLDER: reviewscore]</span></li>
+    </ul>
+</div>
+
+<!-- COMPONENT: shell-mobile-search
+     Below lg the search leaves the green bar and sits on sand under the USP bar. -->
+<div class="lg:hidden bg-header-mobileSearch pb-3">
+    <div class="container">
+        <form class="input-field" role="search" action="#">
+            <label class="sr-only" for="shell-mobile-search">Zoeken</label>
+            <div class="input-field-box">
+                <input class="input-field-control" id="shell-mobile-search" name="q" type="search" placeholder="Waar bent u naar op zoek?">
+                <svg class="input-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- COMPONENT: shell-breadcrumbs
+     breadcrumbs.html#breadcrumbs in the page container: white, green links, the grey current page. The beige intro
+     follows directly. -->
+<nav class="breadcrumbs" aria-label="Kruimelpad">
+    <div class="breadcrumbs-row container">
+        <div class="breadcrumbs-trail">
+            <ol class="breadcrumbs-list">
+                <li><a href="#" class="breadcrumbs-link">Home</a><svg class="breadcrumbs-separator" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.376 8.824a.6.6 0 0 1 0-.848L6.351 6 4.376 4.024a.6.6 0 0 1 .848-.848l2.4 2.4a.6.6 0 0 1 0 .848l-2.4 2.4a.6.6 0 0 1-.848 0Z"/></svg></li>
+            </ol>
+        </div>
+        <p class="breadcrumbs-current" aria-current="page">[PLACEHOLDER: page title]</p>
+    </div>
+</nav>
+
+<!-- COMPONENT: shell-footer
+     Green with white text and a dark-green divider. Each link is 28px tall (py-1), clear of the 24px minimum target. pb-28 keeps the copyright clear of the prototype switcher. -->
+<footer class="bg-footer text-white">
+    <div class="container grid gap-8 py-10 md:grid-cols-3">
+        <div class="flex flex-col items-start gap-1 text-3.5"><h2 class="text-4 font-bold mb-1">[PLACEHOLDER: klantenservice]</h2><a href="#" class="py-1">[PLACEHOLDER: link]</a><a href="#" class="py-1">[PLACEHOLDER: link]</a></div>
+        <div class="flex flex-col items-start gap-1 text-3.5"><h2 class="text-4 font-bold mb-1">[PLACEHOLDER: assortiment]</h2><a href="#" class="py-1">[PLACEHOLDER: link]</a><a href="#" class="py-1">[PLACEHOLDER: link]</a></div>
+        <div class="flex flex-col items-start gap-1 text-3.5"><h2 class="text-4 font-bold mb-1">[PLACEHOLDER: over ons]</h2><a href="#" class="py-1">[PLACEHOLDER: link]</a><a href="#" class="py-1">[PLACEHOLDER: link]</a></div>
+    </div>
+    <div class="border-t border-tmx-primary-darkGreen">
+        <p class="container pt-4 pb-28 paragraph-sm">[PLACEHOLDER: copyright en betaalmethoden]</p>
+    </div>
+</footer>

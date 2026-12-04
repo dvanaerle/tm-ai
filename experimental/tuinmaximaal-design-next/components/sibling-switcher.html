@@ -1,0 +1,137 @@
+<!-- SHEET: sibling-switcher
+     Use: DESIGN.md → Components → Product page.
+     Theme classes: none on main.
+     Prototype-only classes (tools/design-sync/components/sibling-switcher.css): sibling-switcher, sibling-switcher-field,
+     sibling-switcher-label, sibling-switcher-button, sibling-switcher-value, sibling-switcher-chevron, sibling-switcher-spinner,
+     sibling-switcher-options, sibling-switcher-option, sibling-switcher-check, sibling-switcher-price, sibling-switcher-colour,
+     sibling-switcher-colour-line, sibling-switcher-colour-name, sibling-switcher-swatches, sibling-switcher-swatch,
+     sibling-switcher-swatch-dot (from PR #277).
+     Source: PR #277 (feature/249-pdp-buy-box), Tuinmaximaal_SiblingSwitcher's sibling-switcher.phtml. Its look is utility
+     classes on the markup; the parts here carry them. Alpine (siblingSwitcher) keeps the labels, links and loading state in
+     step; the blocks below show each state as static markup.
+     Each option is a link to its sibling product (references/web/pdp.md → Product data), aria-current="page" marks this page, and a pick loads the sibling page. An option without a sibling
+     in this family is left out (the theme renders it with hidden). Size axes come first, two per row; the colour axis spans
+     the row. The axes and their labels come from the family config (Breedte, Diepte, Doorloophoogte, Daktype, Kleur …). -->
+
+<!-- COMPONENT: sibling-switcher
+     Closed. The button opens its list as a popover (popovertarget, no script needed), anchored under the field.
+     The swatch fill is the colour's hex from the switcher's colour map, set inline by the theme; the bg classes stand in. -->
+<div class="sibling-switcher">
+    <div class="sibling-switcher-field" data-sibling-axis="width">
+        <span id="sibling-switcher-width-label" class="sibling-switcher-label">Breedte</span>
+        <button type="button" class="sibling-switcher-button" popovertarget="sibling-switcher-width-options" aria-labelledby="sibling-switcher-width-label sibling-switcher-width-value">
+            <span id="sibling-switcher-width-value" class="sibling-switcher-value">[PLACEHOLDER: width, e.g. 6,06 m]</span>
+            <svg class="sibling-switcher-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <svg class="sibling-switcher-spinner" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle stroke-opacity=".35" cx="19" cy="19" r="16"/><path d="M35 19c0-8.84-7.16-16-16-16"/></svg>
+        </button>
+        <div id="sibling-switcher-width-options" class="sibling-switcher-options" popover>
+            <ul class="flex flex-col" aria-labelledby="sibling-switcher-width-label">
+                <li><a href="#" class="sibling-switcher-option"><svg class="sibling-switcher-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>[PLACEHOLDER: width]</span><span class="sibling-switcher-price">[PLACEHOLDER: price]</span></a></li>
+                <li><a href="#" class="sibling-switcher-option" aria-current="page"><svg class="sibling-switcher-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>[PLACEHOLDER: width]</span><span class="sibling-switcher-price">[PLACEHOLDER: price]</span></a></li>
+                <li><a href="#" class="sibling-switcher-option"><svg class="sibling-switcher-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>[PLACEHOLDER: width]</span><span class="sibling-switcher-price">[PLACEHOLDER: price]</span></a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="sibling-switcher-field" data-sibling-axis="depth">
+        <span id="sibling-switcher-depth-label" class="sibling-switcher-label">Diepte</span>
+        <button type="button" class="sibling-switcher-button" popovertarget="sibling-switcher-depth-options" aria-labelledby="sibling-switcher-depth-label sibling-switcher-depth-value">
+            <span id="sibling-switcher-depth-value" class="sibling-switcher-value">[PLACEHOLDER: depth, e.g. 4 m]</span>
+            <svg class="sibling-switcher-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <svg class="sibling-switcher-spinner" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle stroke-opacity=".35" cx="19" cy="19" r="16"/><path d="M35 19c0-8.84-7.16-16-16-16"/></svg>
+        </button>
+        <div id="sibling-switcher-depth-options" class="sibling-switcher-options" popover>
+            <ul class="flex flex-col" aria-labelledby="sibling-switcher-depth-label">
+                <li><a href="#" class="sibling-switcher-option"><svg class="sibling-switcher-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>[PLACEHOLDER: depth]</span><span class="sibling-switcher-price">[PLACEHOLDER: price]</span></a></li>
+                <li><a href="#" class="sibling-switcher-option" aria-current="page"><svg class="sibling-switcher-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>[PLACEHOLDER: depth]</span><span class="sibling-switcher-price">[PLACEHOLDER: price]</span></a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="sibling-switcher-colour" data-sibling-axis="color">
+        <p class="sibling-switcher-colour-line">
+            <span id="sibling-switcher-color-label" class="sibling-switcher-colour-name">Kleur</span>
+            <span>[PLACEHOLDER: colour, e.g. Mat antraciet (RAL 7016)]</span>
+            <svg class="sibling-switcher-spinner" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle stroke-opacity=".35" cx="19" cy="19" r="16"/><path d="M35 19c0-8.84-7.16-16-16-16"/></svg>
+        </p>
+        <ul class="sibling-switcher-swatches" aria-labelledby="sibling-switcher-color-label">
+            <li><a href="#" class="sibling-switcher-swatch" aria-current="page"><span class="sr-only">[PLACEHOLDER: colour]</span><span class="sibling-switcher-swatch-dot bg-tmx-neutral-grey" aria-hidden="true"></span></a></li>
+            <li><a href="#" class="sibling-switcher-swatch"><span class="sr-only">[PLACEHOLDER: colour]</span><span class="sibling-switcher-swatch-dot bg-white" aria-hidden="true"></span></a></li>
+            <li><a href="#" class="sibling-switcher-swatch"><span class="sr-only">[PLACEHOLDER: colour]</span><span class="sibling-switcher-swatch-dot bg-tmx-primary-black" aria-hidden="true"></span></a></li>
+        </ul>
+    </div>
+    <!-- The live region announces the sibling that is loading; the hidden line explains a held pick (a second pick while
+         the first page loads opens the page of the first choice). -->
+    <p class="sr-only" aria-live="polite"></p>
+    <p id="sibling-switcher-held" hidden>Opent eerst de pagina van uw keuze</p>
+</div>
+
+<!-- COMPONENT: sibling-switcher-open
+     A size list open: the field gets the green border and inset outline, the chevron turns, and each sibling shows its
+     price; this page has the tick and bold text. The list hangs over what follows, like the theme's popover; the margin
+     under this block only keeps it clear of the next block in the sheet. -->
+<div class="sibling-switcher mb-60">
+    <div class="sibling-switcher-field" data-sibling-axis="width" data-open>
+        <span id="sibling-switcher-open-width-label" class="sibling-switcher-label">Breedte</span>
+        <button type="button" class="sibling-switcher-button" aria-labelledby="sibling-switcher-open-width-label sibling-switcher-open-width-value">
+            <span id="sibling-switcher-open-width-value" class="sibling-switcher-value">[PLACEHOLDER: width]</span>
+            <svg class="sibling-switcher-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <svg class="sibling-switcher-spinner" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle stroke-opacity=".35" cx="19" cy="19" r="16"/><path d="M35 19c0-8.84-7.16-16-16-16"/></svg>
+        </button>
+        <div class="sibling-switcher-options">
+            <ul class="flex flex-col" aria-labelledby="sibling-switcher-open-width-label">
+                <li><a href="#" class="sibling-switcher-option"><svg class="sibling-switcher-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>[PLACEHOLDER: width]</span><span class="sibling-switcher-price">[PLACEHOLDER: price]</span></a></li>
+                <li><a href="#" class="sibling-switcher-option" aria-current="page"><svg class="sibling-switcher-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>[PLACEHOLDER: width]</span><span class="sibling-switcher-price">[PLACEHOLDER: price]</span></a></li>
+                <li><a href="#" class="sibling-switcher-option"><svg class="sibling-switcher-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>[PLACEHOLDER: width]</span><span class="sibling-switcher-price">[PLACEHOLDER: price]</span></a></li>
+                <li><a href="#" class="sibling-switcher-option"><svg class="sibling-switcher-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>[PLACEHOLDER: width]</span><span class="sibling-switcher-price">[PLACEHOLDER: price]</span></a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="sibling-switcher-field" data-sibling-axis="depth">
+        <span id="sibling-switcher-open-depth-label" class="sibling-switcher-label">Diepte</span>
+        <button type="button" class="sibling-switcher-button" aria-labelledby="sibling-switcher-open-depth-label sibling-switcher-open-depth-value">
+            <span id="sibling-switcher-open-depth-value" class="sibling-switcher-value">[PLACEHOLDER: depth]</span>
+            <svg class="sibling-switcher-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <svg class="sibling-switcher-spinner" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle stroke-opacity=".35" cx="19" cy="19" r="16"/><path d="M35 19c0-8.84-7.16-16-16-16"/></svg>
+        </button>
+    </div>
+</div>
+
+<!-- COMPONENT: sibling-switcher-loading
+     After a pick, while the sibling page loads: data-loading on the field swaps the chevron for a spinner, and the button
+     already shows the picked value. -->
+<div class="sibling-switcher">
+    <div class="sibling-switcher-field" data-sibling-axis="width" data-loading>
+        <span id="sibling-switcher-loading-width-label" class="sibling-switcher-label">Breedte</span>
+        <button type="button" class="sibling-switcher-button" aria-labelledby="sibling-switcher-loading-width-label sibling-switcher-loading-width-value">
+            <span id="sibling-switcher-loading-width-value" class="sibling-switcher-value">[PLACEHOLDER: picked width]</span>
+            <svg class="sibling-switcher-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <svg class="sibling-switcher-spinner" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle stroke-opacity=".35" cx="19" cy="19" r="16"/><path d="M35 19c0-8.84-7.16-16-16-16"/></svg>
+        </button>
+    </div>
+    <div class="sibling-switcher-field" data-sibling-axis="depth">
+        <span id="sibling-switcher-loading-depth-label" class="sibling-switcher-label">Diepte</span>
+        <button type="button" class="sibling-switcher-button" aria-labelledby="sibling-switcher-loading-depth-label sibling-switcher-loading-depth-value">
+            <span id="sibling-switcher-loading-depth-value" class="sibling-switcher-value">[PLACEHOLDER: depth]</span>
+            <svg class="sibling-switcher-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <svg class="sibling-switcher-spinner" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle stroke-opacity=".35" cx="19" cy="19" r="16"/><path d="M35 19c0-8.84-7.16-16-16-16"/></svg>
+        </button>
+    </div>
+    <p class="sr-only" aria-live="polite">[PLACEHOLDER: announcement, the picked sibling is loading]</p>
+</div>
+
+<!-- COMPONENT: sibling-switcher-colour-loading
+     A colour picked: the name already shows the new colour and a spinner follows it; the ring stays on this page's swatch
+     until the sibling page has loaded. -->
+<div class="sibling-switcher">
+    <div class="sibling-switcher-colour" data-sibling-axis="color" data-loading>
+        <p class="sibling-switcher-colour-line">
+            <span id="sibling-switcher-loading-color-label" class="sibling-switcher-colour-name">Kleur</span>
+            <span>[PLACEHOLDER: picked colour]</span>
+            <svg class="sibling-switcher-spinner" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle stroke-opacity=".35" cx="19" cy="19" r="16"/><path d="M35 19c0-8.84-7.16-16-16-16"/></svg>
+        </p>
+        <ul class="sibling-switcher-swatches" aria-labelledby="sibling-switcher-loading-color-label">
+            <li><a href="#" class="sibling-switcher-swatch" aria-current="page"><span class="sr-only">[PLACEHOLDER: colour]</span><span class="sibling-switcher-swatch-dot bg-tmx-neutral-grey" aria-hidden="true"></span></a></li>
+            <li><a href="#" class="sibling-switcher-swatch"><span class="sr-only">[PLACEHOLDER: colour]</span><span class="sibling-switcher-swatch-dot bg-white" aria-hidden="true"></span></a></li>
+            <li><a href="#" class="sibling-switcher-swatch"><span class="sr-only">[PLACEHOLDER: colour]</span><span class="sibling-switcher-swatch-dot bg-tmx-primary-black" aria-hidden="true"></span></a></li>
+        </ul>
+    </div>
+</div>

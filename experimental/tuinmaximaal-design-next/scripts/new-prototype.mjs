@@ -1,0 +1,65 @@
+#!/usr/bin/env node
+/**
+ * Builds a self-contained prototype from a variants file: the skeleton with the theme stylesheet,
+ * the logo, the switcher and the variants inlined. Edit the variants file and run this again; never
+ * edit the output.
+ *
+ * Usage: node new-prototype.mjs <name>.variants.html [out.html]   (default out: <name>.html)
+ *
+ * The variants file holds, in any order:
+ *   <!-- PLAN: Question: … Goal: … Audience: … Primary action: … N: 3. -->
+ *   <script type="application/json" id="prototype-variants">[{ "key": "A", "name": "…", "tradeoff": "…" }]</script>
+ *   <section data-variant="A">…</section>                       one per registry entry
+ * Optional: <style type="text/tailwindcss"> blocks and <script src> tags (moved into <head>), and
+ * inline scripts such as a React root in <script type="text/babel"> (kept after the sections).
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { parseArgs } from 'node:util';
+
+const { values, positionals } = parseArgs({ allowPositionals: true, options: { shell: { type: 'string' } } });
+const [input, output = input?.replace(/\.variants\.html$/, '.html')] = positionals;
+if (!input || output === input) {
+    console.error('Usage: node new-prototype.mjs <name>.variants.html [out.html] [--shell "<breadcrumb label>"]');
+    process.exit(1);
+}
+
+const assets = join(import.meta.dirname, '../assets');
+const asset = (file) => readFileSync(join(assets, file), 'utf8').replace(/\r\n/g, '\n');
+let source = readFileSync(input, 'utf8').replace(/\r\n/g, '\n');
+
+const take = (pattern) => {
+    const found = source.match(pattern) ?? [];
+    source = source.replace(pattern, '');
+    return found;
+};
+
+const [plan] = take(/<!--\s*PLAN:[\s\S]*?-->\n?/);
+const [registry] = take(/<script type="application\/json" id="prototype-variants">[\s\S]*?<\/script>\n?/);
+if (!plan) throw new Error(`${input}: no <!-- PLAN: … --> line`);
+if (!registry) throw new Error(`${input}: no prototype-variants registry`);
+JSON.parse(registry.replace(/^<script[^>]*>|<\/script>\s*$/g, ''));
+const headExtra = take(/<style[\s\S]*?<\/style>\n?|<script\b[^>]*\bsrc=[^>]*><\/script>\n?/g);
+
+const logo = asset('logo.svg').trim().replace(/<svg\b/, '<svg class="h-11 w-auto" aria-hidden="true"');
+const fill = (text, marker, value) => text.replace(marker, () => value);
+
+let html = asset('prototype-skeleton.html');
+if (values.shell !== undefined) {
+    // Only for a question about the header, menu or footer: the live site's full shell replaces the logo bar
+    // Without its leading comment, which names <header> and <main> itself
+    const shell = asset('page-shell.html').replace(/^<!--[\s\S]*?-->\s*/, '');
+    const top = fill(shell.slice(shell.indexOf('<header'), shell.indexOf('<main')).trim(), 'BREADCRUMB', values.shell);
+    const footer = shell.slice(shell.indexOf('<footer'), shell.indexOf('</footer>') + '</footer>'.length);
+    html = html.replace(/<!-- ===== Page frame[\s\S]*?<\/header>/, () => top).replace('</main>', () => `</main>\n${footer}`);
+}
+html = fill(html, '<!-- PLAN: PLAN_LINE -->', plan.trim());
+html = fill(html, 'THEME_CSS', asset('theme.css').trim());
+html = fill(html, 'HEAD_EXTRA', headExtra.map((part) => part.trim()).join('\n'));
+html = fill(html, 'REGISTRY', registry.replace(/^<script[^>]*>\n?|\n?<\/script>\s*$/g, '').trim());
+html = fill(html, 'LOGO_SVG', logo);
+html = fill(html, 'VARIANTS', source.trim());
+
+writeFileSync(output, html);
+console.log(`Wrote ${output}`);

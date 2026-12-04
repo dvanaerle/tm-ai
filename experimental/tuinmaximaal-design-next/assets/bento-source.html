@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bento</title>
+<style>
+  /* Canvas first; the colours are DESIGN.md's tokens (flat accents, no gradients). */
+  :root {
+    --w: 1600px; --h: 900px;             /* canvas: 1600×900 slide, 1080×1350 social, 1240×1754 A4 */
+    --page: #FFF5ED;                      /* tmx-secondary-beige, behind the tiles */
+    --ink: #003017;                       /* tmx-primary-green */
+    --accent: #FF8000; --accent-2: #FFCB00; --accent-3: #80A5E4; --accent-4: #809700; /* orange, yellow, blue, lighterGreen */
+    --dark: #001A13;                      /* tmx-primary-darkGreen, dark tile (terminal) */
+    --on-dark: #FFFFFF; --pill: #F5E6D7; --terminal-ok: #809700; --tile-pad: 32px; /* pill: tmx-secondary-sand */
+    --tile-light: #FFFFFF; --tile-soft: #F5E6D7;
+    --radius: 28px; --gap: 16px; --pad: 24px;
+    --font: ArticulatCF, system-ui, sans-serif;
+    --heavy: ArticulatCF, system-ui, sans-serif;
+    --mono: 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: color-mix(in srgb, var(--page), #000 6%); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .frame { width: calc(var(--w) * var(--s, .5)); height: calc(var(--h) * var(--s, .5)); overflow: hidden; margin: 24px auto; }
+  .sheet {
+    width: var(--w); height: var(--h); background: var(--page); padding: var(--pad);
+    transform: scale(var(--s, .5)); transform-origin: top left;
+    display: grid; gap: var(--gap);
+    /* The layout: one area letter per tile. Vary the sizes: one hero, a few mediums, small accents. */
+    grid-template-columns: 404px 340px 35px 391px 1fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-template-areas: 'A B B C D' 'A E F F D';
+  }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Tile: everything clips to it */
+  .t { position: relative; overflow: hidden; clip-path: inset(0 round var(--radius)); border-radius: var(--radius); isolation: isolate; padding: 30px var(--tile-pad); min-width: 0; min-height: 0; }
+  .fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+  .kop { font-family: var(--heavy); font-weight: 900; font-size: 36px; line-height: 1.02; letter-spacing: -.015em; }
+  .kop { text-wrap: balance; }
+  .n { font-family: var(--heavy); font-weight: 900; line-height: .82; letter-spacing: -.045em; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 8px 16px; font-size: 16px; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 16px rgb(0 0 0 / .08); }
+
+  /* Glass pills over an image, in three depths */
+  .g {
+    position: absolute; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+    padding: 9px 20px; border-radius: 999px; font-size: 20px; font-weight: 600; color: var(--ink);
+    background: rgb(255 255 255 / .62); border: 1px solid rgb(255 255 255 / .75);
+    backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    box-shadow: 0 14px 30px rgb(0 0 0 / .18), inset 0 1px 0 rgb(255 255 255 / .9);
+  }
+  .g svg { width: 24px; height: 24px; flex: none; }
+  .g.near { z-index: 2; }
+  .g.mid { transform: scale(.84); filter: blur(.9px); opacity: .88; z-index: 1; }
+  .g.far { transform: scale(.7); filter: blur(2.6px); opacity: .62; z-index: 0; }
+  /* A feature card in glass, pinned to the bottom of a photo tile */
+  .g.card { left: 22px; right: 22px; bottom: 26px; border-radius: 22px; padding: 16px 20px; white-space: normal; font-family: var(--heavy); font-weight: 900; font-size: 20px; line-height: 1.12; }
+
+  /* Screenshot that bleeds off the bottom of its tile */
+  .shot { position: absolute; left: 32px; right: 32px; top: 150px; background: #fff; border-radius: 14px 14px 0 0; overflow: hidden; box-shadow: 0 24px 50px rgb(0 0 0 / .25); }
+  .shot img { display: block; width: 100%; }
+
+  /* Activity calendar: 5 rows (weekdays) × N weeks */
+  .cal { display: grid; grid-template-columns: 28px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; }
+  .cal span { font-size: 13px; font-weight: 700; }
+  .cal i { height: 30px; border-radius: 7px; background: rgb(0 0 0 / .07); }
+  .cal i.a { background: color-mix(in srgb, var(--accent-4) 30%, #fff); } .cal i.b { background: color-mix(in srgb, var(--accent-4) 60%, #fff); }
+  .cal i.c { background: var(--accent-4); } .cal i.d { background: var(--ink); }
+
+  /* Terminal with real output */
+  .term { background: var(--dark); color: #D7DCE2; font-family: var(--mono); display: flex; flex-direction: column; }
+  .term .bar { display: flex; gap: 6px; align-items: center; font-size: 13px; color: #9aa4b0; }
+  .term .bar i { width: 11px; height: 11px; border-radius: 50%; background: #2c3a35; }
+  .term .lines { font-size: 13px; line-height: 1.75; white-space: nowrap; margin-top: 16px; }
+  .ok { color: var(--terminal-ok); }
+  .sticker { display: inline-block; background: #fff; color: var(--ink); font-family: var(--heavy); font-weight: 900; padding: 7px 12px 5px; box-shadow: 0 5px 0 rgb(0 0 0 / .25); white-space: nowrap; transform: rotate(-4deg); }
+
+  /* Pill cloud with faded edges */
+  .cloud { position: absolute; left: -40px; right: -40px; top: 150px; display: flex; flex-direction: column; gap: 10px; transform: rotate(-6deg); }
+  .cloud div { display: flex; gap: 9px; white-space: nowrap; }
+  .cp { display: inline-block; border-radius: 999px; padding: 8px 15px; font-size: 16px; font-weight: 700; background: var(--pill); }
+  .cp.on { background: #fff; box-shadow: 0 6px 16px rgb(0 0 0 / .14), inset 0 0 0 1px rgb(0 0 0 / .06); }
+  .fade { position: absolute; inset: 140px 0 0; z-index: 2; pointer-events: none; background: linear-gradient(90deg, var(--tile-light) 0, transparent 22%, transparent 78%, var(--tile-light) 100%); }
+
+  /* Phone mock, large enough to run off two edges */
+  .phone { position: absolute; width: 380px; left: 22px; top: 352px; border: 10px solid #11171F; border-radius: 44px; overflow: hidden; background: #11171F; box-shadow: 0 40px 70px rgb(0 0 0 / .35); transform: rotate(5deg); transform-origin: left top; }
+  .phone img { display: block; width: 100%; border-radius: 34px; }
+
+  /* A version: build.mjs --variant b sets <html data-variant="b">; override only what changes. */
+  html[data-variant="b"] .sheet { grid-template-areas: 'D B B C A' 'D E F F A'; }
+
+  @page { size: var(--w) var(--h); margin: 0; }
+  @media print { html, body { background: var(--page); } .frame { margin: 0; width: var(--w); height: var(--h); } .sheet { transform: none; } }
+</style>
+</head>
+<body>
+<div class="frame"><main class="sheet" aria-label="SHEET TITLE">
+  <h1 class="sr">SHEET TITLE</h1>
+
+  <!-- A · hero: photo with glass pills and a feature card -->
+  <section class="t" style="grid-area: A; color: #fff;" aria-labelledby="a-kop">
+    <img class="fill" src="assets/hero.jpg" alt="" style="height: 118%; object-position: 40% 0;">
+    <h2 class="kop" id="a-kop" style="font-size: 44px;">Hero heading.</h2>
+    <p class="sr">The full facts of this tile, for screen readers.</p>
+    <div aria-hidden="true">
+      <span class="g far"  style="left: 250px; top: 180px;">Far</span>
+      <span class="g near" style="left: 150px; top: 220px;">Near pill</span>
+      <span class="g mid"  style="left: -30px; top: 300px;">Mid pill</span>
+      <span class="g near" style="left: 40px;  top: 380px;">Near pill</span>
+      <div class="g near card">The one claim this photo backs up.</div>
+    </div>
+  </section>
+
+  <!-- B · real screenshot bleeding off the bottom -->
+  <section class="t" style="grid-area: B; background: var(--accent); color: var(--ink);" aria-labelledby="b-kop">
+    <h2 class="kop" id="b-kop" style="font-size: 32px;">What the user gets.</h2>
+    <p class="sr">What the screenshot shows.</p>
+    <div class="shot" aria-hidden="true"><img src="assets/panel.png" alt=""></div>
+  </section>
+
+  <!-- C · big number with an activity calendar -->
+  <section class="t" style="grid-area: C; background: var(--tile-soft); display: flex; flex-direction: column;" aria-labelledby="c-kop">
+    <h2 id="c-kop" style="display: flex; align-items: flex-end; gap: 14px;">
+      <span class="n" style="font-size: 92px;">000</span>
+      <span class="kop" style="font-size: 22px;">label<br>here</span>
+    </h2>
+    <p class="sr">What the calendar shows.</p>
+    <div class="cal" id="cal" aria-hidden="true" style="margin-top: 26px;"></div>
+  </section>
+
+  <!-- D · device mock -->
+  <section class="t" style="grid-area: D; background: var(--accent-2);" aria-labelledby="d-kop">
+    <h2 id="d-kop"><span class="n" style="display: block; font-size: 150px;">2×</span><span class="kop" style="display: block; font-size: 28px; margin-top: 14px;">short claim.</span></h2>
+    <p class="sr">The claim with its source.</p>
+    <div class="phone" aria-hidden="true"><img src="assets/mobile.png" alt=""></div>
+  </section>
+
+  <!-- E · terminal with real output -->
+  <section class="t term" style="grid-area: E;" aria-labelledby="e-kop">
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span style="margin-left: 8px;">npm test</span></div>
+    <h2 id="e-kop" style="display: flex; align-items: flex-end; gap: 12px; margin-top: 18px; font-family: var(--font);">
+      <span class="n ok" style="font-size: 76px;">000</span><span class="kop" style="font-size: 24px; color: #fff;">tests</span>
+    </h2>
+    <p class="sr">What the numbers mean.</p>
+    <div class="lines" aria-hidden="true"><p><span class="ok">✓</span> a real test name from the project</p></div>
+  </section>
+
+  <!-- F · pill cloud -->
+  <section class="t" style="grid-area: F; background: var(--tile-light);" aria-labelledby="f-kop">
+    <h2 class="kop" id="f-kop" style="font-size: 34px;">Everything in one list.</h2>
+    <p class="sr">The full list, for screen readers.</p>
+    <div class="fade" aria-hidden="true"></div>
+    <div class="cloud" aria-hidden="true">
+      <div style="margin-left: 0;"><span class="cp">item</span><span class="cp on">lifted item</span><span class="cp">item</span><span class="cp">item</span></div>
+      <div style="margin-left: -60px;"><span class="cp">item</span><span class="cp">item</span><span class="cp on">lifted item</span><span class="cp">item</span></div>
+    </div>
+  </section>
+
+</main></div>
+<script>
+  // Calendar: per['YYYY-MM-DD'] = count, from the sourced facts. Edit start (a Monday), weeks and data.
+  const start = Date.UTC(2026, 0, 5), weeks = 5, per = {};
+  let cal = '';
+  ['Mo', 'Tu', 'We', 'Th', 'Fr'].forEach((d, di) => {
+    cal += `<span>${d}</span>`;
+    for (let w = 0; w < weeks; w++) {
+      const v = per[new Date(start + (w * 7 + di) * 864e5).toISOString().slice(0, 10)] || 0;
+      cal += `<i class="${v === 0 ? '' : v < 10 ? 'a' : v < 20 ? 'b' : v < 40 ? 'c' : 'd'}"></i>`;
+    }
+  });
+  document.getElementById('cal').innerHTML = cal;
+  // Scale to the screen when viewed; build.mjs sets --s to 1 for PNG and PDF.
+  const css = getComputedStyle(document.documentElement);
+  const W = parseFloat(css.getPropertyValue('--w')), H = parseFloat(css.getPropertyValue('--h'));
+  const fit = () => document.documentElement.style.setProperty('--s', matchMedia('print').matches ? 1 : Math.min((innerWidth - 48) / W, (innerHeight - 48) / H));
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
