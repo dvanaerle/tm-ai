@@ -6,7 +6,9 @@ Round 1 (branch `design-enforce-text`) tested the skill's prose on a skill witho
 
 This round asks which of that prose still earns its place once the sheets are there.
 
-Fixed before any run: commit e693d1a on `design-checks-on-sheets`. Builder: Opus 5.5, medium effort. Judge: GPT-6.2 Astra, medium effort, priority tier.
+Fixed for the original launch: commit e693d1a on `design-checks-on-sheets`. The original Opus 5.5 medium batch was interrupted. Its partial outputs are excluded.
+
+Before the replacement batch, the user switched the builder to GPT-6.2 Sol with medium effort and priority tier (Fast). All 18 replicates start fresh with that model on the same condition snapshots. The judge remains GPT-6.2 Astra with medium effort and priority tier. The tasks, rubric and prune rule below still apply.
 
 ## Conditions
 
