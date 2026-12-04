@@ -16,7 +16,7 @@ Decide per **finding ID + store + page occurrence**; a group count differs from 
 | --- | --- |
 | New site correct or better, intentional difference | Dismiss, with a short Dutch reason |
 | Relevant current content matches Production | Mark corrected |
-| Needs a CMS fix | Fix and verify first (quick route or [edit.md](edit.md)), then one of the above |
+| Needs a CMS fix | Fix and verify first ([quick-route.md](quick-route.md) or [edit.md](edit.md)), then one of the above |
 | Fact, scope or function uncertain | Leave open with the exact missing evidence |
 | Product record, listing content or application code | Leave open as a handoff, with product SKU/ID or component |
 
