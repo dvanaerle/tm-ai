@@ -6,12 +6,12 @@ The question decides the shape:
 
 - **"What should this look like?"** Several radically different variants on one page, with the switcher.
 - **"Does this flow feel right?"** (a configurator step, filter logic, a checkout choice) One interactive page that shows its state after every action, with a few guided scenarios in the user's words. React 18 is fine here.
-- **One direction asked for** One version, no switcher.
+- **One direction asked for:** one version; the switcher stays hidden.
 
 ## Variants
 
-- **Radically different in structure**: layout, hierarchy, where the action sits. Variants that differ only in colour or copy are a tweak; when two come out alike, redo one with the shared structure ruled out. Three by default, five at most.
-- **In context.** Build inside the brief's baseline: its shell, intro and neighbouring blocks; for a new section, the page it sits on. An empty page hides the problems a populated one shows.
+- **Radically different in structure**: layout, hierarchy, where the action sits. Colour and copy changes stay inside a variant; when two variants come out alike, rebuild one on a different structure. Three by default, five at most.
+- **In context.** Build inside the brief's baseline: its shell, intro and neighbouring blocks; for a new section, the page it sits on. A populated page shows the problems an empty one hides.
 - **The brief's Fixed items hold in every variant.**
 
 ## House constraints
@@ -30,7 +30,7 @@ Without Node, fill `assets/prototype-skeleton.html` by hand: the theme from `ass
 
 The switcher shows from two variants up: ←/→ or the number keys, and `?variant=B` keeps the choice across reloads.
 
-Done when the build opens and every registry entry has its section.
+Done when the build opens, every registry entry has its section, and each section holds the brief's Fixed items.
 
 ## Files
 
