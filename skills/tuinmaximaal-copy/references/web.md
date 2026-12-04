@@ -1,35 +1,27 @@
 # Website copy
 
-Magento implementation and measurement belong to `tuinmaximaal-magento-content`.
+Use `tuinmaximaal-magento-content` for placement, rendered checks and measurement.
 
 ## Page copy
 
-- **H1:** the page's main benefit, with the product term the reader searches for.
-- **Intro:** two or three sentences. Benefit, proof, next step.
-- **Sections:** one benefit per block. Specs go in a table at the end of the page or in a tab.
-- **USP bar:** short labels next to a check mark, led by the three core USPs: `Laagste prijs garantie`, `10 jaar garantie`, `Persoonlijke service`. Add stock or delivery labels only with current proof for that market. Otherwise use just the three core labels. Use the same labels on every page. The live bar still shows labels the brand has retired (`Alles modulair`, `Hoge service`, `10 showrooms in Europa`): replace those whenever you touch it.
+Answer one reader question per element and lead to the next step.
+
+- One H1 with the main benefit and product search term. Nest subheadings logically and include search terms where natural.
+- Intro of 2–3 sentences covering benefit, proof and next step. Put specs at the end or in a tab.
+- USP bar with check marks and consistent labels. Lead with the three core USP labels from Brand. Retire `Alles modulair`, `Hoge service` and `10 showrooms in Europa`. Add `Alles op voorraad` or `Snelle levering` only with current proof for that market.
 
 ## SEO
 
-- **Title:** about 50 to 60 characters. The search term first, then the benefit, then the brand: _"Terrasoverkapping kopen met 10 jaar garantie | Tuinmaximaal"_. Each page has its own title.
-- **Meta description:** about 120 to 155 characters. Benefit, one proof point, an active CTA, all matching the visible page: _"Geniet het hele jaar van uw terras. Gumax® overkappingen met 10 jaar garantie, direct uit eigen magazijn. Stel uw overkapping samen."_
-- **Search terms:** the glossary gives the brand term. The term people search for can differ per market. Without search data, mark the keyword choice as a hypothesis.
-- **Headings:** one H1 per page and a logical order of subheadings. Each subheading is a benefit with a search term wherever one fits naturally.
-- **Alt text:** describe what the image shows and its role, with the product name: _"Gumax® Glass Line terrasoverkapping in mat antraciet met open glazen schuifwanden"_. A decorative image gets an empty alt.
-- **Internal links:** link text says where the link goes (_"Bekijk alle glazen schuifwanden"_), never just "klik hier".
+- Unique title of about 50–60 characters, ordered search term, benefit, brand.
+- Meta description of about 120–155 characters with a benefit, one proof point and active CTA supported by the page.
+- Mark market keyword choices as hypotheses without search data.
+- Alt text names the product and describes the image and its role. Leave decorative alt text empty. Name the destination in link text.
 
 ## UX copy
 
-| Element | Write it as | Example |
-| --- | --- | --- |
-| Button, CTA | verb + object, one action | _"Stel uw overkapping samen"_, _"Gratis offerte aanvragen"_ |
-| Form label | the noun, short | _"Breedte (cm)"_ |
-| Help text | what to enter and why it helps | _"Vul de breedte in centimeters in."_ |
-| Error | what happened and how to fix it, without blame | _"Vul een breedte in van minimaal 306 cm."_ |
-| Empty state | what is missing and the step that fills it | _"Uw winkelwagen is nog leeg. Stel uw overkapping samen en bereken direct de prijs."_ |
-| Confirmation | what happened and what comes next | _"Bedankt voor uw bestelling. U ontvangt een bevestiging per e-mail."_ |
+Use one verb and object per button. Label fields with short nouns. Help text explains what to enter and why. Errors give the problem and remedy without blame. Empty states name what is missing and how to fill it. Confirmations name what happened and the confirmed next step (“U ontvangt een bevestiging per e-mail”).
 
-Use the same words for the same action everywhere. The site's standard CTAs:
+### Standard CTAs
 
 | Action | Dutch | German | French | English (UK) |
 | --- | --- | --- | --- | --- |
@@ -42,11 +34,6 @@ Use the same words for the same action everywhere. The site's standard CTAs:
 
 ## CRO
 
-Tie every wording change to a doubt the reader has at that point:
+Tie each change to the reader’s doubt. Show benefit and price on the first screen. Put trust signals beside the CTA (USPs, reviews or certification). For DIY doubts, point to the manual, assembly videos, measuring aid (*inmeethulp*) and year-round help. Give each section one primary CTA and subordinate secondary actions in wording and appearance.
 
-- **Is it worth it?** The benefit in the first screen, with the price from the start.
-- **Can I trust it?** Proof close to the CTA: the USP bar, reviews, 10 years of warranty, CE and TÜV.
-- **Can I do this myself?** The step-by-step manual, the assembly videos and the measuring aid (`inmeethulp`), and help 365 days a year.
-- **What do I do now?** One primary CTA per section. Secondary actions look and read as secondary.
-
-Urgency and scarcity are true or absent: a promotion names its real end date, and stock claims reflect actual stock.
+Ground urgency in the real end date and scarcity in actual stock.
