@@ -26,7 +26,3 @@ Open every screenshot at full size, each variant, and hold it against:
   - the longest German strings fit at 375.
 
 Done when every screenshot has been held against all three and every miss is fixed, or named in the hand-over with the reason it stays.
-
-## 3. Report
-
-In the hand-over, list what the pass found and what you fixed; skipped checks and fallbacks go on the `Not checked here` line ([SKILL.md → Delivery](../SKILL.md#delivery)).

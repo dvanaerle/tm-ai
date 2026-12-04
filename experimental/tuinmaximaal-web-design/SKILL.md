@@ -5,8 +5,6 @@ description: Design Tuinmaximaal web pages, sections and components in the desig
 
 # Tuinmaximaal web design
 
-Start each job at its entry below; every reference ends by naming the next one.
-
 ## Sources of truth
 
 - **[DESIGN.md](DESIGN.md)** decides how things look: tokens in the front matter, rules in the prose. Read the prose before designing.
@@ -30,4 +28,4 @@ Every fact on a design comes from one of these sources, the user or the live sho
 
 ## Delivery
 
-Deliver the self-contained HTML as an artifact or file, and as source where the environment renders it natively. Files, decisions and open questions come first; the last line is always `Not checked here: <skipped checks and fallbacks, or none>`.
+Deliver the self-contained HTML as an artifact or file, and as source where the environment renders it natively. The hand-over gives the files, what the step reports ([prototype.md → Hand over](references/prototype.md#hand-over), [iterate.md → Each round](references/iterate.md#each-round)), the placeholders, what the review found and fixed, and the open questions; the last line is always `Not checked here: <skipped checks and fallbacks, or none>`.
