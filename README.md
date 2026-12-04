@@ -67,7 +67,7 @@ The organization's copies load next to your links. To keep only the links, set `
 
 `tuinmaximaal-design` is split into three skills on trial in `experimental/`. `skills:install` links them next to the released skill; none is released yet.
 
-- `tuinmaximaal-web-design`: web design in the house system: grill → prototype → review → promote, plus audits of existing pages.
+- `tuinmaximaal-web-design`: Tuinmaximaal web pages in the design system: grill → prototype → review → iterate, ending in a hand-off.
 - `tuinmaximaal-email`: campaign, service and transactional emails, from a brief to a review page and table HTML; works without Node.
 - `tuinmaximaal-present`: user-invoked; a deck or bento sheet of design work. Desktop only: Node and Playwright.
 
@@ -87,12 +87,10 @@ npm run design:sync -- [themePath]   # default: ../ecom2-m2-magento/app/design/f
 
 ```
 npm run sheets [-- <sheet>]                     # gallery in tmp/components/
-npm run component:add -- <file>.proposal.html   # add a block proposed in a design session
+npm run component:add -- <file>.proposal.html   # add a proposed block (format in tools/add-component.mjs)
 ```
 
-When Figma changes a component, rebuild its sheet with [tools/design-sync/FIGMA.md](tools/design-sync/FIGMA.md).
-
-Ask a design session anywhere to add a component, section or pattern to the skill and it writes a proposal file; in Claude Code on this repo, "add this proposal" adds it and opens a PR.
+When Figma changes a component, rebuild its sheet with [tools/design-sync/FIGMA.md](tools/design-sync/FIGMA.md). Where each sheet comes from, and the theme notes the skill leaves out, is in [tools/design-sync/SOURCES.md](tools/design-sync/SOURCES.md).
 
 Left out of DESIGN.md on purpose:
 

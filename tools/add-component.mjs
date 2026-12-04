@@ -1,10 +1,14 @@
 #!/usr/bin/env node
 /**
- * Adds a proposal from a design session to the design skill's sheets (tools/design-skill.mjs names its folder): the block goes into
+ * Adds a proposal file (format below) to the design skill's sheets (tools/design-skill.mjs names its folder): the block goes into
  * components/<sheet>.html (pages/<sheet>.html for a page sheet that already lives there), its
  * classes into tools/design-sync/components/<sheet>.css, then the sync, the sheet checks and the
- * gallery run. The DESIGN.md line is the one manual step: the script prints it with its section.
- * The proposal format is in the skill's references/promote.md.
+ * gallery run; the origin goes into tools/design-sync/SOURCES.md, not the sheet.
+ *
+ * A proposal file: a `<!-- PROPOSAL: <sheet>` header with `When to use:` (the sheet's one-line Use rule),
+ * `Origin:` (prototype path, version, date) and, for a fix, `Replaces: <marker>`; optionally a
+ * `<style type="text/tailwindcss">@layer components { … }</style>` with the new classes; then the block under
+ * its `<!-- COMPONENT: <marker>` comment, one or two lines on what it is and when to use it.
  *
  * Usage: npm run component:add -- <name>.proposal.html
  */
@@ -25,15 +29,15 @@ const header = proposal.match(/<!--\s*PROPOSAL:\s*([a-z0-9-]+)([\s\S]*?)-->/);
 if (!header) throw new Error(`${input}: no <!-- PROPOSAL: <sheet> … --> header`);
 const sheet = header[1];
 const field = (key) => header[2].match(new RegExp(`^\\s*${key}:\\s*(.+)$`, 'mi'))?.[1].trim();
-const [section, whenToUse, origin, replaces] = ['Section', 'When to use', 'Origin', 'Replaces'].map(field);
-if (!section || !whenToUse || !origin) throw new Error(`${input}: the header needs Section, When to use and Origin`);
+const [whenToUse, origin, replaces] = ['When to use', 'Origin', 'Replaces'].map(field);
+if (!whenToUse || !origin) throw new Error(`${input}: the header needs When to use and Origin`);
 
 const styles = [...proposal.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((match) => match[1]).join('\n');
 const css = styles.match(/@layer components\s*\{([\s\S]*)\}\s*$/)?.[1].trim() ?? '';
 const markupStart = proposal.search(/<!--\s*COMPONENT:/);
 if (markupStart < 0) throw new Error(`${input}: no <!-- COMPONENT: name --> block`);
-// Origin goes into the marker comment, so the sheet says where each block came from
-const markup = proposal.slice(markupStart).trim().replace(/<!--\s*COMPONENT:\s*([a-z0-9-]+)/g, `<!-- COMPONENT: $1\n     Origin: ${origin}.`);
+const markup = proposal.slice(markupStart).trim();
+const markers = [...markup.matchAll(/<!--\s*COMPONENT:\s*([a-z0-9-]+)/g)].map((match) => match[1]);
 
 const folder = existsSync(join(skillDir, 'pages', `${sheet}.html`)) ? 'pages' : 'components';
 const sheetFile = join(skillDir, folder, `${sheet}.html`);
@@ -43,9 +47,9 @@ const classes = [...new Set([...css.matchAll(/\.([a-z][\w-]*)/g)].map((match) =>
 if (!existsSync(sheetFile)) {
     writeFileSync(sheetFile, [
         `<!-- SHEET: ${sheet}`,
-        `     Use: ${section}.`,
-        `     Prototype-only classes (tools/design-sync/components/${sheet}.css): ${classes.join(', ') || 'none'}.`,
-        `     Source: ${origin}. -->`,
+        `     Use: ${whenToUse}`,
+        '     Theme classes: none.',
+        `     Prototype-only classes (tools/design-sync/components/${sheet}.css): ${classes.join(', ') || 'none'}. -->`,
         '',
         markup,
         '',
@@ -67,7 +71,10 @@ if (css) {
     writeFileSync(cssFile, `${existing.replace(/\}$/, '')}    /* ${origin} */\n    ${css.replace(/\n/g, '\n    ')}\n}\n`);
 }
 
-console.log(`Added to ${folder}/${sheet}.html${css ? ` and tools/design-sync/components/${sheet}.css` : ''}.`);
+const sources = join(workspace, 'tools/design-sync/SOURCES.md');
+writeFileSync(sources, `${readFileSync(sources, 'utf8').replace(/\r\n/g, '\n').trimEnd()}\n\n### ${folder}/${sheet}.html: ${markers.join(', ')}\n\nOrigin: ${origin}.\n`);
+
+console.log(`Added to ${folder}/${sheet}.html${css ? ` and tools/design-sync/components/${sheet}.css` : ''}, origin in tools/design-sync/SOURCES.md.`);
 for (const command of ['npm run design:sync', 'npm run skills:check', `npm run sheets -- ${sheet}`]) {
     console.log(`\n$ ${command}`);
     try {
@@ -76,6 +83,5 @@ for (const command of ['npm run design:sync', 'npm run skills:check', `npm run s
         console.log(`${error.stdout ?? ''}${error.stderr ?? ''}`.trim());
     }
 }
-console.log(`\nLast step, by hand: in DESIGN.md → ${section.replace(/^DESIGN\.md → /, '')}, add or update the when-to-use line with its reference:`);
-console.log(`  ${whenToUse} \`@${folder}/${sheet}.html${replaces ? '' : `#${markup.match(/COMPONENT:\s*([a-z0-9-]+)/)[1]}`}\``);
+console.log(`\nLast step, by hand: check that the sheet's Use line covers the block ("${whenToUse}").`);
 console.log(`Then look at tmp/components/${sheet}.html, open a PR, and run the eval gate (evals/tuinmaximaal-design.md).`);
