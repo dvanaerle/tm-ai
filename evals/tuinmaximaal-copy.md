@@ -107,3 +107,19 @@ Ran all nine prompts in separate Claude Code sessions on the combined revision, 
 | 7 · Webcare | Initially promised to arrange the missing part. The retest asked for the order number by DM and committed only to checking the order. |
 | 8 · FR terms | Retest returned only the translation with the glossary names, Moderne and anthracite mat (RAL 7016). |
 | 9 · PL terms | Retest included the full colour entry and asked for address form, currency and permitted claims before longer copy. |
+
+## No-op and duplication pass, 2026-12-04
+
+GPT-6.2 Astra and Claude Opus 5.5 reviewed every handwritten sentence in separate fresh sessions. The merged revision removes default UX, SEO and accessibility rules from web.md and repeated conditions from claims.md. It also moves the brand promise to brand.md and folds webcare address forms into Dutch and Market. Nine fresh Claude Sonnet sessions then ran the fixed prompts against a copy of the candidate skill.
+
+| Prompt | Observed output |
+| --- | --- |
+| 1 · NL product | One benefit heading, 10 mm glass, door followers, lock and one cart CTA. The editorial note asked for price, dimensions and warranty confirmation. |
+| 2 · DE translation | Sie, Glasschiebewand, Türmitnehmer, Bestpreisgarantie through own production and direct delivery. Kept the 10 mm spec and `ab [Preis] €`. Removed the breakage claim and the dependent play-safety sentence. The note had two bullets. |
+| 3 · UK hero | `from £ 799`, configurator CTA, the three core USP labels and the price explained through the production chain. Omitted UK stock and delivery labels. |
+| 4 · Carport SEO | Title 56, meta 124 characters. Replaced the all-weather claim with shelter and explained why. Gave no carport warranty or stock and marked the keyword as a hypothesis. |
+| 5 · Configurator | Width label, 306 cm remedy, empty basket with the configurator CTA, email confirmation with no delivery estimate. |
+| 6 · Claim review | Flagged and fixed all nine planted issues. Neither warranty cover nor loss of cover for other brands. One exclamation mark, on the lowest-price guarantee. |
+| 7 · Webcare | `je`, acknowledged the delay and missing upright, order number by DM, committed only to checking the order, no emoji, signed Sanne. |
+| 8 · FR terms | Translation only: Gumax® paroi coulissante en verre, Kit aspect acier Gumax®, Moderne, anthracite mat (RAL 7016). |
+| 9 · PL terms | Glossary term and full colour entry, then a question about address form, currency and permitted claims. |
