@@ -1,4 +1,4 @@
-# Iterate: rounds of feedback, for every output
+# Iterate: rounds of feedback
 
 ## Files
 
@@ -13,7 +13,7 @@ In the scratch folder ([prototype.md → Files](prototype.md#files)), beside `BR
 2. **Split the feedback into numbered items**, one per point, with each screenshot tied to its item. A remark ("the badge, not angled, white text") is an item, and so is every example the user attaches: the report says where it shows in the new version. Tag each item `rule` when the skill already said it and the last version missed it, `sheet` when the version copied a sheet faithfully and the sheet itself was wrong, `new` when nothing covered it. Ask before building where an item is ambiguous.
 3. **Build the version** from the previous one. "The header from B with the buy box from C" is a version too, and so is a new set of variants around the direction the user liked. Run [block-audit.md](block-audit.md) on each new or changed block. Done when every item has a change in the new version or a reason it has none.
 4. **Check for regressions** against the ledger's Accepted list, item by item; the product name, the primary action and every element an earlier round brought back are the usual casualties. Done when every Accepted item is in the new version.
-5. **Review** with [review.md](review.md) (web) or the output's own check. When the prototype has interaction, keep a states view (`?variant=states`): every control in default, hover, focus, pressed, success, error and disabled, side by side.
+5. **Review** with [review.md](review.md). When the prototype has interaction, keep a states view (`?variant=states`): every control in default, hover, focus, pressed, success, error and disabled, side by side.
 6. **Report** as a checklist: each item with its tag, what changed and where to see it; an item not done says why. Then a separate **My own calls (veto any)** list for every change the user didn't ask for, then the open questions.
 
    Own calls stay small: polish inside an item the user handed over ("use your recommendation"). Removing or reworking an element the user accepted, or one the baseline has, is a **Voorstel**: it goes in the report with its reason, and the design keeps the element until the user says yes.

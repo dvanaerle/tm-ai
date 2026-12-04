@@ -8,7 +8,7 @@ Argue the stakeholder case from problem and evidence to an ask. For Figma or Pow
 2. **The storyline.** Problem → who it's for → where it goes wrong now (with data) → the design directions and why → how they compare → what's still open → the ask. One slide per question the audience would ask. Done when every slide has its question written next to it and the user has agreed the outline. Ten slides is plenty.
 3. **The facts file.** Before a number goes on a slide, record it in a facts file (e.g. `research/facts.json`): the value as shown, its source (export, query, measured walk), the period, n, and its caveat. Done when every number and claim on the planned slides has an entry.
 4. **Build** `<name>-vN.html`, a new file per version: one `<section class="slide">` per slide at 1920 × 1080, scaled to fit the window, arrow keys to page, and print CSS (`@page { size: 1920px 1080px; margin: 0 }`, a page break after each slide) so the browser saves it as a PDF. Speaker notes go in an `<aside class="notes">` per slide, hidden on screen. Done when every slide pages with the arrow keys and prints as one PDF page.
-5. **Review slide by slide** with the user: settle one slide, apply it, then the next ([iterate.md](iterate.md)).
+5. **Review slide by slide** with the user: settle one slide, apply it, then the next. A round of changes is a new `-vN` file.
 6. **Check.** Require a matching facts-file entry for every number on a slide or in its notes; where the project has a deck check, run it.
 
 ## Slide rules

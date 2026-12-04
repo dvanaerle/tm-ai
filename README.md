@@ -63,9 +63,15 @@ The organization's copies load next to your links. To keep only the links, set `
 
 </details>
 
-## Experimental: tuinmaximaal-web-design
+## Experimental: the design skill's successors
 
-`experimental/tuinmaximaal-web-design` is the reworked design skill on trial, scoped to web design: grill → prototype → review → promote, plus audits of existing pages. `skills:install` links it next to the released skill. It isn't released. Until the switch-over, `skills/tuinmaximaal-design` is frozen and the sync, sheet and component tools below write to the folder [`tools/design-skill.mjs`](tools/design-skill.mjs) names; releasing it is a `git mv` to `skills/` plus that one path.
+`tuinmaximaal-design` is split into three skills on trial in `experimental/`. `skills:install` links them next to the released skill; none is released yet.
+
+- `tuinmaximaal-web-design`: web design in the house system: grill → prototype → review → promote, plus audits of existing pages.
+- `tuinmaximaal-email`: campaign, service and transactional emails, from a brief to a review page and table HTML; works without Node.
+- `tuinmaximaal-present`: user-invoked; a deck or bento sheet of design work. Desktop only: Node and Playwright.
+
+Until the switch-over, `skills/tuinmaximaal-design` is frozen. The sync, sheet and component tools below write to the web-design folder [`tools/design-skill.mjs`](tools/design-skill.mjs) names; releasing it is a `git mv` to `skills/` plus that one path.
 
 ## Design system sync
 

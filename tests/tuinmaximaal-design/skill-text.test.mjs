@@ -9,6 +9,8 @@ const root = join(import.meta.dirname, '../..');
 const skills = [
     { dir: 'skills/tuinmaximaal-design', purchasePath: 'SKILL.md' },
     { dir: 'experimental/tuinmaximaal-web-design', purchasePath: 'PRODUCT.md' },
+    { dir: 'experimental/tuinmaximaal-email' },
+    { dir: 'experimental/tuinmaximaal-present' },
 ].filter(({ dir }) => existsSync(join(root, dir)));
 
 for (const { dir, purchasePath } of skills) {
@@ -35,7 +37,7 @@ for (const { dir, purchasePath } of skills) {
         assert.ok(statSync(join(skill, 'SKILL.md')).size < 6300, `${statSync(join(skill, 'SKILL.md')).size} bytes`);
     });
 
-    test(`${dir}: the purchase path is stated once, in ${purchasePath}: no reference offers a veranda a second buy action`, () => {
+    if (purchasePath) test(`${dir}: the purchase path is stated once, in ${purchasePath}: no reference offers a veranda a second buy action`, () => {
         for (const doc of docs.filter((d) => !d.endsWith(purchasePath))) {
             assert.doesNotMatch(readFileSync(doc, 'utf8'), /add-to-cart \(secondary\)|two actions: the configurator/i, doc);
         }

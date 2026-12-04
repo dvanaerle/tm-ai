@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { args, playwright } from '../lib.mjs';
+import { args, playwright } from './lib.mjs';
 
 const { flags, rest: [outArg, ...files] } = args();
 const out = resolve(outArg);
