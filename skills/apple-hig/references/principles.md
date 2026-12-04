@@ -15,7 +15,6 @@ Each rule is Apple's headline, quoted with its page in `source/`; after the colo
 - "Let people undo multiple times." "Help people predict the results of undo and redo as much as possible." (`undo-and-redo`): name it ("Undo Move"), and reveal what changed when it happened out of view.
 - "Provide undo and redo buttons only when necessary." (`undo-and-redo`): on touch there is no keyboard shortcut, so a visible undo is usually necessary there.
 - "Warn people when they initiate a task that can cause data loss that's unexpected and irreversible." (`feedback`): only then. When people delete what they chose to delete, offer undo instead: "Avoid displaying alerts for common, undoable actions, even when they're destructive." (`alerts`)
-- "Prefer letting people undo a drag-and-drop operation." (`drag-and-drop`)
 - "Let people do other things in your app or game while they wait for content to load." (`loading`)
 - Onboarding: "design a flow that's fast, fun, and optional." "Postpone nonessential setup flows or customization steps." (`onboarding`)
 
@@ -68,9 +67,8 @@ Each rule is Apple's headline, quoted with its page in `source/`; after the colo
 
 ## Craft: "Care about every detail."
 
-- "Add motion purposefully, supporting the experience without overshadowing it." (`motion`)
 - "Make motion optional." (`motion`): nothing is conveyed by motion alone; honour `prefers-reduced-motion`.
-- "In apps, generally avoid adding motion to UI interactions that occur frequently." "Let people cancel motion." (`motion`): input never waits for an animation.
+- "In apps, generally avoid adding motion to UI interactions that occur frequently." "Let people cancel motion." (`motion`): input takes effect at once, mid-animation included.
 - "Preview your app on multiple devices, using different size classes, localizations, and text sizes." (`layout`): include the longest translation.
 
 ## Delight: "Make it human."

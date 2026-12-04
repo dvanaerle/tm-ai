@@ -1,7 +1,5 @@
 # The Review job
 
-Result: a report.
-
 1. Fix the **scope**: a site per page template (home, category, product, search, cart, each checkout step, content page), one representative URL each plus one edge case (a long name, an empty result); a tool per surface (each panel, popover, dialog, menu and sheet). Done when the scope and what was left out are written down.
 2. Run the **evidence pass** on every in-scope surface with a browser tool (Chrome DevTools or Playwright):
    - Screenshots at 390, 820 and 1440 px, in each theme and each state (empty, loading, error, each panel or dialog open).
