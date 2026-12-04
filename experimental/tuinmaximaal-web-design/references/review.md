@@ -1,7 +1,5 @@
 # Review: look before you deliver
 
-<!-- The screenshot protocol is adapted from julianoczkowski/designer-skills (design-review); see ../NOTICE.md. -->
-
 Runs before every delivery of a web build, in every round. Scripts measure; the review is looking at the screenshots.
 
 ## 1. Smoke pass

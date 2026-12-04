@@ -1,6 +1,6 @@
 # Grill: interview to a brief
 
-<!-- Adapted from mattpocock/skills (grilling), julianoczkowski/designer-skills (design-brief) and addyosmani/agent-skills (interview-me); see ../NOTICE.md. -->
+<!-- Adapted from mattpocock/skills (grilling); see ../NOTICE.md. -->
 
 Reach a shared understanding of what to build before anything is drawn; it ends in a `BRIEF.md` the user confirms.
 
