@@ -13,20 +13,37 @@ Agent skills for Tuinmaximaal and Gumax®, the tools that keep them in step with
 
 ## Install
 
-Claude uses an installed skill whenever a task fits. One the organization shares is already under **Customize → Skills**. For any other, in claude.ai or the desktop app:
+Claude and ChatGPT use an installed skill whenever a task fits. Download its zip from the table above, then upload it. Each change on `main` publishes a [release](https://github.com/dvanaerle/tm-ai/releases/latest) whose notes list the changed zips; to update, delete the skill and upload the new zip.
 
-1. Download its zip from the table above.
-2. Open [**Customize → Skills**](https://claude.ai/customize/skills), then **+ Add → Upload skill**.
+### Claude (claude.ai or the desktop app)
+
+A skill the organization shares is already under **Customize → Skills**. For any other:
+
+1. Open [**Customize → Skills**](https://claude.ai/customize/skills), then **+ Add → Upload skill**.
 
    ![Customize → Skills, with the Add menu open on Upload skill](docs/install/1-add-upload-skill.png)
 
-3. Drop the zip in **Skill file** and click **Upload**.
+2. Drop the zip in **Skill file** and click **Upload**.
 
    ![Upload a skill: drop the zip, then Upload](docs/install/2-drop-zip.png)
 
-Each change on `main` publishes a [release](https://github.com/dvanaerle/tm-ai/releases/latest) whose notes list the changed zips. To update, take the skill's **⋯ → Remove**, then upload the new zip.
+To delete: the skill's **⋯ → Remove**.
 
-**Working on the skills (Claude Code):** link them, so the agent runs this repo's copy:
+### ChatGPT
+
+1. Open [**Skills**](https://chatgpt.com/skills), then **Add → Upload from your computer**.
+
+   ![ChatGPT Skills, with the Add menu open on Upload from your computer](docs/install/chatgpt-1-add-upload.png)
+
+2. Drop the zip in the box. Once it says **Skill uploaded**, click **Done**.
+
+   ![Upload a skill: drop the zip, then Done](docs/install/chatgpt-2-drop-zip.png)
+
+To delete: the skill's **⋯ → Delete**.
+
+### Claude Code, from this repo
+
+To work on the skills, link them, so the agent runs this repo's copy:
 
 ```
 npm install
