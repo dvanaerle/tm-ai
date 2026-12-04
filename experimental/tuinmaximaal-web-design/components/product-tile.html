@@ -1,17 +1,13 @@
 <!-- SHEET: product-tile
-     Use: DESIGN.md → Components → Product tile.
+     Use: products in a grid, on a band or in a related-product slider.
      Theme classes: product-tile, product-tile-info, product-tile-name, and the tile price from
      @components/price-box.html#price-box-tile (price-box, special-price, old-price, price-container, price, price-label).
      Prototype-only classes (tools/design-sync/components/product-tile.css): product-tile-borderless, product-tile-usps, product-tile-usp,
      image-placeholder; from tools/design-sync/components/button.css: button, button-primary.
-     Source: Magento_Catalog product/list/item.phtml (the sync names its classes product-tile*). The theme's outer div plus inner link is one a.product-tile here; its slider button is item.phtml's
-     .view-product, shown in related-product sliders only; it is the Figma primary button (button.html, Size=M), not the
-     theme's .btn.
-     A live photo replaces the .image-placeholder div with <img class="aspect-video w-full object-cover" src="…" alt="">. -->
+     A live photo is <img class="aspect-video w-full object-cover" src="…" alt="">. -->
 
 <!-- COMPONENT: product-tile
-     A tile on white: the 1px light-grey outline, a 16:9 image, the name, up to three USPs and the tile price.
-     Tiles sit in a grid; max-w-sm only keeps this lone example at tile width. -->
+     A tile on white: image, name, up to three USPs and the price. max-w-sm only keeps this lone example at tile width. -->
 <a href="#" class="product-tile max-w-sm">
     <div class="image-placeholder aspect-video">[PLACEHOLDER: image, product packshot, 16:9]</div>
     <div class="product-tile-info gap-3">
@@ -32,7 +28,7 @@
 </a>
 
 <!-- COMPONENT: product-tile-long-name
-     Names wrap and clamp at 3 lines (long German and French strings); a sale shows the struck old price before the chip. -->
+     Names wrap and clamp at 3 lines; a sale shows the struck old price before the chip. -->
 <a href="#" class="product-tile max-w-sm">
     <div class="image-placeholder aspect-video">[PLACEHOLDER: image, product packshot, 16:9]</div>
     <div class="product-tile-info gap-3">
@@ -61,8 +57,7 @@
 </a>
 
 <!-- COMPONENT: product-tile-slider
-     Related-product sliders: the tile gets a full-width primary button. It is part of the link, so it is a span, not a
-     nested button. -->
+     Related-product sliders: the tile gets a full-width primary button, a span inside the link. -->
 <a href="#" class="product-tile max-w-sm">
     <div class="image-placeholder aspect-video">[PLACEHOLDER: image, product packshot, 16:9]</div>
     <div class="product-tile-info gap-3">
@@ -83,8 +78,7 @@
 </a>
 
 <!-- COMPONENT: product-tile-grid
-     The category grid on white: outlined tiles, one column, two from sm, four from lg (three beside a filter column).
-     Tiles stretch to the tallest in the row, so the prices line up. -->
+     The category grid on white: one column, two from sm, four from lg (three beside a filter column). -->
 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
     <!-- repeat the product-tile block per product -->
     <a href="#" class="product-tile">
@@ -134,8 +128,7 @@
 </div>
 
 <!-- COMPONENT: product-tile-band
-     Tiles on a full-width beige (or sand: bg-tmx-secondary-sand) band: white cards without a border, the change of
-     surface separates them. The band is a colour only; on a page its content sits in the container. -->
+     Tiles on a full-width beige or sand band, without a border. -->
 <div class="bg-container-beige py-8">
     <div class="grid gap-4 px-4 sm:grid-cols-2 lg:grid-cols-4">
         <!-- repeat the product-tile block per product -->

@@ -1,26 +1,15 @@
 <!-- SHEET: filter-drawer
-     Use: DESIGN.md → Components → Filters, and Elevation & Depth → Category grid.
+     Use: the category page's filters: a sidebar from md, a bottom sheet below md whose button gives the result count.
      Theme classes: sidebar-main, block-filter, filter-sheet, block-title, filter-content, filter-option, filter-options-title, title,
      filter-options-content, items, item, amshopby-link-selected, filter-row, label, am-filter-state, filter-actions,
      am_shopby_apply_filters, am-show-button, amshopby-button, filter-bar, filter-bar-button, filter-bar-label,
-     filter-bar-label-short, heading-5. Amasty's script hooks without CSS
-     (am-filter, filter-current, amshopby-remove-item, filter-value, block-actions, block-content) are left out.
+     filter-bar-label-short, heading-5.
      Prototype-only classes (tools/design-sync/components/filter-drawer.css): filter-drawer-demo (the sheet's box for the fixed drawer);
      from tools/design-sync/components/button.css: button, button-primary, button-secondary.
-     Source: theme on main (PRs 195 and 196, slimmed in 206 and 207): Amasty_ShopbyHyvaCompatibility/templates/layer/view.phtml,
-     Amasty_Shopby/templates/layer/state.phtml, Amasty_Shopby/templates/navigation/apply_button.phtml,
-     Magento_Catalog/templates/product/list/toolbar/filter-button.phtml, theme/components/category.css, components/forms.css (.filter-row);
-     the option row is Amasty's layer/filter/default.phtml (the theme copy went in PR 207); labels from the theme's nl_NL.csv. The bar's button and the footer's primary are the Figma buttons (button.html, Size=M), not
-     the theme's .btn; the footer button drops amshopby-button, whose theme rule (.sidebar-main .amshopby-button: py-3, 15px)
-     would override the Figma size.
-     Template utilities that category.css overrides (Hyvä's card, p-2, shadow-lg, fixed, border-container …) are left out:
-     on this sheet category.css sits in a layer below the utilities, so they would win. The theme's .card gives a group
-     its p-4 and isn't in theme.css; the group carries p-4 instead.
-     Keyboard focus on a checkbox is the 2px green outline from forms.css, never on a tap. -->
+     The buttons differ from the live theme (.btn): theme work. -->
 
 <!-- COMPONENT: filter-drawer-bar
-     Mobile only (md:hidden): sticky under the fixed header, at the top of the product list. The result count left, the drawer's
-     button right. Below a 324px bar the label shortens to "Filteren" by a container query. -->
+     Mobile only: sticky under the header at the top of the product list, the result count left and the drawer's button right. -->
 <div class="sidebar-main">
     <div class="filter-bar md:hidden flex items-center justify-between gap-3 py-2 bg-white">
         <p>[PLACEHOLDER: count] resultaten</p>
@@ -45,8 +34,7 @@
 </div>
 
 <!-- COMPONENT: filter-drawer-group
-     An open filter group: an outlined box (light grey, rounded-lg), one per filter, the same in the drawer and the desktop sidebar.
-     Each option is a .filter-row: a 24px checkbox and the label; a selected option is ticked and bold. No counts. -->
+     An open filter group: one outlined box per filter, in the drawer and the desktop sidebar alike. A selected option is ticked and bold; no counts. -->
 <div class="sidebar-main">
     <div class="filter-option relative p-4">
         <div class="filter-options-title flex justify-start items-center cursor-pointer" role="button" tabindex="0" aria-expanded="true">
@@ -96,8 +84,7 @@
 </div>
 
 <!-- COMPONENT: filter-drawer-chips
-     Active filters: a plain block (bold heading, no box, no chevron). Each chip is a 32px green-bordered pill and the whole pill
-     is the remove link. "Alle filters wissen" sits under the chips on desktop; in the drawer it moves to the footer. -->
+     Active filters: each pill is its remove link. "Alle filters wissen" sits under the chips on desktop, in the footer in the drawer. -->
 <div class="sidebar-main">
     <div class="am-filter-state filter-options-content">
         <div class="filter-options-title">
@@ -133,10 +120,8 @@
 </div>
 
 <!-- COMPONENT: filter-drawer-sheet
-     The open drawer. Below md a bottom sheet: rounded top over a dark backdrop that closes it, a "Filteren & sorteren" header
-     with ✕, the active filters and the groups scrolling, the footer fixed at the bottom. From md the same markup is the
-     sidebar: no header, no footer. The live drawer adds filters-opened (stacking, the page's scroll lock, the open
-     animation); it's left off here so the sheet stays scrollable. The sort select (moved in by Amasty) isn't shown. -->
+     The open drawer: below md a bottom sheet with a header, the filters scrolling and the footer fixed; from md the same markup
+     is the sidebar, without header and footer. -->
 <div class="filter-drawer-demo">
     <div class="sidebar-main">
         <div class="block-filter flex flex-col md:block">
@@ -226,8 +211,7 @@
 </div>
 
 <!-- COMPONENT: filter-drawer-footer-count
-     The drawer's footer (mobile only, md:hidden): "Alle filters wissen" beside the one primary, which shows the live count
-     ("Bekijk 1 resultaat" for one; 24 stands in for the count, as a placeholder would overflow the button) and only closes the drawer; the filters already apply on each tick. -->
+     The drawer's footer: "Alle filters wissen" beside the one primary, which shows the live count and closes the drawer. -->
 <div class="sidebar-main">
     <div class="md:hidden">
         <div class="am_shopby_apply_filters">
@@ -242,7 +226,7 @@
 </div>
 
 <!-- COMPONENT: filter-drawer-footer-empty
-     A selection with 0 results: the button is disabled and reads "Geen resultaten"; the chips and "Alle filters wissen" keep working. -->
+     A selection with 0 results: the button is disabled and reads "Geen resultaten". -->
 <div class="sidebar-main">
     <div class="md:hidden">
         <div class="am_shopby_apply_filters">
@@ -257,7 +241,7 @@
 </div>
 
 <!-- COMPONENT: filter-drawer-footer-error
-     A failed count request: the spinner stops and the button reads "Opnieuw proberen", which retries the latest selection. -->
+     A failed count request: the button reads "Opnieuw proberen" and retries. -->
 <div class="sidebar-main">
     <div class="md:hidden">
         <div class="am_shopby_apply_filters">

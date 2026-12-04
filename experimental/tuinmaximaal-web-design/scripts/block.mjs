@@ -18,8 +18,8 @@ const parsed = sheets.map((file) => {
     const notes = head.match(/<!--[\s\S]*?-->/)?.[0] ?? '';
     const blocks = parts.map((text) => {
         const name = text.match(/COMPONENT:\s*([\w-]+)/)[1];
-        // The first line of the marker comment, without its Figma reference
-        const use = text.match(/COMPONENT:\s*[\w-]+\s*\n?\s*([^\n]*)/)[1].replace(/-->.*/, '').replace(/\s*Figma:.*$/, '').trim();
+        // The first line of the marker comment
+        const use = text.match(/COMPONENT:\s*[\w-]+\s*\n?\s*([^\n]*)/)[1].replace(/-->.*/, '').trim();
         return { name, use, text: text.trimEnd() };
     });
     return { sheet: basename(file, '.html'), notes, blocks };

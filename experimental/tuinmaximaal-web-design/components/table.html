@@ -1,5 +1,5 @@
 <!-- SHEET: table
-     Use: DESIGN.md → Components → Tables.
+     Use: compare-table for data a visitor compares (product lines, roof types, sizes), spec-list for specifications; no outlined wrapper, and the current column is tinted only on white.
      Theme classes: bg-gradient-showMore (inside .read-more-fade).
      Prototype-only classes (tools/design-sync/components/table.css): compare-table, compare-table-wrap, compare-table-scroll,
      compare-table-intro, compare-table-intro-top, compare-table-label, compare-table-head, compare-table-name,
@@ -7,17 +7,11 @@
      compare-table-price, compare-table-links, compare-table-link, compare-table-here, compare-table-foot,
      compare-table-on-beige, read-more-specs, spec-group, spec-group-title, spec-row; image-placeholder (shared); from
      tools/design-sync/components/read-more.css: read-more, read-more-body, read-more-fade, read-more-toggle, read-more-more,
-     read-more-less, read-more-chevron; from tools/design-sync/components/button.css: button, button-transparent.
-     Source: the comparison table of the accepted PDP prototype: no card or outline around it, the 2px orange frame around the
-     current column from the header to the links row, the flat badge centred on its top edge, and a transparent 2px border on
-     every other header so the photos and names line up. The spec list's toggle is the Figma Transparent button
-     (button.html#button-transparent, Size=M), not the theme's .btn-tertiary. -->
+     read-more-less, read-more-chevron; from tools/design-sync/components/button.css: button, button-transparent. -->
 
 <!-- COMPONENT: compare-table
-     Product lines, roof types or sizes side by side: Daksoorten and Vergelijken on the product page. The corner holds the
-     table's one-line point (above the table on phones). Values are bold and centred; a value equal to the current column's
-     steps back in grey (compare-table-same). The last row links to each other product; the current column says
-     "Deze overkapping" there. Phones scroll it sideways under the sticky label column. -->
+     Product lines, roof types or sizes side by side, the current column framed. A value equal to the current column's steps
+     back (compare-table-same); the last row links to each other product. -->
 <div class="compare-table-wrap">
     <p class="compare-table-intro-top">[PLACEHOLDER: the table's point in one line, e.g. same size and colour, another line]</p>
     <div class="compare-table-scroll" role="region" tabindex="0" aria-labelledby="compare-table-caption">
@@ -106,7 +100,7 @@
 </div>
 
 <!-- COMPONENT: compare-table-on-beige
-     The same table on a beige band: the sticky label column takes the band's fill. No tint behind the current column here. -->
+     The same table on a beige band, without the tint behind the current column. -->
 <div class="compare-table-on-beige bg-tmx-secondary-beige p-6">
     <div class="compare-table-scroll">
         <table class="compare-table">
@@ -143,8 +137,7 @@
 </div>
 
 <!-- COMPONENT: spec-list
-     The product's specifications: one column of label–value rows in groups (Afmetingen, Algemeen, Dak …), clamped with the
-     read-more fade. The clamp is the read-more sheet's <details>: no JS, the summary is placed below the body by CSS. -->
+     The product's specifications in groups (Afmetingen, Algemeen, Dak …), clamped with the read-more fade. -->
 <details class="read-more read-more-specs">
     <summary class="read-more-toggle button button-transparent w-fit">
         <span class="read-more-more">Toon alle specificaties</span>
@@ -182,7 +175,7 @@
 </details>
 
 <!-- COMPONENT: spec-list-short
-     Four rows or fewer fit without a clamp: the same groups and rows, no fade and no toggle. -->
+     Four rows or fewer: no fade and no toggle. -->
 <div class="grid max-w-xl gap-6">
     <section class="spec-group">
         <h3 class="spec-group-title">Algemeen</h3>

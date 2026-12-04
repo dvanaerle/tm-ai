@@ -1,21 +1,15 @@
 <!-- SHEET: dropdown
-     Use: DESIGN.md → Components → Forms.
+     Use: a choice list whose options carry an image, an icon or a trailing note (stock, price).
      Theme classes: none.
      Prototype-only classes (tools/design-sync/components/dropdown.css; input-field, input-field-label, input-field-box,
      input-field-chevron, input-field-icon from form.css, image-placeholder from components.css): dropdown, dropdown-button,
      dropdown-value, dropdown-trailing, dropdown-image, dropdown-list, dropdown-item, dropdown-item-name, dropdown-item-trailing,
      input-field, input-field-label, input-field-box, input-field-chevron, input-field-icon, image-placeholder.
-     Source: Figma Tuinmaximaal Design System → 02 Components → Dropdowns (Dropdown (open) 1343:44817, Dropdown list
-     1343:42718, Dropdown list item 1343:42177, Dropdown button 1343:22101). Figma wins over DESIGN.md's shadow-arrow for
-     dropdowns: the list uses shadow-lg.
-     The plain select is form.html#form-select. The button is a <summary>, the list a radio group: it opens and selects without a
-     script; a script writes the chosen option into the button and closes the <details>.
-     Item states: hover and selected get the container fill (bg-container), selected a semibold name, disabled 50%. Keyboard focus on an item
-     adds a grey outline (not in Figma). Error, warning and success on the button work as on form.html's fields. -->
+     The button is a <summary> and the list a radio group; a script writes the chosen option into the button and closes it.
+     Error, warning and success work as on form.html's fields. -->
 
 <!-- COMPONENT: dropdown-open
-     Open: the button's border darkens and the chevron points up; the list sits 4px below, white, rounded-2, 8px padding.
-     The fourth option is selected, the eighth out of stock. -->
+     Open, the fourth option selected, the eighth out of stock. -->
 <div class="input-field">
     <span class="input-field-label" id="dropdown-open-label">[PLACEHOLDER: question]</span>
     <details class="dropdown" open>
@@ -38,7 +32,7 @@
 </div>
 
 <!-- COMPONENT: dropdown-closed
-     Closed, with a 24px leading image (rounded-0.5) and a trailing note. Hover darkens the border; focus adds the grey ring. -->
+     Closed, with a leading image and a trailing note. -->
 <div class="input-field">
     <span class="input-field-label" id="dropdown-closed-label">[PLACEHOLDER: question]</span>
     <details class="dropdown">
@@ -56,7 +50,7 @@
 </div>
 
 <!-- COMPONENT: dropdown-list-images
-     List items with a 24px leading image (colours, materials): 44px high. -->
+     List items with a leading image: colours, materials. -->
 <div class="dropdown-list max-w-80" role="radiogroup" aria-label="[PLACEHOLDER: question]">
     <label class="dropdown-item"><input class="sr-only" type="radio" name="dropdown-list-images" value="1"><span class="dropdown-image"><span class="image-placeholder">[PLACEHOLDER: image, colour swatch]</span></span><span class="dropdown-item-name">[PLACEHOLDER: colour 1]</span></label>
     <label class="dropdown-item"><input class="sr-only" type="radio" name="dropdown-list-images" value="2" checked><span class="dropdown-image"><span class="image-placeholder">[PLACEHOLDER: image, colour swatch]</span></span><span class="dropdown-item-name">[PLACEHOLDER: colour 2]</span></label>
@@ -65,7 +59,7 @@
 </div>
 
 <!-- COMPONENT: dropdown-list-icons
-     List items with a 24px grey leading icon and a trailing note. -->
+     List items with a leading icon and a trailing note. -->
 <div class="dropdown-list max-w-80" role="radiogroup" aria-label="[PLACEHOLDER: question]">
     <label class="dropdown-item"><input class="sr-only" type="radio" name="dropdown-list-icons" value="1"><svg class="input-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 16 4.59-4.59a2 2 0 0 1 2.82 0L16 16m-2-2 1.59-1.59a2 2 0 0 1 2.82 0L20 14m-6-6h.01M6 20h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z"/></svg><span class="dropdown-item-name">[PLACEHOLDER: option 1]</span><span class="dropdown-item-trailing">[PLACEHOLDER: trailing]</span></label>
     <label class="dropdown-item"><input class="sr-only" type="radio" name="dropdown-list-icons" value="2" checked><svg class="input-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 16 4.59-4.59a2 2 0 0 1 2.82 0L16 16m-2-2 1.59-1.59a2 2 0 0 1 2.82 0L20 14m-6-6h.01M6 20h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z"/></svg><span class="dropdown-item-name">[PLACEHOLDER: option 2]</span><span class="dropdown-item-trailing">[PLACEHOLDER: trailing]</span></label>

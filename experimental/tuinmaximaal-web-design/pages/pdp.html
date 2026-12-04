@@ -1,30 +1,21 @@
 <!-- SHEET: pdp
-     Use: DESIGN.md → Components → Product page.
+     Use: the product page explains, the configurator chooses; it replaces separate product-information pages and carries landing-page depth.
      Theme classes: container, bg-container-beige, product-info-main, buy-box-wrapper, price-container, price, heading-2, heading-5.
-     Prototype-only classes (tools/design-sync/components/pdp.css): pdp-intro, gallery-wrapper (theme markup, its CSS from
-     PR #277), pdp-gallery-main, pdp-gallery-thumbs, pdp-gallery-thumb, pdp-slot, pdp-sticky-buy-bar, pdp-sticky-buy-bar-inner,
+     Prototype-only classes (tools/design-sync/components/pdp.css): pdp-intro, gallery-wrapper, pdp-gallery-main, pdp-gallery-thumbs,
+     pdp-gallery-thumb, pdp-slot, pdp-sticky-buy-bar, pdp-sticky-buy-bar-inner,
      pdp-sticky-buy-bar-thumb, pdp-sticky-buy-bar-name, pdp-sticky-buy-bar-price, pdp-sticky-buy-bar-action,
      pdp-sticky-buy-bar-long, pdp-sticky-buy-bar-short, pdp-section, pdp-section-body, pdp-section-sub, pdp-section-split,
      pdp-section-main, pdp-section-side; buy-box (price-box.css); image-placeholder (shared); from
      tools/design-sync/components/carousel-arrows.css: carousel, carousel-track, carousel-arrow, carousel-arrow-prev,
      carousel-arrow-next; from tools/design-sync/components/button.css: button, button-primary, button-secondary, button-transparent,
      button-l; from tools/design-sync/components/form.css: input-field, input-field-box, input-field-control.
-     Source: the buy box is PR #277 (feature/249-pdp-buy-box): product-detail-page.phtml (the intro grid and the white
-     .buy-box-wrapper), product-info.phtml (the order inside the box) and addtocart.phtml (the actions), with "Standaard in
-     winkelwagen" (issue 232) from main. Outside the buy box the layout is the accepted PDP prototype: the section nav, the sticky buy bar
-     and the content order.
-     Buttons and the quantity field are Figma's (button.html, form.html), not the theme's .btn and .form-input: the buy box's
-     actions and the sticky bar's action at Size=L (button.html#button-full-width, Figma's size for the product page's main
-     action), the FAQ link a Size=M Transparent button with a trailing arrow (button.html#button-icon-trailing).
-     The blocks show the composition. Each part with its own sheet is a pdp-slot line under a comment naming that sheet's
-     block: copy that block in its place.
-     Product data: PRODUCT.md; the content audit: references/pdp.md. The H1 has no extra product, model or SKU line. -->
+     Foundation, walls, lighting and glass get a line or a table row here; selection and the configured price stay in the configurator.
+     A block that works for one product line only belongs on a landing page; content comes from Akeneo or one shared CMS block.
+     Each part with its own sheet is a pdp-slot line under a comment naming that sheet's block: copy that block in its place.
+     The H1 is the catalogue name, unchanged, with no extra product, model or SKU line. -->
 
 <!-- COMPONENT: pdp-intro
-     The page's first section and its focal point: the gallery and the buy box on the beige intro band, no hero above them.
-     Gallery: 7 of 12 columns from lg, sticky, stopping at the bottom of the buy box. Buy box: 5 columns, a white box at
-     every width (alerts, the postcode check and its messages read on white). Product media at 16:9 (the live gallery is
-     1536 x 864). -->
+     The page's first section and its focal point: the gallery and the white buy box on the beige intro band, no hero above them. -->
 <div class="product-info-main">
     <section class="pdp-intro" aria-label="Product">
         <div class="container">
@@ -63,54 +54,46 @@
 </div>
 
 <!-- COMPONENT: pdp-buy-box
-     The buy box, top to bottom (product-info.phtml): the H1 and the price row as one group, the sibling switcher, the
-     actions, then the delivery, pick-up and USP rows as one group. 24px between the groups. Keep the product-info-main and
-     buy-box-wrapper wrappers: the theme sizes the price chip through them. This block is a veranda (a configurator
-     product): its one action opens the configurator. A product without the configurator takes pdp-buy-box-cart's actions. -->
+     The buy box: the H1 and the price row, the sibling switcher, the actions, then the delivery, pick-up and USP rows. Keep the
+     product-info-main and buy-box-wrapper wrappers: the theme sizes the price chip through them. This is a configurator product
+     (a veranda): its one action opens the configurator. A product without the configurator takes pdp-buy-box-cart's actions. -->
 <div class="product-info-main">
     <div class="buy-box-wrapper rounded-2 bg-tmx-neutral-white p-4 md:p-6 lg:p-8">
         <div class="buy-box flex flex-col gap-6">
             <div class="flex flex-col gap-3">
                 <h1 class="text-5 font-bold text-balance md:text-6">[PLACEHOLDER: catalogue name, unchanged]</h1>
-                <!-- The price row (chip, "Incl. btw", the (i) and its panel): `@components/price-box.html#price-box-buy-box`,
-                     the role="group" div inside .buy-box. On sale: `@components/price-box.html#price-box-buy-box-old`. -->
+                <!-- The price row: `@components/price-box.html#price-box-buy-box`; on sale `@components/price-box.html#price-box-buy-box-old`. -->
                 <p class="pdp-slot">[PLACEHOLDER: price row, price-box-buy-box]</p>
             </div>
-            <!-- `@components/sibling-switcher.html#sibling-switcher`: size dropdowns with each sibling's price, colour swatches.
-                 The theme leaves it out when the product has no siblings. -->
+            <!-- `@components/sibling-switcher.html#sibling-switcher`; left out when the product has no siblings. -->
             <p class="pdp-slot">[PLACEHOLDER: sibling switcher, sibling-switcher]</p>
-            <!-- The configurator label is "Configureer uw" plus the product's category name ("Configureer uw product" without
-                 one). The live button also carries bg-tmx-primary-lighterGreenSecond, a known theme bug (DESIGN.md → Known
-                 exceptions): leave it off. -->
+            <!-- The label is "Configureer uw" plus the product's category name ("Configureer uw product" without one). -->
             <div class="flex w-full flex-wrap gap-2">
                 <a href="#" class="button button-primary button-l w-full" id="product-go-to-configurator" data-addto="cart">
                     <span class="truncate">Configureer uw [PLACEHOLDER: product type from the category, e.g. overkapping]</span>
                 </a>
             </div>
-            <!-- `@components/buy-box-row.html#buy-box-rows`: delivery (with the postcode check), pick-up in Venlo, the USP
-                 rows. One wrapper, so the 24px gap doesn't split them. -->
+            <!-- `@components/buy-box-row.html#buy-box-rows`: delivery, pick-up and the USP rows in one wrapper. -->
             <p class="pdp-slot">[PLACEHOLDER: delivery, pick-up and USP rows, buy-box-rows]</p>
         </div>
     </div>
 </div>
 
 <!-- COMPONENT: pdp-buy-box-direct-add
-     Optional, the current site (issue 232, on main): a configurator product's actions with a second button that puts the
-     standard configuration straight in the cart, as a configurator item the customer can still edit from the cart. It
-     only shows where Stores > Configuration > Tuinmaximaal > Configurator > Direct Add to Cart is on (off by default), so a
-     design shows pdp-buy-box's single action unless the brief says the store has it on. It replaces the actions div there. -->
+     A configurator product's actions with a second button that puts the standard configuration in the cart, still editable
+     there. It shows only where the store enables it, so a design shows pdp-buy-box's single action unless the brief says the
+     store has it on. It replaces the actions div there. -->
 <div class="flex w-full flex-wrap gap-2">
     <a href="#" class="button button-primary button-l w-full" id="product-go-to-configurator-direct" data-addto="cart">
         <span class="truncate">Configureer uw [PLACEHOLDER: product type from the category]</span>
     </a>
     <a href="#" class="button button-secondary button-l w-full" rel="nofollow">
-        <span class="truncate">Standaard in winkelwagen</span>
+        <span class="truncate">Toevoegen zonder accessoires</span>
     </a>
 </div>
 
 <!-- COMPONENT: pdp-buy-box-cart
-     A product without the configurator: the quantity field beside the cart button (addtocart.phtml with quantity.phtml).
-     It replaces the actions div in pdp-buy-box. -->
+     A product without the configurator: the quantity field beside the cart button. It replaces the actions div in pdp-buy-box. -->
 <div class="flex w-full flex-wrap gap-2">
     <div class="input-field min-w-15 flex-1">
         <label for="pdp-buy-box-cart-qty" class="sr-only">Aantal</label>
@@ -124,19 +107,13 @@
 </div>
 
 <!-- COMPONENT: pdp-section-nav
-     The first thing below the intro: `@components/section-nav.html#section-nav`, white and sticky at the top, anchors only.
-     Its labels follow the content order below; drop the link of a section the product doesn't have. -->
+     `@components/section-nav.html#section-nav`: its labels follow the content order below. -->
 <p class="pdp-slot">[PLACEHOLDER: section nav, section-nav]</p>
 
 <!-- COMPONENT: pdp-sticky-buy-bar
-     Once the buy box's actions scroll away above: a slim bar with the product's thumbnail, the H1 word for word (one line,
-     ellipsis; the whole name in title and the accessibility tree), the price as a 15px chip and the buy box's own one
-     action, at Size=L like the buy box. Docked full width at the bottom below 1360px; from 1360px it floats bottom centre,
-     clear of the store switcher on the left and the chatbot on the right, with the floating shadow (shadow-arrow).
-     Place it as the last child of the wrapper that holds the section nav and the content: sticky, it rides the bottom of
-     the screen while that wrapper is in view and stays out of the intro. Live, it shows once the buy box's actions have
-     scrolled out above, hides when they return or when the footer comes within 120px, and stays while it holds focus; a
-     prototype toggles hidden and inert with an IntersectionObserver. It is a labelled region, never a dialog. -->
+     Once the buy box's actions scroll away above: the thumbnail, the H1 word for word, the price and the buy box's own action.
+     Place it as the last child of the wrapper that holds the section nav and the content. A prototype toggles hidden and inert
+     with an IntersectionObserver; it is a labelled region, never a dialog. -->
 <div class="pdp-sticky-buy-bar" role="region" aria-label="Snel bestellen">
     <div class="pdp-sticky-buy-bar-inner">
         <div class="pdp-sticky-buy-bar-thumb"><div class="image-placeholder">[PLACEHOLDER: image]</div></div>
@@ -149,11 +126,8 @@
 </div>
 
 <!-- COMPONENT: pdp-content-order
-     The sections below the section nav, in the v14 order, each with the id its nav link points at: Productinformatie,
-     Daksoorten, Specificaties, Montage, Vergelijken, Vragen. White; every section after the first starts on a stone-200
-     line. Upsell link cards sit in the section they belong to, never full width. Every block still passes the content
-     audit (references/pdp.md). v14 folds each section but Productinformatie into a row (label and a one-line summary)
-     on phones; that fold isn't built here. -->
+     The sections below the section nav, each with the id its nav link points at: Productinformatie, Daksoorten,
+     Specificaties, Montage, Vergelijken, Vragen. Upsell link cards sit in the section they belong to. -->
 <div>
     <section id="productinformatie" class="pdp-section" aria-labelledby="productinformatie-title">
         <div class="container">
@@ -197,8 +171,7 @@
         <div class="container">
             <div class="pdp-section-body">
                 <h2 id="specificaties-title" class="heading-2">Specificaties</h2>
-                <!-- From lg the spec list takes 7 columns and the inmeethulp card the other 5, top-aligned with Afmetingen;
-                     below lg the card follows Afmetingen. -->
+                <!-- From lg the spec list takes 7 columns and the inmeethulp card the other 5; below lg the card follows Afmetingen. -->
                 <div class="pdp-section-split">
                     <div class="pdp-section-main">
                         <!-- `@components/table.html#spec-list`: Afmetingen first, the other groups behind the fade -->

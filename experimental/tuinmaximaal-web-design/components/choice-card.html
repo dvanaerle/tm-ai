@@ -1,5 +1,5 @@
 <!-- SHEET: choice-card
-     Use: DESIGN.md → Components → Forms.
+     Use: option tiles in forms and the configurator: radios for one of many, checkboxes for options that combine.
      Theme classes: heading-6.
      Prototype-only classes (tools/design-sync/components/choice-card.css; check-radio, check-radio-circle and input-field-info
      from form.css, image-placeholder from components.css): choice-card, choice-card-media, choice-card-row, choice-card-content,
@@ -7,16 +7,12 @@
      choice-card-error, product-card, product-card-media, product-card-body, product-card-head, product-card-row,
      product-card-label, product-card-hint, product-card-trailing, product-card-horizontal, check-radio, input-field-info,
      image-placeholder.
-     Source: Figma Tuinmaximaal Design System → 02 Components → Checkboxes and radiobuttons (Radiobutton in container 1426:30850,
-     Product Card 6969:1655). Figma wins over the theme's .olc-card (OrderLineConfigurator): a #E3E3E3 border, the container at
-     rounded-1.5 with 16px padding, the product card at rounded-2 with a full-bleed 16:9 image and a semibold label, the
-     selected card #F8FCE6 with a 2px #809700 border.
-     A card is a <label> around the input, so everything in it is a span. A card with an info button is a div: a button
-     can't sit inside a label, and the product card's label stretches over the card so a click anywhere still ticks it.
-     Hover and keyboard focus darken the border to #636363 (CSS states); the container's radio also shows its focus ring. -->
+     Differs from the live theme (.olc-card): theme work.
+     A card is a <label> around the input, so everything in it is a span; a card with an info button is a div, since a button
+     can't sit inside a label. -->
 
 <!-- COMPONENT: choice-card-image
-     One choice from several, each with a photo: the vertical product card, 16:9 image full bleed. The first is selected. -->
+     One choice from several, each with a photo. The first is selected. -->
 <fieldset class="flex min-w-0 flex-col gap-3">
     <legend class="heading-6">[PLACEHOLDER: question]</legend>
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -48,8 +44,7 @@
 </fieldset>
 
 <!-- COMPONENT: choice-card-price
-     A product choice with its "starting from" price as the trailing text: 14/20 regular grey, never the orange sticker
-     (that is the summary total's). "Vanaf" only when the prices behind it differ; no price line when none is available. -->
+     A product choice with its price as the trailing text, never the orange chip. "Vanaf" only when the prices behind it differ. -->
 <fieldset class="flex min-w-0 flex-col gap-3">
     <legend class="heading-6">[PLACEHOLDER: question]</legend>
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -83,8 +78,7 @@
 </fieldset>
 
 <!-- COMPONENT: choice-card-checkbox-info
-     Options the shopper may combine: checkboxes. The info button (only when the Info text has content) sits at the end of
-     the label row and opens the Info text's slide-out; aria-controls names the slide-out's dialog id. -->
+     Options the shopper may combine, each with an optional info button that opens its explanation (aria-controls). -->
 <fieldset class="flex min-w-0 flex-col gap-3">
     <legend class="heading-6">[PLACEHOLDER: question]</legend>
     <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
@@ -122,8 +116,7 @@
 </fieldset>
 
 <!-- COMPONENT: choice-card-horizontal
-     A compact product choice in a list: 160px 16:9 image left, name and caption, the trailing text (price) bottom left
-     and the checkbox bottom right. -->
+     A compact product choice in a list: image left, the price bottom left, the checkbox bottom right. -->
 <fieldset class="flex min-w-0 flex-col gap-3">
     <legend class="heading-6">[PLACEHOLDER: question]</legend>
     <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -157,8 +150,7 @@
 </fieldset>
 
 <!-- COMPONENT: choice-card-radio
-     A text option in a bordered container: payment, delivery or assembly method. Label, hint, an optional logo top right
-     and an optional trailing line (price, delivery time). The first is selected, the last disabled. -->
+     A text option: payment, delivery or assembly method, with an optional logo and trailing line. -->
 <fieldset class="flex min-w-0 flex-col gap-3">
     <legend class="heading-6">[PLACEHOLDER: question, e.g. Hoe wilt u betalen?]</legend>
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -211,8 +203,7 @@
 </fieldset>
 
 <!-- COMPONENT: choice-card-illustration
-     The configurator draws its own illustration (board direction, number of posts) instead of a photo: the container with
-     its media slot, 16:9 at rounded-2 inside the padding. The first card is selected. -->
+     A configurator choice with its own drawing (board direction, number of posts) instead of a photo. -->
 <fieldset class="flex min-w-0 flex-col gap-3">
     <legend class="heading-6">[PLACEHOLDER: question]</legend>
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -244,8 +235,7 @@
 </fieldset>
 
 <!-- COMPONENT: choice-card-invalid
-     Not in Figma; kept from the configurator. A required group the shopper skipped: aria-invalid on every input gives the
-     cards a red border; the error under the group names the fix and every input points at it with aria-describedby. -->
+     A required group the shopper skipped: aria-invalid on every input, the error under the group names the fix (aria-describedby). -->
 <fieldset class="flex min-w-0 flex-col gap-3">
     <legend class="heading-6">[PLACEHOLDER: question]</legend>
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -272,7 +262,7 @@
 </fieldset>
 
 <!-- COMPONENT: choice-card-disabled
-     An option the configuration can't use: the input is disabled and the whole card drops to 50%. The second card is disabled. -->
+     An option the configuration can't use. -->
 <fieldset class="flex min-w-0 flex-col gap-3">
     <legend class="heading-6">[PLACEHOLDER: question]</legend>
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">

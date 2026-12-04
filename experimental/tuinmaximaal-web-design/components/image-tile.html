@@ -1,15 +1,13 @@
 <!-- SHEET: image-tile
-     Use: DESIGN.md → Components → Content patterns.
+     Use: a contained photo with a heading, a price chip where there is a price and one primary action, on the required scrim; two or six in the intro are a home or category page's focal point.
      Theme classes: none.
      Prototype-only classes (tools/design-sync/components/image-tile.css; promo-price* from price-box.css, image-placeholder from components.css): image-tile, image-tile-media, image-tile-content, image-tile-body, image-tile-title,
      promo-price, promo-price-from, promo-price-amount, image-placeholder; from tools/design-sync/components/button.css: button,
      button-primary.
-     Source: the homepage's category entries; the price chip is the theme's promo-banner label (24px amount, py-1.5).
-     The action is the Figma primary button (button.html#button-primary, Size=M), not the theme's .btn.
-     A live photo replaces the .image-placeholder div with <img src="…" alt="…">; the scrim stays. -->
+     A live photo replaces the .image-placeholder div; the scrim stays. -->
 
 <!-- COMPONENT: image-tile
-     Heading, price chip at the image-tile size, one primary action bottom left. -->
+     Heading, price chip, one primary action. -->
 <article class="image-tile">
     <div class="image-tile-media">
         <div class="image-placeholder">[PLACEHOLDER: image, veranda on a terrace]</div>
@@ -27,7 +25,7 @@
 </article>
 
 <!-- COMPONENT: image-tile-plain
-     A tile without a price ("Losse onderdelen", "Zelf monteren of via partner?") keeps the heading and the action. -->
+     A tile without a price ("Losse onderdelen", "Zelf monteren of via partner?"). -->
 <article class="image-tile">
     <div class="image-tile-media">
         <div class="image-placeholder">[PLACEHOLDER: image, loose parts]</div>
@@ -41,7 +39,7 @@
 </article>
 
 <!-- COMPONENT: image-tile-intro
-     Two (or six) tiles in the intro: the focal point of a home or category page. -->
+     Two (or six) tiles in the intro. -->
 <div class="grid gap-4 md:grid-cols-2">
     <article class="image-tile">
         <div class="image-tile-media">

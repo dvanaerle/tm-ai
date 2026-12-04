@@ -1,24 +1,14 @@
 <!-- SHEET: buy-box-row
-     Use: DESIGN.md → Components → Product page.
+     Use: the delivery, pick-up and USP rows under the buy box's actions; delivery cost comes from the postcode check, never from a line next to the price.
      Theme classes: none.
      Prototype-only classes (tools/design-sync/components/buy-box-row.css): buy-box-row, buy-box-row-body, buy-box-row-title,
-     buy-box-row-action, buy-box-usps, delivery-check,
-     matrix-rate-widget (from PR #277), link (the theme's typography.css class, not in the sync
-     yet); from tools/design-sync/components/info-disclosure.css: info-toggle, disclosure, buy-box-copy; from button.css:
-     button, button-secondary; from form.css: input-field, input-field-label, input-field-box, input-field-control,
-     input-field-chevron, input-field-hint; from message.css: alert, alert-success.
-     Source: PR #277 (feature/249-pdp-buy-box): Valantic_Catalog product/view/delivery.phtml (delivery and pick-up rows, the
-     shipping-cost and postcode disclosures), Tuinmaximaal_Matrixrate widget/postcode.phtml (the postcode check), and the
-     CMS block product_buy_box_usp (Page Builder USPs) for the USP rows, all styled by product-page.css. Alpine toggles
-     aria-expanded and data-open, and writes the check's result; the blocks below show each state as static markup.
-     The postcode check uses the Figma field, button and alert (form.html, button.html, message.html) instead of the theme's
-     form input, secondary button and message: Size=M secondary button, the 44px input field, the Success alert.
-     The theme's ids are shipping-costs, postcode-check, matrix_rate_country, matrix_rate_code and matrix_message; the
-     blocks suffix them so they can share this sheet. -->
+     buy-box-row-action, buy-box-usps, delivery-check, matrix-rate-widget, link; from tools/design-sync/components/info-disclosure.css:
+     info-toggle, disclosure, buy-box-copy; from button.css: button, button-secondary; from form.css: input-field, input-field-label,
+     input-field-box, input-field-control, input-field-chevron, input-field-hint; from message.css: alert, alert-success.
+     Each state is static markup; ids carry a suffix per block, keep them unique on the page. -->
 
 <!-- COMPONENT: buy-box-rows
-     The whole group under the actions, in one wrapper so the buy box's gap doesn't split it: delivery (with the
-     shipping-cost (i) and "Controleer uw postcode"), pick-up, then the USP rows. -->
+     The whole group under the actions, in one wrapper so the buy box's gap doesn't split it: delivery, pick-up, the USP rows. -->
 <div>
     <div class="flex flex-col">
         <div class="buy-box-row">
@@ -64,9 +54,7 @@
 </div>
 
 <!-- COMPONENT: buy-box-row-delivery
-     The delivery row on its own, both disclosures closed. "Controleer uw postcode" is a text link (a button that opens the
-     check in place) on the right of the title line; in a row too narrow for both (a phone) it moves under the delivery
-     time, left-aligned. The (i) opens the delivery-cost text. -->
+     The delivery row, both disclosures closed; "Controleer uw postcode" opens the check in place. -->
 <div class="flex flex-col">
     <div class="buy-box-row">
         <svg class="mt-0.5 size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.75"/><circle cx="17.5" cy="17.5" r="1.75"/></svg>
@@ -94,8 +82,7 @@
 </div>
 
 <!-- COMPONENT: buy-box-row-delivery-postcode
-     The postcode check open under the delivery row (the theme focuses the country select on open): country, postcode and
-     "Controleer". Enter submits; the check runs without a page load and validates the postcode. -->
+     The postcode check open under the delivery row: country, postcode and "Controleer". -->
 <div class="flex flex-col">
     <div class="buy-box-row">
         <svg class="mt-0.5 size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.75"/><circle cx="17.5" cy="17.5" r="1.75"/></svg>
@@ -148,9 +135,8 @@
 </div>
 
 <!-- COMPONENT: buy-box-row-delivery-postcode-result
-     After the check: the theme's success message under the field (warning when the address is outside the delivery area,
-     error when the check failed). An invalid postcode instead fills the red line under the field ("Vul een geldige postcode
-     in."), sets aria-invalid and points aria-describedby at it. -->
+     After the check: the success message under the field (warning outside the delivery area, error when the check failed).
+     An invalid postcode fills the red line under the field, with aria-invalid and aria-describedby. -->
 <div id="postcode-check-result" class="disclosure delivery-check" data-open>
     <div>
         <form class="matrix-rate-widget grid grid-cols-1 gap-4" id="matrix-rate-widget-country-result" novalidate>
@@ -185,7 +171,7 @@
 </div>
 
 <!-- COMPONENT: buy-box-row-pickup
-     The pick-up row: the store icon, "Afhalen in Venlo" and the pick-up time. -->
+     The pick-up row: "Afhalen in Venlo" and the pick-up time. -->
 <div class="flex flex-col">
     <div class="buy-box-row">
         <svg class="mt-0.5 size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5V20h16V9.5M9 20v-5h6v5"/></svg>
@@ -197,8 +183,7 @@
 </div>
 
 <!-- COMPONENT: buy-box-row-usps
-     The USP rows from the CMS block: a check-circle (or the item's own icon), the title, and an optional grey second line.
-     The last row has no bottom padding, so the box's own padding ends the buy box. -->
+     The USP rows from the shared CMS block. -->
 <ul class="buy-box-usps">
     <li class="buy-box-row">
         <svg class="mt-0.5 size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
