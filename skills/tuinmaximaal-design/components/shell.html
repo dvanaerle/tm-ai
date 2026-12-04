@@ -11,13 +11,9 @@
      image-placeholder (shared), as the logo's stand-in in this sheet only; from tools/design-sync/components/form.css:
      input-field, input-field-box, input-field-control, input-field-icon; from tools/design-sync/components/breadcrumbs.css:
      breadcrumbs, breadcrumbs-row, breadcrumbs-trail, breadcrumbs-list, breadcrumbs-link, breadcrumbs-separator, breadcrumbs-current.
-     Source: the menus after the theme's header/mega-menu/desktop.phtml and mobile.phtml (PR 273, on main since PR 291; header.phtml
-     renders them when the store has a mega menu tree) and, for shell-menu-legacy, header/menu/desktop.phtml; the theme wins over
-     DESIGN.md's bone dividers (the drawer's hairlines are light grey). The mobile search is the Figma input field (form.html#form-field-icons) and the
+     Source: the menus after the theme's header/mega-menu/desktop.phtml and mobile.phtml (header.phtml renders them when the store has a mega menu tree) and, for shell-menu-legacy, header/menu/desktop.phtml; the drawer's hairlines are light grey. The mobile search is the Figma input field (form.html#form-field-icons) and the
      breadcrumbs are breadcrumbs.html#breadcrumbs, not the theme's form input and brown-on-beige bar. The other blocks after assets/page-shell.html, from the
-     theme's header.phtml, customer-menu.phtml and footer.css; page-shell.html carries shell-menu closed. Only for a design whose question is the header, menu or footer; every other prototype keeps the single
-     green bar (components/logo-bar.html).
-     Copy a COMPONENT block whole, keep its marker, and swap the placeholders for sourced content.
+     theme's header.phtml, customer-menu.phtml and footer.css; page-shell.html carries shell-menu closed.
      In a prototype the blocks replace the skeleton's page-frame <header> in this order: shell-header, shell-menu, shell-usp-bar,
      shell-mobile-search, shell-breadcrumbs, then <main>, then shell-footer. The grey logo box stands in for LOGO_SVG, which the build
      fills with assets/logo.svg at h-11 w-auto; never hand-build the logo. -->
