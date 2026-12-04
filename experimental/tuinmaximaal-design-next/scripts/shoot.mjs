@@ -2,7 +2,8 @@
 /**
  * The smoke pass for a built HTML file or a live URL: full-page screenshots per variant and width, then the same
  * page with every overlay open (details, disclosures, aria-expanded controls, dialogs, popovers) at the narrowest
- * width, console errors, and horizontal overflow on the page and inside each open overlay.
+ * width, console errors, horizontal overflow on the page and inside each open overlay, and whether the longest German
+ * product name fits the first heading.
  * A prototype's variants come from its registry (?variant=KEY); any other file or URL is one page.
  * It measures; the review step judges the screenshots (references/review.md).
  *

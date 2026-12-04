@@ -467,11 +467,11 @@ Tuinmaximaal sells garden and outdoor products in the Netherlands, Belgium, Germ
 
 1. **Specificity.** Exact dimensions, materials, load ratings, warranty and delivery terms: proof over promises.
 2. **Value clarity.** The price and what's included are visible. Promotions use the price box and the heading highlight.
-3. **Multi-country.** Every layout survives long German and French strings.
+3. **Multi-country.** Every layout survives German and French strings, which run 30–40% longer than Dutch.
 
 ### Visual principles
 
-Each ends in the flag the audit checks.
+Each ends in the flag the review checks.
 
 1. **Clarity.** One message per view: the heading states the point, the rest proves it. Flag: competing messages, or a heading that only makes sense after its body.
 2. **Deference.** The product photo and the specs lead; borders, boxes and panels step back. Flag: chrome that draws the eye before the product.
@@ -596,7 +596,7 @@ Motion confirms a state change: 100–300ms, ease-out or ease-in-out, on transfo
 
 ## Components
 
-Implementations live as sheets in `components/` and `pages/`; the rules below are what markup can't show. Where Figma and the live theme differ, the sheets follow Figma and the difference is theme work ([references/promote.md → When Figma changes](references/promote.md#when-figma-changes)).
+Implementations live as sheets in `components/` and `pages/`; the rules below are what markup can't show, and the one place that says when to use each sheet (a sheet's `Use:` line points back here). Where Figma and the live theme differ, the sheets follow Figma and the difference is theme work ([references/figma.md](references/figma.md)).
 
 ### Buttons
 
@@ -604,7 +604,7 @@ Implementations live as sheets in `components/` and `pages/`; the rules below ar
 
 ### Forms
 
-`@components/form.html`. Option tiles are choice cards: `@components/choice-card.html`. A list with an image or icon per option is the dropdown, `@components/dropdown.html`; a plain choice stays a native select.
+`@components/form.html`. Option tiles are choice cards: `@components/choice-card.html`. A list with an image, an icon or a trailing note (stock, price) per option is the dropdown, `@components/dropdown.html`; a plain choice stays a native select.
 
 ### Messages
 

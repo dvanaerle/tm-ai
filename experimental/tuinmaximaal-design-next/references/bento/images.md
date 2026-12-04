@@ -2,24 +2,7 @@
 
 ## Screenshots of a live product
 
-`node scripts/bento/capture.mjs <config.json>` drives Playwright from a JSON list of shots, at 2× pixel density:
-
-```json
-{
-  "out": "<dir>/assets/screens",
-  "dismiss": "#CybotCookiebotDialogBodyButtonDecline",
-  "hide": "#CybotCookiebotDialog, .chat-widget",
-  "shots": [
-    { "name": "desktop", "url": "https://example.com/app", "viewport": [1440, 900] },
-    { "name": "mobile", "url": "https://example.com/app", "viewport": [390, 844], "mobile": true },
-    { "name": "drawer", "url": "https://example.com/app", "viewport": [1440, 1000],
-      "steps": [{ "click": "main [role=radio]" }, { "click": "role=button[name=/Next/]" }, { "click": "role=button[name=/overview/i]" }],
-      "element": "dialog[open]" }
-  ]
-}
-```
-
-`steps` run in order (`click`, `fill` with `value`, `wait` in ms); `element` screenshots one element instead of the viewport.
+`node scripts/bento/capture.mjs <config.json>` drives Playwright from a JSON list of shots, at 2× pixel density: viewports, a cookie banner to dismiss, elements to hide, click and fill steps, one element instead of the viewport. The config format is in the script's header.
 
 ## Full-size originals
 

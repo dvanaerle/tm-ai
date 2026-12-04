@@ -2,7 +2,7 @@
 
 ## Impeccable
 
-Parts of [references/audit.md](references/audit.md) (the craft floor and the refine checklist) are adapted from **Impeccable** v4.4.0.
+Parts of [references/review.md](references/review.md) (the craft floor and the refine checklist) are adapted from **Impeccable** v4.4.0.
 
 - Original work: https://github.com/pbakaus/impeccable
 - Copyright 2025 Paul Bakaus
@@ -11,7 +11,7 @@ Parts of [references/audit.md](references/audit.md) (the craft floor and the ref
 
 Our changes:
 
-- Condensed into one audit reference for Tuinmaximaal; Impeccable's commands, scripts, detector, hooks and context loading are not used.
+- Condensed into one review reference for Tuinmaximaal, which judges our own builds and audits existing pages; Impeccable's commands, scripts, detector, hooks and context loading are not used.
 - The Refuse defaults are rewritten as positive targets, each followed by the pattern to flag.
 - Dropped items that conflict with the Tuinmaximaal design system or don't apply to it: sourcing and self-hosting a display face, theming browser surfaces, one authored motion moment and effects beyond transform and opacity, geometric masks, light or dark per use scene, the display-size and tracking thresholds.
 - Thresholds adjusted to DESIGN.md: the 28px type ceiling, 100–300ms motion, the theme's breakpoints, 16:9 product media.
@@ -29,7 +29,7 @@ Adapted, condensed and rewritten for Tuinmaximaal; none of their scripts or tool
 |---|---|---|
 | [mattpocock/skills](https://github.com/mattpocock/skills): `grilling`, `prototype` (UI branch) | MIT, © Matt Pocock | [grill.md](references/grill.md): rounds with recommended answers, facts looked up; [prototype.md](references/prototype.md): the question decides the shape, radically different variants in context, the switcher |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills): `prototype` | MIT, © Emil Kowalski | The switcher's number keys in `assets/prototype-skeleton.html` |
-| [julianoczkowski/designer-skills](https://github.com/julianoczkowski/designer-skills): `design-brief`, `design-review` | Apache-2.0 | [grill.md](references/grill.md): the brief file and its fields; [review.md](references/review.md): screenshots at fixed widths, asking for them without a browser |
+| [julianoczkowski/designer-skills](https://github.com/julianoczkowski/designer-skills): `design-brief`, `design-review` | Apache-2.0 | [grill.md](references/grill.md): the brief file and its fields; [review.md](references/review.md): the smoke pass, screenshots at fixed widths, asking for them without a browser |
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills): `interview-me` | MIT | [grill.md](references/grill.md): state your reading first; stop when you can predict the answers |
 | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins): `design-system` (extend) | Apache-2.0, © Anthropic | [promote.md](references/promote.md): problem, nearest component, tokens, states and open questions in the proposal |
 | [framix-team/skill-email-html-mjml](https://github.com/framix-team/skill-email-html-mjml) | MIT, © Framix | [email.md](references/email.md) → MJML structure |
