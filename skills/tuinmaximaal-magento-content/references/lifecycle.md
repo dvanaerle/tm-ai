@@ -1,4 +1,4 @@
-# Planning, release and measurement
+# Planning and release
 
 ## Backlog
 
@@ -14,7 +14,7 @@ Production release:
 
 1. Compare staging and production content side by side per entity; reconcile edits made on production meanwhile, and map IDs, URLs, variables and assets, since each environment has its own.
 2. Confirm the blast radius, complete content and a recovery path per entity.
-3. Apply one entity at a time; without native scheduling, name the release owner and time.
+3. Apply each entity; without native scheduling, name the release owner and time.
 4. Reload and verify to the task's stage.
 
 A staging-only task ends with a release handoff.
@@ -22,7 +22,3 @@ A staging-only task ends with a release handoff.
 ## Expiry and retirement
 
 At campaign end or review date, recheck facts, translations, assets and links; restore evergreen copy or disable the exact campaign entity. Retiring a route needs inbound links, consumers, a redirect plan with owner and a verified destination.
-
-## Measurement
-
-Before a material optimisation, define question, baseline period, pages/stores and metric (CTA progression, internal-search success, organic landing performance), with source, definition and tracking gaps. After a comparable period, compare like segments and account for seasonality, campaigns and tracking changes; report values, uncertainty and attribution limits. Analytics is read-only; instrumentation and experiments are a handoff. Claim gains only from measured data; without data, deliver the content plus a measurement handoff.

@@ -1,6 +1,6 @@
 # Full editing route
 
-Adds to the quick route in SKILL.md; its checks still apply.
+Adds to [quick-route.md](quick-route.md); its scripts and checks still apply.
 
 ## 1. Resolve the active source
 

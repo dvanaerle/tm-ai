@@ -1,4 +1,4 @@
-# Landing pages, SEO and CRO
+# Landing pages, SEO, CRO and measurement
 
 Build through [edit.md](edit.md). The finished page carries final content in deployed components; the design skill's prototype shell and switcher ship only for prototype requests.
 
@@ -16,7 +16,11 @@ Use Search Console/query data when available; otherwise label keyword choices as
 
 ## CRO
 
-Tie each change to an observed friction. Availability and urgency stay truthful. Baselines and claims follow the measurement section of [lifecycle.md](lifecycle.md).
+Tie each change to an observed friction. Availability and urgency stay truthful. Baselines and claims follow [Measurement](#measurement).
+
+## Measurement
+
+Before a material optimisation, define question, baseline period, pages/stores and metric (CTA progression, internal-search success, organic landing performance), with source, definition and tracking gaps. After a comparable period, compare like segments and account for seasonality, campaigns and tracking changes; report values, uncertainty and attribution limits. Analytics is read-only; instrumentation and experiments are a handoff. Claim gains only from measured data; without data, deliver the content plus a measurement handoff.
 
 ## Done
 

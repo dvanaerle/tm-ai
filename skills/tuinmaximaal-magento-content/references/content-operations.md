@@ -10,7 +10,7 @@ Confirm category ID, store-view scope, inherited vs overridden values, live rout
 
 Fix the source version and target stores, then localise with the copy skill's per-language glossaries. Its examples set tone; numerical and technical claims come from the source. Resolve a glossary conflict with Marketing before publishing the term. Verify URLs, contacts, units and claims per market.
 
-For batches, list each source/field/store with its proposed text, then write and verify entity by entity. Done per target: persisted text, working variables, market-correct links, visible layout. A missing language version goes on the backlog as missing.
+For batches, list each source/field/store with its proposed text, then write. Done per target: persisted text, working variables, market-correct links, visible layout. A missing language version goes on the backlog as missing.
 
 ## Search wording
 
