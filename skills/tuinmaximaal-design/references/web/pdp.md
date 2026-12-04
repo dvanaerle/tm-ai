@@ -9,12 +9,13 @@ The PDP also replaces the separate product-information pages, so it carries land
 ## Product data
 
 - **H1** · The catalogue name, verbatim, wrapping.
-- **Every size and colour is its own simple product with its own URL** (a sibling SKU). Width, depth and colour pickers are links between siblings, and a pick loads the sibling page. Product data comes from Akeneo, and that structure doesn't change: a design that needs new attributes or a configurable product is not feasible.
+- **Every size and colour is its own simple product with its own URL** (a sibling SKU). Width, depth and colour pickers are links between siblings, and a pick loads the sibling page. Product data comes from Akeneo, and that structure is fixed: a design works with the existing attributes and sibling simple products.
 - **Proof that exists:** the shop score from Klantenvertellen, specs, guarantee, manuals, information and assembly videos, the samplepakket (no colour samples), 10 showrooms. There are no reviews per product.
 
 ## Layout
 
 Run `node scripts/block.mjs pdp-intro pdp-content-order` and choose the buy box from `pages/pdp.html` that matches the purchase path.
+
 ## Content audit
 
 Before a block goes on the page, answer for it:

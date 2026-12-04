@@ -5,7 +5,7 @@ For a new section, the baseline is the page it will sit on. Hold the buyer quest
 ## Build
 
 - Run `node scripts/block.mjs` to list blocks, then `node scripts/block.mjs <marker>…` to print the blocks you need. Keep their `COMPONENT` markers and change content, placement and surrounding spacing. A live photo replaces `.image-placeholder` with an `<img>`.
-- Build from the variants source with `node scripts/new-prototype.mjs <name>.variants.html`. Its header specifies the input. It writes the logo bar: put nothing else above `<main>`, and use `--shell <breadcrumb>` only for a header, menu or footer question. Rebuild whenever the source changes.
+- Build from the variants source with `node scripts/new-prototype.mjs <name>.variants.html`. Its header specifies the input. It writes the logo bar, and `<main>` follows it directly; use `--shell <breadcrumb>` only for a header, menu or footer question.
 - Make variants differ in layout, hierarchy or where the action appears. Give one variant a bold composition; on a product surface the product photo and price box still lead. Keep optional choices empty and paid extras unselected. Use React 18 when interactive state is the decision being tested.
 - Run scripts from the skill folder. If Node is unavailable, assemble the blocks in `assets/prototype-skeleton.html` with the theme and logo inlined.
 

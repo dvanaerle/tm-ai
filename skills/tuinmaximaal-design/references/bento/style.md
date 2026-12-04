@@ -26,4 +26,4 @@ The feedback table in a project's brief overrides any of these rules. The patter
 ## Text
 
 - Plain words for a non-technical audience.
-- Never put the presenter's name large on the sheet, and never show ratios the audience cannot judge (commit counts across people, for example).
+- Keep the presenter's name small, and show only ratios the audience can judge (commit counts across people, for example, they cannot).
