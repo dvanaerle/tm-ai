@@ -4,12 +4,23 @@ Emails are built in MJML (the `tm-mjml` repo, or the `.phtml` templates in Magen
 
 ## Translate the tokens
 
-- **Values, not classes:** inline every colour, size and radius as a hex or px value from `node scripts/design.mjs --tokens`.
+- **Values, not classes:** inline every colour, size and radius as a hex or px value from the front matter of [DESIGN.md](../DESIGN.md).
 - **Font:** Open Sans, then Arial and Helvetica. Use 800 for headings.
 - **Width:** 600px.
 - **The −2° tilt:** Outlook and Gmail drop CSS transforms, so the price box and highlights get a flat fallback that still reads as the brand chip.
 - **Primary button:** the 4px #6D8005 bottom border is drawn so Outlook keeps it.
 - **Limits:** at most three columns side by side in one MJML section; keep the HTML under about 100 KB, where Gmail clips.
+
+## MJML structure
+
+<!-- Adapted from framix-team/skill-email-html-mjml (MIT); see ../NOTICE.md. -->
+
+- Every visible element sits in an `mj-column` inside an `mj-section`; sections don't nest.
+- `mj-group` keeps side-by-side items (a logo row, social icons) side by side on a phone; `gutter` on the section spaces columns evenly.
+- Load the web font with `mj-font`, so Outlook doesn't fall back to Times New Roman.
+- A section background image always has `background-size` and a fallback `background-color`.
+- Critical styles go in component attributes (`color`, `font-size`); custom CSS goes in `<mj-style inline="inline">`, which Gmail keeps.
+- Compile with `--config.validationLevel=strict`, and deliver the `.mjml` source beside the HTML.
 
 ## Content
 

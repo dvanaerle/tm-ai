@@ -2,7 +2,7 @@
 
 ## Impeccable
 
-Parts of [references/web/audit.md](references/web/audit.md) (the craft floor and the refine checklist) are adapted from **Impeccable** v4.4.0.
+Parts of [references/audit.md](references/audit.md) (the craft floor and the refine checklist) are adapted from **Impeccable** v4.4.0.
 
 - Original work: https://github.com/pbakaus/impeccable
 - Copyright 2025 Paul Bakaus
@@ -21,4 +21,16 @@ Our changes:
 - The nested-cards rule allows one level of nesting when the inner box changes surface, and flags one wrapper around everything.
 - Craft-floor targets that DESIGN.md already sets (contrast ratios, spacing, type measure, motion) are replaced by pointers to it, and the composition items keep their flag lines with the DESIGN.md section that holds the rule.
 
-The build job in [references/web/build.md](references/web/build.md) is adapted from the UI branch of the `prototype` skill and contains no Impeccable content.
+## Other sources
+
+Adapted, condensed and rewritten for Tuinmaximaal; none of their scripts or tooling is used.
+
+| Source | Licence | Used in |
+|---|---|---|
+| [mattpocock/skills](https://github.com/mattpocock/skills): `grilling`, `prototype` (UI branch) | MIT, © Matt Pocock | [grill.md](references/grill.md): rounds with recommended answers, facts looked up; [prototype.md](references/prototype.md): the question decides the shape, radically different variants in context, the switcher |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills): `prototype` | MIT, © Emil Kowalski | The switcher's number keys in `assets/prototype-skeleton.html` |
+| [julianoczkowski/designer-skills](https://github.com/julianoczkowski/designer-skills): `design-brief`, `design-review` | Apache-2.0 | [grill.md](references/grill.md): the brief file and its fields; [review.md](references/review.md): screenshots at fixed widths, asking for them without a browser |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills): `interview-me` | MIT | [grill.md](references/grill.md): state your reading first; stop when you can predict the answers |
+| [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins): `design-system` (extend) | Apache-2.0, © Anthropic | [promote.md](references/promote.md): problem, nearest component, tokens, states and open questions in the proposal |
+| [framix-team/skill-email-html-mjml](https://github.com/framix-team/skill-email-html-mjml) | MIT, © Framix | [email.md](references/email.md) → MJML structure |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable): `shape` | Apache-2.0, © Paul Bakaus | [grill.md](references/grill.md): state the likely reading and invite correction |
