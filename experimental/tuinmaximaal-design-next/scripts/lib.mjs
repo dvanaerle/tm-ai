@@ -1,4 +1,4 @@
-// Shared helpers for shoot.mjs, the bento scripts and the ablation grader. Playwright is never bundled: it is resolved from the
+// Shared helpers for shoot.mjs and the bento scripts. Playwright is never bundled: it is resolved from the
 // current directory, then from this skill's own location (a repo that links the skill), then from the global
 // packages, so no install is needed where the environment provides it.
 import { execFileSync } from 'node:child_process';

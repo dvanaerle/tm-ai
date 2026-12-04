@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * The browser checks for a built HTML file or a live URL, in one run: full-page screenshots per variant
- * and width, console errors, axe-core with every disclosure open, probe.js (the house-style rules the rendered
- * page shows) and placement.js on the given selectors. Exits 1 when probe.js finds an error.
+ * The smoke pass for a built HTML file or a live URL: full-page screenshots per variant and width, then the same
+ * page with every overlay open (details, disclosures, aria-expanded controls, dialogs, popovers) at the narrowest
+ * width, console errors, and horizontal overflow on the page and inside each open overlay.
  * A prototype's variants come from its registry (?variant=KEY); any other file or URL is one page.
- * Look at the screenshots afterwards (the output's reference says which): the script measures, it doesn't judge.
+ * It measures; the review step judges the screenshots (references/review.md).
  *
- * Usage: node shoot.mjs <file.html | url> [--out <dir>] [--widths 375,768,1024,1280] [--placement "<selector>" ...]
+ * Usage: node shoot.mjs <file.html | url> [--out <dir>] [--widths 375,1280]
  * Needs Playwright with Chromium, resolved from the current directory or the environment.
  */
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -17,15 +17,11 @@ import { longStringOverflow, playwright } from './lib.mjs';
 
 const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: {
-        out: { type: 'string' },
-        widths: { type: 'string', default: '375,768,1024,1280' },
-        placement: { type: 'string', multiple: true, default: [] },
-    },
+    options: { out: { type: 'string' }, widths: { type: 'string', default: '375,1280' } },
 });
 const [input] = positionals;
 if (!input) {
-    console.error('Usage: node shoot.mjs <file.html | url> [--out <dir>] [--widths 375,768,1024,1280] [--placement "<selector>" ...]');
+    console.error('Usage: node shoot.mjs <file.html | url> [--out <dir>] [--widths 375,1280]');
     process.exit(1);
 }
 const live = /^https?:\/\//.test(input);
@@ -33,18 +29,32 @@ const base = live ? input : pathToFileURL(resolve(input)).href;
 const name = live ? new URL(input).hostname.replace(/^www\./, '') + new URL(input).pathname.replace(/\W+/g, '-').replace(/-$/, '') : basename(input, '.html');
 const out = resolve(values.out ?? (live ? `${name}-shots` : join(dirname(resolve(input)), `${name}-shots`)));
 const widths = values.widths.split(',').map(Number);
-const html = live ? '' : readFileSync(input, 'utf8');
-const registry = html.match(/<script type="application\/json" id="prototype-variants">([\s\S]*?)<\/script>/)?.[1];
+const registry = live ? null : readFileSync(input, 'utf8').match(/<script type="application\/json" id="prototype-variants">([\s\S]*?)<\/script>/)?.[1];
 const variants = registry ? JSON.parse(registry).map((v) => v.key) : [null];
-const placementSource = readFileSync(join(import.meta.dirname, 'placement.js'), 'utf8');
-const probeSource = readFileSync(join(import.meta.dirname, 'probe.js'), 'utf8');
-let probeErrors = 0;
-const axeUrl = 'https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js';
+
+// Opens what a visitor can open, then lists every element that sticks out past the viewport or its open overlay.
+function openAndMeasure() {
+    document.querySelectorAll('details').forEach((d) => (d.open = true));
+    document.querySelectorAll('.disclosure').forEach((d) => d.setAttribute('data-open', ''));
+    document.querySelectorAll('[aria-expanded="false"]').forEach((b) => b.offsetParent && b.click());
+    document.querySelectorAll('[popover]').forEach((p) => { try { p.showPopover(); } catch {} });
+    const overlays = [...document.querySelectorAll('dialog, [role="dialog"], [role="alertdialog"], [popover]')];
+    const found = [];
+    for (const overlay of overlays) {
+        if (overlay.tagName === 'DIALOG' && !overlay.open) { try { overlay.show(); } catch {} }
+        const over = overlay.scrollWidth - overlay.clientWidth;
+        if (over > 1) found.push(`${overlay.id ? `#${overlay.id}` : overlay.className || overlay.tagName.toLowerCase()} overflows ${over}px`);
+    }
+    const page = document.documentElement.scrollWidth - window.innerWidth;
+    if (page > 1) found.push(`page overflows ${page}px with everything open`);
+    return found;
+}
 
 const { chromium } = await playwright();
 const browser = await chromium.launch();
 mkdirSync(out, { recursive: true });
 const report = [];
+let problems = 0;
 
 for (const variant of variants) {
     const label = variant ? `variant ${variant}` : name;
@@ -57,63 +67,31 @@ for (const variant of variants) {
         await page.goto(url, { waitUntil: 'networkidle' });
         await page.evaluate(() => document.fonts.ready);
         await page.waitForTimeout(500); // @tailwindcss/browser compiles after load
-        const shot = join(out, `${name}${variant ? `-${variant}` : ''}-${width}.png`);
-        await page.screenshot({ path: shot, fullPage: true });
+        const file = (suffix) => join(out, `${name}${variant ? `-${variant}` : ''}-${width}${suffix}.png`);
+        await page.screenshot({ path: file(''), fullPage: true });
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-        report.push(`${label} @${width}: ${shot}${overflow > 0 ? ` | horizontal overflow ${overflow}px` : ''}`);
-        if (!live) {
-            await page.addScriptTag({ content: probeSource });
-            const found = await page.evaluate(() => probe());
-            probeErrors += found.errors.length;
-            for (const line of found.errors) report.push(`  error ${line}`);
-            for (const line of found.warnings) report.push(`  warn  ${line}`);
-        }
-
-        if (values.placement.length) {
-            await page.addScriptTag({ content: placementSource });
-            for (const selector of values.placement) {
-                const result = await page.evaluate((s) => placement(s), selector);
-                if (result.instances === 0) continue;
-                report.push(`  placement ${selector}: ${result.instances} instances, ${result.drift.length ? `drift ${JSON.stringify(result.drift)}` : 'no drift'}`);
-            }
-        }
-
-        if (width === Math.max(...widths)) {
-            try {
-                await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
-                await page.addScriptTag({ url: axeUrl });
-                const result = await page.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'] }));
-                // The theme's accepted brand pairs: white on the primary #809700 and its hover #6D8005, white on the
-                // orange chip (heavy text only), brown breadcrumbs on beige. Reported once as theme-level, not as errors.
-                const exception = (n) => { const d = n.any?.[0]?.data ?? {}; return ['#ffffff|#809700', '#ffffff|#6d8005', '#ffffff|#ff8000', '#8a7b6c|#fff5ed'].includes(`${d.fgColor}|${d.bgColor}`.toLowerCase()); };
-                const contrast = result.violations.find((v) => v.id === 'color-contrast');
-                if (contrast) {
-                    const known = contrast.nodes.filter(exception);
-                    contrast.nodes = contrast.nodes.filter((n) => !exception(n));
-                    if (known.length) report.push(`  theme-level contrast exceptions (accepted brand pairs, not errors): ${known.length}×`);
-                    if (!contrast.nodes.length) result.violations.splice(result.violations.indexOf(contrast), 1);
-                }
-                report.push(`  axe: ${result.violations.length} violations${result.incomplete.length ? `; needs a human look: ${result.incomplete.map((i) => `${i.id} ${i.nodes.length}×`).join(', ')}` : ''}`);
-                for (const v of result.violations) {
-                    report.push(`    ${v.id} (${v.impact}), ${v.nodes.length}×: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
-                }
-            } catch (error) {
-                report.push(`  axe: not run (${error.message.split('\n')[0]})`);
-            }
-        }
-        // Long-string stress: the longest German product names must not push the page sideways on a phone
-        if (!live && width === Math.min(...widths) && width <= 430) {
-            const overflow = await longStringOverflow(page);
-            if (overflow > 1) {
-                probeErrors++;
-                report.push(`  error long-string: a long German product name in the heading overflows ${overflow}px at ${width}; let headings wrap long words (break-words, hyphens-auto with lang)`);
+        if (overflow > 1) problems++;
+        report.push(`${label} @${width}: ${file('')}${overflow > 1 ? ` | horizontal overflow ${overflow}px` : ''}`);
+        if (width === Math.min(...widths)) {
+            const found = await page.evaluate(openAndMeasure);
+            await page.waitForTimeout(300);
+            await page.screenshot({ path: file('-open'), fullPage: true });
+            problems += found.length;
+            report.push(`  everything open: ${file('-open')}${found.length ? `\n  ${found.join('\n  ')}` : ' | no overflow'}`);
+            if (!live && width <= 430) {
+                await page.reload({ waitUntil: 'networkidle' });
+                await page.waitForTimeout(500);
+                const long = await longStringOverflow(page);
+                if (long > 1) problems++;
+                report.push(`  longest German name in the first heading: ${long > 1 ? `overflows ${long}px` : 'fits'}`);
             }
         }
         await page.close();
     }
+    problems += errors.size;
     report.push(`  console errors: ${errors.size ? [...errors].join(' | ') : 'none'}`);
 }
 
 await browser.close();
 console.log(report.join('\n'));
-process.exitCode = probeErrors > 0 ? 1 : 0;
+process.exitCode = problems > 0 ? 1 : 0;

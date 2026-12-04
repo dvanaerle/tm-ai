@@ -7,9 +7,10 @@
  * Usage: node new-prototype.mjs <name>.variants.html [out.html]   (default out: <name>.html)
  *
  * The variants file holds, in any order:
- *   <!-- PLAN: Question: … Goal: … Audience: … Primary action: … N: 3. -->
  *   <script type="application/json" id="prototype-variants">[{ "key": "A", "name": "…", "tradeoff": "…" }]</script>
- *   <section data-variant="A">…</section>                       one per registry entry
+ *   <section data-variant="A">…</section>                       one per registry entry; name and tradeoff are optional
+ *   <!-- PLAN: … -->                                            optional: the question, or a pointer to BRIEF.md
+ * With one entry the switcher stays hidden.
  * Optional: <style type="text/tailwindcss"> blocks and <script src> tags (moved into <head>), and
  * inline scripts such as a React root in <script type="text/babel"> (kept after the sections).
  */
@@ -37,7 +38,6 @@ const take = (pattern) => {
 
 const [plan] = take(/<!--\s*PLAN:[\s\S]*?-->\n?/);
 const [registry] = take(/<script type="application\/json" id="prototype-variants">[\s\S]*?<\/script>\n?/);
-if (!plan) throw new Error(`${input}: no <!-- PLAN: … --> line`);
 if (!registry) throw new Error(`${input}: no prototype-variants registry`);
 JSON.parse(registry.replace(/^<script[^>]*>|<\/script>\s*$/g, ''));
 const headExtra = take(/<style[\s\S]*?<\/style>\n?|<script\b[^>]*\bsrc=[^>]*><\/script>\n?/g);
@@ -54,7 +54,7 @@ if (values.shell !== undefined) {
     const footer = shell.slice(shell.indexOf('<footer'), shell.indexOf('</footer>') + '</footer>'.length);
     html = html.replace(/<!-- ===== Page frame[\s\S]*?<\/header>/, () => top).replace('</main>', () => `</main>\n${footer}`);
 }
-html = fill(html, '<!-- PLAN: PLAN_LINE -->', plan.trim());
+html = fill(html, '<!-- PLAN: PLAN_LINE -->', plan?.trim() ?? '');
 html = fill(html, 'THEME_CSS', asset('theme.css').trim());
 html = fill(html, 'HEAD_EXTRA', headExtra.map((part) => part.trim()).join('\n'));
 html = fill(html, 'REGISTRY', registry.replace(/^<script[^>]*>\n?|\n?<\/script>\s*$/g, '').trim());
