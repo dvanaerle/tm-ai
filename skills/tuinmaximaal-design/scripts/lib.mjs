@@ -1,4 +1,4 @@
-// Shared helpers for shoot.mjs and the bento scripts. Playwright is never bundled: it is resolved from the
+// Shared helpers for shoot.mjs, the bento scripts and the ablation grader. Playwright is never bundled: it is resolved from the
 // current directory, then from this skill's own location (a repo that links the skill), then from the global
 // packages, so no install is needed where the environment provides it.
 import { execFileSync } from 'node:child_process';
@@ -38,4 +38,17 @@ export function args(argv = process.argv.slice(2)) {
     else rest.push(argv[i]);
   }
   return { flags, rest };
+}
+
+// Long-string stress: puts the longest German product name in the visible variant's first h1 or h2 and returns
+// how many pixels the page then overflows sideways.
+export const LONG_DE = 'Aluminium-Terrassenüberdachung mit Schiebewänden aus Sicherheitsglas, anthrazit, 5,06 × 3,00 m';
+export function longStringOverflow(page) {
+  return page.evaluate((name) => {
+    const scope = [...document.querySelectorAll('[data-variant]')].find((s) => s.getClientRects().length) || document.body;
+    const heading = scope.querySelector('h1') || scope.querySelector('h2');
+    if (!heading) return 0;
+    heading.textContent = name;
+    return document.documentElement.scrollWidth - window.innerWidth;
+  }, LONG_DE);
 }

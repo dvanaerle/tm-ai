@@ -28,7 +28,10 @@ jobs:
           node-version: 22
 
       - name: Check the skills
-        run: node tools/check-skills.mjs
+        run: |
+          npm ci
+          npm run skills:check
+          npm test
 
       - name: Pick the version
         id: version

@@ -1,0 +1,108 @@
+// The static house-style lint (scripts/rules.mjs) and check-prototype.mjs.
+import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { lint } from '../../skills/tuinmaximaal-design/scripts/rules.mjs';
+
+const skill = join(import.meta.dirname, '../../skills/tuinmaximaal-design');
+const fixture = (name) => readFileSync(join(import.meta.dirname, 'fixtures', name), 'utf8');
+const errors = (html) => lint(html).filter((f) => f.level === 'error').map((f) => f.rule);
+
+test('eval 8: every planted violation in the sloppy block is an error', () => {
+    const found = new Set(errors(fixture('sloppy-block.html')));
+    for (const rule of ['orange-action', 'side-stripe', 'gradient-text', 'nested-box', 'boxed-content', 'quote-cta', 'shadow']) {
+        assert.ok(found.has(rule), `missing ${rule}; found ${[...found].join(', ')}`);
+    }
+});
+
+test('a block in the house style has no errors or warnings', () => {
+    assert.deepEqual(lint(fixture('clean-block.html')), []);
+});
+
+const cases = [
+    ['arbitrary-value', '<div class="p-[13px]"></div>'],
+    ['has-variant', '<label class="has-[:checked]:bg-white"></label>'],
+    ['button-size', '<a class="btn btn-primary btn-size-lg">Go</a>'],
+    ['off-palette', '<p class="text-gray-500">x</p>'],
+    ['off-palette', '<div class="bg-black/50"></div>'],
+    ['surface', '<div class="bg-tmx-secondary-bone"></div>'],
+    ['orange-text', '<a class="text-tmx-primary-orange">Lees meer</a>'],
+    ['gradient', '<div class="bg-linear-to-r from-tmx-secondary-beige to-tmx-secondary-sand"></div>'],
+    ['glass', '<div class="backdrop-blur-md bg-white/60"></div>'],
+    ['dark-theme', '<div class="dark:bg-tmx-primary-green"></div>'],
+    ['container', '<img class="w-screen" src="x.jpg" alt="">'],
+    ['font', '<p class="font-serif">x</p>'],
+    ['motion', '<div class="transition-colors duration-500"></div>'],
+    ['motion', '<div class="animate-bounce"></div>'],
+    ['type-size', '<h1 class="text-4xl">x</h1>'],
+    ['type-size', '<h1 class="text-8">x</h1>'],
+    ['tilt', '<span class="rotate-3 bg-price">x</span>'],
+    ['old-price', '<del class="line-through bg-price -rotate-2">€ 99</del>'],
+    ['heading-weight', '<h3 class="font-black">x</h3>'],
+    ['message-border', '<div class="message border border-tmx-status-info">x</div>'],
+    ['coloured-border', '<div class="rounded-2 border border-tmx-neutral-lightGrey bg-container-beige p-6">x</div>'],
+    ['inline-style', '<p style="color:#ff8000">x</p>'],
+    ['inline-style', '<style type="text/tailwindcss">.x { color: #123456; }</style>'],
+    ['quote-cta', '<button class="btn btn-secondary">Offerte aanvragen</button>'],
+    ['eyebrow', '<p class="uppercase paragraph-sm">Nieuw</p><h2>Veranda</h2>'],
+    ['emoji', '<li>✅ 10 jaar garantie</li>'],
+];
+for (const [rule, html] of cases) {
+    test(`${rule}: ${html}`, () => assert.ok(errors(html).includes(rule), `expected ${rule}, got ${errors(html).join(', ') || 'none'}`));
+}
+
+const allowed = [
+    ['the image-tile scrim', '<div class="bg-gradient-to-br from-tmx-primary-black/60 via-transparent to-transparent"></div>'],
+    ['the read-more fade', '<div class="bg-gradient-showMore"></div>'],
+    ['the intro link card', '<a class="rounded-2 border-2 border-r-0 border-tmx-secondary-sand bg-container-beige p-6">x</a>'],
+    ['white cards in a beige box', '<div class="rounded-2 bg-container-beige p-6"><div class="rounded-2 bg-white p-4">x</div></div>'],
+    ['a colour swatch', '<span class="size-4 rounded-full" style="background:#3b3b3b"></span>'],
+    ['a chevron turning', '<svg class="rotate-180"></svg>'],
+    ['stone neutrals', '<p class="text-stone-600 border-stone-200">x</p>'],
+    ['a selected thumbnail', '<button class="border-2 border-tmx-primary-green bg-container-beige">x</button>'],
+];
+for (const [name, html] of allowed) {
+    test(`allowed: ${name}`, () => assert.deepEqual(errors(html), []));
+}
+
+test('check-prototype: a built prototype in the house style passes, its frame and switcher exempt', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'tm-proto-'));
+    const variants = fixture('variants-clean.variants.html').replaceAll('<div>FIXTURE</div>', `<div>${fixture('clean-block.html')}</div>`);
+    writeFileSync(join(dir, 'p-v1.variants.html'), variants);
+    execFileSync('node', [join(skill, 'scripts/new-prototype.mjs'), join(dir, 'p-v1.variants.html')]);
+    const run = spawnSync('node', [join(skill, 'scripts/check-prototype.mjs'), join(dir, 'p-v1.html')], { encoding: 'utf8' });
+    assert.equal(run.status, 0, run.stdout);
+});
+
+test('check-prototype --snippet: exits 1 on the sloppy block and names each rule', () => {
+    const run = spawnSync('node', [join(skill, 'scripts/check-prototype.mjs'), '--snippet', join(import.meta.dirname, 'fixtures/sloppy-block.html')], { encoding: 'utf8' });
+    assert.equal(run.status, 1);
+    assert.match(run.stdout, /quote-cta/);
+});
+
+test('tilt: -rotate-2 on a theme highlight doubles the tilt', () => {
+    assert.ok(errors('<span class="heading-highlight -rotate-2">x</span>').includes('tilt'));
+});
+
+test('check-prototype: layout classes on a variant section are an error, overflow-hidden is not', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'tm-proto-'));
+    const build = (section) => {
+        writeFileSync(join(dir, 'p-v1.variants.html'), fixture('variants-clean.variants.html').replace('<section data-variant="A">', section));
+        execFileSync('node', [join(skill, 'scripts/new-prototype.mjs'), join(dir, 'p-v1.variants.html')]);
+        return spawnSync('node', [join(skill, 'scripts/check-prototype.mjs'), join(dir, 'p-v1.html')], { encoding: 'utf8' });
+    };
+    assert.match(build('<section data-variant="A" class="grid gap-4">').stdout, /layout classes on the section/);
+    assert.doesNotMatch(build('<section data-variant="A" class="overflow-hidden">').stdout, /layout classes/);
+});
+
+test('purchase-path: a configurator action beside a cart action warns; either alone does not', () => {
+    const warns = (html) => lint(html).filter((f) => f.level === 'warn').map((f) => f.rule);
+    const configurator = '<a class="btn btn-primary" href="#">Stel je veranda samen</a>';
+    const cart = '<button class="btn btn-secondary">In winkelwagen</button>';
+    assert.ok(warns(configurator + cart).includes('purchase-path'));
+    assert.ok(!warns(configurator).includes('purchase-path'));
+    assert.ok(!warns(cart).includes('purchase-path'));
+});
