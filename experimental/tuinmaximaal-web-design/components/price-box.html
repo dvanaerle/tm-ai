@@ -1,17 +1,13 @@
 <!-- SHEET: price-box
-     Use: DESIGN.md → Components → Price box.
+     Use: pick the block by component (product tile, image tile or promo label, buy box), never the global price token; in a table the price is black-weight text.
      Theme classes: price-box, special-price, old-price, price-container, price, price-label,
      final-price, product-info-main, buy-box-wrapper.
-     Prototype-only classes (tools/design-sync/components/price-box.css): promo-price, promo-price-from, promo-price-amount, promo-price-old;
-     buy-box and the price-row rules on .buy-box (from PR #277); from
-     tools/design-sync/components/info-disclosure.css: info-toggle, disclosure, price-info, buy-box-copy.
-     Source: the theme's product-prices.css; the tile markup is Magento_Catalog product/price/final_price.phtml; the buy box's
-     price row is PR #277 (feature/249-pdp-buy-box): product-info.phtml's price group around product/view/price.phtml, inside
-     product-detail-page.phtml's .buy-box-wrapper, with product-page.css and the 24px chip from its product-prices.css. The
-     promo chip is the theme's promo-banner label. -->
+     Prototype-only classes (tools/design-sync/components/price-box.css): promo-price, promo-price-from, promo-price-amount, promo-price-old,
+     buy-box and the price-row rules on .buy-box; from tools/design-sync/components/info-disclosure.css: info-toggle, disclosure,
+     price-info, buy-box-copy. -->
 
 <!-- COMPONENT: price-box-tile
-     The product tile's price: 16px weight 900 on the orange chip. -->
+     The product tile's price. -->
 <div class="price-box flex-wrap gap-y-1">
     <span class="price-container">
         <span class="price">[PLACEHOLDER: price]</span>
@@ -19,8 +15,7 @@
 </div>
 
 <!-- COMPONENT: price-box-tile-old
-     A product tile on sale: the struck old price (16px medium) shows before the chip; .special-price comes first in the
-     markup and the theme reorders it. flex-wrap lets the chip drop under the old price in a narrow tile. -->
+     A product tile on sale: the struck old price before the chip. -->
 <div class="price-box flex-wrap gap-y-1">
     <span class="special-price">
         <span class="price-container">
@@ -37,15 +32,14 @@
 </div>
 
 <!-- COMPONENT: price-box-promo
-     The image tile and the promo labels (main banner, promo banner, content slider): "vanaf" plus a 24px amount. -->
+     The image tile and the promo labels (main banner, promo banner, content slider): "vanaf" plus the amount. -->
 <p class="promo-price">
     <span class="promo-price-from">vanaf</span>
     <span class="promo-price-amount">[PLACEHOLDER: price]</span>
 </p>
 
 <!-- COMPONENT: price-box-promo-old
-     A promo label on sale: the struck old price sits flat before the chip, in the text colour around it
-     (white on the image tile's scrim, green elsewhere). -->
+     A promo label on sale: the struck old price flat before the chip. -->
 <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
     <s class="promo-price-old"><span class="sr-only">Normale prijs</span> [PLACEHOLDER: old price]</s>
     <p class="promo-price">
@@ -55,10 +49,9 @@
 </div>
 
 <!-- COMPONENT: price-box-buy-box
-     The product page's price row, right under the H1: the page's largest chip (24px), "Incl. btw" and the (i) button whose
-     panel says what the price includes (`@components/info-disclosure.html#info-disclosure`). No shipping line: on the PDP delivery cost comes
-     from the postcode check in the delivery row. The theme sizes the chip through .product-info-main .buy-box-wrapper, so keep
-     the wrappers; .buy-box holds the H1, this row, the sibling switcher, the actions and the rows (`@pages/pdp.html#pdp-buy-box`). -->
+     The product page's main price, right under the H1, with "Incl. btw" and the (i) that says what the price includes
+     (`@components/info-disclosure.html#info-disclosure`); the sticky buy bar repeats it. Keep the wrappers: the theme sizes the
+     chip through them. It sits in `@pages/pdp.html#pdp-buy-box`. -->
 <div class="product-info-main">
     <div class="buy-box-wrapper rounded-2 bg-tmx-neutral-white p-4 md:p-6 lg:p-8">
         <div class="buy-box flex flex-col gap-6">
@@ -87,8 +80,7 @@
 </div>
 
 <!-- COMPONENT: price-box-buy-box-old
-     The price row on sale: "Vanaf" over the struck old price (16px semibold green, 20px from md), then the chip, the label
-     and the (i) button. "Incl. btw" and the (i) stay together and wrap below the chip as one group. -->
+     The price row on sale: "Vanaf" over the struck old price, then the chip, the label and the (i). -->
 <div class="product-info-main">
     <div class="buy-box-wrapper rounded-2 bg-tmx-neutral-white p-4 md:p-6 lg:p-8">
         <div class="buy-box flex flex-col gap-6">

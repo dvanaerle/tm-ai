@@ -1,6 +1,6 @@
 ---
 name: tuinmaximaal-email
-description: Design Tuinmaximaal or Gumax emails in the house style, from a brief to a reviewable prototype and finished table HTML (MJML where available). Use for new campaign, service or transactional emails, redesigns of an existing email, and feedback rounds on one.
+description: Design Tuinmaximaal emails in the design system, from a brief to a reviewable prototype and finished table HTML (MJML where available). Use for new campaign, service or transactional emails, redesigns of an existing email, and feedback rounds on one.
 ---
 
 # Tuinmaximaal email
@@ -34,7 +34,7 @@ Done when every field is filled or marked open, and the user confirms the brief.
 
 Write `<name>-v1.html`: table HTML at 600px wide with inline styles, the way MJML outputs it. Where the `mjml` compiler runs, write `<name>-v1.mjml` instead, following [references/mjml.md](references/mjml.md), and compile it to the HTML.
 
-**House style**, as values (email clients drop classes and variables):
+**Design system**, as values (email clients drop classes and variables):
 
 | Role | Value |
 |---|---|

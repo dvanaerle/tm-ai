@@ -1,13 +1,11 @@
 <!-- SHEET: faq
-     Use: DESIGN.md → Components → Content patterns.
+     Use: questions and answers, one question per row, below the grid or the product sections, on white.
      Theme classes: none.
      Prototype-only classes (tools/design-sync/components/accordion.css): accordion, accordion-summary, accordion-title, accordion-toggle,
-     accordion-toggle-bar, accordion-content.
-     Source: Figma Tuinmaximaal Design System → 02 Components → Accordion (2255:4447; rows 642:7370 closed, 642:7411 open).
-     No JS: each row is a <details>, built from the accordion sheet (components/accordion.html); hover and focus are described there. -->
+     accordion-toggle-bar, accordion-content. -->
 
 <!-- COMPONENT: faq-list
-     Below the grid or the product sections, on white: one outlined row per question, gap-2. All rows start closed. -->
+     One outlined row per question; all rows start closed. -->
 <div class="grid gap-2">
     <details class="accordion">
         <summary class="accordion-summary">
@@ -33,7 +31,7 @@
 </div>
 
 <!-- COMPONENT: faq-item-open
-     One row, open (the open attribute): the minus toggle and the answer under the question. -->
+     One row, open (the open attribute). -->
 <details class="accordion" open>
     <summary class="accordion-summary">
         <span class="accordion-title">[PLACEHOLDER: question]</span>

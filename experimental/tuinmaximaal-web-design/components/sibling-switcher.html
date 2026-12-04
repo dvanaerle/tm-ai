@@ -1,21 +1,16 @@
 <!-- SHEET: sibling-switcher
-     Use: DESIGN.md → Components → Product page.
-     Theme classes: none on main.
+     Use: size and colour on the product page: each option links to its sibling product, and a pick loads that page.
+     Theme classes: none.
      Prototype-only classes (tools/design-sync/components/sibling-switcher.css): sibling-switcher, sibling-switcher-field,
      sibling-switcher-label, sibling-switcher-button, sibling-switcher-value, sibling-switcher-chevron, sibling-switcher-spinner,
      sibling-switcher-options, sibling-switcher-option, sibling-switcher-check, sibling-switcher-price, sibling-switcher-colour,
      sibling-switcher-colour-line, sibling-switcher-colour-name, sibling-switcher-swatches, sibling-switcher-swatch,
-     sibling-switcher-swatch-dot (from PR #277).
-     Source: PR #277 (feature/249-pdp-buy-box), Tuinmaximaal_SiblingSwitcher's sibling-switcher.phtml. Its look is utility
-     classes on the markup; the parts here carry them. Alpine (siblingSwitcher) keeps the labels, links and loading state in
-     step; the blocks below show each state as static markup.
-     Each option is a link to its sibling product (PRODUCT.md → Catalogue), aria-current="page" marks this page, and a pick loads the sibling page. An option without a sibling
-     in this family is left out (the theme renders it with hidden). Size axes come first, two per row; the colour axis spans
-     the row. The axes and their labels come from the family config (Breedte, Diepte, Doorloophoogte, Daktype, Kleur …). -->
+     sibling-switcher-swatch-dot.
+     aria-current="page" marks this page; an option without a sibling is left out. The axes and their labels come from the
+     product family (Breedte, Diepte, Doorloophoogte, Daktype, Kleur …). Each state is static markup. -->
 
 <!-- COMPONENT: sibling-switcher
-     Closed. The button opens its list as a popover (popovertarget, no script needed), anchored under the field.
-     The swatch fill is the colour's hex from the switcher's colour map, set inline by the theme; the bg classes stand in. -->
+     Closed. The button opens its list as a popover. The swatch fill is the colour's own hex; the bg classes stand in. -->
 <div class="sibling-switcher">
     <div class="sibling-switcher-field" data-sibling-axis="width">
         <span id="sibling-switcher-width-label" class="sibling-switcher-label">Breedte</span>
@@ -58,16 +53,13 @@
             <li><a href="#" class="sibling-switcher-swatch"><span class="sr-only">[PLACEHOLDER: colour]</span><span class="sibling-switcher-swatch-dot bg-tmx-primary-black" aria-hidden="true"></span></a></li>
         </ul>
     </div>
-    <!-- The live region announces the sibling that is loading; the hidden line explains a held pick (a second pick while
-         the first page loads opens the page of the first choice). -->
+    <!-- The live region announces the sibling that is loading; the hidden line explains a held pick. -->
     <p class="sr-only" aria-live="polite"></p>
     <p id="sibling-switcher-held" hidden>Opent eerst de pagina van uw keuze</p>
 </div>
 
 <!-- COMPONENT: sibling-switcher-open
-     A size list open: the field gets the green border and inset outline, the chevron turns, and each sibling shows its
-     price; this page has the tick and bold text. The list hangs over what follows, like the theme's popover; the margin
-     under this block only keeps it clear of the next block in the sheet. -->
+     A size list open, each sibling with its price; this page has the tick. The margin under this block is for the sheet only. -->
 <div class="sibling-switcher mb-60">
     <div class="sibling-switcher-field" data-sibling-axis="width" data-open>
         <span id="sibling-switcher-open-width-label" class="sibling-switcher-label">Breedte</span>
@@ -96,8 +88,7 @@
 </div>
 
 <!-- COMPONENT: sibling-switcher-loading
-     After a pick, while the sibling page loads: data-loading on the field swaps the chevron for a spinner, and the button
-     already shows the picked value. -->
+     After a pick, while the sibling page loads: a spinner, and the button already shows the picked value. -->
 <div class="sibling-switcher">
     <div class="sibling-switcher-field" data-sibling-axis="width" data-loading>
         <span id="sibling-switcher-loading-width-label" class="sibling-switcher-label">Breedte</span>
@@ -119,8 +110,7 @@
 </div>
 
 <!-- COMPONENT: sibling-switcher-colour-loading
-     A colour picked: the name already shows the new colour and a spinner follows it; the ring stays on this page's swatch
-     until the sibling page has loaded. -->
+     A colour picked: the new colour's name and a spinner; the ring stays on this page's swatch until the sibling page has loaded. -->
 <div class="sibling-switcher">
     <div class="sibling-switcher-colour" data-sibling-axis="color" data-loading>
         <p class="sibling-switcher-colour-line">

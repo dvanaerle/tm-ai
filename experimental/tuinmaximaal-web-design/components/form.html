@@ -1,20 +1,14 @@
 <!-- SHEET: form
-     Use: DESIGN.md → Components → Forms.
+     Use: text fields, selects, checkboxes and radios; a short form is one fieldset with one primary action.
      Theme classes: heading-6.
      Prototype-only classes (tools/design-sync/components/form.css): input-field, input-field-label, input-field-required,
      input-field-info, input-field-hint, input-field-box, input-field-box-textarea, input-field-box-prefixed, input-field-control,
      input-field-icon, input-field-status, input-field-chevron, input-field-prefix, input-field-inset, input-field-addon,
      input-field-error, input-field-warning, input-field-success, check-radio, check-radio-sm, check-radio-lg, check-radio-circle,
      check-field, check-field-sm, check-field-lg, check-field-text, check-field-label, check-field-hint; from
-     tools/design-sync/components/button.css: button, button-primary (the fieldset's submit, Size=M).
-     Source: Figma Tuinmaximaal Design System → 02 Components → Input (Input field 1331:14308, Textarea input field 1333:20196),
-     Checkboxes and radiobuttons (Base/_CheckRadio 1412:30587, Checkbox 1420:30806, Radiobutton 1420:31898, Checkcircle 1420:32473)
-     and Dropdowns (Dropdown button 1343:22101). Figma wins over the theme's .field, .form-input, .form-select, .form-textarea and
-     .field.choice: 15/22 field text, a grey 4px focus ring, Warning feedback, a triangle error icon, plain hint text with no icon,
-     a #E3E3E3 choice border and the grey focus ring on choices.
-     Every input has a label with a matching for/id; ids in a copied block must stay unique on the page.
-     Hover, focus and active are CSS states, not blocks: hover and active darken the border to #636363, focus adds the 4px ring
-     (grey, or the status colour at 20% on a field with feedback). -->
+     tools/design-sync/components/button.css: button, button-primary.
+     Differs from the live theme (.field, .form-input, .form-select, .form-textarea, .field.choice): theme work.
+     Every input has a label with a matching for/id; ids in a copied block must stay unique on the page. -->
 
 <!-- COMPONENT: form-field
      The default text field: label, the box, a hint under it. Drop the hint when there is nothing to add. -->
@@ -27,7 +21,7 @@
 </div>
 
 <!-- COMPONENT: form-field-filled
-     The same box with an entered value: green text at 90%. -->
+     The same field with an entered value. -->
 <div class="input-field">
     <label class="input-field-label" for="form-field-filled">Naam</label>
     <div class="input-field-box">
@@ -36,8 +30,7 @@
 </div>
 
 <!-- COMPONENT: form-field-error
-     .input-field-error: red border, the red triangle in the field, the message in red under it. aria-invalid and
-     aria-describedby tie the message to the input; the message names the fix. Focus draws a red ring at 20%. -->
+     An error: aria-invalid and aria-describedby tie the message to the input; the message names the fix. -->
 <div class="input-field input-field-error">
     <label class="input-field-label" for="form-field-error">E-mailadres</label>
     <div class="input-field-box">
@@ -49,8 +42,7 @@
 </div>
 
 <!-- COMPONENT: form-field-warning
-     .input-field-warning: the value is accepted but worth a second look. Orange border, the orange alert circle, the note
-     in orange under the field. A plain hint is form-field's grey hint, not this. -->
+     The value is accepted but worth a second look. A plain hint is form-field's grey hint, not this. -->
 <div class="input-field input-field-warning">
     <label class="input-field-label" for="form-field-warning">Postcode</label>
     <div class="input-field-box">
@@ -61,7 +53,7 @@
 </div>
 
 <!-- COMPONENT: form-field-success
-     .input-field-success: a field that passed validation. Green border, the green check circle, the note in green. -->
+     A field that passed validation. -->
 <div class="input-field input-field-success">
     <label class="input-field-label" for="form-field-success">E-mailadres</label>
     <div class="input-field-box">
@@ -73,7 +65,7 @@
 </div>
 
 <!-- COMPONENT: form-field-disabled
-     The whole field at 50%, label and hint included. A dimmed hint fails contrast, so a disabled field drops its hint. -->
+     A disabled field drops its hint (a dimmed hint fails contrast). -->
 <div class="input-field">
     <label class="input-field-label" for="form-field-disabled">Postcode</label>
     <div class="input-field-box">
@@ -82,7 +74,7 @@
 </div>
 
 <!-- COMPONENT: form-field-required
-     Not in -->
+     A required field: required on the input. -->
 <div class="input-field input-field-required">
     <label class="input-field-label" for="form-field-required">Naam</label>
     <div class="input-field-box">
@@ -91,8 +83,7 @@
 </div>
 
 <!-- COMPONENT: form-field-icons
-     A leading icon (24px grey) says what goes in; the trailing help icon (20px info blue) and the label's info button
-     open an explanation. Both icons are optional; use them only when they help. -->
+     An optional leading icon says what goes in; the trailing help icon and the label's info button open an explanation. -->
 <div class="input-field">
     <div class="flex items-center gap-1.5">
         <label class="input-field-label" for="form-field-icons">Afmeting</label>
@@ -109,7 +100,7 @@
 </div>
 
 <!-- COMPONENT: form-field-prefix
-     Leading text: a fixed start the shopper doesn't type (https://, €). The input part carries the feedback border. -->
+     Leading text the shopper doesn't type (https://, €). -->
 <div class="input-field">
     <label class="input-field-label" for="form-field-prefix">Website</label>
     <div class="input-field-box input-field-box-prefixed">
@@ -155,9 +146,7 @@
 </div>
 
 <!-- COMPONENT: form-select
-     A native select in the dropdown box: value 15/22 green, grey chevron 20px. The first option asks the question.
-     Error, warning and success work as on form-field (border and hint colour; no status icon in a dropdown).
-     The open list with images, icons or trailing text: components/dropdown.html. -->
+     A native select for a plain choice; the first option asks the question. Feedback works as on form-field, without an icon. -->
 <div class="input-field input-field-required">
     <label class="input-field-label" for="form-select-topic">Onderwerp</label>
     <div class="input-field-box">
@@ -184,7 +173,7 @@
 </div>
 
 <!-- COMPONENT: form-textarea
-     A 160px box. Feedback works as on form-field, without an icon. -->
+     Longer text. Feedback works as on form-field, without an icon. -->
 <div class="input-field">
     <label class="input-field-label" for="form-textarea-question">Uw vraag</label>
     <div class="input-field-box input-field-box-textarea">
@@ -203,8 +192,7 @@
 </div>
 
 <!-- COMPONENT: form-checkbox
-     M (20px), the default: unchecked, checked, with a hint, disabled unchecked, disabled checked. The label is 14/20
-     medium, semibold once checked. Indeterminate is not in -->
+     The default checkbox: unchecked, checked, with a hint, disabled unchecked, disabled checked. -->
 <div class="flex flex-col gap-3">
     <label class="check-field">
         <input class="check-radio" type="checkbox" name="options[]" value="1">
@@ -232,7 +220,7 @@
 </div>
 
 <!-- COMPONENT: form-checkbox-sizes
-     S (16px, 8px gap) for dense lists such as filters, L (24px, 15/22 label) for a single consent line. Unchecked, then checked. -->
+     S for dense lists such as filters, L for a single consent line. -->
 <div class="grid gap-3 sm:grid-cols-2">
     <label class="check-field check-field-sm">
         <input class="check-radio check-radio-sm" type="checkbox" name="sizes[]" value="s1">
@@ -265,8 +253,7 @@
 </div>
 
 <!-- COMPONENT: form-checkbox-info
-     An info button after the label opens an explanation. A button can't sit inside a label, so the row is a div and
-     the label points at the input with for/id. -->
+     An info button after the label: the row is a div (a button can't sit inside a label) and the label uses for/id. -->
 <div class="check-field">
     <input class="check-radio" type="checkbox" id="form-checkbox-info" name="assembly" value="1" aria-describedby="form-checkbox-info-hint">
     <div class="check-field-text">
@@ -281,7 +268,7 @@
 </div>
 
 <!-- COMPONENT: form-radio
-     One choice from a few: a fieldset with a legend. M radios with the green dot; the last option is disabled. -->
+     One choice from a few: a fieldset with a legend; the last option is disabled. -->
 <fieldset>
     <legend class="heading-6">[PLACEHOLDER: question]</legend>
     <div class="flex flex-col gap-3">
@@ -310,7 +297,7 @@
 </fieldset>
 
 <!-- COMPONENT: form-radio-sizes
-     S and L radios, checked and unchecked; a disabled checked radio keeps a pale dot. -->
+     S and L radios, checked and unchecked. -->
 <fieldset>
     <legend class="heading-6">[PLACEHOLDER: question]</legend>
     <div class="grid gap-3 sm:grid-cols-3">
@@ -330,8 +317,7 @@
 </fieldset>
 
 <!-- COMPONENT: form-check-circle
-     A checkbox drawn round with a check: for picking several items in a visual list (extras, colours). It is a checkbox,
-     so it toggles on its own; never use it for one-of-many. -->
+     A round checkbox for picking several items in a visual list (extras, colours); never for one of many. -->
 <div class="flex flex-col gap-3">
     <label class="check-field">
         <input class="check-radio check-radio-circle" type="checkbox" name="extras[]" value="1" checked>
@@ -348,7 +334,7 @@
 </div>
 
 <!-- COMPONENT: form-fieldset
-     A short form: one fieldset with a legend, fields at gap-4, one primary action. Cap the width at a reading column. -->
+     A short form: one fieldset with a legend, one primary action, at most a reading column wide. -->
 <form action="#" method="post" class="max-w-2xl">
     <fieldset>
         <legend class="heading-6">Uw gegevens</legend>

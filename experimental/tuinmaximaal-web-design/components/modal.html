@@ -1,22 +1,13 @@
 <!-- SHEET: modal
-     Use: DESIGN.md → Components → Overlays.
+     Use: a short confirmation or warning that needs a decision before the visitor goes on; content that fits in the page stays in the page.
      Theme classes: none.
      Prototype-only classes (tools/design-sync/components/modal.css): modal-backdrop, modal, modal-body, modal-icon, modal-message,
      modal-title, modal-text, modal-actions; from tools/design-sync/components/button.css: button, button-primary, button-secondary.
-     Source: Figma Tuinmaximaal Design System → 02 Components → Modals (ui_modal 1495:12618: Breakpoint=lg 1495:12615,
-     Breakpoint=sm 1495:12617, Breakpoint=xs 1495:12616). Figma wins over DESIGN.md's shadow-arrow for overlays: the box carries
-     Figma's Shadow/xl (shadow-xl). Figma's slate-800 title and slate-600 text have no theme token: tmx-primary-black and
-     tmx-neutral-grey stand in. Figma has no close button: the two actions close the modal, and Escape does too.
-     The actions are the Figma buttons (button.html, Size=M secondary and primary), not the theme's .btn.
-     One responsive modal: the backdrop is a query container, so the layout follows Figma's breakpoints by its width
-     (xs: stacked full-width actions; sm, from 672px: centred, two equal actions; lg, from 1024px: icon left, actions right).
-     Shown statically: in a page the backdrop is a <dialog> opened with showModal() (its ::backdrop dims the page) or a fixed
-     inset-0 layer; here it is a relative box so it stays in the gallery.
-     Ids in a copied block must stay unique on the page. -->
+     The two actions and Escape close it. Shown statically: in a page the backdrop is a <dialog> opened with showModal() or a
+     fixed inset-0 layer. Ids in a copied block must stay unique on the page. -->
 
 <!-- COMPONENT: modal
-     A short confirmation or warning that needs a decision before the visitor goes on: warning icon, title, one or two lines,
-     a secondary and a main action. Never for content that fits in the page. -->
+     Warning icon, title, one or two lines, a secondary and a main action. -->
 <div class="modal-backdrop">
     <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-text">
         <div class="modal-body">

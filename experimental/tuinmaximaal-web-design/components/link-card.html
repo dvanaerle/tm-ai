@@ -1,22 +1,15 @@
 <!-- SHEET: link-card
-     Use: DESIGN.md → Components → Content patterns.
+     Use: intro link cards in the beige intro only, three in a row; upsell link cards to a related page or offer inside the section it belongs to, at most max-w-xl in running content.
      Theme classes: container.
      Prototype-only classes (tools/design-sync/components/link-card.css): intro-link-card, intro-link-card-body, intro-link-card-title,
      intro-link-card-link, intro-link-card-media, upsell-link-card, upsell-link-card-body, upsell-link-card-link,
      upsell-link-card-text, upsell-link-card-media, upsell-link-card-drawing, upsell-link-card-on-surface, upsell-link-card-pair,
      image-placeholder.
-     Source: Figma Tuinmaximaal Design System → 02 Components → Cards (ui_card_c_upsell 6838:38528, ui_card_c_upsell-on-surface
-     6842:32723; property breakpoint xs 376px, sm 640px, lg 1024px wide, followed with a container query on the card).
-     Figma's card has no arrow after the title and a #E3E3E3 (tmx-neutral-lightGrey) outline. Figma shows no states: hover
-     (darker border, underlined title, photo zoom), pressed, the focus outline and the line-drawing variant come from the
-     accepted PDP prototype.
-     The intro link card has no Figma component: it is the theme's image-text content type (content-types/image-text-content.css:
-     sand contentBlock border, 138px photo from sm, min-h-33). DESIGN.md wins over the theme's 1px all-round border and its
-     #8BA407 resting link colour (2.7:1 on beige: hover only).
-     The card's link's ::after stretches over the card, so the whole card is the hit area; keep other links out of it. -->
+     The intro link card differs from the live theme (its image-text content type): theme work.
+     The link's ::after makes the whole card the hit area; keep other links out of it. -->
 
 <!-- COMPONENT: link-card-intro
-     One intro link card: beige, sand border on three sides, photo flush right. Only inside the beige intro. -->
+     One intro link card. Only inside the beige intro. -->
 <article class="intro-link-card">
     <div class="intro-link-card-body">
         <h2 class="intro-link-card-title">[PLACEHOLDER: page or category name]</h2>
@@ -31,7 +24,7 @@
 </article>
 
 <!-- COMPONENT: link-card-intro-row
-     The beige intro band (full width, content contained) with the H1, the intro text and the link cards, three in a row from lg. -->
+     The beige intro band with the H1, the intro text and the link cards, three in a row from lg. -->
 <section class="bg-tmx-secondary-beige py-8">
     <div class="container flex flex-col gap-6">
         <div class="flex max-w-prose flex-col gap-3">
@@ -69,11 +62,7 @@
 </section>
 
 <!-- COMPONENT: link-card-upsell
-     One upsell link card to a related page or offer (samplepakket, showroom, vergunning, inmeethulp, montagepartner) inside
-     the section it belongs to, on white: a 1px light-grey outline, text left, a 140px photo flush right at full card height,
-     at least 108px tall. The olive title is the link; its ::after covers the card. 16px padding and a 14/20 title; from 30rem
-     of card width 20px and 15/22. Hover darkens the border, underlines the title and zooms the photo; pressed fills the card.
-     The card fills its column; max-w-xl keeps it at most 36rem, as DESIGN.md asks (never full width). -->
+     One upsell link card to a related page or offer (samplepakket, showroom, vergunning, inmeethulp, montagepartner), on white. -->
 <article class="upsell-link-card max-w-xl">
     <div class="upsell-link-card-body">
         <a href="#" class="upsell-link-card-link">[PLACEHOLDER: card title, the page's promise]</a>
@@ -85,8 +74,7 @@
 </article>
 
 <!-- COMPONENT: link-card-upsell-drawing
-     The same card with a line drawing instead of a photo (vergunning, inmeethulp): contained on white with 8px padding.
-     Not in Figma (v14 PDP); the card itself is ui_card_c_upsell (6838:38528). -->
+     The same card with a line drawing instead of a photo (vergunning, inmeethulp). -->
 <article class="upsell-link-card max-w-xl">
     <div class="upsell-link-card-body">
         <a href="#" class="upsell-link-card-link">[PLACEHOLDER: card title]</a>
@@ -98,7 +86,7 @@
 </article>
 
 <!-- COMPONENT: link-card-upsell-on-surface
-     The upsell link card on a beige or sand band: white without an outline, the change of surface separates it. -->
+     The upsell link card on a beige or sand band, without an outline. -->
 <div class="bg-tmx-secondary-beige p-6">
     <article class="upsell-link-card upsell-link-card-on-surface max-w-xl">
         <div class="upsell-link-card-body">
@@ -112,8 +100,7 @@
 </div>
 
 <!-- COMPONENT: link-card-upsell-pair
-     Two upsell link cards side by side, each at most 36rem and left aligned; they stack without a breakpoint once a card
-     would drop under 22rem. -->
+     Two upsell link cards side by side; they stack once a card gets too narrow. -->
 <div class="upsell-link-card-pair">
     <article class="upsell-link-card">
         <div class="upsell-link-card-body">

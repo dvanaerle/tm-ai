@@ -7,7 +7,7 @@ The feedback table in a project's brief overrides any of these rules. The patter
 - **One idea per tile.** A short heading (one accent word at most), one visual, and a number only when the number is the point.
 - **Bleed.** An image or UI fills its tile and runs off the edge; the tile clips it, and nothing reaches into a neighbour. A screenshot runs off one edge rather than floating with a thin margin.
 - **A sheet, not a page.** The tiles are the whole design.
-- **Flat brand accents.** A few accent tiles in flat house colours; the template's hues only (the pill-cloud edge fade is the one gradient).
+- **Flat brand accents.** A few accent tiles in flat design-system colours; the template's hues only (the pill-cloud edge fade is the one gradient).
 - **Every number gets a visual**: a bar, a calendar, a device, a counter. Show only numbers the audience can judge (commit counts across people are not).
 - **The work is the subject.** The presenter's name, if any, stays small.
 

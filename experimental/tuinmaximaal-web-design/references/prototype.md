@@ -4,20 +4,21 @@
 
 The question decides the shape:
 
-- **"What should this look like?"** Several radically different variants on one page, with the switcher.
+- **"What should this look like?"** Several variants on one page, with the switcher.
 - **"Does this flow feel right?"** (a configurator step, filter logic, a checkout choice) One interactive page that shows its state after every action, with a few guided scenarios in the user's words. React 18 is fine here.
 - **One direction asked for:** one version; the switcher stays hidden.
 
 ## Variants
 
-- **Radically different in structure**: layout, hierarchy, where the action sits. Colour and copy changes stay inside a variant; when two variants come out alike, rebuild one on a different structure. Three by default, five at most.
-- **In context.** Build inside the brief's baseline: its shell, intro and neighbouring blocks; for a new section, the page it sits on. A populated page shows the problems an empty one hides.
+- **Three by default, five at most**, each a distinct named direction inside the design system, different in structure: layout, hierarchy, where the action sits. Each starts from the brief, never from today's page plus the change. Colour and copy changes stay inside a variant; when two variants come out alike, rebuild one on a different structure.
+- **The registry's `name`** is the direction's one-line name; the switcher and the hand-over show it.
+- **In context.** Build inside the real shell (the build adds it) and, for a new section, the page it sits in. A populated page shows the problems an empty one hides.
 - **The brief's Fixed items hold in every variant.**
 
-## House constraints
+## Design-system constraints
 
 - Every value comes from [DESIGN.md](../DESIGN.md), and every pattern with a sheet comes from that sheet, `COMPONENT` marker included. List the blocks with `node scripts/block.mjs` and print the ones you need with `node scripts/block.mjs <marker>…`, or read `components/*.html` and `pages/*.html` directly; change content, placement and surrounding spacing.
-- Facts come from the brief, gaps as `[PLACEHOLDER: …]`. Optional choices start empty and paid extras unselected; the primary action follows [PRODUCT.md → Purchase path](../PRODUCT.md#purchase-path).
+- Optional choices start empty and paid extras unselected; the primary action follows the sheets.
 - Product photos at up to 1600 px on the long side and about 300 KB each; without a photo, a labelled placeholder that keeps the crop. A live photo replaces `.image-placeholder` with an `<img>`.
 
 ## Build
@@ -30,12 +31,10 @@ Without Node, fill `assets/prototype-skeleton.html` by hand: the theme from `ass
 
 The switcher shows from two variants up: ←/→ or the number keys, and `?variant=B` keeps the choice across reloads.
 
-Done when the build opens, every registry entry has its section, and each section holds the brief's Fixed items.
-
 ## Files
 
 Work in the feature's scratch folder (`.scratch/<feature>/` where the repo has one), the workspace's `tmp/prototypes/`, or the environment's output folder. In a Git checkout, confirm with `git check-ignore -q <path>`; when the path is tracked, use `tuinmaximaal-prototypes/` in the system temp folder. Next to the build: `BRIEF.md`, the variants source and, from the first feedback round on, the ledger ([iterate.md](iterate.md)).
 
 ## Hand over
 
-Run [review.md](review.md) first. Then give the file or URL, each variant in one line with its trade-off, the placeholders, and stop: the user picks or combines. "The header from B with the buy box from C" is the usual answer, and it starts the next round in [iterate.md](iterate.md).
+Run [review.md](review.md) first. Then give the file or URL, each variant by its name in one line with its trade-off, the placeholders, and stop: the user picks or combines. "The header from B with the buy box from C" is the usual answer, and it starts the next round in [iterate.md](iterate.md).

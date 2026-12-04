@@ -1,25 +1,15 @@
 <!-- SHEET: popup
-     Use: DESIGN.md → Components → Overlays.
+     Use: the newsletter sign-up, or another offer the visitor didn't ask for.
      Theme classes: none.
      Prototype-only classes (tools/design-sync/components/popup.css; image-placeholder from components.css): popup-backdrop, popup,
      popup-media, popup-content, popup-message, popup-title, popup-text, popup-actions, popup-close, image-placeholder; from
      tools/design-sync/components/form.css: input-field, input-field-box, input-field-control; from
      tools/design-sync/components/button.css: button, button-primary.
-     Source: Figma Tuinmaximaal Design System → 02 Components → Pop-Ups (ui_pop-up_a_image 1495:13634: Breakpoint=lg 1495:13628,
-     Breakpoint=sm 1495:13631). Figma wins over DESIGN.md's shadow-arrow for overlays: the box carries Figma's Shadow/xl
-     (shadow-xl). Figma's 30/36 title has no theme token: text-7 (28px) with leading-9 stands in; its slate-800 title and
-     slate-600 text: tmx-primary-black and tmx-neutral-grey. The e-mail field and the action are the Figma input field
-     (form.html#form-field) and primary button (button.html#button-primary, Size=M), not the theme's .form-input and .btn.
-     One responsive pop-up with a photo: the backdrop is a query
-     container, so the layout follows Figma's breakpoints by its width (sm: photo on top, centred text, full-width action;
-     lg, from 1024px: photo left, text left, action right). Figma has no xs: below 640px the sm layout fills the width.
-     Shown statically: in a page the backdrop is a <dialog> opened with showModal() or a fixed inset-0 layer; here it is a
-     relative box so it stays in the gallery.
-     A live photo replaces the .image-placeholder div with <img src="…" alt="">. Ids in a copied block must stay unique on the page. -->
+     Shown statically: in a page the backdrop is a <dialog> opened with showModal() or a fixed inset-0 layer.
+     Ids in a copied block must stay unique on the page. -->
 
 <!-- COMPONENT: popup-image
-     An unasked-for offer, such as the newsletter sign-up: photo, title, one line, one field and one action, and the orange
-     close button top right. -->
+     Photo, title, one line, one field, one action and the close button. -->
 <div class="popup-backdrop">
     <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-describedby="popup-text">
         <div class="popup-media">

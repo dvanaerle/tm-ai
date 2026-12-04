@@ -6,10 +6,9 @@
  * built-ins (`node:`) and their own files, because claude.ai runs them without `npm install`; a
  * package such as Playwright is resolved at runtime from the user's project (bento/lib.mjs).
  *
- * Component sheets (components/*.html, pages/*.html) follow DESIGN.md's External References: each
- * starts with a `<!-- SHEET: <file name> -->` header and has at least one `<!-- COMPONENT: <name> -->`
- * marker, marker names are unique, and DESIGN.md references every sheet. Every inline-code @-reference
- * in DESIGN.md's prose or a sheet (`@components/button.html#button-primary`) resolves inside the skill
+ * Component sheets (components/*.html, pages/*.html): each starts with a `<!-- SHEET: <file name> -->`
+ * header and has at least one `<!-- COMPONENT: <name> -->` marker, and marker names are unique. Every
+ * inline-code @-reference in DESIGN.md's prose or a sheet (`@components/button.html#button-primary`) resolves inside the skill
  * folder to an existing file, and its fragment to an element id or a COMPONENT marker there.
  *
  * Usage: npm run skills:check
@@ -61,15 +60,12 @@ function references(dir) {
     const prose = existsSync(design)
         ? readFileSync(design, 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---/, '').replace(/^```[\s\S]*?^```/gm, '')
         : '';
-    const referenced = new Set();
     for (const [from, source] of [['DESIGN.md', prose], ...sheets.map((sheet) => [sheet, readFileSync(join(dir, sheet), 'utf8')])]) {
         for (const [, path, fragment] of source.matchAll(/`@([^`\s#]+\.\w+)(?:#([^`\s]+))?`/g)) {
             const problem = referenceProblem(dir, path, fragment);
             if (problem) found.push(`${skill}/${from}: @${path}${fragment ? `#${fragment}` : ''}${problem}`);
-            else if (from === 'DESIGN.md') referenced.add(relative(dir, resolve(dir, path)).split(sep).join('/'));
         }
     }
-    for (const sheet of sheets.filter((sheet) => !referenced.has(sheet))) found.push(`${skill}/${sheet}: DESIGN.md doesn't reference it`);
     return found;
 }
 

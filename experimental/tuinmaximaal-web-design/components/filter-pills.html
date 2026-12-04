@@ -1,10 +1,8 @@
 <!-- SHEET: filter-pills
-     Use: DESIGN.md → Components → Content patterns.
-     Theme classes: blog-filter (theme/components/blog.css, which the sync doesn't compile: copied as is into the partial).
+     Use: category links above a list, such as the blog filters; each pill links to its category page.
+     Theme classes: blog-filter.
      Prototype-only classes (tools/design-sync/components/filter-pills.css): blog-filter.
-     Source: the theme's Blog category navigation on main (Magefan_Blog/templates/category/navigation.phtml, theme/components/blog.css):
-     secondary-button pills, rounded-1, the current filter filled through aria-current="page", "Alle" first.
-     Each pill is a link to its category page; exactly one carries aria-current="page" ("Alle" on the unfiltered overview). -->
+     Exactly one pill carries aria-current="page" ("Alle" on the unfiltered overview). -->
 
 <!-- COMPONENT: filter-pills
      A row of category filters on white. -->
@@ -16,7 +14,7 @@
 </ul>
 
 <!-- COMPONENT: filter-pills-blog-intro
-     The Blog overview's beige intro: the page title and the filters in one band, the Post cards below on white. -->
+     The Blog overview's beige intro: the page title and the filters in one band. -->
 <div class="bg-tmx-secondary-beige pt-6 pb-10">
     <div class="container flex flex-col gap-5">
         <h1>[PLACEHOLDER: page title]</h1>

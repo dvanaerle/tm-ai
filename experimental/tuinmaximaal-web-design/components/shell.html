@@ -1,5 +1,5 @@
 <!-- SHEET: shell
-     Use: DESIGN.md → Components → Shell.
+     Use: only for a question about the shell itself: shell-menu on stores with a mega menu, shell-menu-legacy on the others.
      Theme classes: container, paragraph-sm, and the shell colour tokens bg-header, bg-header-logo, border-logo, bg-header-search,
      bg-header-cartCount, bg-header-login-loggedOut, bg-header-login-loggedIn, bg-menu, text-menu, bg-menu-mobile,
      bg-usps, bg-usps-mobile, bg-header-mobileSearch, bg-footer.
@@ -7,20 +7,16 @@
      shell-menu-group-title, shell-menu-link, shell-menu-link-subtitle, shell-menu-tile, shell-menu-tile-media, shell-menu-tile-title,
      shell-menu-tile-text, shell-menu-scrim, shell-drawer, shell-drawer-header, shell-drawer-action, shell-drawer-bar,
      shell-drawer-title, shell-drawer-body, shell-drawer-row, shell-drawer-row-subtitle, shell-drawer-tile, shell-drawer-tile-title,
-     shell-menu-legacy-item, shell-menu-legacy-link, shell-menu-legacy-toggle (the theme writes these as template utilities);
+     shell-menu-legacy-item, shell-menu-legacy-link, shell-menu-legacy-toggle;
      image-placeholder (shared), as the logo's stand-in in this sheet only; from tools/design-sync/components/form.css:
      input-field, input-field-box, input-field-control, input-field-icon; from tools/design-sync/components/breadcrumbs.css:
      breadcrumbs, breadcrumbs-row, breadcrumbs-trail, breadcrumbs-list, breadcrumbs-link, breadcrumbs-separator, breadcrumbs-current.
-     Source: the menus after the theme's header/mega-menu/desktop.phtml and mobile.phtml (header.phtml renders them when the store has a mega menu tree) and, for shell-menu-legacy, header/menu/desktop.phtml; the drawer's hairlines are light grey. The mobile search is the Figma input field (form.html#form-field-icons) and the
-     breadcrumbs are breadcrumbs.html#breadcrumbs, not the theme's form input and brown-on-beige bar. The other blocks after assets/page-shell.html, from the
-     theme's header.phtml, customer-menu.phtml and footer.css; page-shell.html carries shell-menu closed.
-     In a prototype the blocks replace the skeleton's page-frame <header> in this order: shell-header, shell-menu, shell-usp-bar,
-     shell-mobile-search, shell-breadcrumbs, then <main>, then shell-footer. The grey logo box stands in for LOGO_SVG, which the build
-     fills with assets/logo.svg at h-11 w-auto; never hand-build the logo. -->
+     In a prototype the blocks replace the page-frame <header> in this order: shell-header, shell-menu, shell-usp-bar,
+     shell-mobile-search, shell-breadcrumbs, then <main>, then shell-footer. The build fills the logo; never hand-build it. -->
 
 <!-- COMPONENT: shell-header
-     Green, h-15 with the logo at h-11 at every breakpoint. From lg the logo hangs as a tab over the menu below it,
-     so shell-menu always follows. Logged in: swap bg-header-login-loggedOut for bg-header-login-loggedIn. -->
+     The green header; from lg the logo hangs as a tab over the menu, so shell-menu always follows. Logged in: swap
+     bg-header-login-loggedOut for bg-header-login-loggedIn. -->
 <header class="relative z-40 bg-header text-white">
     <div class="container relative flex items-center gap-6 h-15">
         <button type="button" class="lg:hidden shell-drawer-action" aria-haspopup="dialog">
@@ -53,12 +49,8 @@
 </header>
 
 <!-- COMPONENT: shell-menu
-     The desktop mega menu: a sand strip of button items, shown here with "Veranda" open. Hover, the open item and the pressed
-     item (green/10) get the light green box on the label, never orange; the open item's white caret points into the panel.
-     The panel is white: four columns of link groups, up to two of them 16:9 tiles. The scrim dims the page (black/20) and
-     closes the menu on click. The gallery gives the fixed scrim its own preview area. The outer z-30 div stands in for the
-     header's stacking context: keep it, or the scrim covers the strip. Closed: aria-expanded="false" everywhere, and drop
-     the panel and the scrim. -->
+     The desktop mega menu, shown with "Veranda" open. Keep the outer z-30 div, or the scrim covers the strip. Closed:
+     aria-expanded="false" everywhere, and drop the panel and the scrim. -->
 <div class="relative z-30">
     <div class="relative bg-menu">
         <div class="container hidden lg:block">
@@ -120,10 +112,8 @@
 </div>
 
 <!-- COMPONENT: shell-menu-mobile
-     Below lg: the mega menu's full-height drawer, a <dialog> the shell-header's Menu button opens with showModal(); shown
-     open here: the open attribute plus relative keep this static copy in flow; drop both when showModal() opens it full
-     screen. Green header row with Sluiten, the logo and the cart; a sand bar with the title and the account link; beige rows with light-grey hairlines. A row with a chevron
-     drills into a panel (see shell-menu-mobile-panel); the main level ends in up to two 16:9 tiles. -->
+     Below lg: the mega menu's drawer, a <dialog> the header's Menu button opens with showModal(); shown open here, so drop the
+     open attribute and relative in a page. A row with a chevron drills into a panel (shell-menu-mobile-panel). -->
 <nav class="lg:hidden" aria-label="Hoofdmenu">
     <dialog open class="shell-drawer relative" aria-label="Hoofdmenu">
         <div class="shell-drawer-header">
@@ -170,8 +160,7 @@
 </nav>
 
 <!-- COMPONENT: shell-menu-mobile-panel
-     The same drawer drilled into "Veranda": the sand bar's title becomes a back button with a chevron-left. Groups either
-     drill again (chevron row), list their links inline, or are a single link; link rows may carry a grey subtitle. -->
+     The same drawer drilled into "Veranda": the title becomes a back button. -->
 <nav class="lg:hidden" aria-label="Hoofdmenu">
     <dialog open class="shell-drawer relative" aria-label="Hoofdmenu">
         <div class="shell-drawer-header">
@@ -210,8 +199,7 @@
 </nav>
 
 <!-- COMPONENT: shell-menu-legacy
-     The old desktop menu (header/menu/desktop.phtml): stores without a mega menu tree still render it. Sand strip, links
-     with a grey chevron that opens a plain dropdown; hover and the current page's item (data-active) are the light green box. -->
+     The old desktop menu, on stores without a mega menu: links with a chevron that opens a plain dropdown. -->
 <div class="relative bg-menu">
     <div class="container hidden lg:flex lg:justify-end">
         <nav class="relative" aria-label="Menu">
@@ -230,7 +218,7 @@
 </div>
 
 <!-- COMPONENT: shell-usp-bar
-     Beige on desktop, sand on mobile. One USP on phones, all of them from lg. -->
+     One USP on phones, all of them from lg. -->
 <div class="bg-usps-mobile lg:bg-usps">
     <ul class="container flex justify-center lg:justify-between gap-6 py-3 text-3.5">
         <li class="flex items-center gap-2"><svg class="size-5 shrink-0 text-tmx-primary-lighterGreen" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Laagste prijs</strong> garantie</span></li>
@@ -241,7 +229,7 @@
 </div>
 
 <!-- COMPONENT: shell-mobile-search
-     Below lg the search leaves the green bar and sits on sand under the USP bar. -->
+     Below lg the search sits under the USP bar. -->
 <div class="lg:hidden bg-header-mobileSearch pb-3">
     <div class="container">
         <form class="input-field" role="search" action="#">
@@ -255,8 +243,7 @@
 </div>
 
 <!-- COMPONENT: shell-breadcrumbs
-     breadcrumbs.html#breadcrumbs in the page container: white, green links, the grey current page. The beige intro
-     follows directly. -->
+     The breadcrumbs in the page container; the beige intro follows directly. -->
 <nav class="breadcrumbs" aria-label="Kruimelpad">
     <div class="breadcrumbs-row container">
         <div class="breadcrumbs-trail">
@@ -269,7 +256,7 @@
 </nav>
 
 <!-- COMPONENT: shell-footer
-     Green with white text and a dark-green divider. Each link is 28px tall (py-1), clear of the 24px minimum target. pb-28 keeps the copyright clear of the prototype switcher. -->
+     The green footer. pb-28 keeps the copyright clear of the prototype switcher. -->
 <footer class="bg-footer text-white">
     <div class="container grid gap-8 py-10 md:grid-cols-3">
         <div class="flex flex-col items-start gap-1 text-3.5"><h2 class="text-4 font-bold mb-1">[PLACEHOLDER: klantenservice]</h2><a href="#" class="py-1">[PLACEHOLDER: link]</a><a href="#" class="py-1">[PLACEHOLDER: link]</a></div>

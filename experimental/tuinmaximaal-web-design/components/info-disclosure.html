@@ -1,17 +1,11 @@
 <!-- SHEET: info-disclosure
-     Use: DESIGN.md → Components → Product page.
-     Theme classes: none on main.
-     Prototype-only classes (tools/design-sync/components/info-disclosure.css): info-toggle, disclosure, price-info, buy-box-copy
-     (all from PR #277).
-     Source: PR #277 (feature/249-pdp-buy-box): product-info.phtml (the price info) and Valantic_Catalog delivery.phtml (the
-     delivery cost), styled by product-page.css. Alpine toggles aria-expanded on the button and data-open on the panel; the
-     blocks below show each state as static markup.
-     The button sits right after the text it explains, and the panel opens in place under that line: no popover, no tooltip.
-     The panel's text is a CMS block (price info: product_buy_box_price_info, plus …_configurator on a configurator product). -->
+     Use: an (i) toggle that explains in place, under the line it belongs to; never a popover or a tooltip.
+     Theme classes: none.
+     Prototype-only classes (tools/design-sync/components/info-disclosure.css): info-toggle, disclosure, price-info, buy-box-copy.
+     The panel's text is a shared CMS block. Each state is static markup: the button carries aria-expanded, the panel data-open. -->
 
 <!-- COMPONENT: info-disclosure
-     Closed: the 32px (i) button after a label, the panel collapsed (it stays in the DOM, hidden). Label and button are
-     one group, so the button never wraps onto a line of its own; it centres on the label's first line. -->
+     Closed: the (i) button after a label, which never wraps onto a line of its own. -->
 <div class="flex flex-wrap items-center gap-x-3">
     <div class="flex items-start gap-x-3">
         <span class="font-semibold">[PLACEHOLDER: the label the button explains]</span>
@@ -27,7 +21,7 @@
 </div>
 
 <!-- COMPONENT: info-disclosure-open
-     Open: the button turns green with aria-expanded="true", and the panel has data-open. -->
+     Open: aria-expanded="true" and the panel open. -->
 <div class="flex flex-wrap items-center gap-x-3">
     <div class="flex items-start gap-x-3">
         <span class="font-semibold">[PLACEHOLDER: the label the button explains]</span>
@@ -46,7 +40,7 @@
 </div>
 
 <!-- COMPONENT: info-disclosure-table
-     Open, with a table in the CMS text: the delivery row's "Wat kost bezorgen?" (24px button inside a 16px line). -->
+     Open, with a table in the text: the delivery row's "Wat kost bezorgen?". -->
 <div class="flex flex-col">
     <div class="flex items-center gap-1">
         <span class="font-semibold">Bezorgen</span>
