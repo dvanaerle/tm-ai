@@ -163,3 +163,18 @@ All eight prompts passed in separate fresh GPT-6.2-Sol sessions against `2e4ea18
 | 6 | Verified default, hover, pressed, keyboard focus, validation, success and reset at mobile and desktop widths. Variant C tests German validation copy. | form-fieldset ×1, form-field ×1, form-field-error ×1, form-textarea ×1, form-textarea-error ×1, message-error ×1, message-success ×1, button-primary ×1, button-tertiary ×1, button-secondary ×1 |
 | 11 | Three designs × four order fixtures produced 12 dompdf 2.0.1 PDFs. All 33 A4 pages passed pagination checks. The offline viewer passed switching, download and axe checks. | — |
 | 13 | Five tiles exported to offline HTML, PNG and a single-page PDF. Minimum measured text contrast was 5.81:1 and minimum source density was 2.06×. Web-specific probe findings are documented in the artifact notes. | — |
+
+## Pruned skill text, 2026-12-04
+
+Prompts 1–6, 8 and 13 ran in separate fresh GPT-6.2-Astra (medium) sessions against the pruned skill on `design/prune-for-agents`. Prompt 11 was not run: the print reference changed only in wording. All eight passed; each build and the bento ended its handover with its verification limits.
+
+| Prompt | Observed outcome | Components reported by the checker |
+|---|---|---|
+| 1 | Live 4.06 × 3 m veranda at €1,595. Every variant reached the SKU's configurator (HTTP 200). German name fits at 375 px. | pdp-intro ×3, pdp-buy-box ×3, price-box-buy-box ×3, button-primary ×3, list-usps ×3, spec-list-short ×3 |
+| 2 | Four live German garden rooms with the supplied long name. All twelve tile links reached their configurators by keyboard. | product-tile-grid ×2, product-tile-long-name ×12, price-box-tile ×12, product-tile-band ×1 |
+| 3 | Kept the requested delivery delay. Variant C renders French; links verified. | message-with-link ×3, message-warning-outline ×1 |
+| 4 | Live €59 bamboo pack. Every primary opens the cart; no configurator path. | pdp-intro ×3, price-box-buy-box ×3, button-full-width ×3 |
+| 5 | Heading highlight, configurator links verified, image-tile scrim kept. Offer terms are visible placeholders. | content-block ×1, button-primary ×3, image-tile-plain ×1, content-block-image-left ×1 |
+| 6 | Default, focus, error and success states, offline. Variant C is the live French form. | form-fieldset ×3, button-primary ×3, message-success ×3, form-field-error ×1, form-field-success ×1 |
+| 8 | All planted violations flagged, quote CTA as P0; checker reported 8 errors. The first run skipped the report shape; the format sentence went back into audit.md and the rerun followed it. | — |
+| 13 | HTML, PNG and PDF at 1600 × 900. Axe 0 violations, minimum contrast 5.81:1, minimum source density 2.00×. The web probe's bento findings went unexplained in the handover. | — |

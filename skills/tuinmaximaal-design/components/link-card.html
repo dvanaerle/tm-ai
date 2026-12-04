@@ -7,13 +7,12 @@
      image-placeholder.
      Source: Figma Tuinmaximaal Design System → 02 Components → Cards (ui_card_c_upsell 6838:38528, ui_card_c_upsell-on-surface
      6842:32723; property breakpoint xs 376px, sm 640px, lg 1024px wide, followed with a container query on the card).
-     Figma wins over the v14 PDP's link card (ecom2-m2-magento .scratch/pdp-cro/src-v14 ui14.jsx LinkCard): no arrow after
-     the title, a #E3E3E3 (tmx-neutral-lightGrey) outline instead of stone-200. Figma shows no states: hover (darker border,
-     underlined title, photo zoom), pressed and the focus outline are kept from v14. The line-drawing variant is v14 only.
+     Figma's card has no arrow after the title and a #E3E3E3 (tmx-neutral-lightGrey) outline. Figma shows no states: hover
+     (darker border, underlined title, photo zoom), pressed, the focus outline and the line-drawing variant come from the
+     accepted PDP prototype.
      The intro link card has no Figma component: it is the theme's image-text content type (content-types/image-text-content.css:
      sand contentBlock border, 138px photo from sm, min-h-33). DESIGN.md wins over the theme's 1px all-round border and its
      #8BA407 resting link colour (2.7:1 on beige: hover only).
-     Copy a COMPONENT block whole, keep its marker, and swap the placeholders for sourced content.
      The card's link's ::after stretches over the card, so the whole card is the hit area; keep other links out of it. -->
 
 <!-- COMPONENT: link-card-intro

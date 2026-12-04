@@ -3,7 +3,7 @@
      Theme classes: none.
      Prototype-only classes (tools/design-sync/components/buy-box-row.css): buy-box-row, buy-box-row-body, buy-box-row-title,
      buy-box-row-action, buy-box-usps, delivery-check,
-     matrix-rate-widget (from PR #277; move to the sync once merged), link (the theme's typography.css class, not in the sync
+     matrix-rate-widget (from PR #277), link (the theme's typography.css class, not in the sync
      yet); from tools/design-sync/components/info-disclosure.css: info-toggle, disclosure, buy-box-copy; from button.css:
      button, button-secondary; from form.css: input-field, input-field-label, input-field-box, input-field-control,
      input-field-chevron, input-field-hint; from message.css: alert, alert-success.
@@ -13,10 +13,8 @@
      aria-expanded and data-open, and writes the check's result; the blocks below show each state as static markup.
      The postcode check uses the Figma field, button and alert (form.html, button.html, message.html) instead of the theme's
      form input, secondary button and message: Size=M secondary button, the 44px input field, the Success alert.
-     Copy a COMPONENT block whole, keep its marker, and swap the placeholders for sourced content.
      The theme's ids are shipping-costs, postcode-check, matrix_rate_country, matrix_rate_code and matrix_message; the
-     blocks suffix them so they can share this sheet. Delivery cost comes from the postcode check, never from a line next
-     to the price. -->
+     blocks suffix them so they can share this sheet. -->
 
 <!-- COMPONENT: buy-box-rows
      The whole group under the actions, in one wrapper so the buy box's gap doesn't split it: delivery (with the

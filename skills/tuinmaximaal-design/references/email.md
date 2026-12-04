@@ -4,12 +4,12 @@ Emails are built in MJML (the `tm-mjml` repo, or the `.phtml` templates in Magen
 
 ## Translate the tokens
 
-- **Values, not classes:** every colour, size and radius from DESIGN.md goes in as an inline hex or px value (`rounded-1` → 4px, `text-3.75` → 15px).
+- **Values, not classes:** inline every colour, size and radius as a hex or px value from `node scripts/design.mjs --tokens`.
 - **Font:** Open Sans, then Arial and Helvetica. Use 800 for headings.
 - **Width:** 600px.
 - **The −2° tilt:** Outlook and Gmail drop CSS transforms, so the price box and highlights get a flat fallback that still reads as the brand chip.
-- **Primary button:** the 4px #6D8005 bottom border is drawn so Outlook keeps it. White on #809700 is DESIGN.md's documented exception.
-- **Limits:** at most three columns side by side in one MJML section (four 50% columns break Outlook); keep the HTML under about 100 KB, where Gmail clips.
+- **Primary button:** the 4px #6D8005 bottom border is drawn so Outlook keeps it.
+- **Limits:** at most three columns side by side in one MJML section; keep the HTML under about 100 KB, where Gmail clips.
 
 ## Content
 

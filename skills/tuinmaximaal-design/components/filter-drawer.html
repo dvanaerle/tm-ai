@@ -1,5 +1,5 @@
 <!-- SHEET: filter-drawer
-     Use: DESIGN.md → Elevation & Depth → Filter groups and Category grid (Components has no filter section yet).
+     Use: DESIGN.md → Components → Filters, and Elevation & Depth → Category grid.
      Theme classes: sidebar-main, block-filter, filter-sheet, block-title, filter-content, filter-option, filter-options-title, title,
      filter-options-content, items, item, amshopby-link-selected, filter-row, label, am-filter-state, filter-actions,
      am_shopby_apply_filters, am-show-button, amshopby-button, filter-bar, filter-bar-button, filter-bar-label,
@@ -10,16 +10,13 @@
      Source: theme on main (PRs 195 and 196, slimmed in 206 and 207): Amasty_ShopbyHyvaCompatibility/templates/layer/view.phtml,
      Amasty_Shopby/templates/layer/state.phtml, Amasty_Shopby/templates/navigation/apply_button.phtml,
      Magento_Catalog/templates/product/list/toolbar/filter-button.phtml, theme/components/category.css, components/forms.css (.filter-row);
-     the option row is Amasty's layer/filter/default.phtml (the theme copy went in PR 207); labels from the theme's nl_NL.csv;
-     .scratch/filter-drawer/PRD.md. The bar's button and the footer's primary are the Figma buttons (button.html, Size=M), not
+     the option row is Amasty's layer/filter/default.phtml (the theme copy went in PR 207); labels from the theme's nl_NL.csv. The bar's button and the footer's primary are the Figma buttons (button.html, Size=M), not
      the theme's .btn; the footer button drops amshopby-button, whose theme rule (.sidebar-main .amshopby-button: py-3, 15px)
-     would override the Figma size. Theme wins over DESIGN.md's "outlined, or borderless beige": the groups are outlined.
+     would override the Figma size.
      Template utilities that category.css overrides (Hyvä's card, p-2, shadow-lg, fixed, border-container …) are left out:
      on this sheet category.css sits in a layer below the utilities, so they would win. The theme's .card gives a group
      its p-4 and isn't in theme.css; the group carries p-4 instead.
-     Options with 0 results don't render and options show no count (PRD: all filters "Filterable (with results)").
-     Keyboard focus on a checkbox is the 2px green outline from forms.css, never on a tap.
-     Copy a COMPONENT block whole, keep its marker, and swap the placeholders for sourced content. -->
+     Keyboard focus on a checkbox is the 2px green outline from forms.css, never on a tap. -->
 
 <!-- COMPONENT: filter-drawer-bar
      Mobile only (md:hidden): sticky under the fixed header, at the top of the product list. The result count left, the drawer's

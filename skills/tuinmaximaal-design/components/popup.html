@@ -1,5 +1,5 @@
 <!-- SHEET: popup
-     Use: DESIGN.md → Components → Pop-ups.
+     Use: DESIGN.md → Components → Overlays.
      Theme classes: none.
      Prototype-only classes (tools/design-sync/components/popup.css; image-placeholder from components.css): popup-backdrop, popup,
      popup-media, popup-content, popup-message, popup-title, popup-text, popup-actions, popup-close, image-placeholder; from
@@ -15,7 +15,6 @@
      lg, from 1024px: photo left, text left, action right). Figma has no xs: below 640px the sm layout fills the width.
      Shown statically: in a page the backdrop is a <dialog> opened with showModal() or a fixed inset-0 layer; here it is a
      relative box so it stays in the gallery.
-     Copy a COMPONENT block whole, keep its marker, and swap the placeholders for sourced content.
      A live photo replaces the .image-placeholder div with <img src="…" alt="">. Ids in a copied block must stay unique on the page. -->
 
 <!-- COMPONENT: popup-image

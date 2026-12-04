@@ -5,13 +5,11 @@
      sibling-switcher-label, sibling-switcher-button, sibling-switcher-value, sibling-switcher-chevron, sibling-switcher-spinner,
      sibling-switcher-options, sibling-switcher-option, sibling-switcher-check, sibling-switcher-price, sibling-switcher-colour,
      sibling-switcher-colour-line, sibling-switcher-colour-name, sibling-switcher-swatches, sibling-switcher-swatch,
-     sibling-switcher-swatch-dot (from PR #277; move to the sync once merged).
+     sibling-switcher-swatch-dot (from PR #277).
      Source: PR #277 (feature/249-pdp-buy-box), Tuinmaximaal_SiblingSwitcher's sibling-switcher.phtml. Its look is utility
      classes on the markup; the parts here carry them. Alpine (siblingSwitcher) keeps the labels, links and loading state in
      step; the blocks below show each state as static markup.
-     Copy a COMPONENT block whole, keep its marker, and swap the placeholders for sourced content.
-     Every size and colour is its own simple product with its own URL (references/web/pdp.md → Product data): each option is a
-     link to that sibling, aria-current="page" marks this page, and a pick loads the sibling page. An option without a sibling
+     Each option is a link to its sibling product (references/web/pdp.md → Product data), aria-current="page" marks this page, and a pick loads the sibling page. An option without a sibling
      in this family is left out (the theme renders it with hidden). Size axes come first, two per row; the colour axis spans
      the row. The axes and their labels come from the family config (Breedte, Diepte, Doorloophoogte, Daktype, Kleur …). -->
 
