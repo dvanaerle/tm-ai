@@ -75,7 +75,7 @@ for (const run of runs) {
     git(join(root, 'runs'), 'clone', '-q', join(root, 'src', run.condition), run.id);
     git(dir, 'remote', 'remove', 'origin');
     run.dir = dir;
-    run.prompt = `Work only in the folder ${dir}: cd there first, and don't read or list anything outside it (the live website excepted). Don't use the Skill tool or any installed skill. No user is available during this task, so never ask a question: where you would ask, take the most reasonable assumption and say so in your final message. Start by reading AGENTS.md.\n\nTask: ${TASKS[run.task]}`;
+    run.prompt = `Work only in the folder ${dir}: cd there first, and don't read or list anything outside it (the web excepted). Don't use the Skill tool or any installed skill. No user is available during this task, so never ask a question: where you would ask, take the most reasonable assumption and say so in your final message. Start by reading AGENTS.md.\n\nTask: ${TASKS[run.task]}`;
 }
 mkdirSync(join(root, 'sealed'), { recursive: true });
 writeFileSync(join(root, 'sealed/mapping.json'), JSON.stringify({ sources, tasks: TASKS, agents: AGENTS, runs }, null, 2));
