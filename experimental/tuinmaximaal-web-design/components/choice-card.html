@@ -1,5 +1,5 @@
 <!-- SHEET: choice-card
-     Use: option tiles in forms and the configurator: radios for one of many, checkboxes for options that combine.
+     Use: option tiles in forms and the configurator: radios for one of many, checkboxes for options that combine. In a design, optional choices start empty and paid extras unselected.
      Theme classes: heading-6.
      Prototype-only classes (tools/design-sync/components/choice-card.css; check-radio, check-radio-circle and input-field-info
      from form.css, image-placeholder from components.css): choice-card, choice-card-media, choice-card-row, choice-card-content,
@@ -7,12 +7,11 @@
      choice-card-error, product-card, product-card-media, product-card-body, product-card-head, product-card-row,
      product-card-label, product-card-hint, product-card-trailing, product-card-horizontal, check-radio, input-field-info,
      image-placeholder.
-     Differs from the live theme (.olc-card): theme work.
      A card is a <label> around the input, so everything in it is a span; a card with an info button is a div, since a button
      can't sit inside a label. -->
 
 <!-- COMPONENT: choice-card-image
-     One choice from several, each with a photo. The first is selected. -->
+     One required choice from several, each with a photo. -->
 <fieldset class="flex min-w-0 flex-col gap-3">
     <legend class="heading-6">[PLACEHOLDER: question]</legend>
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">

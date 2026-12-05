@@ -8,7 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
 <style type="text/tailwindcss">
 THEME_CSS
-/* Running text is 15px in new designs (DESIGN.md → Typography → Body); the theme's base is still 16px. */
+/* Running text is 15px in new designs; the theme's base is still 16px. */
 @layer base {
     body { @apply text-3.75; }
     /* Long German compounds ("Terrassenüberdachung") must wrap on a phone instead of pushing the page sideways */
@@ -28,7 +28,7 @@ REGISTRY
 </script>
 
 <!-- ===== Page frame: one green bar, h-15 with the logo at h-11 at every breakpoint. Shared by every variant; keep it.
-     Only for a question about the header, menu or footer: swap it for the full shell in page-shell.html. ===== -->
+     Only for a question about the header, menu or footer: build with --shell "<breadcrumb label>". ===== -->
 <header class="bg-header">
     <div class="container flex items-center justify-center lg:justify-start h-15">
         <a href="#" aria-label="Tuinmaximaal, naar de startpagina">
