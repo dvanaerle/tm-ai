@@ -24,7 +24,7 @@ const parsed = sheets.map((file) => {
     return { sheet: basename(file, '.html'), notes, blocks };
 });
 
-const RULE = 'Paste each block whole, marker included; change only its content, its placement and the spacing around it.';
+const RULE = 'Paste each block whole, marker included; change only its content, its placement and the spacing around it, and keep ids unique on the page.';
 const wanted = process.argv.slice(2);
 if (wanted.length === 0) {
     console.log(`node block.mjs <marker|prefix-*>… prints blocks. ${RULE}`);

@@ -455,14 +455,14 @@ Every colour is a `tmx` token from the front matter, or a `stone` role below, by
 - **Green (`tmx-primary-green`)** is structure: body text, the header, the footer, links and secondary buttons.
 - **Lighter green (`tmx-primary-lighterGreen`, alias `primary`)** is the one action colour: the primary button, checked controls, selected cards, link hover and the USP checks. **Light green (`tmx-primary-lightGreen`)** is its shadow: the primary button's bottom border and its hover fill.
 - **Orange (`tmx-primary-orange`)** is an accent: the price box, heading and paragraph highlights, badges, and selected filter or step states. Actions and small text stay green. Hover and the active menu item are a light green box (`bg-tmx-primary-green/5`).
-- **Surfaces.** White; beige (`tmx-secondary-beige`) for the intro of every page and content boxes; sand (`tmx-secondary-sand`) for stronger bands. These three are the only page surfaces. On green, text is white; on beige and sand, green.
+- **Surfaces.** White, beige (`tmx-secondary-beige`) and sand (`tmx-secondary-sand`) are the only page surfaces. On green, text is white; on beige and sand, green.
 - **Neutrals.** Grey for field labels, placeholders and hover or focus borders; light grey for resting borders on inputs, tiles and filters. For a neutral role the theme lacks, use the warm `stone` scale, one class per role:
 
   | Role | Class |
   |---|---|
   | Divider, hairline between rows, card outline | `stone-200` |
   | Field and swatch boundary (3:1 on white and beige) | `stone-500`; hover `stone-600` |
-  | Muted text, the grey second line of a heading | `stone-600` (lighter fails AA on beige) |
+  | Muted text | `stone-600` (lighter fails AA on beige) |
   | Hover and pressed fills on neutral controls | `stone-100`, `stone-200` |
 
 - **Status (`tmx-status-{info,error,success,warning,neutral}`)** colours messages and field feedback.
@@ -505,7 +505,7 @@ One family, **ArticulatCF**; hierarchy comes from weight and size.
 
 ## Elevation & Depth
 
-Separate content by whitespace first, then by a change of surface, then by a 1px border only where it does work: on the components that own one, a repeated card on white, a filter box, a `stone-200` hairline between rows of data, or where two white surfaces meet. Depth comes from tone, not shadows.
+Separate content by whitespace first, then by a change of surface, then by a 1px border only where it does work: on the components that own one, a repeated card on white, a filter box, a hairline between rows of data, or where two white surfaces meet. Depth comes from tone, not shadows.
 
 **Surfaces.** On white: beige, then sand for a stronger step. On beige: white. On sand: white or green. Green: at most one emphasis block per page.
 
@@ -513,7 +513,7 @@ Separate content by whitespace first, then by a change of surface, then by a 1px
 
 1. **A repeated card** (a product tile, blog tile, review, link card or content card): white, `rounded-2`. On white it has a 1px light-grey outline; on a beige or sand band it has none.
 2. **One block that needs emphasis** (a quote, a content block, a promo): a beige `rounded-2` surface box. Sand is the stronger step; the one green block the strongest.
-3. **Everything else** (running text, text with an image, video, a gallery, the SEO text) has no box: it sits in the container on whitespace, its images `rounded-2`.
+3. **Everything else** (running text, text with an image, video, a gallery, the SEO text) has no box: it sits in the container on whitespace.
 
 Nest one level only, onto a different surface (white tiles in a beige box), with no wrapper around everything. Coloured boxes carry no border; the intro link card is the one exception.
 
@@ -526,7 +526,3 @@ Nothing is rounder than `rounded-2` (8px), except the mobile filter sheet's top 
 ## Motion
 
 100–300ms, ease-out or ease-in-out, on transform, opacity and colour.
-
-## Components
-
-The sheets in `components/` and `pages/` hold each component's markup and its use rule; `node scripts/block.mjs` lists them.
