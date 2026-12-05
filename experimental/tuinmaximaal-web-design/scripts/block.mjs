@@ -5,7 +5,6 @@
  * Usage: node block.mjs                      every marker with its one-line use, grouped by sheet
  *        node block.mjs <marker|prefix-*>…   those blocks whole, each with its marker comment, preceded once
  *                                            by its sheet's notes
- * Paste a block whole, marker included, and change only the content, the placement and the spacing around it.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
@@ -25,8 +24,10 @@ const parsed = sheets.map((file) => {
     return { sheet: basename(file, '.html'), notes, blocks };
 });
 
+const RULE = 'Paste each block whole, marker included; change only its content, its placement and the spacing around it.';
 const wanted = process.argv.slice(2);
 if (wanted.length === 0) {
+    console.log(`node block.mjs <marker|prefix-*>… prints blocks. ${RULE}`);
     for (const { sheet, blocks } of parsed) {
         console.log(`\n${sheet}`);
         for (const { name, use } of blocks) console.log(`  ${name}: ${use}`);
@@ -36,6 +37,8 @@ if (wanted.length === 0) {
 
 const matches = (name) => wanted.some((w) => (w.endsWith('*') ? name.startsWith(w.slice(0, -1)) : name === w));
 const found = new Set();
+console.log(`${RULE}
+`);
 for (const { notes, blocks } of parsed) {
     const hits = blocks.filter((b) => matches(b.name));
     if (hits.length === 0) continue;

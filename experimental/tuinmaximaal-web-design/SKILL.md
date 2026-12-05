@@ -5,10 +5,8 @@ description: Prototype Tuinmaximaal web pages, sections and components in the de
 
 # Tuinmaximaal web design
 
-[DESIGN.md](DESIGN.md) is the design system. Build from the sheets' blocks (`node scripts/block.mjs` lists them) and make one HTML file with `node scripts/new-prototype.mjs`.
+[DESIGN.md](DESIGN.md) is the design system.
 
-Before anything new, interview the user in rounds, each question with your recommended answer, until you can predict their answers.
+Before anything new, interview the user until you share one understanding of the prototype. Map the decisions as a design tree and ask in rounds: every question you can ask now, numbered, each with your recommended answer. Facts are yours to find on the live shop; decisions are the user's.
 
-Prototype three distinctly different directions, each labelled with the trade-off it makes.
-
-Every fact comes from the user or the live shop; a missing one is a visible `[PLACEHOLDER: …]`. Reviews are shop reviews: there are none per product.
+Once the user confirms, build it with [PROTOTYPE.md](PROTOTYPE.md).
