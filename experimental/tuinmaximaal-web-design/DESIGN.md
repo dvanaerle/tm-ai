@@ -454,14 +454,14 @@ Every colour is a `tmx` token from the front matter, or a `stone` role below, by
 
 - **Green (`tmx-primary-green`)** is structure: body text, the header, the footer, links and secondary buttons.
 - **Lighter green (`tmx-primary-lighterGreen`, alias `primary`)** is the one action colour: the primary button, checked controls, selected cards, link hover and the USP checks. **Light green (`tmx-primary-lightGreen`)** is its shadow: the primary button's bottom border and its hover fill.
-- **Orange (`tmx-primary-orange`)** is an accent: the price box, heading and paragraph highlights, badges, and selected filter or step states. Actions and small text stay green. Hover and the active menu item are a light green box (`bg-tmx-primary-green/5`).
+- **Orange (`tmx-primary-orange`)** is an accent: the price box, heading and paragraph highlights, badges, and selected filter or step states. Actions and small text stay green. Hover and the open menu item are a light green box (`bg-tmx-primary-green/5`).
 - **Surfaces.** White, beige (`tmx-secondary-beige`) and sand (`tmx-secondary-sand`) are the only page surfaces. On green, text is white; on beige and sand, green.
 - **Neutrals.** Grey for field labels, placeholders and hover or focus borders; light grey for resting borders on inputs, tiles and filters. For a neutral role the theme lacks, use the warm `stone` scale, one class per role:
 
   | Role | Class |
   |---|---|
-  | Divider, hairline between rows, card outline | `stone-200` |
-  | Field and swatch boundary (3:1 on white and beige) | `stone-500`; hover `stone-600` |
+  | Divider, hairline between rows | `stone-200` |
+  | Swatch boundary (3:1 on white and beige) | `stone-500`; hover `stone-600` |
   | Muted text | `stone-600` (lighter fails AA on beige) |
   | Hover and pressed fills on neutral controls | `stone-100`, `stone-200` |
 
@@ -519,7 +519,7 @@ Nest one level only, onto a different surface (white tiles in a beige box), with
 
 ## Shapes
 
-Nothing is rounder than `rounded-2` (8px), except the mobile filter sheet's top corners.
+Boxes, cards and images are at most `rounded-2` (8px), the mobile filter sheet's top corners excepted; round controls stay as their sheets draw them.
 
 **The −2° tilt** (`-rotate-2`) is the signature detail, exactly on heading and paragraph highlights, price boxes and promo labels (the main banner, the promo banner, the content slider). A badge that labels data ("Deze overkapping" on a comparison column, a count) stays flat, white on orange.
 
