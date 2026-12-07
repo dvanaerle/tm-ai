@@ -14,7 +14,7 @@ Magento work runs in the user's signed-in browser. Catalog > Products (product r
 
 ## Environment
 
-- **Staging** is any host matching `m2staging*.intern.systems`, and the default. Every other Magento host is **production**: write there only when the current task names production, which then covers its routine saves; check the active tab's host before each write.
+- **Staging** is any host matching `m2staging*.extern.systems`, and the default. Every other Magento host is **production**: write there only when the current task names production, which then covers its routine saves; check the active tab's host before each write.
 - Admin, storefront and worklist URLs come from the open tabs. Admin URL keys are per action, not per record: start from a link read on the page, swap its ID segment (`block_id/<id>`, `page_id/<id>`, category `id/<id>`) to open other records of that type, and keep the admin path out of notes.
 - **Admin grids:** search in Blocks/Pages matches title and identifier only. Pages grid: open records through the actions column (Select > Edit); scroll right in a narrow pane. Filters persist per admin user: note any active filter before changing it and restore it when done.
 - Store views, codes and IDs: **Stores > All Stores**, read once per session.
