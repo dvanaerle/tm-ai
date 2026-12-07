@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Regenerates the tuinmaximaal-design skill's DESIGN.md front matter, the generated regions of
+ * Regenerates the web design skill's DESIGN.md front matter, the generated regions of
  * its prose and the prototype stylesheet (assets/theme.css) from the Tuinmaximaal `base` theme
  * (Tailwind CSS v4), copies the theme logo, then checks the prose for drift, compiles the
  * stylesheet and lints DESIGN.md.

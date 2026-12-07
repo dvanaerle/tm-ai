@@ -1,13 +1,14 @@
-// The static house-style lint (scripts/rules.mjs) and check-prototype.mjs.
+// The web design skill's static house-style lint (scripts/rules.mjs) and check-prototype.mjs.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { test } from 'node:test';
-import { lint } from '../../skills/tuinmaximaal-design/scripts/rules.mjs';
+import { skillDir as skill } from '../../tools/design-skill.mjs';
 
-const skill = join(import.meta.dirname, '../../skills/tuinmaximaal-design');
+const { lint } = await import(pathToFileURL(join(skill, 'scripts/rules.mjs')).href);
 const fixture = (name) => readFileSync(join(import.meta.dirname, 'fixtures', name), 'utf8');
 const errors = (html) => lint(html).filter((f) => f.level === 'error').map((f) => f.rule);
 
@@ -25,7 +26,8 @@ test('a block in the house style has no errors or warnings', () => {
 const cases = [
     ['arbitrary-value', '<div class="p-[13px]"></div>'],
     ['has-variant', '<label class="has-[:checked]:bg-white"></label>'],
-    ['button-size', '<a class="btn btn-primary btn-size-lg">Go</a>'],
+    ['button-class', '<a class="btn btn-primary btn-size-lg">Go</a>'],
+    ['empty-image', '<div class="aspect-video bg-stone-200"></div>'],
     ['off-palette', '<p class="text-gray-500">x</p>'],
     ['off-palette', '<div class="bg-black/50"></div>'],
     ['surface', '<div class="bg-tmx-secondary-bone"></div>'],
@@ -42,11 +44,12 @@ const cases = [
     ['tilt', '<span class="rotate-3 bg-price">x</span>'],
     ['old-price', '<del class="line-through bg-price -rotate-2">€ 99</del>'],
     ['heading-weight', '<h3 class="font-black">x</h3>'],
-    ['message-border', '<div class="message border border-tmx-status-info">x</div>'],
+    ['message-class', '<div class="message border border-tmx-status-info">x</div>'],
+    ['message-border', '<div class="alert alert-info border border-tmx-status-info">x</div>'],
     ['coloured-border', '<div class="rounded-2 border border-tmx-neutral-lightGrey bg-container-beige p-6">x</div>'],
     ['inline-style', '<p style="color:#ff8000">x</p>'],
     ['inline-style', '<style type="text/tailwindcss">.x { color: #123456; }</style>'],
-    ['quote-cta', '<button class="btn btn-secondary">Offerte aanvragen</button>'],
+    ['quote-cta', '<button class="button button-secondary">Offerte aanvragen</button>'],
     ['eyebrow', '<p class="uppercase paragraph-sm">Nieuw</p><h2>Veranda</h2>'],
     ['emoji', '<li>✅ 10 jaar garantie</li>'],
 ];
@@ -63,6 +66,8 @@ const allowed = [
     ['a chevron turning', '<svg class="rotate-180"></svg>'],
     ['stone neutrals', '<p class="text-stone-600 border-stone-200">x</p>'],
     ['a selected thumbnail', '<button class="border-2 border-tmx-primary-green bg-container-beige">x</button>'],
+    ['a pressed bone state', '<a class="rounded-2 bg-tmx-secondary-beige px-4 py-3 active:bg-tmx-secondary-bone">x</a>'],
+    ['an image box with its photo', '<div class="aspect-video bg-stone-100"><img src="x.jpg" alt=""></div>'],
 ];
 for (const [name, html] of allowed) {
     test(`allowed: ${name}`, () => assert.deepEqual(errors(html), []));
@@ -96,6 +101,26 @@ test('check-prototype: hard-coded color moved into the head is still an error', 
     assert.match(run.stdout, /head: inline-style/);
 });
 
+test('check-prototype: an unfilled slot is an error; the stand-in rule', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'tm-proto-slot-'));
+    writeFileSync(join(dir, 'p-v1.variants.html'), fixture('variants-clean.variants.html').replaceAll('<div>FIXTURE</div>', '<p>[PLACEHOLDER: prijs]</p>'));
+    execFileSync('node', [join(skill, 'scripts/new-prototype.mjs'), join(dir, 'p-v1.variants.html')], { stdio: 'ignore' });
+    const run = spawnSync('node', [join(skill, 'scripts/check-prototype.mjs'), join(dir, 'p-v1.html')], { encoding: 'utf8' });
+    assert.equal(run.status, 1, run.stdout);
+    assert.match(run.stdout, /unfilled slot \[PLACEHOLDER: prijs\]/);
+});
+
+test('check-prototype: a prototype without the Typekit kit is an error', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'tm-proto-font-'));
+    writeFileSync(join(dir, 'p-v1.variants.html'), fixture('variants-clean.variants.html').replaceAll('<div>FIXTURE</div>', `<div>${fixture('clean-block.html')}</div>`));
+    execFileSync('node', [join(skill, 'scripts/new-prototype.mjs'), join(dir, 'p-v1.variants.html')]);
+    const built = join(dir, 'p-v1.html');
+    writeFileSync(built, readFileSync(built, 'utf8').replace(/<link[^>]*typekit[^>]*>/, ''));
+    const run = spawnSync('node', [join(skill, 'scripts/check-prototype.mjs'), built], { encoding: 'utf8' });
+    assert.equal(run.status, 1, run.stdout);
+    assert.match(run.stdout, /Typekit/);
+});
+
 test('tilt: -rotate-2 on a theme highlight doubles the tilt', () => {
     assert.ok(errors('<span class="heading-highlight -rotate-2">x</span>').includes('tilt'));
 });
@@ -113,15 +138,15 @@ test('check-prototype: layout classes on a variant section are an error, overflo
 
 test('purchase-path: a configurator action beside a cart action warns; either alone does not', () => {
     const warns = (html) => lint(html).filter((f) => f.level === 'warn').map((f) => f.rule);
-    const configurator = '<a class="btn btn-primary" href="#">Stel je veranda samen</a>';
-    const cart = '<button class="btn btn-secondary">In winkelwagen</button>';
+    const configurator = '<a class="button button-primary" href="#">Stel je veranda samen</a>';
+    const cart = '<button class="button button-secondary">In winkelwagen</button>';
     assert.ok(warns(configurator + cart).includes('purchase-path'));
     assert.ok(!warns(configurator).includes('purchase-path'));
     assert.ok(!warns(cart).includes('purchase-path'));
 });
 
 test('block.mjs prints a block by marker with its sheet notes, and fails on an unknown marker', () => {
-    const script = join(import.meta.dirname, '../../skills/tuinmaximaal-design/scripts/block.mjs');
+    const script = join(skill, 'scripts/block.mjs');
     const out = execFileSync('node', [script, 'button-primary'], { encoding: 'utf8' });
     assert.match(out, /<!-- SHEET: button/);
     assert.match(out, /<!-- COMPONENT: button-primary/);

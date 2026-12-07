@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Builds one viewable gallery of the tuinmaximaal-design component sheets (components/*.html and
+ * Builds one viewable gallery of the web design skill's component sheets (components/*.html and
  * pages/*.html) into tmp/components/index.html (one named sheet: tmp/components/<sheet>.html): the prototype skeleton's head (pinned Tailwind
  * browser build, assets/theme.css, the base layer) and logo bar, a nav of the sheets, and per sheet
  * its Use line and each COMPONENT block on white under its marker name. Repo-only; not shipped.
  *
  * Usage: npm run sheets -- [sheet]   (one sheet name, such as image-tile, builds only that one)
- * Then:  node skills/tuinmaximaal-design/scripts/shoot.mjs tmp/components/index.html
+ * Then:  node <skill folder>/scripts/shoot.mjs tmp/components/index.html (the folder tools/design-skill.mjs names)
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';

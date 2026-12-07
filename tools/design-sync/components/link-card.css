@@ -47,7 +47,7 @@
     .upsell-link-card-drawing > img { @apply object-contain p-2; }
     @media (prefers-reduced-motion: no-preference) {
         .upsell-link-card-link { transition: text-decoration-color 200ms ease-out; }
-        .upsell-link-card-media > * { transition: scale 400ms cubic-bezier(.2, .7, .2, 1); }
+        .upsell-link-card-media > * { transition: scale 300ms cubic-bezier(.2, .7, .2, 1); }
     }
     /* Two (or more) cards: 36rem columns, left aligned, stacking without a breakpoint below 22rem each. */
     .upsell-link-card-pair { @apply grid gap-x-6 gap-y-4; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 36rem)); }

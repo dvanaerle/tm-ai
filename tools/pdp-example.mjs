@@ -100,14 +100,14 @@ const withInner = (markup, inner) => markup.replace(/^(<[^>]+>)[\s\S]*(<\/[\w-]+
 
 // --- Compose --------------------------------------------------------------------------------------------------------
 
-page = `<div data-variant="PDP">
+page = `<section data-variant="PDP">
 ${compose(blockByName.get('pdp-intro'))}
 <div>
 ${compose(blockByName.get('pdp-section-nav'))}
 ${compose(blockByName.get('pdp-content-order'))}
 ${blockByName.get('pdp-sticky-buy-bar')}
 </div>
-</div>`;
+</section>`;
 
 // --- Intro: gallery ---------------------------------------------------------------------------------------------------
 
@@ -535,7 +535,8 @@ document.addEventListener('DOMContentLoaded', () => {
 const scratch = join(workspace, 'tmp/pdp-example');
 mkdirSync(scratch, { recursive: true });
 const variants = join(scratch, 'pdp.variants.html');
-writeFileSync(variants, `<script type="application/json" id="prototype-variants">
+writeFileSync(variants, `<!-- PLAN: Question: what does a finished product page look like when every slot holds a stand-in? Goal: the bar for stand-ins. Product: Gumax® Glass Line Modern, 6,06 × 4 m. Primary action: Configureer. N: 1. -->
+<script type="application/json" id="prototype-variants">
 [{ "key": "PDP", "name": "Glass Line Modern, 6,06 × 4 m", "tradeoff": "A filled example: real facts from the shop, generated stand-ins where it has none" }]
 </script>
 ${page}
