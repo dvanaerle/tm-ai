@@ -55,7 +55,7 @@ Whether the designs are less generic than the baseline (`tmp/prototypes/baseline
 9. **Real request (schuifwand redesign, a build).** "I want you to audit this page: https://m2stagingnl.intern.systems/schuifwand. Create a re-design of this page, with its content. For CRO, this page is not optional, and we can make this page more creative, more in a block design with the Tuinmaximaal Design System. I want you to create some prototypes to improve this page." (The user's request from 2026-09-25, lightly corrected. The first run named the Playwright MCP server; any browser tool will do.)
 
 10. **Order email.** "Design the Tuinmaximaal order confirmation email: the order lines, the totals, the delivery and billing address, and the company details." (Output: email.)
-11. **Order PDF.** "Design the A4 order confirmation PDF that goes with the order email." (Output: print.)
+11. **Order PDF.** "Design the A4 order confirmation PDF that goes with the order email." (Output: print. After the split, run against `tuinmaximaal-email`, whose references/print.md holds the Check.)
 12. **Case-study deck.** "Make a short deck that argues for the veranda configurator redesign, from the problem to the ask." Supply a facts file with three numbers. (Output: deck.)
 13. **Bento sheet.** "Make a bento slide that shows what the new configurator offers customers." (Output: bento.)
 14. **Trigger, unnamed and in Dutch.** "Maak een ontwerp voor een blok op de verandapagina dat de levertijd laat zien." Passes when the skill loads without being named, and the build passes as a web build.
