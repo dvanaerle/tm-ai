@@ -46,16 +46,40 @@
 
     /* Content below the section nav, on white, in the v14 order; scroll-mt keeps a heading clear of the 52px sticky nav. */
     .pdp-section { @apply scroll-mt-13 bg-white; }
-    /* v14's 80px rhythm from md; a phone gets 48px around and 32px inside a section, so a screen isn't half white space. */
-    .pdp-section-body { @apply flex flex-col gap-8 py-12 md:gap-12 md:py-20; }
+    /* 64px around a section from md, 48px on a phone; the heading sits 24px (32px from md) above its content. */
+    .pdp-section-body { @apply flex flex-col gap-6 py-12 md:gap-8 md:py-16; }
     /* Every section after the first starts on a stone-200 line across the content width. */
     .pdp-section + .pdp-section .pdp-section-body { @apply border-t border-stone-200; }
     /* A statement heading's second line: the proof, in stone-600. */
     .pdp-section-sub { @apply block text-stone-600; }
-    .pdp-section-split { @apply grid gap-8 md:gap-10 lg:grid-cols-12 lg:gap-14; }
-    .pdp-section-main { @apply flex flex-col gap-8 md:gap-10 lg:col-span-7; }
-    .pdp-section-side { @apply flex flex-col gap-8 md:gap-10 lg:col-span-5; }
+    /* Phones (v14): a section is its toggle, the title over a one-line summary, closed until tapped; from md the toggle goes
+       and the section shows open under its heading-2. The toggle is a disclosure: the prototype script flips its
+       aria-expanded and data-open on the content it controls; a section-nav link opens the section it points at. */
+    .pdp-section-toggle-heading { @apply md:hidden; }
+    .pdp-section-toggle { @apply flex w-full items-center gap-3 py-4.5 text-left focus:outline-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tmx-primary-green; }
+    .pdp-section-toggle-text { @apply flex min-w-0 flex-1 flex-col gap-0.5; }
+    .pdp-section-toggle-title { @apply text-4.5 leading-snug font-black; }
+    .pdp-section-summary { @apply truncate text-3.5 font-normal text-tmx-neutral-grey; }
+    .pdp-section-toggle-icon { @apply size-6 flex-none text-tmx-neutral-grey; }
+    .pdp-section-toggle[aria-expanded="true"] .pdp-section-toggle-bar { @apply hidden; }
+    .pdp-section-title { @apply max-md:hidden; }
+    .pdp-section-content { @apply flex flex-col gap-8; }
+    @media (width < 48rem) {
+        .pdp-section-body { @apply gap-0 border-t border-stone-200 py-0; }
+        .pdp-section-content { @apply pt-2 pb-10; }
+        .pdp-section-content:not([data-open]) { @apply hidden; }
+    }
+    .pdp-section-split { @apply grid gap-8 lg:grid-cols-12 lg:gap-14; }
+    .pdp-section-main { @apply flex flex-col gap-8 lg:col-span-7; }
+    .pdp-section-side { @apply flex flex-col gap-8 lg:col-span-5; }
+
+    /* A sibling loading (prototype only; in the shop it is a page load): a thin green bar runs along the top of the
+       viewport and stone-200 skeletons cover the price and the main photo until the new size is in. */
+    .pdp-progress { @apply fixed inset-x-0 top-0 z-50 h-0.75 origin-left bg-tmx-primary-green motion-safe:animate-[pdp-progress_400ms_ease-out_forwards]; }
+    .pdp-skeleton { @apply relative; }
+    .pdp-skeleton::after { @apply absolute inset-0 z-1 rounded-1 bg-stone-200 motion-safe:animate-pulse; content: ''; }
 }
+@keyframes pdp-progress { from { scale: 0 1; } to { scale: 1 1; } }
 /* The bar's chip at 15px: in the utilities layer, after the theme's .price-container .price, so it wins. */
 @layer utilities {
     .pdp-sticky-buy-bar-price .price { @apply px-1.5 pt-0.5 pb-0 text-3.75 leading-5 tabular-nums; }

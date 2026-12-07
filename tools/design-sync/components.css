@@ -12,8 +12,14 @@
     /* Theme gap: a highlight that rotates on an inline phrase. */
     .heading-highlight { @apply inline-block; }
 
-    /* A photo the live site can't give: a tinted box at the photo's real ratio (set the ratio with `aspect-*`
-       or let the parent size it), carrying its `[PLACEHOLDER: image, …]` label. */
+    /* A text action under a block ("Toon meer", "Toon alle …"): the link colour with a chevron or arrow, no padding, so
+       its text lines up with the content edge above it; focus is the 2px green outline. A real button keeps .button. */
+    .link-action { @apply inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-1 text-3.5 leading-5 font-semibold text-link-text transition-colors hover:text-link-textHover focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tmx-primary-green motion-reduce:transition-none; }
+    .link-action > svg { @apply size-5 shrink-0; }
+
+    /* A photo slot in a sheet: a tinted box at the photo's real ratio (set the ratio with `aspect-*` or let the parent
+       size it), carrying its `[PLACEHOLDER: image, …]` label. A built prototype puts the live shop's photo in its place,
+       or leaves the slot out and lays the block out without it; scripts/new-prototype.mjs names any slot left. */
     .image-placeholder { @apply flex items-center justify-center bg-tmx-neutral-lightGrey p-4 text-center text-3.5 font-semibold text-tmx-neutral-grey; }
 
 }

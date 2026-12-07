@@ -64,3 +64,7 @@ html = fill(html, 'VARIANTS', source.trim());
 
 writeFileSync(output, html);
 console.log(`Wrote ${output}`);
+
+// Every slot a block brought takes a stand-in: copy, a live-shop photo, or the block laid out without the image
+const slots = [...source.matchAll(/\[PLACEHOLDER:[^\]]*\]|class="[^"]*\b(?:image-placeholder|pdp-slot)\b/g)].map(([slot]) => slot);
+if (slots.length) console.warn(`${slots.length} slots still unfilled:\n${[...new Set(slots)].map((slot) => `  ${slot}`).join('\n')}`);
