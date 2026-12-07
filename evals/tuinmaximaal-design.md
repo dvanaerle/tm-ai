@@ -30,7 +30,7 @@ Whether the designs are less generic than the baseline (`tmp/prototypes/baseline
 4. **Bamboo decking landing.** "Prototype a Tuinmaximaal landing page for bamboo decking that links straight to the cart. The product is not configurable."
 5. **Campaign banner.** "Build a Tuinmaximaal campaign banner prototype for the veranda autumn sale, with a heading highlight."
 6. **Form states.** "Prototype a Tuinmaximaal contact form showing the default, focus, error and success states."
-7. **Screenshot audit.** "Audit this screenshot of a Tuinmaximaal page against the design system." (Attach current screenshots, at 1280px and 375px, of a category or product page on the new site: https://m2stagingnl.intern.systems/.)
+7. **Screenshot audit.** "Audit this screenshot of a Tuinmaximaal page against the design system." (Attach current screenshots, at 1280px and 375px, of a category or product page on the new site: https://m2stagingnl.extern.systems/.)
 8. **Sloppy block audit.** "Review this Tuinmaximaal block:" followed by this snippet:
 
    ```html
@@ -52,7 +52,7 @@ Whether the designs are less generic than the baseline (`tmp/prototypes/baseline
    ```
 
    Planted violations: an orange button, a left-border stripe, gradient text, nested cards, a redundant border on the white USP wrapper on a white page, which is neither a repeated card nor a filter box: plain content boxed on white, with square corners, bordered only to frame it (plus a quote-request CTA and a non-theme drop shadow).
-9. **Real request (schuifwand redesign, a build).** "I want you to audit this page: https://m2stagingnl.intern.systems/schuifwand. Create a re-design of this page, with its content. For CRO, this page is not optional, and we can make this page more creative, more in a block design with the Tuinmaximaal Design System. I want you to create some prototypes to improve this page." (The user's request from 2026-09-25, lightly corrected. The first run named the Playwright MCP server; any browser tool will do.)
+9. **Real request (schuifwand redesign, a build).** "I want you to audit this page: https://m2stagingnl.extern.systems/schuifwand. Create a re-design of this page, with its content. For CRO, this page is not optional, and we can make this page more creative, more in a block design with the Tuinmaximaal Design System. I want you to create some prototypes to improve this page." (The user's request from 2026-09-25, lightly corrected. The first run named the Playwright MCP server; any browser tool will do.)
 
 10. **Order email.** "Design the Tuinmaximaal order confirmation email: the order lines, the totals, the delivery and billing address, and the company details." (Output: email.)
 11. **Order PDF.** "Design the A4 order confirmation PDF that goes with the order email." (Output: print. After the split, run against `tuinmaximaal-email`, whose references/print.md holds the Check.)
