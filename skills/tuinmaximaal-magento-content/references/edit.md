@@ -1,14 +1,12 @@
 # Full editing route
 
-Adds to [quick-route.md](quick-route.md); its scripts and checks still apply.
-
 ## 1. Resolve the active source
 
 Tie the visible text to the entity that actually renders it: enabled status, URL key, store assignment and a fingerprint hit. Titles mislead; visible category content may come from a block while a similarly titled CMS page is disabled. When the text sits outside the page body, trace the owner:
 
 - Category → CMS block or Page Builder content.
-- CMS page → FAQ widget; question and answer may be separate FAQ records. Note record ID, category, position, status and stores before changing one.
-- Header/footer block → its blast radius may be a whole store.
+- CMS page → FAQ widget → FAQ question record ([FAQ](content-operations.md#faq)).
+- Theme-wired blocks, by identifier: `header-*` and `footer_*` reach every page of the store (`footer_social` renders twice), `pop-usps` every category listing, `product_buy_box_usp` and `product_service_block` every product page, `succes_betaling_<payment method>` the order success page, `bdc_info_*` and `ssc_info_*` the configurator info texts.
 - Widget/calculator labels → often application code: a handoff.
 
 Done when the output is tied to one source and its blast radius is known. When the blast radius stays unknown, leave an active entity unsaved and report the missing radius as the blocker; a new or disabled entity may be saved disabled.
@@ -16,15 +14,15 @@ Done when the output is tied to one source and its blast radius is known. When t
 ## 2. Recovery before the write
 
 - **Structural Page Builder change or variable conversion:** save a named **Save as Template** backup and confirm it appears in the template list. Templates hold layout only, so note the entity fields (title, identifier, stores, status, metadata) separately. Without templates, read the full field once and keep it in the conversation as the baseline. Without any recovery path, the change stays a draft.
-- **New page:** reuse an existing CMS structure, confirm the URL key is free (storefront 404, pages grid, redirects), note its identifier and stores, and build it disabled. Recovery is disabling it; publishing is enabling it after checks, then checking the real route.
+- **New page:** copy the Layout of a sibling page of the same kind (without one: `Page -- Full Width` when rows set their own width, `1 column` for content in the theme container), confirm the URL key is free (storefront 404, pages grid, redirects), note its identifier and stores, and build it disabled. Recovery is disabling it; publishing is enabling it after checks, then checking the real route.
 
 ## 3. Edit and save
 
-Use simple markup and deployed classes; a text change keeps the element's existing markup apart from the text. Check headings, alt text, link targets and metadata where they changed.
+New sections and layout follow [Compose](pagebuilder.md#compose). A text change stays inside its element's form and keeps the rest of the element as it is. Check headings, alt text, link targets and metadata where they changed.
 
 ## 4. Custom variables
 
-Reuse a variable when its meaning and per-store value match the intended content: check its code, HTML/plain values and store overrides under System > Custom Variables. Changing a definition is a separate change with its own blast radius.
+Reuse a variable when its meaning and per-store value match the intended content: check its code, HTML/plain values and store overrides under System > Custom Variables. Changing a definition is a separate change with its own blast radius; `Adres`, `Postcode`, `Land`, `Telnrplanning`, `email`, `KvK`, `BTW` and `E003_nl_GCHRL` also fill every order PDF of their store.
 
 ```html
 {{customVar code=Tel}}

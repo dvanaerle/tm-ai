@@ -13,7 +13,7 @@
 
 Build `/media/wysiwyg/tm/<locale>/<bucket>/<filename>`. For a requested path, ask for missing placement details.
 
-- **Locale.** Use `global` for identical assets across stores. Otherwise use the relevant `nl-nl`, `be-nl`, `be-fr`, `de-de` or `en-gb`.
+- **Locale.** Use `global` for identical assets across stores. Otherwise use the relevant `nl-nl`, `be-nl`, `be-fr`, `fr-fr`, `de-de` or `en-gb`.
 - **Bucket.** One page uses `pages/<verbatim-url-key>`. Shared assets use `images` (photos or illustrations), `icons` (UI SVGs), `logos` (brand or partner logos) or `documents` (PDFs).
 
 Return **Upload to** (full path), **Config form** (strip `/media/`) and **Why** (locale, bucket, filename and assumptions). For validation, give the first broken rule and corrected path. Flag legacy Dutch buckets for deliberate migration.

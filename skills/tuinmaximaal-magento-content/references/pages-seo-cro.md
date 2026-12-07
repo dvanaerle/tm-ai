@@ -1,10 +1,10 @@
-# Landing pages, SEO, CRO and measurement
+# Landing pages, SEO and CRO
 
-Build through [edit.md](edit.md). The finished page carries final content in deployed components; the design skill's prototype shell and switcher ship only for prototype requests.
+Build through [edit.md](edit.md).
 
 ## Brief
 
-Settle audience, market, product, intent and conversion destination from the request and the live site. A new page follows edit.md §2, with stores and title/metadata set. Changing an existing URL needs a redirect/canonical plan. Done when the brief names the customer's question, the evidenced answer and the next action, with factual gaps listed apart from editorial choices.
+Settle audience, market, product, intent and conversion destination from the request and the live site. A CMS page's canonical is its store's base URL plus its URL key, so changing an existing URL key needs a redirect plan. Done when the brief names the customer's question, the evidenced answer and the next action, with factual gaps listed apart from editorial choices.
 
 ## Compose
 
@@ -12,15 +12,11 @@ Back each benefit with verified product facts; the closing next step links an ex
 
 ## SEO
 
-Use Search Console/query data when available; otherwise label keyword choices as hypotheses. Read the rendered head with one page script (`title`, meta description, `h1`, canonical, robots) rather than the admin field. Title and description: true to the visible page, each keyword once. Staging index controls stay as they are. New structured data matches visible content and current Google eligibility.
+Label keyword choices as hypotheses unless the user supplies query data. Fill the page's Search Engine Optimization fields (URL Key, Meta Title, Meta Description), then read the rendered head with one page script (`title`, meta description, `h1`, canonical, robots). Title and description: true to the visible page, each keyword once. Staging index controls stay as they are.
 
 ## CRO
 
-Tie each change to an observed friction. Availability and urgency stay truthful. Baselines and claims follow [Measurement](#measurement).
-
-## Measurement
-
-Before a material optimisation, define question, baseline period, pages/stores and metric (CTA progression, internal-search success, organic landing performance), with source, definition and tracking gaps. After a comparable period, compare like segments and account for seasonality, campaigns and tracking changes; report values, uncertainty and attribution limits. Analytics is read-only; instrumentation and experiments are a handoff. Claim gains only from measured data; without data, deliver the content plus a measurement handoff.
+Tie each change to an observed friction. Availability and urgency stay truthful. Claim gains only from data the user supplies.
 
 ## Done
 
