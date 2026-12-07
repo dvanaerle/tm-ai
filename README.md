@@ -71,11 +71,11 @@ The organization's copies load next to your links. To keep only the links, set `
 - `tuinmaximaal-email`: campaign, service and transactional emails, from a brief to a review page and table HTML; works without Node.
 - `tuinmaximaal-present`: user-invoked; a deck or bento sheet of design work. Desktop only: Node and Playwright.
 
-Until the switch-over, `skills/tuinmaximaal-design` is frozen. The sync, sheet and component tools below write to the web-design folder [`tools/design-skill.mjs`](tools/design-skill.mjs) names; releasing it is a `git mv` to `skills/` plus that one path.
+Until the switch-over, the released `tuinmaximaal-design` is frozen. The sync, sheet and component tools and the tests use the web-design folder [`tools/design-skill.mjs`](tools/design-skill.mjs) names, and nothing outside the old skill reaches into it (`tests/tuinmaximaal-design/release-ready.test.mjs` holds that). Releasing is a `git mv` of the web-design folder to `skills/`, that one path, and deleting the old skill.
 
 ## Design system sync
 
-`tuinmaximaal-design` takes its DESIGN.md tokens, stylesheet (`assets/theme.css`) and logo from the `base` theme in `ecom2-m2-magento`. After a theme change, run:
+The web design skill takes its DESIGN.md tokens, stylesheet (`assets/theme.css`) and logo from the `base` theme in `ecom2-m2-magento`. After a theme change, run:
 
 ```
 npm run design:sync -- [themePath]   # default: ../ecom2-m2-magento/app/design/frontend/Tuinmaximaal/base
@@ -83,7 +83,7 @@ npm run design:sync -- [themePath]   # default: ../ecom2-m2-magento/app/design/f
 
 ## Component sheets
 
-`tuinmaximaal-design`'s markup lives in its `components/*.html` and `pages/*.html`, one sheet per reusable unit. Classes the theme lacks go in `tools/design-sync/components.css` (shared) or `tools/design-sync/components/<sheet>.css`; the sync merges them into `assets/theme.css`.
+The web design skill's markup lives in its `components/*.html` and `pages/*.html`, one sheet per reusable unit. Classes the theme lacks go in `tools/design-sync/components.css` (shared) or `tools/design-sync/components/<sheet>.css`; the sync merges them into `assets/theme.css`.
 
 ```
 npm run sheets [-- <sheet>]                     # gallery in tmp/components/

@@ -962,3 +962,11 @@ Each sheet's comments as they stood before the trim: Figma nodes, theme template
 <!-- From lg the spec list takes 7 columns and the inmeethulp card the other 5, top-aligned with Afmetingen;
                      below lg the card follows Afmetingen. -->
 ```
+
+### components/video-playlist.html: video-playlist
+
+Origin: pdp-cro-prototype-v14.html (VideoBlock, PlItem), 2026-12-07.
+
+### components/download-card.html: download-cards
+
+Origin: pdp-cro-prototype-v14.html (Downloads, DownloadTile), 2026-12-07.

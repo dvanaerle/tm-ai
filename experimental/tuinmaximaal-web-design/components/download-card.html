@@ -1,0 +1,33 @@
+<!-- SHEET: download-card
+     Use: documents to download (manuals, material lists, brochures): beige cards in two columns from md, four shown and the rest behind "Toon alle".
+     Theme classes: heading-5.
+     Prototype-only classes (tools/design-sync/components/download-card.css): download-cards, download-cards-list, download-cards-more, download-cards-chevron, download-cards-less, download-cards-all, download-card, download-card-icon, download-card-text, download-card-title, download-card-meta, download-card-go; link-action (shared). -->
+
+<!-- COMPONENT: download-cards
+     Repeat the card per document: four in the first list, the rest in download-cards-more. With four or fewer, leave out
+     the second list and the toggle. -->
+<div class="download-cards">
+    <h3 class="heading-5">Handleidingen en downloads</h3>
+    <ul class="download-cards-list">
+        <li>
+            <a href="#" class="download-card" download>
+                <svg class="download-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+                <span class="download-card-text"><span class="download-card-title">[PLACEHOLDER: document title]</span><span class="download-card-meta">[PLACEHOLDER: kind, e.g. Montage], pdf, [PLACEHOLDER: file size]</span></span>
+                <svg class="download-card-go" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 2.75a.75.75 0 0 0-1.5 0v8.614L6.295 8.235a.75.75 0 1 0-1.09 1.03l4.25 4.5a.75.75 0 0 0 1.09 0l4.25-4.5a.75.75 0 0 0-1.09-1.03l-2.955 3.129V2.75Z"/><path d="M3.5 12.75a.75.75 0 0 0-1.5 0v2.5A2.75 2.75 0 0 0 4.75 18h10.5A2.75 2.75 0 0 0 18 15.25v-2.5a.75.75 0 0 0-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5Z"/></svg>
+            </a>
+        </li>
+    </ul>
+    <ul id="download-cards-more" class="download-cards-list download-cards-more">
+        <li>
+            <a href="#" class="download-card" download>
+                <svg class="download-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+                <span class="download-card-text"><span class="download-card-title">[PLACEHOLDER: document title]</span><span class="download-card-meta">[PLACEHOLDER: kind, e.g. Montage], pdf, [PLACEHOLDER: file size]</span></span>
+                <svg class="download-card-go" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 2.75a.75.75 0 0 0-1.5 0v8.614L6.295 8.235a.75.75 0 1 0-1.09 1.03l4.25 4.5a.75.75 0 0 0 1.09 0l4.25-4.5a.75.75 0 0 0-1.09-1.03l-2.955 3.129V2.75Z"/><path d="M3.5 12.75a.75.75 0 0 0-1.5 0v2.5A2.75 2.75 0 0 0 4.75 18h10.5A2.75 2.75 0 0 0 18 15.25v-2.5a.75.75 0 0 0-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5Z"/></svg>
+            </a>
+        </li>
+    </ul>
+    <button type="button" class="link-action" aria-expanded="false" aria-controls="download-cards-more">
+        <span class="download-cards-all">Toon alle [PLACEHOLDER: number of documents] downloads</span><span class="download-cards-less">Toon minder downloads</span>
+        <svg class="download-cards-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+</div>

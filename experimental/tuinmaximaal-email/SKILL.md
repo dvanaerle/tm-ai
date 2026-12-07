@@ -1,11 +1,11 @@
 ---
 name: tuinmaximaal-email
-description: Design Tuinmaximaal emails in the design system, from a brief to a reviewable prototype and finished table HTML (MJML where available). Use for new campaign, service or transactional emails, redesigns of an existing email, and feedback rounds on one.
+description: Design Tuinmaximaal emails and the transactional PDFs sent with them in the design system, from a brief to a reviewable prototype and finished table HTML (MJML where available). Use for campaign, service and transactional emails, their PDFs (order confirmation, invoice, offerte), redesigns and feedback rounds.
 ---
 
 # Tuinmaximaal email
 
-An email goes brief → build → review page → check, then rounds of feedback until the user accepts it. Every step works without Node or a browser; use the MJML compiler and a browser where the environment has them.
+An email goes brief → build → review page → check, then feedback rounds until the user accepts it. A PDF sent with an email follows [references/print.md](references/print.md) for build, review and check. Every step works without Node or a browser; use the MJML compiler and a browser where the environment has them.
 
 Every fact in an email comes from the brief, the existing template, the user or the live shop; a missing one is a visible `[PLACEHOLDER: …]`. Brand facts (USPs, guarantees, service hours) come from the `tuinmaximaal-copy` skill's `references/brand.md` when it is installed; otherwise ask in the brief.
 
@@ -34,7 +34,7 @@ Done when every field is filled or marked open, and the user confirms the brief.
 
 Write `<name>-v1.html`: table HTML at 600px wide with inline styles, the way MJML outputs it. Where the `mjml` compiler runs, write `<name>-v1.mjml` instead, following [references/mjml.md](references/mjml.md), and compile it to the HTML.
 
-**Design system**, as values (email clients drop classes and variables):
+**Design system**, as values (email clients drop classes and variables); the rest are in [references/tokens.md](references/tokens.md):
 
 | Role | Value |
 |---|---|

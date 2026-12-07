@@ -471,7 +471,7 @@ Every colour is a `tmx` token from the front matter, or a `stone` role below, by
 
 ## Typography
 
-One family, **ArticulatCF**; hierarchy comes from weight and size.
+One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype loads it from the Typekit kit in the skeleton (`articulat-cf`, 400–900), licensed for Tuinmaximaal projects: keep that link in every prototype and out of shop code, which self-hosts the font.
 
 <!-- design-sync:headings -->
 | Level | Class | Size / line-height | Weight |

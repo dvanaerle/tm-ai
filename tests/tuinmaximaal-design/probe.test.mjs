@@ -1,4 +1,4 @@
-// The rendered-page lint (scripts/probe.js), through shoot.mjs's own Playwright resolution.
+// The web design skill's rendered-page lint (scripts/probe.js), through shoot.mjs's own Playwright resolution.
 // Skips when Playwright or Chromium is missing.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -7,9 +7,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { after, before, test } from 'node:test';
-import { playwright } from '../../skills/tuinmaximaal-design/scripts/lib.mjs';
+import { skillDir as skill } from '../../tools/design-skill.mjs';
 
-const skill = join(import.meta.dirname, '../../skills/tuinmaximaal-design');
+const { playwright } = await import(pathToFileURL(join(skill, 'scripts/lib.mjs')).href);
 const fixture = (name) => readFileSync(join(import.meta.dirname, 'fixtures', name), 'utf8');
 const probeSource = readFileSync(join(skill, 'scripts/probe.js'), 'utf8');
 let browser;
@@ -56,6 +56,12 @@ test('a full-bleed image, a 32px heading and a flat inline highlight are caught'
     const block = '<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" style="display:block;width:100vw;height:200px"><h1 style="font-size:32px">Groot <span style="background:#FF8000;color:#fff;rotate:-2deg;display:inline">x</span></h1>';
     const found = rules((await probeBlock(block, 1440)).errors);
     for (const rule of ['container', 'type-size', 'tilt']) assert.ok(found.has(rule), `missing ${rule}; found ${[...found].join(', ')}`);
+});
+
+test('an empty grey image box is caught on the rendered page', async (t) => {
+    if (!browser) return t.skip('no Playwright with Chromium');
+    const found = rules((await probeBlock('<div class="aspect-video w-80 bg-stone-200"></div>', 1440)).errors);
+    assert.ok(found.has('empty-image'), `found ${[...found].join(', ')}`);
 });
 
 test('shoot.mjs: a skeleton build survives the long German heading at 390', async (t) => {

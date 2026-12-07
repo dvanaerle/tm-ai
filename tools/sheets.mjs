@@ -1,58 +1,34 @@
 #!/usr/bin/env node
 /**
- * Builds one viewable gallery of the tuinmaximaal-design component sheets (components/*.html and
+ * Builds one viewable gallery of the web design skill's component sheets (components/*.html and
  * pages/*.html) into tmp/components/index.html (one named sheet: tmp/components/<sheet>.html): the prototype skeleton's head (pinned Tailwind
  * browser build, assets/theme.css, the base layer) and logo bar, a nav of the sheets, and per sheet
  * its Use line and each COMPONENT block on white under its marker name. Repo-only; not shipped.
  *
  * Usage: npm run sheets -- [sheet]   (one sheet name, such as image-tile, builds only that one)
- * Then:  node skills/tuinmaximaal-design/scripts/shoot.mjs tmp/components/index.html
+ * Then:  node <skill folder>/scripts/shoot.mjs tmp/components/index.html (the folder tools/design-skill.mjs names)
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { basename, dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { compile } from 'tailwindcss';
 import { skillDir } from './design-skill.mjs';
+import { composer, loadSheets } from './sheet-blocks.mjs';
 
 const workspace = resolve(import.meta.dirname, '..');
 const out = join(workspace, 'tmp/components');
 const [only] = process.argv.slice(2);
 const read = (file) => readFileSync(join(skillDir, file), 'utf8').replace(/\r\n/g, '\n');
 
-const files = ['components', 'pages']
-    .filter((folder) => existsSync(join(skillDir, folder)))
-    .flatMap((folder) => readdirSync(join(skillDir, folder)).filter((name) => name.endsWith('.html')).map((name) => `${folder}/${name}`));
-if (files.length === 0 || (only && !files.some((file) => basename(file, '.html') === only))) {
+const allSheets = loadSheets(skillDir, workspace);
+if (allSheets.length === 0 || (only && !allSheets.some((sheet) => sheet.name === only))) {
     console.error(only ? `No sheet named ${only} in components/ or pages/` : 'No sheets in components/ or pages/');
     process.exit(1);
 }
 
-// A sheet: its header comment, then blocks that each run from a COMPONENT marker to the next one
-const blocksOf = (body) => {
-    const parts = body.split(/<!--\s*COMPONENT:\s*([\w-]+)[\s\S]*?-->/);
-    const blocks = [];
-    for (let i = 1; i < parts.length; i += 2) blocks.push({ name: parts[i], markup: parts[i + 1].trim() });
-    return blocks;
-};
-const allSheets = files.map((file) => {
-    const source = read(file);
-    const header = source.match(/<!--\s*SHEET:[\s\S]*?-->/)?.[0] ?? '';
-    const use = header.match(/Use:\s*(.+)/)?.[1].trim() ?? '';
-    const gallery = join(workspace, 'tools/design-sync/gallery', basename(file));
-    const extra = existsSync(gallery) ? blocksOf(readFileSync(gallery, 'utf8').replace(/\r\n/g, '\n')) : [];
-    return { file, name: basename(file, '.html'), use, blocks: [...blocksOf(source.slice(source.indexOf(header) + header.length)), ...extra] };
-});
-
-// A page sheet stands in for parts with their own sheet as `<p class="pdp-slot">[PLACEHOLDER: …, marker]</p>`.
-// The gallery swaps each stand-in for that marker's block, so the page shows composed; the sheet file stays small.
-const blockByName = new Map(allSheets.flatMap((sheet) => sheet.blocks.map((block) => [block.name, block.markup])));
-const compose = (markup, depth = 0) => depth > 3 ? markup : markup.replace(
-    /<p class="pdp-slot">\[PLACEHOLDER:[^\]]*?,\s*([\w-]+)\]<\/p>/g,
-    (slot, marker) => blockByName.has(marker) ? compose(unwrapBuyBox(blockByName.get(marker)), depth + 1) : slot,
-);
-// A buy-box part (the price row) carries the buy-box wrappers so it renders alone; inside the page's buy box only its content goes in
-const unwrapBuyBox = (markup) => markup.match(/^<div class="product-info-main">\s*<div class="buy-box-wrapper[^"]*">\s*<div class="buy-box[^"]*">([\s\S]*)<\/div>\s*<\/div>\s*<\/div>$/)?.[1].trim() ?? markup;
+// The gallery shows a page sheet composed; the sheet file stays small.
+const { compose } = composer(allSheets);
 const sheets = allSheets.filter((sheet) => !only || sheet.name === only);
 for (const sheet of sheets) if (sheet.file.includes('pages/')) for (const block of sheet.blocks) block.markup = compose(block.markup);
 

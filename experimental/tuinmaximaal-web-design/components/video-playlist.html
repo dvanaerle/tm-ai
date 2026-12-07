@@ -1,0 +1,31 @@
+<!-- SHEET: video-playlist
+     Use: videos about one product or task (montage, inmeten, uitleg): one player, the playlist beside it.
+     Theme classes: none.
+     Prototype-only classes (tools/design-sync/components/video-playlist.css): video-playlist, video-player, video-player-poster, video-player-play, video-player-caption, video-playlist-list, video-playlist-item, video-playlist-thumb, video-playlist-badge, video-playlist-text, video-playlist-title, video-playlist-line, video-playlist-now; image-placeholder (shared). -->
+
+<!-- COMPONENT: video-playlist
+     The player with the poster, the play button and the caption chip, beside the playlist. The item in the player has
+     aria-current="true"; picking another swaps the poster and caption, pressing play swaps the poster for the embed. -->
+<div class="video-playlist">
+    <div class="video-player">
+        <div class="image-placeholder video-player-poster">[PLACEHOLDER: image, the poster frame of the first video]</div>
+        <button type="button" class="video-player-play" aria-label="Speel af: [PLACEHOLDER: video title]">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.3 2.84A1.5 1.5 0 0 0 4 4.11v11.78a1.5 1.5 0 0 0 2.3 1.27l9.344-5.891a1.5 1.5 0 0 0 0-2.538L6.3 2.841Z"/></svg>
+        </button>
+        <span class="video-player-caption">[PLACEHOLDER: video title, what it shows]</span>
+    </div>
+    <ul class="video-playlist-list" aria-label="Video’s">
+        <li>
+            <button type="button" class="video-playlist-item" aria-current="true">
+                <span class="video-playlist-thumb"><span class="image-placeholder">[PLACEHOLDER: image, video thumbnail]</span><span class="video-playlist-badge"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.3 2.84A1.5 1.5 0 0 0 4 4.11v11.78a1.5 1.5 0 0 0 2.3 1.27l9.344-5.891a1.5 1.5 0 0 0 0-2.538L6.3 2.841Z"/></svg></span></span>
+                <span class="video-playlist-text"><span class="video-playlist-title">[PLACEHOLDER: video title]</span><span class="video-playlist-line">[PLACEHOLDER: one line on what it shows]</span><span class="video-playlist-now">In de speler</span></span>
+            </button>
+        </li>
+        <li>
+            <button type="button" class="video-playlist-item">
+                <span class="video-playlist-thumb"><span class="image-placeholder">[PLACEHOLDER: image, video thumbnail]</span><span class="video-playlist-badge"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.3 2.84A1.5 1.5 0 0 0 4 4.11v11.78a1.5 1.5 0 0 0 2.3 1.27l9.344-5.891a1.5 1.5 0 0 0 0-2.538L6.3 2.841Z"/></svg></span></span>
+                <span class="video-playlist-text"><span class="video-playlist-title">[PLACEHOLDER: video title]</span><span class="video-playlist-line">[PLACEHOLDER: one line on what it shows]</span><span class="video-playlist-now">In de speler</span></span>
+            </button>
+        </li>
+    </ul>
+</div>

@@ -1,0 +1,6 @@
+# Generated files: collapsed in PR diffs. Change their source and regenerate instead.
+# tools/design-sync/sync.mjs writes theme.css and tokens.md; tools/pdp-example.mjs writes examples/pdp.html.
+experimental/tuinmaximaal-web-design/assets/theme.css linguist-generated=true
+experimental/tuinmaximaal-web-design/examples/pdp.html linguist-generated=true
+skills/tuinmaximaal-design/assets/theme.css linguist-generated=true
+experimental/tuinmaximaal-email/references/tokens.md linguist-generated=true

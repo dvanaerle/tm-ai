@@ -6,12 +6,11 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 
 const root = join(import.meta.dirname, '../..');
-const skills = [
-    { dir: 'skills/tuinmaximaal-design', purchasePath: 'SKILL.md' },
-    { dir: 'experimental/tuinmaximaal-web-design', purchasePath: 'SKILL.md' },
-    { dir: 'experimental/tuinmaximaal-email' },
-    { dir: 'experimental/tuinmaximaal-present' },
-].filter(({ dir }) => existsSync(join(root, dir)));
+// The design skills wherever they live, released (skills/) or on trial (experimental/), so a release moves no test
+const design = { 'tuinmaximaal-design': 'SKILL.md', 'tuinmaximaal-web-design': 'SKILL.md', 'tuinmaximaal-email': undefined, 'tuinmaximaal-present': undefined };
+const skills = ['skills', 'experimental']
+    .flatMap((folder) => Object.keys(design).map((name) => ({ dir: `${folder}/${name}`, purchasePath: design[name] })))
+    .filter(({ dir }) => existsSync(join(root, dir)));
 
 for (const { dir, purchasePath } of skills) {
     const skill = join(root, dir);
