@@ -4,7 +4,8 @@
  * the logo, the switcher and the variants inlined. Edit the variants file and run this again; never
  * edit the output.
  *
- * Usage: node new-prototype.mjs <name>.variants.html [out.html]   (default out: <name>.html)
+ * Usage: node new-prototype.mjs <name>.variants.html [out.html] [--shell "<breadcrumb label>"]   (default out: <name>.html)
+ *        --shell: the live header, menu and footer instead of the logo bar, only for a question about them
  *
  * The variants file holds, in any order:
  *   <script type="application/json" id="prototype-variants">[{ "key": "A", "name": "…", "tradeoff": "…" }]</script>
