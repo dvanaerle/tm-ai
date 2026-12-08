@@ -40,4 +40,4 @@ const q = s => ({ shown: shown.split(s).length - 1, inDom: dom.split(s).length -
 ({ new: q("NEW TEXT"), old: q("OLD TEXT") })
 ```
 
-`inDom` above `shown` means a closed accordion or tab: open it, then check again. FAQ widget answers sit in `.faq-item`, the first one open; a script click on `.faq__title` opens the others.
+For a changed link, also read the rendered `href` of its anchor in each store. `inDom` above `shown` means a closed accordion or tab: open it, then check again. FAQ widget answers sit in `.faq-item`, the first one open; a script click on `.faq__title` opens the others.

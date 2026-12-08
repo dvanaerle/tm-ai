@@ -14,27 +14,37 @@ Done when the output is tied to one source and its blast radius is known. When t
 ## 2. Recovery before the write
 
 - **Structural Page Builder change or variable conversion:** save a named **Save as Template** backup and confirm it appears in the template list. Templates hold layout only, so note the entity fields (title, identifier, stores, status, metadata) separately. Without templates, read the full field once and keep it in the conversation as the baseline. Without any recovery path, the change stays a draft.
-- **New page:** copy the Layout of a sibling page of the same kind (without one: `Page -- Full Width` when rows set their own width, `1 column` for content in the theme container), confirm the URL key is free (storefront 404, pages grid, redirects), note its identifier and stores, and build it disabled. Recovery is disabling it; publishing is enabling it after checks, then checking the real route.
+- **New page:** confirm the URL key is free (storefront 404, pages grid, redirects), fill the [page form](#page-form), and build it disabled. Recovery is disabling it; publishing is enabling it after checks, then checking the real route.
 
-## 3. Edit and save
+## 3. Page form
 
-New sections and layout follow [Compose](pagebuilder.md#compose). A text change stays inside its element's form and keeps the rest of the element as it is. Check headings, alt text, link targets and metadata where they changed.
+- **Page in Websites:** one page may serve the store views of one language (NL + BE-NL, FR + BE-FR) while every fact, link, contact and claim holds in each [market](../SKILL.md); a value that differs per market becomes a [custom variable](#5-custom-variables) with per-store values, and copy that differs becomes one page per store view.
+- **Search Engine Optimization:** URL Key, Meta Title and Meta Description per [SEO](pages-seo-cro.md#seo). Meta Keywords and Canonical Link stay empty: the theme builds the canonical from the store's base URL plus the URL key. Robots stays `Default`. **Amasty Xml Sitemap UUID for Hreflangs** links a page's language versions: a localised page takes its source page's UUID. Ready for Production leaves the UUID behind, so its production value is a report item.
+- **Design:** Layout `Page -- Full Width` for a new page; Row appearance sets each section's width. Custom Layout Update and Custom Design Update keep their values; a change to them is a handoff.
 
-## 4. Custom variables
+## 4. Edit and save
 
-Reuse a variable when its meaning and per-store value match the intended content: check its code, HTML/plain values and store overrides under System > Custom Variables. Changing a definition is a separate change with its own blast radius; `Adres`, `Postcode`, `Land`, `Telnrplanning`, `email`, `KvK`, `BTW` and `E003_nl_GCHRL` also fill every order PDF of their store.
+New sections and layout follow [Compose](pagebuilder.md#compose); a text change follows [quick-route.md](quick-route.md) step 3.
+
+## 5. Custom variables
+
+System > Custom Variables. A variable is a single source: its value changes once and every page, block and email using it follows. Create one for a value that repeats across content and changes over time (rating, phone number, shipping cost); write one-off text directly. Reuse an existing variable when its meaning and per-store values match.
+
+- **New variable:** Variable Code in English lowercase snake_case, `<subject>_<attribute>` (`trustedshops_rating`); Variable Name its readable form (`Trusted Shops rating`). Neither names a market: each store view's value is set through the Scope switcher. Existing codes keep their spelling and casing.
+- **Values:** Plain Value always; HTML Value only when the value needs markup, since without it Magento renders the escaped Plain Value.
+- **Insert** through the editor's **(x)** Insert Variable button. Keep channels distinct: a display value may break inside `tel:` or an attribute.
 
 ```html
 {{customVar code=Tel}}
 <a href="mailto:{{customVar code=email}}">Envoyez-nous un e-mail</a>
 ```
 
-Keep code casing and keep channels distinct; a display value may break inside `tel:` or an attribute. Close nested quotes carefully when a directive sits in an attribute. Verify the rendered link target and text per market.
+Changing a definition is a separate change with its own blast radius; `Adres`, `Postcode`, `Land`, `Telnrplanning`, `email`, `KvK`, `BTW` and `E003_nl_GCHRL` also fill every order PDF of their store. Done when the rendered text and link targets are right in every store of the blast radius.
 
-## 5. Media, assets and PDFs
+## 6. Media, assets and PDFs
 
 - **New asset:** settle use, locale, consumers, rights owner and licence/expiry; confirm placement via [PageBuilder media](pagebuilder-media.md#placement); check alt text before upload.
-- **Replacement:** fingerprint the original by URL (page script: `fetch` it, report size, type and short SHA-256). Prefer **upload-and-switch**: upload under a new name, repoint the content, and the old file stays as recovery. Overwriting the same path needs a user-held copy and known consumers.
+- **Replacement:** fingerprint the original by URL (page script: `fetch` it, report size, type and short SHA-256). Prefer **upload-and-switch**: upload under a new name, repoint the content, and the old file stays as recovery; a new name also sidesteps Cloudflare's cache. Overwriting the same path needs a user-held copy and known consumers, and a stale result follows [recovery](recovery.md#saved-but-storefront-stale).
 - **Verify:** fetch the file on each storefront host and match its fingerprint to the intended one; view changed images/PDF pages once; check link destinations per market.
 - **Retire:** needs known consumers and updated links; a shared file outlives the campaign that used it.
 - Technical and legal PDFs keep the source owner's requirements; a newer file still needs that owner's substance.
