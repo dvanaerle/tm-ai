@@ -11,6 +11,7 @@ Where the live theme differs from the sheets; each is theme work, or a note for 
 - **Blog links:** the theme's orange text is legacy, not a pattern.
 - **Flat homepage highlight:** a theme bug.
 - **Theme-built differences** the sheets follow: the blog post card, the blog filter pills, the product page H1 (`font-bold`), the sibling switcher and the buy-box hairlines.
+- **Icons:** the sheets draw MingCute (`data-icon="mingcute:…"`) where the live theme and Figma use Heroicons, Remix and the theme's own SVGs (slider-arrow.svg); bringing the theme and Figma along is theme work. The accordion and product-page toggle bars and the sibling switcher's spinner are drawn shapes, not icons.
 - **Direct add to cart** (`pdp-buy-box-direct-add`, issue 232): only where Stores > Configuration > Tuinmaximaal > Configurator > Direct Add to Cart is on (off by default).
 
 ### Contrast
@@ -173,7 +174,7 @@ Each sheet's comments as they stood before the trim: Figma nodes, theme template
      Prototype-only classes (tools/design-sync/components/carousel-arrows.css): carousel, carousel-track, carousel-arrow, carousel-arrow-prev,
      carousel-arrow-next, image-placeholder.
      Source: the theme's page-builder-blog-posts.css (.swiper-button, -prev left-4, -next right-4, hidden when disabled) and its
-     slider-arrow.svg icon in green.
+     slider-arrow.svg icon in green (the sheet draws MingCute arrow-left-line instead; see Theme notes → Icons).
      The track scrolls and snaps without JS (swipe, trackpad, keyboard); the buttons need the slider's script to move it,
      and get disabled (hidden) at either end. The carousel is its own size container: under 30rem wide (a phone) the
      arrows shrink from 48px to 40px and sit 8px from the edge instead of 16px, so they don't cover the photo. -->
@@ -543,7 +544,7 @@ Each sheet's comments as they stood before the trim: Figma nodes, theme template
      alert-outline.
      Source: Figma Tuinmaximaal Design System → 02 Components → Alerts (6814:5244: Style=Neutral, Info, Success, Warning, Error and
      Default × Variant=Color, Outline). Figma wins over the theme's .message (messages.css): p-4 not p-3, gap-3 not gap-2, a 20px line
-     not 21px, text at 90% opacity, no mb-2, Remix line icons (filled) not Heroicons outline, a #f9fafb neutral tint not #f5f5f5,
+     not 21px, text at 90% opacity, no mb-2, Figma's Remix line icons (the sheet draws MingCute fill; see Theme notes → Icons), a #f9fafb neutral tint not #f5f5f5,
      and an Outline variant with a 1px light-grey border. Emphasis inside the text is font-semibold (Figma's Demi Bold).
      Color is the default; Outline is the quieter one, for a message inside a white card or next to another tinted block.
      Figma has no title, action button or close button: a link inside the text is the only action (message-with-link). -->
