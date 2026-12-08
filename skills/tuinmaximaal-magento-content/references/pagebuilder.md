@@ -60,6 +60,7 @@ For another widget in the dialog, read its parameters there and verify its store
 
 - **rem, not px:** margins, padding, border width/radius and Promo Banner title sizes are in rem. `16` means 16rem; use `1` for 16px.
 - **Mobile form:** Heading, Buttons, Text, Image and about ten more elements keep mobile settings in a second form, opened by editing the element in the stage's Mobile view; phones use its values. The Text form's "Content View: Mobile" switch shows a second editor: when it holds text, phones show it instead of the desktop text, so read and edit both.
+- **Mobile Image** on the Image element (Main Banner always gets both of its own): phones load it instead of the desktop image, and an empty field gives phones the desktop file. Fill it when phones need a different crop, or when an export at twice the image's mobile display width weighs at most half the desktop file; otherwise it stays empty. The export follows [PageBuilder media](pagebuilder-media.md).
 - **Plain-text fields:** Heading text, Promo Banner title, gallery and image-text titles, the image-text description, FAQ topic label and button texts escape HTML. The Accordion question stores raw HTML; keep it plain text. WYSIWYG fields take HTML.
 - **Required fields** block the form's save: Main Banner (Image, Image Additional), Promo Banner (Image), FAQ topic (label, icon, link). Main Banner also gets both mobile images, so phones show a mobile crop.
 - **Row toggles** (Vice Versa Column Mobile, rounded corners) persist on the `contained` appearance only.
