@@ -10,15 +10,11 @@ Name owner, affected pages/blocks/assets/messages, dependencies, success criteri
 
 The `scheduled` stage is done when saved, start/end and the timezone Magento shows persisted, previews checked across the blast radius, and the activation check assigned to an owner with a date.
 
-Production release:
+Content is made on staging and released to production with **Marketing Deploy** (Tuinmaximaal > Marketing Deploy). Each step below waits for the user's confirmation:
 
-1. Compare staging and production content side by side per entity; reconcile edits made on production meanwhile, and map IDs, URLs, variables and assets, since each environment has its own.
-2. Confirm the blast radius, complete content and a recovery path per entity.
-3. Apply each entity; without native scheduling, name the release owner and time.
-4. Reload and verify to the task's stage.
-
-A staging-only task ends with a release handoff.
-
+1. **Mark.** Per finished CMS page or block, choose **Ready for Production** in the Pages/Blocks grid's action menu. Production matches on identifier and store view: keep both equal to production's. Done when every page and block of the task is marked.
+2. **Pick jobs.** `Mageflow` carries the marked pages and blocks; `Media` the uploaded files; `FAQ`, `Blogs`, `Custom Variables` and `Email Template` copy their whole staging tables over production's, so they also release every other staging edit of that type. Done when the user has confirmed the job list.
+3. **Deploy and verify.** Run the confirmed jobs, then check each entity on the production storefront to the task's stage.
 ## Expiry and retirement
 
 At campaign end or review date, recheck facts, translations, assets and links; restore evergreen copy or disable the exact campaign entity. Retiring a route needs inbound links, consumers, a redirect plan with owner and a verified destination.
