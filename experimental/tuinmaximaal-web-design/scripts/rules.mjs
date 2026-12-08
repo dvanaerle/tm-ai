@@ -131,7 +131,7 @@ const PAGE_RULES = [
         .filter((m) => /\b(?:uppercase|tracking-(?:wide|wider|widest)|paragraph-tiny)\b/.test(m[2]))
         .map((m) => ({ level: 'error', rule: 'eyebrow', message: `"${m[3].trim()}": no eyebrow or kicker label above a heading; the heading carries the point, a highlight inside it the emphasis`, where: `<${m[1]}>` })),
     (html) => html.split('\n').map((line, i) => [line.replace(/<[^>]*>/g, ''), i + 1]).filter(([visible]) => EMOJI.test(visible))
-        .map(([visible, number]) => ({ level: 'error', rule: 'emoji', message: `line ${number}: emoji used as an icon; use an inline SVG in currentColor`, where: visible.trim().slice(0, 40) })),
+        .map(([visible, number]) => ({ level: 'error', rule: 'emoji', message: `line ${number}: emoji used as an icon; use the block's icon or {{mingcute:…}}`, where: visible.trim().slice(0, 40) })),
     (html) => [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].filter(([, css]) => /#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/.test(css.replace(/\/\*[\s\S]*?\*\//g, '')))
         .map(() => ({ level: 'error', rule: 'inline-style', message: 'hard-coded colour in a style block; @apply theme classes', where: '<style>' })),
 ];

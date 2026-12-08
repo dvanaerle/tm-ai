@@ -11,14 +11,16 @@
  *   <script type="application/json" id="prototype-variants">[{ "key": "A", "name": "…", "tradeoff": "…" }]</script>
  *   <section data-variant="A">…</section>                       one per registry entry; name and tradeoff are optional
  *   <!-- PLAN: … -->                                            optional: the plan the user confirmed
+ *   {{mingcute:truck-line size-5}}                              an icon, inlined from Iconify (cached in icons.json beside the file)
  * With one entry the switcher stays hidden.
  * Optional: <style type="text/tailwindcss"> blocks and <script src> tags (moved into <head>), and
  * inline scripts such as a React root in <script type="text/babel"> (kept after the sections).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-
+import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
+
+import { fillIcons } from './icons.mjs';
 
 const { values, positionals } = parseArgs({ allowPositionals: true, options: { shell: { type: 'string' } } });
 const [input, output = input?.replace(/\.variants\.html$/, '.html')] = positionals;
@@ -29,7 +31,8 @@ if (!input || output === input) {
 
 const assets = join(import.meta.dirname, '../assets');
 const asset = (file) => readFileSync(join(assets, file), 'utf8').replace(/\r\n/g, '\n');
-let source = readFileSync(input, 'utf8').replace(/\r\n/g, '\n');
+const icons = await fillIcons(readFileSync(input, 'utf8').replace(/\r\n/g, '\n'), join(dirname(input), 'icons.json'));
+let source = icons.html;
 
 const take = (pattern) => {
     const found = source.match(pattern) ?? [];
@@ -64,6 +67,8 @@ html = fill(html, 'VARIANTS', source.trim());
 
 writeFileSync(output, html);
 console.log(`Wrote ${output}`);
+const remix = icons.used.filter((name) => name.startsWith('ri:'));
+if (remix.length) console.log(`Remix icons, to name in the hand-over: ${remix.join(', ')}`);
 
 // Every slot a block brought takes a stand-in: copy, a live-shop photo, or the block laid out without the image
 const slots = [...source.matchAll(/\[PLACEHOLDER:[^\]]*\]|class="[^"]*\b(?:image-placeholder|pdp-slot)\b/g)].map(([slot]) => slot);
