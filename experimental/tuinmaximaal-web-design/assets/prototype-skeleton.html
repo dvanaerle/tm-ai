@@ -45,14 +45,14 @@ VARIANTS
 <!-- ===== Prototype switcher: tool chrome, not part of the design. Keep it as is: ←/→ or 1–9 switch, ?variant= keeps the choice. ===== -->
 <div id="prototype-switcher" class="fixed inset-x-4 bottom-4 z-50 mx-auto w-fit max-w-full flex items-center gap-2 rounded-full bg-tmx-primary-black text-white shadow-arrow p-1.5 font-body">
     <button type="button" data-step="-1" class="flex items-center justify-center size-11 shrink-0 rounded-full hover:bg-tmx-neutral-darkGrey focus:outline-hidden focus-visible:ring-4 focus-visible:ring-tmx-neutral-lightGrey" aria-label="Vorige variant">
-        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        <svg class="size-5" data-icon="mingcute:left-line" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m10.414 12l4.95 4.95c.422.481.381 1.233-.207 1.573c-.407.235-.868.139-1.207-.159l-5.657-5.657C8.114 12.503 8 12.278 8 12s.114-.503.293-.707l5.657-5.657c.204-.179.429-.293.707-.293c.927 0 1.281 1.053.707 1.707Z"/></svg>
     </button>
     <div class="min-w-0 px-2 text-center" aria-live="polite">
         <p data-label class="text-3.5 font-semibold"></p>
         <p data-tradeoff class="text-3 text-tmx-neutral-lightGrey line-clamp-2 md:line-clamp-none"></p>
     </div>
     <button type="button" data-step="1" class="flex items-center justify-center size-11 shrink-0 rounded-full hover:bg-tmx-neutral-darkGrey focus:outline-hidden focus-visible:ring-4 focus-visible:ring-tmx-neutral-lightGrey" aria-label="Volgende variant">
-        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        <svg class="size-5" data-icon="mingcute:right-line" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m13.586 12l-4.95-4.95c-.574-.654-.22-1.707.707-1.707c.278 0 .503.114.707.293l5.657 5.657c.179.204.293.429.293.707s-.114.503-.293.707l-5.657 5.657c-.339.298-.8.394-1.207.159c-.588-.34-.629-1.092-.207-1.573Z"/></svg>
     </button>
 </div>
 <script>

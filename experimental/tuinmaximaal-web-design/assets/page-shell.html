@@ -4,7 +4,7 @@
 <header class="relative z-40 bg-header text-white">
     <div class="container relative flex items-center gap-6 h-15">
         <button type="button" class="lg:hidden flex items-center gap-2 text-3 font-bold uppercase" aria-label="Menu">
-            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg class="size-6" data-icon="mingcute:menu-line" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M2.741 18.966C1.643 18.672 1.796 17.079 3 17h18c.543.036 1 .428 1 1s-.457.964-1 1H3Zm0-6C1.643 12.672 1.796 11.079 3 11h18c.543.036 1 .428 1 1s-.457.964-1 1H3Zm0-6C1.643 6.672 1.796 5.079 3 5h18c.543.036 1 .428 1 1s-.457.964-1 1H3Z"/></svg>
             <span aria-hidden="true">Menu</span>
         </button>
         <a href="#" class="absolute inset-x-0 z-10 mx-auto w-fit lg:relative lg:mx-0 lg:self-start lg:bg-header-logo lg:border-2 lg:border-t-0 lg:border-logo lg:rounded-b lg:px-6 lg:pt-4 lg:pb-6 lg:-mb-6.5" aria-label="Tuinmaximaal, naar de startpagina">
@@ -12,7 +12,7 @@
         </a>
         <div class="hidden lg:flex grow items-center justify-between gap-2 bg-header-search rounded-1 px-3.5 py-2.5 text-3.5">
             <span>Waar bent u naar op zoek?</span>
-            <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <svg class="size-5 shrink-0" data-icon="mingcute:search-line" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m17.176 15.762l3.652 3.652c.359.41.405 1.01 0 1.414c-.404.405-1.004.359-1.414 0l-3.652-3.652c-1.145.85-2.399 1.459-3.814 1.702C5.871 19.921.72 14.327 2.272 8.355a8.5 8.5 0 0 1 1.979-3.618A8.55 8.55 0 0 1 7.68 2.478c6.112-2.146 12.292 3.095 11.198 9.47c-.243 1.415-.852 2.669-1.702 3.814M9.938 4.025a6.5 6.5 0 0 0-3.844 1.697a6.5 6.5 0 0 0-1.727 2.622c-1.558 4.436 2.021 9.03 6.695 8.631a6.5 6.5 0 0 0 3.844-1.697a6.5 6.5 0 0 0 1.727-2.622c1.558-4.436-2.021-9.03-6.695-8.631"/></svg>
         </div>
         <ul class="hidden lg:flex items-center gap-6 text-3.5 font-semibold">
             <li><a href="#">Showrooms</a></li>
@@ -20,7 +20,7 @@
             <li><a href="#">Inloggen</a></li>
         </ul>
         <a href="#" class="relative ml-auto lg:ml-0 shrink-0" aria-label="Winkelwagen">
-            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>
+            <svg class="size-6" data-icon="mingcute:shopping-cart-1-line" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M7.659 19.013c1.411.17 1.853 2.063.596 2.779a1.5 1.5 0 0 1-.914.195c-1.411-.17-1.853-2.063-.596-2.779c.278-.158.596-.234.914-.195m10 0C19.538 19.239 19.356 22 17.5 22c-1.506 0-2.069-2.044-.755-2.792c.278-.158.596-.234.914-.195M6.145 5h13.657c1.276.047 2.15 1.093 1.968 2.358l-1.637 9a2.1 2.1 0 0 1-.446.935c-.385.453-.935.685-1.522.707H6.931a2.1 2.1 0 0 1-1.115-.343c-.517-.348-.814-.903-.88-1.515L4.138 4.967l-.029-.192a1 1 0 0 0-.816-.76c-.187-.03-.365.001-.552-.049A1.01 1.01 0 0 1 2 3c0-.264.106-.521.293-.707c.45-.45 1.28-.32 1.82-.129C5.389 2.618 6.052 3.688 6.145 5m.143 2l.648 8.995l11.224-.001l1.635-8.988Z"/></svg>
             <span class="absolute -top-1.5 -right-1.5 flex items-center justify-center size-4 rounded-full bg-header-cartCount text-2.5 font-bold">1</span>
         </a>
     </div>
@@ -43,9 +43,9 @@
 </div>
 <div class="bg-usps-mobile lg:bg-usps">
     <ul class="container flex justify-center lg:justify-between gap-6 py-3 text-3.5">
-        <li class="flex items-center gap-2"><svg class="size-5 shrink-0 text-tmx-primary-lighterGreen" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Laagste prijs</strong> garantie</span></li>
-        <li class="hidden lg:flex items-center gap-2"><svg class="size-5 shrink-0 text-tmx-primary-lighterGreen" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Hoge</strong> service</span></li>
-        <li class="hidden lg:flex items-center gap-2"><svg class="size-5 shrink-0 text-tmx-primary-lighterGreen" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>10 jaar</strong> garantie</span></li>
+        <li class="flex items-center gap-2"><svg class="size-5 shrink-0 text-tmx-primary-lighterGreen" data-icon="mingcute:check-circle-fill" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12.746 2.027a10 10 0 0 1 4.699 1.584c5.563 3.618 6.124 11.579 1.116 15.936a10 10 0 0 1-2.998 1.8a10.1 10.1 0 0 1-4.309.626a10 10 0 0 1-4.699-1.584C.992 16.771.431 8.81 5.439 4.453a10 10 0 0 1 2.998-1.8a10.1 10.1 0 0 1 4.309-.626m-2.16 11.304L8.464 11.21c-.485-.424-1.238-.381-1.577.213c-.231.406-.132.864.163 1.201l2.829 2.828c.337.295.795.395 1.201.163l.213-.163l5.656-5.657c.295-.338.395-.795.163-1.201c-.339-.593-1.092-.637-1.577-.213Z"/></svg><span><strong>Laagste prijs</strong> garantie</span></li>
+        <li class="hidden lg:flex items-center gap-2"><svg class="size-5 shrink-0 text-tmx-primary-lighterGreen" data-icon="mingcute:check-circle-fill" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12.746 2.027a10 10 0 0 1 4.699 1.584c5.563 3.618 6.124 11.579 1.116 15.936a10 10 0 0 1-2.998 1.8a10.1 10.1 0 0 1-4.309.626a10 10 0 0 1-4.699-1.584C.992 16.771.431 8.81 5.439 4.453a10 10 0 0 1 2.998-1.8a10.1 10.1 0 0 1 4.309-.626m-2.16 11.304L8.464 11.21c-.485-.424-1.238-.381-1.577.213c-.231.406-.132.864.163 1.201l2.829 2.828c.337.295.795.395 1.201.163l.213-.163l5.656-5.657c.295-.338.395-.795.163-1.201c-.339-.593-1.092-.637-1.577-.213Z"/></svg><span><strong>Hoge</strong> service</span></li>
+        <li class="hidden lg:flex items-center gap-2"><svg class="size-5 shrink-0 text-tmx-primary-lighterGreen" data-icon="mingcute:check-circle-fill" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12.746 2.027a10 10 0 0 1 4.699 1.584c5.563 3.618 6.124 11.579 1.116 15.936a10 10 0 0 1-2.998 1.8a10.1 10.1 0 0 1-4.309.626a10 10 0 0 1-4.699-1.584C.992 16.771.431 8.81 5.439 4.453a10 10 0 0 1 2.998-1.8a10.1 10.1 0 0 1 4.309-.626m-2.16 11.304L8.464 11.21c-.485-.424-1.238-.381-1.577.213c-.231.406-.132.864.163 1.201l2.829 2.828c.337.295.795.395 1.201.163l.213-.163l5.656-5.657c.295-.338.395-.795.163-1.201c-.339-.593-1.092-.637-1.577-.213Z"/></svg><span><strong>10 jaar</strong> garantie</span></li>
         <li class="hidden lg:flex items-center gap-2"><span>[PLACEHOLDER: reviewscore]</span></li>
     </ul>
 </div>
@@ -53,7 +53,7 @@
     <div class="container">
         <div class="flex items-center justify-between gap-2 bg-white rounded-1 px-3.5 py-2.5 text-form-input-placeholder">
             <span>Waar bent u naar op zoek?</span>
-            <svg class="size-5 shrink-0 text-body" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <svg class="size-5 shrink-0 text-body" data-icon="mingcute:search-line" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m17.176 15.762l3.652 3.652c.359.41.405 1.01 0 1.414c-.404.405-1.004.359-1.414 0l-3.652-3.652c-1.145.85-2.399 1.459-3.814 1.702C5.871 19.921.72 14.327 2.272 8.355a8.5 8.5 0 0 1 1.979-3.618A8.55 8.55 0 0 1 7.68 2.478c6.112-2.146 12.292 3.095 11.198 9.47c-.243 1.415-.852 2.669-1.702 3.814M9.938 4.025a6.5 6.5 0 0 0-3.844 1.697a6.5 6.5 0 0 0-1.727 2.622c-1.558 4.436 2.021 9.03 6.695 8.631a6.5 6.5 0 0 0 3.844-1.697a6.5 6.5 0 0 0 1.727-2.622c1.558-4.436-2.021-9.03-6.695-8.631"/></svg>
         </div>
     </div>
 </div>
@@ -61,7 +61,7 @@
     <div class="breadcrumbs-row container">
         <div class="breadcrumbs-trail">
             <ol class="breadcrumbs-list">
-                <li><a href="#" class="breadcrumbs-link">Home</a><svg class="breadcrumbs-separator" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.376 8.824a.6.6 0 0 1 0-.848L6.351 6 4.376 4.024a.6.6 0 0 1 .848-.848l2.4 2.4a.6.6 0 0 1 0 .848l-2.4 2.4a.6.6 0 0 1-.848 0Z"/></svg></li>
+                <li><a href="#" class="breadcrumbs-link">Home</a><svg class="breadcrumbs-separator" data-icon="mingcute:right-line" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m13.586 12l-4.95-4.95c-.574-.654-.22-1.707.707-1.707c.278 0 .503.114.707.293l5.657 5.657c.179.204.293.429.293.707s-.114.503-.293.707l-5.657 5.657c-.339.298-.8.394-1.207.159c-.588-.34-.629-1.092-.207-1.573Z"/></svg></li>
             </ol>
         </div>
         <p class="breadcrumbs-current" aria-current="page">BREADCRUMB</p>
