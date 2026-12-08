@@ -1,11 +1,10 @@
 <!doctype html>
 <!--
-  MOODBOARD, in two stages set on <body data-stage>; keep the stage's markup and delete the other's.
-  pages     <slug>-v0-pages.html: the jobs on the cover, one .pages board of 6–9 page tiles.
-  sections  <slug>-v0-sections.html: the idea and the slot list on the cover, one .board per open slot, 6 tiles each.
-  Images stay in refs/ beside the file. lang is the language the board is written in.
-  The script numbers the tiles (P1 …; A1 … per slot), lays them out and fills the lightbox: the source and the
-  sequence show on hover and in the lightbox, so a tile carries only its number (and, for a page, its idea).
+  MOODBOARD in two stages: keep the stage's markup, and delete the other's.
+  pages     <slug>-v0-pages.html: one .pages board of 6–9 page tiles.
+  sections  <slug>-v0-sections.html: one .board per open slot, 6 tiles each.
+  Images stay in refs/ beside the file; lang is the board's language. The script numbers the tiles (P1 …, A1 …),
+  lays them out and fills the lightbox; source and sequence show on hover and in the lightbox.
 -->
 <html lang="nl">
 <head>
@@ -18,19 +17,11 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; font-family: articulat-cf, system-ui, sans-serif; color: var(--green); background: #fff; }
-  body > section { padding: clamp(24px, 4vw, 56px); scroll-margin-top: 0; }
-  .cover { background: var(--beige); }
-  .cover h1 { font-size: clamp(32px, 5vw, 64px); font-weight: 900; line-height: 1.05; margin: 0 0 12px; max-width: 20ch; }
-  .cover p { font-size: 18px; color: var(--muted); margin: 0 0 16px; max-width: 60ch; }
-  .cover ul, .cover ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; max-width: 60ch; font-size: 17px; }
-  .cover li { display: flex; gap: 12px; align-items: baseline; padding: 8px 12px; background: #fff; border-radius: 6px; }
-  .cover li b { min-width: 1.2em; font-weight: 900; }
-  .cover li small { margin-left: auto; color: var(--muted); font-size: 14px; }
-  .slots li:not([data-status="open"]) { color: var(--muted); background: transparent; }
-  .cover .idea { color: var(--green); font-weight: 700; }
-  .cover .reply { margin: 20px 0 0; font-size: 16px; }
+  body > section, body > header { padding: clamp(24px, 4vw, 56px); scroll-margin-top: 0; }
+  .cover { padding-bottom: 0; }
+  .cover h1 { font-size: clamp(28px, 4vw, 48px); font-weight: 900; line-height: 1.1; margin: 0; max-width: 24ch; }
   .board { display: grid; gap: clamp(24px, 3vw, 48px); grid-template-columns: minmax(220px, 1fr) 3fr; align-items: start; }
-  .board:nth-of-type(even) { background: var(--beige); }
+  .board:nth-of-type(odd) { background: var(--beige); }
   .intro { position: sticky; top: clamp(24px, 4vw, 56px); }
   .intro h2 { font-size: clamp(24px, 3vw, 40px); font-weight: 900; line-height: 1.1; margin: 0 0 16px; }
   .intro h2 b { display: inline-block; color: #fff; background: var(--orange); padding: 0 .3em; margin-right: .3em; transform: rotate(-2deg); }
@@ -44,7 +35,7 @@
   figure:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; border-radius: 8px; }
   figure img { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--sand); }
 
-  /* Stage pages: phone pages side by side, each scrolling in its own frame */
+  /* Stage pages: phone pages side by side (one per row on a phone), each scrolling in its own frame */
   .board:has(.pages) { grid-template-columns: 1fr; }
   .pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px 16px; }
   .pages .frame { height: min(75vh, 760px); overflow-y: auto; border-radius: 8px; border: 1px solid var(--line); scrollbar-width: thin; }
@@ -64,21 +55,16 @@
   dialog img { display: block; max-width: 94vw; border-radius: 8px; }
   dialog[data-kind="section"] img { max-height: 84vh; }
   dialog p { color: #fff; margin: 0 0 8px; font-size: 14px; }
-  @media (max-width: 800px) { .board { grid-template-columns: 1fr; } .intro { position: static; } .pages { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 800px) { .board { grid-template-columns: 1fr; } .intro { position: static; } .pages { grid-template-columns: 1fr; } .pages .frame { height: 70svh; } }
 </style>
 </head>
-<body data-stage="pages">
+<body>
+
+<header class="cover" id="cover">
+  <h1>TITLE: the page and the question it answers</h1>
+</header>
 
 <!-- ===== Stage pages ===== -->
-<section class="cover" id="cover">
-  <h1>TITLE: the page and the question it answers</h1>
-  <p>ONE LINE: who it is for. Pick an idea and an order, or say what appeals and what doesn’t.</p>
-  <ul>
-    <li>JOB FROM THE INTERVIEW</li>
-    <li>JOB FROM THE INTERVIEW</li>
-  </ul>
-</section>
-
 <section class="board" data-key="P" aria-label="Pages">
   <div class="pages">
     <figure data-source="SOURCE · SECTOR" data-sequence="SECTION · SECTION · SECTION" data-desktop="refs/site-1440.png">
@@ -89,17 +75,6 @@
 </section>
 
 <!-- ===== Stage sections ===== -->
-<section class="cover" id="cover">
-  <h1>TITLE: the page and the question it answers</h1>
-  <p class="idea">IDEA: the picked idea, and the pages it comes from</p>
-  <ol class="slots">
-    <li data-status="open"><b>A</b>SLOT: ITS JOB</li>
-    <li data-status="block"><b>D</b>SLOT: ITS JOB <small>BLOCK NAME</small></li>
-    <li data-status="fixed"><b>–</b>Header, footer</li>
-  </ol>
-  <p class="reply">Reply per slot, “A2 · B5 with B3’s tabs · C: 1 or 4?”, and change the list in the same reply.</p>
-</section>
-
 <!-- One board per open slot; the key is its letter -->
 <section class="board" data-key="A" aria-labelledby="board-A">
   <div class="intro">
