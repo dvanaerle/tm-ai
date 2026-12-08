@@ -4,7 +4,7 @@ Build through [edit.md](edit.md).
 
 ## Brief
 
-Settle audience, market, product, intent and conversion destination from the request and the live site. A CMS page's canonical is its store's base URL plus its URL key, so changing an existing URL key needs a redirect plan. Done when the brief names the customer's question, the evidenced answer and the next action, with factual gaps listed apart from editorial choices.
+Settle audience, market, product, intent and conversion destination from the request and the live site. Done when the brief names the customer's question, the evidenced answer and the next action, with factual gaps listed apart from editorial choices.
 
 ## Compose
 

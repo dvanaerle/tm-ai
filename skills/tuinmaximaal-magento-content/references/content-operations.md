@@ -2,7 +2,7 @@
 
 ## Category content
 
-Confirm category ID, store-view scope, inherited vs overridden values, live route and the active CMS/Page Builder source. Edit only the content fields or the owning block, and verify the content renders above/below the unchanged listing per store. A URL key or hierarchy change carries a redirect plan.
+Confirm category ID, store-view scope and inherited vs overridden values, then edit the content fields or the owning block. Done per store when the content renders above or below the unchanged listing.
 
 Description and "Add CMS Block" render above the listing, "Add Bottom CMS Block" below it. Both blocks render only when Display Settings > Display Mode is "Static block only" or "Static block and products"; with "Products only" they stay hidden whatever they hold. "Add Heb je hier aan gedacht? Block" renders on the product pages of the category's products. The block dropdowns list CMS blocks by title, so give each block a title that names its store. Amasty meta templates may override the category's meta fields: read the rendered head.
 
@@ -44,7 +44,7 @@ Base wording on query data the user supplies, with its date; otherwise label cho
 
 MageMe WebForms (the admin header's WebForms menu) holds forms, fieldsets, fields, logic and messages; build and edit them on staging. Place a form on a page through the [WebForms form widget](pagebuilder.md#widgets) in a Text element. A change to who receives a form's notification emails is a business decision: report the proposed recipients as a handoff.
 
-Done per store: the form renders with its fields, labels, logic and messages, and every required field and validation message is checked up to the submit button.
+Done per store: the form renders with its fields, labels, logic and messages, and every required field and validation message is checked.
 
 ## Email templates
 

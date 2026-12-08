@@ -18,15 +18,13 @@ Done when the output is tied to one source and its blast radius is known. When t
 
 ## 3. Page form
 
-- **Page in Websites:** one page may serve the store views of one language (NL + BE-NL, FR + BE-FR) while every fact, link, contact and claim holds in each [market](../SKILL.md); a value that differs per market becomes a [custom variable](#5-custom-variables) with per-store values, and copy that differs becomes one page per store view. Production matches pages on identifier + store views.
-- **Search Engine Optimization:** URL Key, Meta Title and Meta Description per [SEO](pages-seo-cro.md#seo). Meta Keywords and Canonical Link stay empty: the theme builds the canonical from the store's base URL plus the URL key. Robots stays `Default`. **Amasty Xml Sitemap UUID for Hreflangs** links a page's language versions: a localised page takes its source page's UUID.
+- **Page in Websites:** one page may serve the store views of one language (NL + BE-NL, FR + BE-FR) while every fact, link, contact and claim holds in each [market](../SKILL.md); a value that differs per market becomes a [custom variable](#5-custom-variables) with per-store values, and copy that differs becomes one page per store view.
+- **Search Engine Optimization:** URL Key, Meta Title and Meta Description per [SEO](pages-seo-cro.md#seo). Meta Keywords and Canonical Link stay empty: the theme builds the canonical from the store's base URL plus the URL key. Robots stays `Default`. **Amasty Xml Sitemap UUID for Hreflangs** links a page's language versions: a localised page takes its source page's UUID. Ready for Production leaves the UUID behind, so its production value is a report item.
 - **Design:** Layout `Page -- Full Width` for a new page; Row appearance sets each section's width. Custom Layout Update and Custom Design Update keep their values; a change to them is a handoff.
-
-Ready for Production carries title, identifier, content, status, layout, meta title, description and keywords; a hreflang UUID set on staging is a report item for production.
 
 ## 4. Edit and save
 
-New sections and layout follow [Compose](pagebuilder.md#compose). A text change stays inside its element's form and keeps the rest of the element as it is.
+New sections and layout follow [Compose](pagebuilder.md#compose); a text change follows [quick-route.md](quick-route.md) step 3.
 
 ## 5. Custom variables
 
