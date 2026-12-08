@@ -12,9 +12,10 @@ The `scheduled` stage is done when saved, start/end and the timezone Magento sho
 
 Content is made on staging and released to production with **Marketing Deploy** (Tuinmaximaal > Marketing Deploy). Each step below waits for the user's confirmation:
 
-1. **Mark.** Per finished CMS page or block, choose **Ready for Production** in the Pages/Blocks grid's action menu. Production matches on identifier and store view: keep both equal to production's. Done when every page and block of the task is marked.
-2. **Pick jobs.** `Mageflow` carries the marked pages and blocks; `Media` the uploaded files; `FAQ`, `Blogs`, `Custom Variables` and `Email Template` copy their whole staging tables over production's, so they also release every other staging edit of that type. Done when the user has confirmed the job list.
-3. **Deploy and verify.** Run the confirmed jobs, then check each entity on the production storefront to the task's stage.
+1. **Mark.** Per finished CMS page or block, choose **Ready for Production** in the Pages/Blocks grid's action menu. The mark snapshots the entity at that click, so mark after its last edit and mark again after any later one. Production matches on identifier and store view: keep both equal to production's. A wrong mark is withdrawn under Tuinmaximaal > MageFlow > Requests with **Remove** on its row, before the deploy; an entity already deployed is fixed on staging and marked again. Done when every page and block of the task is marked after its last edit.
+2. **Pick jobs.** `Mageflow` carries the marked pages and blocks; `Media` the uploaded files; `FAQ`, `Blogs`, `Custom Variables`, `Email Template` and `Webforms` copy their whole staging tables over production's, so they also release every other staging edit of that type. `Matrixrate` (shipping rates) stays with its owner. Done when the user has confirmed the job list.
+3. **Deploy and verify.** Run the confirmed jobs; the deploy clears the changed media from Cloudflare and refreshes Magento's cache itself. Then check each entity on the production storefront to the task's stage.
+
 ## Expiry and retirement
 
 At campaign end or review date, recheck facts, translations, assets and links; restore evergreen copy or disable the exact campaign entity. Retiring a route needs inbound links, consumers, a redirect plan with owner and a verified destination.

@@ -19,7 +19,14 @@ A browser timeout points at the connection first: check the tab with one small r
 
 ## Saved but storefront stale
 
-Confirm URL, store and source owner, then reload once. Still stale → the [storefront check](quick-route.md#storefront-check) stays pending and the caching question is a handoff. Parity findings stay open while output is stale.
+Confirm URL, store and source owner, then climb only as far as needed:
+
+1. Reload once.
+2. System > Cache Management: select the types marked **INVALIDATED** and Refresh.
+3. A media file overwritten at the same path: Cloudflare > Cache Management > **Clear Cloudflare Cache**. It purges the whole site's cache, so on production it waits for the user's confirmation.
+4. Still stale: the [storefront check](quick-route.md#storefront-check) stays pending and the caching question is a handoff.
+
+Parity findings stay open while output is stale.
 
 ## Media
 

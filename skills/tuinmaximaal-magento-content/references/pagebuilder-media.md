@@ -7,7 +7,7 @@
 - **Frame.** Orient originals using EXIF. Crop each subject proportionally to W × H. One dimension scales the whole image. Compression alone preserves framing and dimensions.
 - **Encode.** Use optimized JPEG for photos or lossless PNG for transparency, text and flat artwork. Apply a byte ceiling only when requested. For compression alone, retain a smaller suitable original.
 - **SVG.** Optimize as vector. Size via viewport, crop via viewBox. Preserve proportions, references and accessible text. Compare renders.
-- **Deliver.** Reopen each export to verify framing, dimensions, format and bytes. Return the named file or a batch ZIP with original-to-export mapping. Identify blocked inputs, including subjects that cannot fit, and deliver the rest.
+- **Deliver.** Reopen each export to verify framing, dimensions, format and bytes. Return each named file (a batch with its original-to-export mapping) with its **Upload to** path; upload it yourself when the browser can attach the file, otherwise the user uploads it there. Name blocked inputs, including subjects that cannot fit, and deliver the rest.
 
 ## Placement
 
