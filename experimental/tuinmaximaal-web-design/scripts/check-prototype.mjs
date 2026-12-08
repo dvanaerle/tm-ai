@@ -9,7 +9,8 @@
  * Usage: node check-prototype.mjs <prototype.html>
  *        node check-prototype.mjs --snippet <file.html|.phtml>
  */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { lint, variantSections } from './rules.mjs';
 
 const snippet = process.argv.includes('--snippet');
@@ -32,12 +33,12 @@ if (snippet) {
     process.exit(errors.length > 0 ? 1 : 0);
 }
 
-// Variants: 3 by default (one for a moodboard, a base iteration or on request), at most 5, each named with a trade-off
+// Variants: 3 by default (one for a base iteration or on request), at most 5, each named with a trade-off
 const registryText = html.match(/<script type="application\/json" id="prototype-variants">([\s\S]*?)<\/script>/)?.[1];
 const registry = registryText ? JSON.parse(registryText) : [];
 if (!registryText) errors.push('no prototype-variants registry');
 if (registry.length > 5) errors.push(`${registry.length} variants; the maximum is 5`);
-if (registry.length > 0 && registry.length < 3) warnings.push(`${registry.length} variants; the default is 3 (fine for a moodboard, an iteration on a base or when the user asked for fewer)`);
+if (registry.length > 0 && registry.length < 3) warnings.push(`${registry.length} variants; the default is 3 (fine for an iteration on a base or when the user asked for fewer)`);
 for (const { key, name, tradeoff } of registry) {
     if (!name || !tradeoff || /VARIANT_/.test(name + tradeoff)) errors.push(`variant ${key}: name or trade-off missing`);
     if (!new RegExp(`<section\\b[^>]*\\bdata-variant=["']${key}["']`).test(html)) errors.push(`variant ${key}: no <section data-variant="${key}">`);
@@ -58,6 +59,18 @@ if (!/<!--\s*PLAN:\s*\S/.test(html)) warnings.push('no PLAN comment: put the pla
 
 // House-style rules, per variant (the skeleton's own frame and switcher are exempt)
 for (const { key, html: section } of variantSections(html)) report(lint(section), `variant ${key}: `);
+
+// Drawn SVG: every inline <svg> in a variant is a block's own (its markup as in a sheet) or an Iconify icon (data-icon)
+const inner = (svg) => svg.replace(/^<svg\b[^>]*>|<\/svg>$/g, '').replace(/\s+/g, ' ').trim();
+const sheets = join(import.meta.dirname, '..');
+const sheetSvgs = new Set(['components', 'pages'].flatMap((dir) => readdirSync(join(sheets, dir)).map((f) => readFileSync(join(sheets, dir, f), 'utf8')))
+    .flatMap((sheet) => sheet.match(/<svg\b[\s\S]*?<\/svg>/g) ?? []).map(inner));
+for (const { key, html: section } of variantSections(html)) {
+    const drawn = (section.match(/<svg\b[\s\S]*?<\/svg>/g) ?? []).filter((svg) => !/^<svg\b[^>]*\bdata-icon=/.test(svg) && !sheetSvgs.has(inner(svg)));
+    if (drawn.length) errors.push(`variant ${key}: ${drawn.length} drawn SVG${drawn.length > 1 ? 's' : ''}: an icon is the block's own or {{mingcute:…}}, an image a photo`);
+}
+const iconSlots = [...new Set(html.match(/\{\{(?:mingcute|ri):[^}]*\}\}/g) ?? [])];
+if (iconSlots.length) errors.push(`icon placeholders not filled: ${iconSlots.join(', ')}: build with new-prototype.mjs`);
 
 // The builder moves author styles into <head>. Exempt the embedded theme, not the added styles.
 const head = html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0] ?? '';

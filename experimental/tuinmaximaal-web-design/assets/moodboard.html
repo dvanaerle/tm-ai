@@ -1,0 +1,140 @@
+<!doctype html>
+<!--
+  MOODBOARD (v0). Copy into the workspace as <slug>-v0-moodboard.html; images stay in refs/ beside it.
+  Fill: the <title> and the cover's h1 and line; one <section class="board"> per direction (three, four at most),
+  each with its name, two or three bullets and 6–9 <figure> tiles. A tile: the image cropped to the element or the
+  photo, alt saying what it shows, the caption "Source · sector". The user's own references take data-yours.
+  The script numbers the tiles (A1, A2 …) and builds the Wall from them: leave the Wall section empty.
+-->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moodboard · TITLE</title>
+<link rel="stylesheet" href="https://use.typekit.net/yyi5dvg.css">
+<style>
+  :root { --green: #003017; --orange: #FF8000; --beige: #FFF5ED; --sand: #F5E6D7; --muted: #57534e; --line: #E3E3E3; }
+  * { box-sizing: border-box; }
+  html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
+  body { margin: 0; font-family: articulat-cf, system-ui, sans-serif; color: var(--green); background: #fff; }
+  section { min-height: 100svh; scroll-snap-align: start; padding: clamp(24px, 4vw, 56px); }
+  .cover { display: grid; align-content: end; background: var(--beige); }
+  .cover h1 { font-size: clamp(32px, 6vw, 72px); font-weight: 900; line-height: 1.05; margin: 0 0 12px; max-width: 18ch; }
+  .cover p { font-size: 18px; color: var(--muted); margin: 0; max-width: 60ch; }
+  .board { display: grid; gap: clamp(24px, 3vw, 48px); grid-template-columns: minmax(220px, 1fr) 3fr; align-items: start; }
+  .board:nth-of-type(even) { background: var(--beige); }
+  .intro { position: sticky; top: clamp(24px, 4vw, 56px); }
+  .intro h2 { font-size: clamp(24px, 3vw, 40px); font-weight: 900; line-height: 1.1; margin: 0 0 16px; }
+  .intro h2 b { display: inline-block; color: #fff; background: var(--orange); padding: 0 .3em; margin-right: .3em; transform: rotate(-2deg); }
+  .intro ul { margin: 0; padding-left: 1.1em; font-size: 16px; line-height: 1.5; }
+  .intro li + li { margin-top: 6px; }
+  .masonry { columns: 260px; column-gap: 12px; }
+  .wall .masonry { columns: 220px; }
+  figure { position: relative; break-inside: avoid; margin: 0 0 12px; border-radius: 8px; overflow: hidden; background: var(--sand); cursor: zoom-in; }
+  figure img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: cover; object-position: top; }
+  figure::before { content: attr(data-n); position: absolute; top: 8px; left: 8px; z-index: 1; font: 700 13px/1 articulat-cf, system-ui, sans-serif; color: #fff; background: var(--green); padding: 5px 7px; border-radius: 4px; }
+  figure[data-yours]::after { content: "your reference"; position: absolute; top: 8px; right: 8px; font: 700 12px/1 articulat-cf, system-ui, sans-serif; color: var(--green); background: #fff; padding: 5px 7px; border-radius: 4px; }
+  figcaption { position: absolute; inset: auto 0 0; padding: 24px 10px 8px; font-size: 13px; color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / .65)); opacity: 0; transition: opacity 200ms ease-out; }
+  figure:hover figcaption, figure:focus-visible figcaption { opacity: 1; }
+  @media (hover: none) { figcaption { opacity: 1; } }
+  figure:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .wall h2 { font-size: clamp(24px, 3vw, 40px); font-weight: 900; margin: 0 0 4px; }
+  .wall > p { color: var(--muted); margin: 0 0 24px; }
+  nav { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 999px; z-index: 2; }
+  nav a { font: 700 14px/1 articulat-cf, system-ui, sans-serif; color: var(--green); text-decoration: none; padding: 10px 14px; border-radius: 999px; }
+  nav a[aria-current] { background: var(--green); color: #fff; }
+  dialog { border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; }
+  dialog::backdrop { background: rgb(0 26 19 / .85); }
+  dialog img { display: block; max-width: 92vw; max-height: 86vh; border-radius: 8px; }
+  dialog p { color: #fff; margin: 8px 0 0; font-size: 14px; }
+  @media (max-width: 800px) { .board { grid-template-columns: 1fr; } .intro { position: static; } .masonry, .wall .masonry { columns: 2; column-gap: 8px; } }
+</style>
+</head>
+<body>
+
+<section class="cover" id="cover">
+  <div>
+    <h1>TITLE: the page or component and the question it answers</h1>
+    <p>ONE LINE: who it is for and what the directions explore</p>
+  </div>
+</section>
+
+<!-- One board per direction; the key is its letter -->
+<section class="board" data-key="A" aria-labelledby="board-A">
+  <div class="intro">
+    <h2 id="board-A"><b>A</b>DIRECTION NAME</h2>
+    <ul>
+      <li>WHAT IT TAKES: structure, hierarchy or interaction</li>
+      <li>WHAT IT TAKES: the photography: light, framing, lifestyle or cut-out</li>
+    </ul>
+  </div>
+  <div class="masonry">
+    <figure><img src="refs/a-1.png" alt="WHAT THE CROP SHOWS"><figcaption>SOURCE · SECTOR</figcaption></figure>
+    <figure data-yours><img src="refs/user-1.png" alt="WHAT THE CROP SHOWS"><figcaption>SOURCE · SECTOR</figcaption></figure>
+  </div>
+</section>
+
+<section class="wall" id="wall" aria-labelledby="wall-title">
+  <h2 id="wall-title">Wall</h2>
+  <p>Every tile, mixed. Pick a direction and borrow by number: “B, with A3’s gallery and C5’s photography”.</p>
+  <div class="masonry"></div>
+</section>
+
+<nav aria-label="Boards"></nav>
+<dialog><img alt=""><p></p></dialog>
+
+<script>
+  const boards = [...document.querySelectorAll('.board')];
+  const tiles = boards.map((board) => [...board.querySelectorAll('figure')]);
+  boards.forEach((board, b) => {
+    board.id = `direction-${board.dataset.key}`;
+    tiles[b].forEach((tile, i) => { tile.dataset.n = `${board.dataset.key}${i + 1}`; });
+  });
+  // The Wall: the tiles interleaved across directions, so neighbours come from different boards
+  const wall = document.querySelector('.wall .masonry');
+  for (let i = 0; i < Math.max(...tiles.map((t) => t.length)); i++) for (const list of tiles) if (list[i]) wall.append(list[i].cloneNode(true));
+
+  const sections = [document.querySelector('.cover'), ...boards, document.querySelector('.wall')];
+  const nav = document.querySelector('nav');
+  sections.forEach((section) => {
+    const link = document.createElement('a');
+    link.href = `#${section.id}`;
+    link.textContent = section.dataset.key ?? (section.classList.contains('wall') ? 'Wall' : 'Start');
+    nav.append(link);
+  });
+  const links = [...nav.children];
+  const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (entry.isIntersecting) links.forEach((link, i) => link.toggleAttribute('aria-current', sections[i] === entry.target));
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  sections.forEach((section) => observer.observe(section));
+
+  // Arrow keys and Page keys move a whole board
+  // (counted from the last target, so a second press during the smooth scroll goes one further)
+  let target = 0;
+  addEventListener('scrollend', () => { target = sections.findLastIndex((section) => section.offsetTop <= scrollY + innerHeight / 2); });
+  addEventListener('keydown', (event) => {
+    if (document.querySelector('dialog').open) return;
+    const step = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    target = Math.min(sections.length - 1, Math.max(0, target + step));
+    sections[target].scrollIntoView();
+  });
+
+  // A tile opens large
+  const dialog = document.querySelector('dialog');
+  document.addEventListener('click', (event) => {
+    const tile = event.target.closest('figure');
+    if (dialog.open) return dialog.close();
+    if (!tile) return;
+    const img = tile.querySelector('img');
+    dialog.querySelector('img').src = img.src;
+    dialog.querySelector('img').alt = img.alt;
+    dialog.querySelector('p').textContent = `${tile.dataset.n} · ${tile.querySelector('figcaption')?.textContent ?? ''}`;
+    dialog.showModal();
+  });
+  document.querySelectorAll('figure').forEach((tile) => { tile.tabIndex = 0; });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Enter' && event.target.matches?.('figure')) event.target.click(); });
+</script>
+</body>
+</html>
