@@ -1,10 +1,11 @@
 <!doctype html>
 <!--
-  MOODBOARD (v0). Copy into the workspace as <slug>-v0-moodboard.html; images stay in refs/ beside it.
-  Fill: the <title> and the cover's h1 and line; one <section class="board"> per direction (three, four at most),
-  each with its name, two or three bullets and 6–9 <figure> tiles. A tile: the image cropped to the element or the
-  photo, alt saying what it shows, the caption "Source · sector". The user's own references take data-yours.
-  The script numbers the tiles (A1, A2 …) and builds the Wall from them: leave the Wall section empty.
+  MOODBOARD, in two stages set on <body data-stage>; keep the stage's markup and delete the other's.
+  pages     <slug>-v0-pages.html: the jobs on the cover, one .pages board of 6–9 page tiles.
+  sections  <slug>-v0-sections.html: the idea and the slot list on the cover, one .board per open slot, 6 tiles each.
+  Images stay in refs/ beside the file. lang is the language the board is written in.
+  The script numbers the tiles (P1 …; A1 … per slot), lays them out and fills the lightbox: the source and the
+  sequence show on hover and in the lightbox, so a tile carries only its number (and, for a page, its idea).
 -->
 <html lang="nl">
 <head>
@@ -15,12 +16,19 @@
 <style>
   :root { --green: #003017; --orange: #FF8000; --beige: #FFF5ED; --sand: #F5E6D7; --muted: #57534e; --line: #E3E3E3; }
   * { box-sizing: border-box; }
-  html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; }
   body { margin: 0; font-family: articulat-cf, system-ui, sans-serif; color: var(--green); background: #fff; }
-  section { min-height: 100svh; scroll-snap-align: start; padding: clamp(24px, 4vw, 56px); }
-  .cover { display: grid; align-content: end; background: var(--beige); }
-  .cover h1 { font-size: clamp(32px, 6vw, 72px); font-weight: 900; line-height: 1.05; margin: 0 0 12px; max-width: 18ch; }
-  .cover p { font-size: 18px; color: var(--muted); margin: 0; max-width: 60ch; }
+  body > section { padding: clamp(24px, 4vw, 56px); scroll-margin-top: 0; }
+  .cover { background: var(--beige); }
+  .cover h1 { font-size: clamp(32px, 5vw, 64px); font-weight: 900; line-height: 1.05; margin: 0 0 12px; max-width: 20ch; }
+  .cover p { font-size: 18px; color: var(--muted); margin: 0 0 16px; max-width: 60ch; }
+  .cover ul, .cover ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; max-width: 60ch; font-size: 17px; }
+  .cover li { display: flex; gap: 12px; align-items: baseline; padding: 8px 12px; background: #fff; border-radius: 6px; }
+  .cover li b { min-width: 1.2em; font-weight: 900; }
+  .cover li small { margin-left: auto; color: var(--muted); font-size: 14px; }
+  .slots li:not([data-status="open"]) { color: var(--muted); background: transparent; }
+  .cover .idea { color: var(--green); font-weight: 700; }
+  .cover .reply { margin: 20px 0 0; font-size: 16px; }
   .board { display: grid; gap: clamp(24px, 3vw, 48px); grid-template-columns: minmax(220px, 1fr) 3fr; align-items: start; }
   .board:nth-of-type(even) { background: var(--beige); }
   .intro { position: sticky; top: clamp(24px, 4vw, 56px); }
@@ -28,78 +36,112 @@
   .intro h2 b { display: inline-block; color: #fff; background: var(--orange); padding: 0 .3em; margin-right: .3em; transform: rotate(-2deg); }
   .intro ul { margin: 0; padding-left: 1.1em; font-size: 16px; line-height: 1.5; }
   .intro li + li { margin-top: 6px; }
-  .masonry { columns: 260px; column-gap: 12px; }
-  .wall .masonry { columns: 220px; }
-  figure { position: relative; break-inside: avoid; margin: 0 0 12px; border-radius: 8px; overflow: hidden; background: var(--sand); cursor: zoom-in; }
-  figure img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: cover; object-position: top; }
-  figure::before { content: attr(data-n); position: absolute; top: 8px; left: 8px; z-index: 1; font: 700 13px/1 articulat-cf, system-ui, sans-serif; color: #fff; background: var(--green); padding: 5px 7px; border-radius: 4px; }
-  figure[data-yours]::after { content: "your reference"; position: absolute; top: 8px; right: 8px; font: 700 12px/1 articulat-cf, system-ui, sans-serif; color: var(--green); background: #fff; padding: 5px 7px; border-radius: 4px; }
-  figcaption { position: absolute; inset: auto 0 0; padding: 24px 10px 8px; font-size: 13px; color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / .65)); opacity: 0; transition: opacity 200ms ease-out; }
-  figure:hover figcaption, figure:focus-visible figcaption { opacity: 1; }
-  @media (hover: none) { figcaption { opacity: 1; } }
-  figure:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
-  .wall h2 { font-size: clamp(24px, 3vw, 40px); font-weight: 900; margin: 0 0 4px; }
-  .wall > p { color: var(--muted); margin: 0 0 24px; }
+
+  figure { position: relative; margin: 0; cursor: zoom-in; }
+  figure::before { content: attr(data-n); display: block; font: 700 14px/24px articulat-cf, system-ui, sans-serif; }
+  figure::after { content: attr(data-source); position: absolute; top: 32px; right: 8px; max-width: calc(100% - 16px); font-size: 13px; color: #fff; background: rgb(0 0 0 / .75); padding: 5px 8px; border-radius: 4px; opacity: 0; transition: opacity 200ms ease-out; pointer-events: none; }
+  figure:hover::after, figure:focus-visible::after { opacity: 1; }
+  figure:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; border-radius: 8px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--sand); }
+
+  /* Stage pages: phone pages side by side, each scrolling in its own frame */
+  .board:has(.pages) { grid-template-columns: 1fr; }
+  .pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px 16px; }
+  .pages .frame { height: min(75vh, 760px); overflow-y: auto; border-radius: 8px; border: 1px solid var(--line); scrollbar-width: thin; }
+  .pages .frame img { border-radius: 0; }
+  .pages figcaption { margin-top: 8px; font-size: 16px; font-weight: 700; line-height: 1.3; }
+
+  /* Stage sections: masonry in reading order, row by row */
+  .masonry { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); grid-auto-rows: 4px; column-gap: 12px; }
+  .masonry figure { align-self: start; padding-bottom: 12px; }
+  .masonry img { max-height: 640px; object-fit: cover; object-position: top; }
+
   nav { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 999px; z-index: 2; }
   nav a { font: 700 14px/1 articulat-cf, system-ui, sans-serif; color: var(--green); text-decoration: none; padding: 10px 14px; border-radius: 999px; }
   nav a[aria-current] { background: var(--green); color: #fff; }
-  dialog { border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; }
-  dialog::backdrop { background: rgb(0 26 19 / .85); }
-  dialog img { display: block; max-width: 92vw; max-height: 86vh; border-radius: 8px; }
-  dialog p { color: #fff; margin: 8px 0 0; font-size: 14px; }
-  @media (max-width: 800px) { .board { grid-template-columns: 1fr; } .intro { position: static; } .masonry, .wall .masonry { columns: 2; column-gap: 8px; } }
+  dialog { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 92vh; overflow: auto; }
+  dialog::backdrop { background: rgb(0 0 0 / .88); }
+  dialog img { display: block; max-width: 94vw; border-radius: 8px; }
+  dialog[data-kind="section"] img { max-height: 84vh; }
+  dialog p { color: #fff; margin: 0 0 8px; font-size: 14px; }
+  @media (max-width: 800px) { .board { grid-template-columns: 1fr; } .intro { position: static; } .pages { grid-template-columns: repeat(2, 1fr); } }
 </style>
 </head>
-<body>
+<body data-stage="pages">
 
+<!-- ===== Stage pages ===== -->
 <section class="cover" id="cover">
-  <div>
-    <h1>TITLE: the page or component and the question it answers</h1>
-    <p>ONE LINE: who it is for and what the directions explore</p>
+  <h1>TITLE: the page and the question it answers</h1>
+  <p>ONE LINE: who it is for. Pick an idea and an order, or say what appeals and what doesn’t.</p>
+  <ul>
+    <li>JOB FROM THE INTERVIEW</li>
+    <li>JOB FROM THE INTERVIEW</li>
+  </ul>
+</section>
+
+<section class="board" data-key="P" aria-label="Pages">
+  <div class="pages">
+    <figure data-source="SOURCE · SECTOR" data-sequence="SECTION · SECTION · SECTION" data-desktop="refs/site-1440.png">
+      <div class="frame"><img src="refs/site-390.png" alt="WHAT THE PAGE IS"></div>
+      <figcaption>THE IDEA IN ONE LINE</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- One board per direction; the key is its letter -->
+<!-- ===== Stage sections ===== -->
+<section class="cover" id="cover">
+  <h1>TITLE: the page and the question it answers</h1>
+  <p class="idea">IDEA: the picked idea, and the pages it comes from</p>
+  <ol class="slots">
+    <li data-status="open"><b>A</b>SLOT: ITS JOB</li>
+    <li data-status="block"><b>D</b>SLOT: ITS JOB <small>BLOCK NAME</small></li>
+    <li data-status="fixed"><b>–</b>Header, footer</li>
+  </ol>
+  <p class="reply">Reply per slot, “A2 · B5 with B3’s tabs · C: 1 or 4?”, and change the list in the same reply.</p>
+</section>
+
+<!-- One board per open slot; the key is its letter -->
 <section class="board" data-key="A" aria-labelledby="board-A">
   <div class="intro">
-    <h2 id="board-A"><b>A</b>DIRECTION NAME</h2>
+    <h2 id="board-A"><b>A</b>SLOT: ITS JOB</h2>
     <ul>
-      <li>WHAT IT TAKES: structure, hierarchy or interaction</li>
-      <li>WHAT IT TAKES: the photography: light, framing, lifestyle or cut-out</li>
+      <li>WHAT THE SLOT HAS TO DO</li>
+      <li>WHAT THE SLOT HAS TO DO: the photography, where it carries the slot</li>
     </ul>
   </div>
   <div class="masonry">
-    <figure><img src="refs/a-1.png" alt="WHAT THE CROP SHOWS"><figcaption>SOURCE · SECTOR</figcaption></figure>
-    <figure data-yours><img src="refs/user-1.png" alt="WHAT THE CROP SHOWS"><figcaption>SOURCE · SECTOR</figcaption></figure>
+    <figure data-source="SOURCE · SECTOR"><img src="refs/site-1440-s03.png" alt="WHAT THE CROP SHOWS"></figure>
   </div>
 </section>
 
-<section class="wall" id="wall" aria-labelledby="wall-title">
-  <h2 id="wall-title">Wall</h2>
-  <p>Every tile, mixed. Pick a direction and borrow by number: “B, with A3’s gallery and C5’s photography”.</p>
-  <div class="masonry"></div>
-</section>
-
 <nav aria-label="Boards"></nav>
-<dialog><img alt=""><p></p></dialog>
+<dialog><p></p><img alt=""></dialog>
 
 <script>
   const boards = [...document.querySelectorAll('.board')];
-  const tiles = boards.map((board) => [...board.querySelectorAll('figure')]);
-  boards.forEach((board, b) => {
-    board.id = `direction-${board.dataset.key}`;
-    tiles[b].forEach((tile, i) => { tile.dataset.n = `${board.dataset.key}${i + 1}`; });
+  boards.forEach((board) => {
+    board.id = `board-${board.dataset.key}`;
+    board.querySelectorAll('figure').forEach((tile, i) => {
+      tile.dataset.n = `${board.dataset.key}${i + 1}`;
+      tile.tabIndex = 0;
+    });
   });
-  // The Wall: the tiles interleaved across directions, so neighbours come from different boards
-  const wall = document.querySelector('.wall .masonry');
-  for (let i = 0; i < Math.max(...tiles.map((t) => t.length)); i++) for (const list of tiles) if (list[i]) wall.append(list[i].cloneNode(true));
 
-  const sections = [document.querySelector('.cover'), ...boards, document.querySelector('.wall')];
+  // Masonry in reading order: each tile spans as many 4px rows as it is tall
+  const layout = () => document.querySelectorAll('.masonry figure').forEach((tile) => {
+    tile.style.gridRowEnd = 'auto';
+    tile.style.gridRowEnd = `span ${Math.ceil(tile.getBoundingClientRect().height / 4)}`;
+  });
+  document.querySelectorAll('.masonry img').forEach((img) => img.complete || img.addEventListener('load', layout));
+  addEventListener('load', layout);
+  addEventListener('resize', layout);
+
+  const sections = [document.querySelector('.cover'), ...boards];
   const nav = document.querySelector('nav');
   sections.forEach((section) => {
     const link = document.createElement('a');
     link.href = `#${section.id}`;
-    link.textContent = section.dataset.key ?? (section.classList.contains('wall') ? 'Wall' : 'Start');
+    link.textContent = section.classList.contains('cover') ? 'Start' : section.querySelector('h2 b')?.textContent ?? section.dataset.key;
     nav.append(link);
   });
   const links = [...nav.children];
@@ -113,7 +155,7 @@
   let target = 0;
   addEventListener('scrollend', () => { target = sections.findLastIndex((section) => section.offsetTop <= scrollY + innerHeight / 2); });
   addEventListener('keydown', (event) => {
-    if (document.querySelector('dialog').open) return;
+    if (dialog.open || event.target.closest?.('.frame')) return;
     const step = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[event.key];
     if (!step) return;
     event.preventDefault();
@@ -121,19 +163,20 @@
     sections[target].scrollIntoView();
   });
 
-  // A tile opens large
+  // A tile opens large: a page at desktop width, a section as it is, with its number, source and sequence
   const dialog = document.querySelector('dialog');
   document.addEventListener('click', (event) => {
     const tile = event.target.closest('figure');
     if (dialog.open) return dialog.close();
     if (!tile) return;
     const img = tile.querySelector('img');
-    dialog.querySelector('img').src = img.src;
+    dialog.dataset.kind = tile.dataset.desktop ? 'page' : 'section';
+    dialog.querySelector('img').src = tile.dataset.desktop ?? img.src;
     dialog.querySelector('img').alt = img.alt;
-    dialog.querySelector('p').textContent = `${tile.dataset.n} · ${tile.querySelector('figcaption')?.textContent ?? ''}`;
+    dialog.querySelector('p').textContent = [tile.dataset.n, tile.dataset.source, tile.dataset.sequence].filter(Boolean).join(' · ');
     dialog.showModal();
+    dialog.scrollTop = 0;
   });
-  document.querySelectorAll('figure').forEach((tile) => { tile.tabIndex = 0; });
   document.addEventListener('keydown', (event) => { if (event.key === 'Enter' && event.target.matches?.('figure')) event.target.click(); });
 </script>
 </body>
