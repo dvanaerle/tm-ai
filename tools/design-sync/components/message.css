@@ -16,5 +16,5 @@
     .alert-error { @apply bg-tmx-status-error-subtle text-tmx-status-error-strong; }
     .alert-error > svg { @apply text-tmx-status-error; }
     /* After the statuses, so it wins on fill and text colour. */
-    .alert-outline { @apply border border-stone-200 bg-transparent text-tmx-status-neutral-text; }
+    .alert-outline { @apply border border-stone-200 bg-transparent text-stone-700; }
 }

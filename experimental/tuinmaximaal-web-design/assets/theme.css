@@ -2633,7 +2633,7 @@ body:has(.sidebar-main .filters-opened) {
     .alert-error { @apply bg-tmx-status-error-subtle text-tmx-status-error-strong; }
     .alert-error > svg { @apply text-tmx-status-error; }
     /* After the statuses, so it wins on fill and text colour. */
-    .alert-outline { @apply border border-stone-200 bg-transparent text-tmx-status-neutral-text; }
+    .alert-outline { @apply border border-stone-200 bg-transparent text-stone-700; }
 }
 
 @layer components {
@@ -2934,7 +2934,7 @@ body:has(.sidebar-main .filters-opened) {
        An item is a button; hover, the open item (aria-expanded="true") and the pressed item get a light green box on the
        label, never orange. The open item shows a white caret pointing into the panel. */
     .shell-menu-item { @apply relative flex items-center py-4 text-base font-semibold text-menu focus-visible:outline-hidden xl:py-2; }
-    .shell-menu-item::after { @apply absolute bottom-0 left-1/2 hidden -translate-x-1/2 border-x-8 border-b-8 border-x-transparent border-b-tmx-neutral-white; content: ''; }
+    .shell-menu-item::after { @apply absolute bottom-0 left-1/2 hidden -translate-x-1/2 border-x-8 border-b-8 border-x-transparent border-b-white; content: ''; }
     .shell-menu-item[aria-expanded="true"]::after { @apply block; }
     .shell-menu-item-label { @apply rounded-sm px-3 py-1 transition-colors duration-200; }
     .shell-menu-item[aria-expanded="true"] > .shell-menu-item-label { @apply bg-tmx-primary-green/5; }
@@ -2944,7 +2944,7 @@ body:has(.sidebar-main .filters-opened) {
     .shell-menu-item:active > .shell-menu-item-label { @apply bg-tmx-primary-green/10; }
     .shell-menu-item:focus-visible > .shell-menu-item-label { @apply outline-2 outline-offset-2 outline-current; }
     /* The open panel: white, full width under the strip, over the page. */
-    .shell-menu-panel { @apply absolute inset-x-0 top-full z-20 bg-tmx-neutral-white; }
+    .shell-menu-panel { @apply absolute inset-x-0 top-full z-20 bg-white; }
     .shell-menu-group-title { @apply mb-1 text-4 font-semibold text-menu; }
     .shell-menu-link { @apply block py-0.5 text-3.75 leading-6 text-stone-600 hover:text-menu hover:underline active:opacity-70; }
     .shell-menu-link-subtitle { @apply block text-3.5 leading-5 text-stone-600; }
@@ -2964,7 +2964,7 @@ body:has(.sidebar-main .filters-opened) {
     .shell-drawer { @apply m-0 h-dvh max-h-none w-full max-w-none flex-col bg-transparent p-0 backdrop:bg-transparent open:flex; }
     .shell-drawer-header { @apply h-15 shrink-0 bg-header py-2; }
     /* The header's Menu, Sluiten and cart: 24px icons on a phone, so the hit area reaches 10px past them (44px tall). */
-    .shell-drawer-action { @apply relative flex items-center gap-x-2 text-3.75 font-semibold text-tmx-neutral-white after:absolute after:-inset-2.5 active:opacity-70; }
+    .shell-drawer-action { @apply relative flex items-center gap-x-2 text-3.75 font-semibold text-white after:absolute after:-inset-2.5 active:opacity-70; }
     .shell-drawer-bar { @apply flex h-15 shrink-0 items-center gap-x-4 bg-menu px-4; }
     .shell-drawer-title { @apply flex min-w-0 flex-1 select-none items-center gap-x-3 text-left text-4 font-semibold leading-5 text-menu; }
     button.shell-drawer-title { @apply active:opacity-70; }
