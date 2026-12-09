@@ -4,8 +4,9 @@
  * the logo, the switcher and the variants inlined. Edit the variants file and run this again; never
  * edit the output.
  *
- * Usage: node new-prototype.mjs <name>.variants.html [out.html] [--shell "<breadcrumb label>"]   (default out: <name>.html)
- *        Use --shell only for questions about the live menu or footer.
+ * Usage: node new-prototype.mjs <name>.variants.html [out.html] [--shell "<breadcrumb label>"] [--notification "<campaign text>"]
+ *        (default out: <name>.html)
+ *        Use --shell only for questions about the live menu or footer. --notification shows the header's orange campaign bar.
  *
  * The variants file holds, in any order:
  *   <script type="application/json" id="prototype-variants">[{ "key": "A", "name": "…", "tradeoff": "…" }]</script>
@@ -22,10 +23,10 @@ import { parseArgs } from 'node:util';
 
 import { fillIcons } from './icons.mjs';
 
-const { values, positionals } = parseArgs({ allowPositionals: true, options: { shell: { type: 'string' } } });
+const { values, positionals } = parseArgs({ allowPositionals: true, options: { shell: { type: 'string' }, notification: { type: 'string' } } });
 const [input, output = input?.replace(/\.variants\.html$/, '.html')] = positionals;
 if (!input || output === input) {
-    console.error('Usage: node new-prototype.mjs <name>.variants.html [out.html] [--shell "<breadcrumb label>"]');
+    console.error('Usage: node new-prototype.mjs <name>.variants.html [out.html] [--shell "<breadcrumb label>"] [--notification "<campaign text>"]');
     process.exit(1);
 }
 
@@ -64,7 +65,10 @@ if (values.shell !== undefined) {
     const footer = shell.slice(shell.indexOf('<footer'), shell.indexOf('</footer>') + '</footer>'.length);
     html = fill(fill(html, 'HEADER', top), 'FOOTER', footer);
 } else {
-    html = fill(fill(html, 'HEADER', figma('header.html')), 'FOOTER', figma('footer.html'));
+    const header = values.notification === undefined
+        ? figma('header.html').replace(/[ \t]*<a [^>]*\bdata-notification\b[\s\S]*?<\/a>\n\n?/, '')
+        : fill(figma('header.html'), 'NOTIFICATION', values.notification);
+    html = fill(fill(html, 'HEADER', header), 'FOOTER', figma('footer.html'));
 }
 html = fill(html, '<!-- PLAN: PLAN_LINE -->', plan?.trim() ?? '');
 html = fill(html, 'THEME_CSS', asset('theme.css').trim());
