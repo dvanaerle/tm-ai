@@ -3,13 +3,13 @@
        container breakpoints equal Figma's (xs below 672px, sm from @2xl, lg from @5xl = 1024px). A query measures the
        content box, so the backdrop has no inline padding (it would shift each breakpoint by 32px): the modal keeps its
        16px side margin itself (Figma xs: 328px in a 360px screen) and shrinks from its Figma width to fit. */
-    .modal-backdrop { @apply @container relative flex items-center justify-center bg-tmx-primary-black/40 py-12; }
+    .modal-backdrop { @apply @container relative flex items-center justify-center bg-black/40 py-12; }
     .modal { @apply mx-4 flex min-w-0 shrink grow-0 basis-148 flex-col overflow-hidden rounded-3 bg-white shadow-xl @5xl:basis-200; }
     .modal-body { @apply flex flex-col items-center gap-4 bg-white p-8 text-center @5xl:flex-row @5xl:items-start @5xl:gap-6 @5xl:text-left; }
     .modal-icon { @apply size-17 shrink-0 text-tmx-primary-yellow; }
     .modal-message { @apply flex w-full flex-col gap-2 @5xl:flex-1; }
     .modal-title { @apply text-5 leading-7 font-semibold text-tmx-primary-black; }
-    .modal-text { @apply text-3.75 leading-5.5 text-tmx-neutral-grey; }
-    .modal-actions { @apply flex flex-col gap-3 bg-tmx-neutral-lightestGrey px-6 py-4 @2xl:flex-row @2xl:justify-end; }
+    .modal-text { @apply text-3.75 leading-5.5 text-stone-600; }
+    .modal-actions { @apply flex flex-col gap-3 bg-stone-50 px-6 py-4 @2xl:flex-row @2xl:justify-end; }
     .modal-actions > .button { @apply w-full @2xl:w-auto @2xl:flex-1 @5xl:flex-none; }
 }

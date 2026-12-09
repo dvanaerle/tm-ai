@@ -5,16 +5,15 @@
      compare-table-intro, compare-table-intro-top, compare-table-label, compare-table-head, compare-table-name,
      compare-table-sub, compare-table-group, compare-table-current, compare-table-badge, compare-table-same, compare-table-diff,
      compare-table-price, compare-table-links, compare-table-link, compare-table-here, compare-table-foot,
-     compare-table-on-beige, compare-table-stack, read-more-specs, spec-group, spec-group-title, spec-row; image-placeholder (shared); from
+     compare-table-on-beige, read-more-specs, spec-group, spec-group-title, spec-row; image-placeholder (shared); from
      tools/design-sync/components/read-more.css: read-more, read-more-body, read-more-fade, read-more-toggle, read-more-more,
      read-more-less, read-more-chevron; link-action (shared). -->
 
 <!-- COMPONENT: compare-table
      Product lines, roof types or sizes side by side, the current column framed. A value equal to the current column's steps
-     back (compare-table-same); the last row links to each other product. With two or three products the wrap takes
-     compare-table-stack: below md each label is a line above its values, every column in view, the current column first.
-     Four or more scroll sideways under the sticky label column. -->
-<div class="compare-table-wrap compare-table-stack">
+     back (compare-table-same); the last row links to each other product. Where the columns don't fit, the table
+     scrolls sideways under the sticky label column. -->
+<div class="compare-table-wrap">
     <p class="compare-table-intro-top">[PLACEHOLDER: the table's point in one line, e.g. same size and colour, another line]</p>
     <div class="compare-table-scroll" role="region" tabindex="0" aria-labelledby="compare-table-caption">
         <table class="compare-table">

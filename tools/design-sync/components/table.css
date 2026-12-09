@@ -17,9 +17,9 @@
     .compare-table-head { @apply flex flex-col items-center; }
     .compare-table-head > .image-placeholder, .compare-table-head > img { @apply w-full max-w-60 rounded-1 text-3 wrap-anywhere; }
     .compare-table-name { @apply mt-3 text-4 font-bold text-balance; }
-    .compare-table-sub { @apply mt-0.5 text-3 text-tmx-neutral-grey text-balance; }
+    .compare-table-sub { @apply mt-0.5 text-3 text-stone-600 text-balance; }
     /* The label column: grey 14px labels, left. It stays put on phones; its fill hides the columns scrolling beneath it. */
-    .compare-table .compare-table-label { @apply sticky left-0 z-10 w-32 max-w-32 bg-white pl-0 text-left text-3.5 leading-5 font-normal text-tmx-neutral-grey wrap-break-word max-md:border-r md:w-1/4 md:max-w-none; }
+    .compare-table .compare-table-label { @apply sticky left-0 z-10 w-32 max-w-32 bg-white pl-0 text-left text-3.5 leading-5 font-normal text-stone-600 wrap-break-word max-md:border-r md:w-1/4 md:max-w-none; }
     .compare-table thead .compare-table-label { @apply align-middle text-body; }
     /* The label column also covers the strip above the table, where the badge pokes out when it scrolls beneath. */
     .compare-table thead .compare-table-label::before { @apply absolute inset-x-0 bottom-full h-4 bg-inherit; content: ''; }
@@ -29,49 +29,20 @@
     .compare-table-intro-top { @apply font-bold md:hidden; }
     .compare-table .compare-table-group > :is(th, td) { @apply border-t-0 pt-7 pb-2 text-left text-4 font-bold text-body; }
     /* Values compared with the current column: equal ones step back in grey and regular weight. */
-    .compare-table .compare-table-same { @apply font-normal text-tmx-neutral-grey; }
+    .compare-table .compare-table-same { @apply font-normal text-stone-600; }
     .compare-table .compare-table-diff { @apply font-bold; }
     .compare-table .compare-table-price { @apply text-4 font-black; }
     /* The links row: a link per other product; the current column names itself. */
     .compare-table .compare-table-links > :is(th, td) { @apply pt-4 pb-5 font-normal; }
     .compare-table-link { @apply text-3.5 font-semibold text-link-text underline underline-offset-2 hover:text-link-textHover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tmx-primary-green; }
-    .compare-table-here { @apply text-3.5 font-semibold text-tmx-neutral-grey; }
+    .compare-table-here { @apply text-3.5 font-semibold text-stone-600; }
     /* The current product's column: a 2px orange frame from the header to the links row, the flat badge centred on its
        top edge. */
     .compare-table .compare-table-current { @apply border-x-2 border-x-tmx-primary-orange; }
     .compare-table thead .compare-table-current { @apply rounded-t-2 border-t-2 border-tmx-primary-orange; }
     .compare-table tbody:last-child tr:last-child .compare-table-current { @apply rounded-b-2 border-b-2 border-b-tmx-primary-orange; }
     .compare-table-badge { @apply absolute -top-3.25 left-1/2 z-1 w-max -translate-x-1/2 rounded-1 bg-tmx-primary-orange px-2 py-0.5 text-3.5 font-black whitespace-nowrap text-white; }
-    .compare-table-foot { @apply max-w-prose text-3.5 text-tmx-neutral-grey; }
-
-    /* compare-table-stack, for two or three products (v14): below md every column stays in view. Each label becomes a
-       full-width line above its values; the label lines draw the current (first) column's orange frame as a background,
-       so the frame stays one line. Four or more products keep the sideways scroll. */
-    @media (width < 48rem) {
-        .compare-table-stack { --compare-table-n: 2; }
-        .compare-table-stack:has(thead th:nth-child(4)) { --compare-table-n: 3; }
-        .compare-table-stack .compare-table-scroll { @apply overflow-visible; }
-        .compare-table-stack .compare-table, .compare-table-stack .compare-table > :is(thead, tbody) { @apply block w-full; }
-        .compare-table-stack .compare-table tr { display: grid; grid-template-columns: repeat(var(--compare-table-n), minmax(0, 1fr)); }
-        .compare-table-stack .compare-table tr > :is(th, td) { @apply block w-auto min-w-0; }
-        .compare-table-stack .compare-table thead th { @apply px-1.5 pt-4 pb-3; }
-        .compare-table-stack .compare-table-name { @apply mt-2 text-3.5; }
-        .compare-table-stack .compare-table-sub { @apply text-3; }
-        .compare-table-stack .compare-table-badge { @apply px-1.5 text-3; }
-        .compare-table-stack .compare-table thead > tr > .compare-table-label,
-        .compare-table-stack .compare-table .compare-table-group > td,
-        .compare-table-stack .compare-table .compare-table-links > th { @apply hidden; }
-        .compare-table-stack .compare-table tbody > tr > .compare-table-label {
-            @apply static w-auto max-w-none border-r-0 px-2 pt-2.5 pb-0.5 text-3;
-            grid-column: 1 / -1;
-            /* A white halo round the letters, so a long label reads over the frame line it crosses. */
-            text-shadow: 2px 0 #fff, -2px 0 #fff, 0 2px #fff, 0 -2px #fff;
-            background: linear-gradient(to right, var(--color-tmx-primary-orange) 0 2px, transparent 2px calc(100% / var(--compare-table-n) - 2px), var(--color-tmx-primary-orange) 0 calc(100% / var(--compare-table-n)), transparent 0), #fff;
-        }
-        .compare-table-stack .compare-table .compare-table-group > .compare-table-label { @apply pt-5 text-3.75 text-body; }
-        .compare-table-stack .compare-table tbody > tr > td { @apply border-t-0 px-1.5 pt-0.5 pb-2.5 text-3.5 leading-5; }
-        .compare-table-stack .compare-table .compare-table-links > td { @apply border-t border-stone-200 pt-3 pb-4; }
-    }
+    .compare-table-foot { @apply max-w-prose text-3.5 text-stone-600; }
 
     /* components/table.html → spec-list, spec-list-short: one column of label–value rows in groups, stone-200 hairlines
        between rows. read-more-specs is the read-more <details> with a taller clamp for the spec list. */

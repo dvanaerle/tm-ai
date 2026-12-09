@@ -26,7 +26,7 @@
         }
     }
     /* 52px tall, 14px semibold grey; hover turns the text green. */
-    .section-nav-link { @apply relative flex h-13 items-center text-3.5 font-semibold whitespace-nowrap text-tmx-neutral-grey no-underline transition-colors duration-100 ease-out motion-reduce:transition-none; }
+    .section-nav-link { @apply relative flex h-13 items-center text-3.5 font-semibold whitespace-nowrap text-stone-600 no-underline transition-colors duration-100 ease-out motion-reduce:transition-none; }
     @media (hover: hover) and (pointer: fine) {
         .section-nav-link:hover { @apply text-tmx-primary-green; }
     }

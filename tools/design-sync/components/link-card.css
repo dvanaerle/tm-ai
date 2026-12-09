@@ -3,7 +3,7 @@
     .intro-link-card { @apply relative flex overflow-hidden rounded-2 border-2 border-r-0 border-tmx-secondary-sand bg-tmx-secondary-beige; }
     .intro-link-card:has(.intro-link-card-link:focus-visible) { @apply ring-4 ring-form-input/50; }
     /* min-w-0 lets a long title wrap instead of pushing the photo past the card edge. */
-    .intro-link-card-body { @apply flex min-w-0 grow flex-col justify-center gap-3 p-4 lg:p-5; }
+    .intro-link-card-body { @apply flex min-w-0 grow flex-col justify-center gap-3 p-4; }
     /* The theme's size: 16px, 20px from lg. */
     .intro-link-card-title { @apply text-4 font-bold wrap-break-word text-body lg:text-5; }
     /* Green at rest; #8BA407 on hover only, it is 2.7:1 on beige. The ::after stretches the link over the card. */
@@ -18,7 +18,7 @@
 
     /* components/link-card.html: the upsell link card (Figma ui_card_c_upsell): white, a 1px #E3E3E3 outline, text left,
        a 140px photo flush right at full card height, at least 108px tall. The 36rem cap is the sheet's max-w-xl. */
-    .upsell-link-card { @apply relative flex min-h-27 w-full items-stretch overflow-clip rounded-2 border border-tmx-neutral-lightGrey bg-white transition-colors duration-100 ease-out motion-reduce:transition-none; container-type: inline-size; }
+    .upsell-link-card { @apply relative flex min-h-27 w-full items-stretch overflow-clip rounded-2 border border-stone-200 bg-white transition-colors duration-100 ease-out motion-reduce:transition-none; container-type: inline-size; }
     /* ui_card_c_upsell-on-surface: on a beige or sand band, no outline. */
     .upsell-link-card-on-surface { @apply border-0; }
     @media (hover: hover) and (pointer: fine) {
@@ -29,7 +29,7 @@
     .upsell-link-card:active { @apply border-stone-500 bg-stone-50; }
     /* Keyboard focus: the 2px green outline around the whole card, not around the title. */
     .upsell-link-card:has(.upsell-link-card-link:focus-visible) { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
-    .upsell-link-card-body { @apply flex min-w-0 flex-1 flex-col justify-center gap-1 p-4 lg:p-5; }
+    .upsell-link-card-body { @apply flex min-w-0 flex-1 flex-col justify-center gap-1 p-4; }
     /* The title is the link: olive, bold, the underline only on hover; its ::after makes the whole card the hit area. */
     .upsell-link-card-link { @apply wrap-break-word text-3.5 leading-5 font-bold text-link-text underline decoration-transparent underline-offset-2 after:absolute after:inset-0 focus-visible:outline-none; }
     @container (width >= 30rem) {

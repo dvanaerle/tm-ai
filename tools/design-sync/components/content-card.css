@@ -21,11 +21,11 @@
     .content-card-stacked { @apply flex-col border-gray-300; }
     .content-card-stacked-media { @apply aspect-video w-full shrink-0; }
     .content-card-stacked-media > img, .content-card-stacked-media > .image-placeholder { @apply size-full object-cover; }
-    .content-card-stacked-body { @apply flex flex-col items-start gap-4 p-4 lg:p-5; }
+    .content-card-stacked-body { @apply flex flex-col items-start gap-4 p-4; }
 
     /* ui_card_b: the text left, a square thumbnail top right. Light-grey outline. Figma's 124px (xs) leaves the text a narrow
        column in a phone-width card, so the thumbnail is 96px under 24rem of card width, 124px from 24rem, 150px from 30rem. */
-    .content-card-thumb { @apply items-start gap-4 border-tmx-neutral-lightGrey p-4 lg:p-5; }
+    .content-card-thumb { @apply items-start gap-4 border-stone-200 p-4; }
     /* The body fills the card's height: the link follows the text by 20px, or sits at the bottom beside a taller thumbnail. */
     .content-card-thumb-body { @apply flex min-w-0 flex-1 flex-col items-start justify-between gap-5 self-stretch; }
     .content-card-thumb .content-card-copy { @apply text-body/90; }
