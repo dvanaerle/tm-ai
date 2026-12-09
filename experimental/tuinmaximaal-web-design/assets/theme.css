@@ -2023,7 +2023,7 @@ body:has(.sidebar-main .filters-opened) {
 .post-card .post-card__more::after {
         background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 17'><path d='M9.80473 4.73579L13.5759 8.50702C13.8363 8.76735 13.8363 9.18949 13.5759 9.44982L9.80473 13.2211C9.5444 13.4814 9.12227 13.4814 8.86193 13.2211C8.60153 12.9608 8.60153 12.5386 8.86193 12.2783L11.4951 9.64509H2.66667C2.29848 9.64509 2 9.34662 2 8.97842C2 8.61022 2.29848 8.31175 2.66667 8.31175H11.4951L8.86193 5.6786C8.60153 5.41825 8.60153 4.99614 8.86193 4.73579C9.12227 4.47544 9.5444 4.47544 9.80473 4.73579Z' fill='%23003017'/></svg>");
     }
-/* Card padding and the gap between cards on the scale (DESIGN.md, Spacing), for the theme's 16/20×24 and 20px. */
+/* Use the card padding and grid gap from DESIGN.md's spacing table. */
 .post-card__body { @apply p-4 lg:p-5; }
 .post-card-grid { @apply gap-4; }
 
@@ -2277,7 +2277,7 @@ body:has(.sidebar-main .filters-opened) {
        width (each half is at least 20rem, so the row wraps below that) and stack in source order under it. */
     .content-block { @apply flex flex-wrap overflow-clip rounded-2 bg-tmx-secondary-beige; container-type: inline-size; }
     .content-block > * { @apply min-w-0 grow basis-80; }
-    /* Padding on the block scale (DESIGN.md, Spacing) by box width: 16px, 24px from 30rem, 32px from 40rem, 40px from 56rem. */
+    /* Apply the block spacing scale in DESIGN.md by container width. */
     .content-block-body { @apply flex flex-col items-start gap-4 p-4 wrap-break-word; }
     /* 24px on a phone, 28px from 30rem of box width. */
     .content-block-title { @apply text-6 font-black text-balance; }
@@ -2494,9 +2494,7 @@ body:has(.sidebar-main .filters-opened) {
 }
 
 @layer components {
-    /* components/image-tile.html. The tile is its own size container: the content box pads 16px in a phone-width tile,
-       24px from 30rem, 32px from 40rem and 40px from 56rem (a banner) of tile width (the homepage's 24/32 took the viewport, so a tile in a two-up
-       row at md got 32px in a 350px tile), and the heading is 24px in a narrow tile, the homepage's 28px from 30rem. */
+    /* Size padding and headings by tile width so narrow tiles fit in multi-column layouts. */
     .image-tile { @apply relative isolate overflow-hidden rounded-2 text-white; container-type: inline-size; }
     .image-tile-content { @apply flex min-h-80 flex-col items-start justify-between gap-6 p-4; }
     .image-tile-media { @apply absolute inset-0 -z-10; }
@@ -2516,7 +2514,6 @@ body:has(.sidebar-main .filters-opened) {
     @container (width >= 40rem) {
         .image-tile-content { @apply min-h-96 p-8; }
     }
-    /* A banner-wide tile pads 40px, the top of the block scale (DESIGN.md, Spacing). */
     @container (width >= 56rem) {
         .image-tile-content { @apply p-10; }
     }
@@ -2591,7 +2588,6 @@ body:has(.sidebar-main .filters-opened) {
     .upsell-link-card-body { @apply flex min-w-0 flex-1 flex-col justify-center gap-1 p-4 lg:p-5; }
     /* The title is the link: olive, bold, the underline only on hover; its ::after makes the whole card the hit area. */
     .upsell-link-card-link { @apply wrap-break-word text-3.5 leading-5 font-bold text-link-text underline decoration-transparent underline-offset-2 after:absolute after:inset-0 focus-visible:outline-none; }
-    /* From 30rem of card width: a 15/22 title. */
     @container (width >= 30rem) {
         .upsell-link-card-link { @apply text-3.75 leading-5.5; }
     }
@@ -2835,7 +2831,7 @@ body:has(.sidebar-main .filters-opened) {
     a.product-tile { @apply focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-form-input/50; }
     /* On a beige or sand band the change of surface separates the tiles: no resting outline, the green hover stays. */
     .product-tile-borderless { @apply border-transparent; }
-    /* Card padding on the scale (DESIGN.md, Spacing), for the theme's 12/16. */
+    /* Use the card padding from DESIGN.md's spacing table. */
     .product-tile-info { @apply p-4 lg:p-5; }
     /* The theme's dash-prefixed USPs (item.phtml's .product-usp), without its arbitrary before:content-['-']. */
     .product-tile-usps { @apply flex flex-col gap-1.5 text-3.5; }

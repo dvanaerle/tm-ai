@@ -4,7 +4,7 @@
        width (each half is at least 20rem, so the row wraps below that) and stack in source order under it. */
     .content-block { @apply flex flex-wrap overflow-clip rounded-2 bg-tmx-secondary-beige; container-type: inline-size; }
     .content-block > * { @apply min-w-0 grow basis-80; }
-    /* Padding on the block scale (DESIGN.md, Spacing) by box width: 16px, 24px from 30rem, 32px from 40rem, 40px from 56rem. */
+    /* Apply the block spacing scale in DESIGN.md by container width. */
     .content-block-body { @apply flex flex-col items-start gap-4 p-4 wrap-break-word; }
     /* 24px on a phone, 28px from 30rem of box width. */
     .content-block-title { @apply text-6 font-black text-balance; }

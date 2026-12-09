@@ -32,7 +32,6 @@
     .upsell-link-card-body { @apply flex min-w-0 flex-1 flex-col justify-center gap-1 p-4 lg:p-5; }
     /* The title is the link: olive, bold, the underline only on hover; its ::after makes the whole card the hit area. */
     .upsell-link-card-link { @apply wrap-break-word text-3.5 leading-5 font-bold text-link-text underline decoration-transparent underline-offset-2 after:absolute after:inset-0 focus-visible:outline-none; }
-    /* From 30rem of card width: a 15/22 title. */
     @container (width >= 30rem) {
         .upsell-link-card-link { @apply text-3.75 leading-5.5; }
     }

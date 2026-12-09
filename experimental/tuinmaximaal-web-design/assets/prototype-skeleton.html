@@ -28,8 +28,7 @@ HEAD_EXTRA
 REGISTRY
 </script>
 
-<!-- ===== Page frame: the Figma header and footer (assets/header.html, assets/footer.html). Shared by every variant;
-     keep them. Only for a question about the live menu or footer: build with --shell "<breadcrumb label>". ===== -->
+<!-- All variants share this frame. Use --shell for questions about the live menu or footer. -->
 HEADER
 
 <main>
@@ -59,7 +58,7 @@ FOOTER
         try { return new URL(location.href).searchParams.get('variant'); } catch { return null; }
     };
     let current = Math.max(0, variants.findIndex((v) => v.key.toUpperCase() === (readParam() || '').toUpperCase()));
-    // The bar floats over the page's foot: room below the footer while it shows
+    // Reserve space for the fixed switcher so the last footer links stay reachable.
     if (variants.length < 2) bar.hidden = true;
     else document.body.style.paddingBottom = '7rem';
 

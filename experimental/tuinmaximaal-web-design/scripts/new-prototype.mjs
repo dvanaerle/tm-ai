@@ -5,7 +5,7 @@
  * edit the output.
  *
  * Usage: node new-prototype.mjs <name>.variants.html [out.html] [--shell "<breadcrumb label>"]   (default out: <name>.html)
- *        --shell: the live header, menu and footer instead of the Figma header, only for a question about the live menu or footer
+ *        Use --shell only for questions about the live menu or footer.
  *
  * The variants file holds, in any order:
  *   <script type="application/json" id="prototype-variants">[{ "key": "A", "name": "…", "tradeoff": "…" }]</script>
@@ -49,9 +49,9 @@ const headExtra = take(/<style[\s\S]*?<\/style>\n?|<script\b[^>]*\bsrc=[^>]*><\/
 const logo = asset('logo.svg').trim().replace(/<svg\b/, '<svg class="h-11 w-auto" aria-hidden="true"');
 const fill = (text, marker, value) => text.replace(marker, () => value);
 
-// Without an asset's leading comment, which describes the asset rather than the page
+// Strip the asset note before searching for markup because the note can contain tag names.
 const body = (file) => asset(file).replace(/^<!--[\s\S]*?-->\s*/, '');
-// The Figma header's and footer's images (and the theme's logo.svg), inlined as data URIs so the prototype stays one file
+// Embed local frame images so the exported HTML can travel as one file.
 const figma = (file) => body(file).trim().replace(/src="((?:(?:header|footer)\/)?[\w-]+\.(svg|webp))"/g, (_, path, type) =>
     `src="${type === 'svg'
         ? `data:image/svg+xml,${encodeURIComponent(asset(path).trim())}`
@@ -59,7 +59,6 @@ const figma = (file) => body(file).trim().replace(/src="((?:(?:header|footer)\/)
 
 let html = asset('prototype-skeleton.html');
 if (values.shell !== undefined) {
-    // Only for a question about the live menu or footer: the live site's full shell replaces the Figma header and footer
     const shell = body('page-shell.html');
     const top = fill(shell.slice(shell.indexOf('<header'), shell.indexOf('<main')).trim(), 'BREADCRUMB', values.shell);
     const footer = shell.slice(shell.indexOf('<footer'), shell.indexOf('</footer>') + '</footer>'.length);

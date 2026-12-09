@@ -1,15 +1,10 @@
-<!-- The default page header, from Figma (Tuinmaximaal Design System, "UI Header" 2255:737): the orange notification bar,
-     a green bar, sand search and one USP below lg; the logo tab, search, shortcuts, menu bar and USP bar from lg. Its icons
-     are Figma's, from the packs (data-icon names each); the logo is the theme's logo.svg at both
-     sizes, the flag and USP marks are header/*.svg; new-prototype.mjs inlines them, so a prototype stays one file. -->
+<!-- Match Figma node 2255:737 in the Tuinmaximaal Design System and use the theme logo at both sizes. Icons are Figma's pack icons: reuse their data-icon names elsewhere on the page. -->
 <header>
-    <!-- Notification -->
     <a href="#" class="flex items-center justify-center gap-1 bg-tmx-primary-orange px-4 py-2 text-center text-3.5 font-semibold text-white">
         <span>Tot 10% korting op geselecteerde overkappingen en carports</span>
         <svg data-icon="heroicons-outline:chevron-right" class="size-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m9 5l7 7l-7 7"/></svg>
     </a>
 
-    <!-- Main, sm: menu left, logo centred, language and cart right -->
     <div class="relative z-40 bg-tmx-primary-green text-white lg:hidden">
         <div class="relative flex h-15 items-center justify-between px-4">
             <button type="button" class="flex items-center gap-1.5 text-3 font-bold" aria-haspopup="dialog">
@@ -30,7 +25,6 @@
             </div>
         </div>
     </div>
-    <!-- Container, sm: one USP and the search on sand -->
     <div class="grid justify-items-center gap-3 bg-tmx-secondary-sand px-4 py-3 lg:hidden">
         <p class="flex items-center gap-2 text-3.5"><svg data-icon="ri:checkbox-circle-fill" class="size-5 text-tmx-primary-lighterGreen" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10m5.457-12.543L11 15.914l-4.207-4.207l1.414-1.414L11 13.086l5.043-5.043z"/></svg><span>Alles <strong class="font-semibold">modulair</strong></span></p>
         <form class="w-full" role="search" action="#">
@@ -42,7 +36,6 @@
         </form>
     </div>
 
-    <!-- Main, lg: the logo as a tab, the search, the shortcuts -->
     <div class="relative z-40 hidden bg-tmx-primary-green text-white lg:block">
         <div class="container relative flex h-18 items-center gap-6">
             <a href="#" class="absolute top-0 left-6 rounded-b-1 border-2 border-t-0 border-tmx-primary-darkGreen bg-tmx-primary-green px-6 pt-4 pb-6" aria-label="Tuinmaximaal, naar de startpagina">
@@ -78,7 +71,6 @@
             </ul>
         </div>
     </div>
-    <!-- Nav bar, lg: on sand, right aligned -->
     <nav class="hidden bg-tmx-secondary-sand py-3 lg:block" aria-label="Hoofdmenu">
         <ul class="container flex items-center justify-end gap-6 text-3.75 font-bold">
             <li><a href="#" class="hover:underline">Terrasoverkapping</a></li>
@@ -91,7 +83,6 @@
             <li><a href="#" class="hover:underline">Showrooms</a></li>
         </ul>
     </nav>
-    <!-- USPs, lg -->
     <div class="hidden border-b border-tmx-secondary-sand bg-tmx-secondary-beige py-3 lg:block">
         <ul class="container flex items-center gap-6 text-3.5">
             <li class="flex items-center gap-2"><img class="h-9 w-auto -rotate-2" src="header/usp-laagste-prijs.svg" alt="" width="101" height="36"><span class="leading-4"><strong class="font-semibold">Laagste prijs</strong><br>garantie</span></li>

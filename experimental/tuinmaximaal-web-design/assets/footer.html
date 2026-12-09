@@ -1,11 +1,7 @@
-<!-- The default page footer, from Figma (Tuinmaximaal Design System, "ui_footer" 2255:2697): stacked and centred below
-     lg, four columns from lg; then the beige trust row and the legal row. The Klantenvertellen widget is the live iframe
-     (needs the network). The social icons are MingCute (data-icon); Max, the payment and trust marks and the badges
-     are footer/* images, which new-prototype.mjs inlines, so a prototype stays one file. -->
+<!-- Match Figma node 2255:2697 in the Tuinmaximaal Design System. The live Klantenvertellen widget requires network access. The social icons are MingCute: reuse their data-icon names. -->
 <footer>
     <div class="bg-tmx-primary-green pt-10 pb-8 text-white lg:pt-12">
         <div class="container grid gap-6 lg:grid-cols-4">
-            <!-- Content block: Max, the question and the socials; below lg the socials sit under a rule -->
             <div class="grid gap-6 rounded-2 bg-tmx-primary-darkGreen p-6 lg:col-span-full lg:h-32 lg:grid-cols-subgrid">
                 <div class="flex items-center gap-4 lg:col-span-2 lg:h-20 lg:gap-6">
                     <span class="relative block size-20 shrink-0 overflow-clip rounded-full bg-white lg:size-32 lg:self-center lg:-translate-y-6">
@@ -29,7 +25,6 @@
                 </div>
             </div>
 
-            <!-- Columns: two stacks below lg (Service to Montage | Producten, Reviews); from lg the stacks dissolve into four columns -->
             <div class="footer-cols mt-2 grid gap-6 sm:grid-cols-2 lg:col-span-full lg:grid-cols-subgrid">
                 <div class="grid content-start gap-6 lg:contents">
                 <div class="grid content-start gap-6 lg:order-1">
@@ -90,7 +85,6 @@
         </div>
     </div>
 
-    <!-- Trust row: payments, trust marks, "bekend van"; below lg the payments take their own line -->
     <div class="bg-tmx-secondary-beige px-6 py-4">
         <div class="mx-auto flex max-w-sm flex-wrap items-center justify-between gap-x-10 gap-y-3 sm:max-w-none sm:justify-center">
             <ul class="flex basis-full justify-center gap-2 lg:basis-auto" aria-label="Betaalmethoden">
@@ -113,7 +107,6 @@
         </div>
     </div>
 
-    <!-- Legal and copyright -->
     <div class="grid justify-items-center gap-2 bg-white px-6 py-6 text-center text-3.5 leading-5 font-medium text-tmx-neutral-grey">
         <ul class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <li><a href="#">Gebruik cookies</a></li><li class="hidden h-3.5 w-px bg-tmx-neutral-lightGrey lg:block" aria-hidden="true"></li><li><a href="#">Privacy policy</a></li><li class="hidden h-3.5 w-px bg-tmx-neutral-lightGrey lg:block" aria-hidden="true"></li><li><a href="#">Review policy</a></li><li class="hidden h-3.5 w-px bg-tmx-neutral-lightGrey lg:block" aria-hidden="true"></li><li><a href="#">Disclaimer</a></li><li class="hidden h-3.5 w-px bg-tmx-neutral-lightGrey lg:block" aria-hidden="true"></li><li><a href="#">Algemene voorwaarden</a></li><li class="hidden h-3.5 w-px bg-tmx-neutral-lightGrey lg:block" aria-hidden="true"></li><li><a href="#">Digitale toegankelijkheid</a></li>
