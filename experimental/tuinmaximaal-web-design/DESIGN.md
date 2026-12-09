@@ -412,7 +412,6 @@
   "usps-mobile":
     "backgroundColor": "{colors.tmx-secondary-sand}"
   "breadcrumbs":
-    "backgroundColor": "{colors.tmx-secondary-beige}"
     "textColor": "{colors.tmx-primary-brown}"
   "category":
     "backgroundColor": "{colors.tmx-secondary-beige}"
@@ -488,6 +487,7 @@ One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype l
 - **Statement headings:** the point in green, then a second line with the proof in `stone-600`.
 - **Headings stand alone:** emphasis goes inside the heading as a highlight, never as an eyebrow or kicker label above it.
 - **Highlights:** `.heading-highlight`, and `.paragraph-highlight` at weight 900, put white text on the tilted orange chip: at most one per section, on a short phrase or a standalone label.
+- **Form fields** type at 16px (`text-4`) or larger: below that, iOS zooms the page when the field gets focus.
 - **Small text:** `.paragraph-sm` 12px, `.paragraph-esm` 10px; `.paragraph-tiny` (10px bold uppercase) inside badges and pills only.
 - **Font sizes** are a fixed list: <!-- design-sync:font-sizes -->`text-2.5` 10px, `text-3` 12px, `text-3.5` 14px, `text-3.75` 15px, `text-4` 16px, `text-4.5` 18px, `text-4.75` 19px (line-height 1), `text-5` 20px, `text-5.5` 22px, `text-6` 24px, `text-7` 28px<!-- /design-sync:font-sizes -->. Nothing is larger: scale comes from black weight, the highlight and the ratio of image to text.
 

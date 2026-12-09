@@ -16,7 +16,7 @@
 }
 
 @layer components {
-    .breadcrumbs { @apply @container bg-white text-3.5 leading-5; }
+    .breadcrumbs { @apply @container bg-transparent text-3.5 leading-5; }
     .breadcrumbs-row { @apply flex items-center gap-1 px-6 py-3; timeline-scope: --breadcrumbs-trail; }
     /* xs: one row; the trail scrolls sideways under 60px fades, the current page stays pinned on the right. */
     .breadcrumbs-trail {
