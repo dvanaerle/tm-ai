@@ -2059,7 +2059,7 @@ body:has(.sidebar-main .filters-opened) {
     .breadcrumbs-list { @apply flex shrink-0 items-baseline gap-1; }
     .breadcrumbs-list > li { @apply flex shrink-0 items-baseline gap-1 whitespace-nowrap; }
     /* The hover underline is a 1px bottom border; -mb-px keeps the row at 44px. */
-    .breadcrumbs-link { @apply -mb-px border-b border-transparent font-medium text-stone-800; }
+    .breadcrumbs-link { @apply -mb-px border-b border-transparent font-medium text-stone-700; }
     .breadcrumbs-link:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     @media (hover: hover) and (pointer: fine) {
         .breadcrumbs-link:hover { @apply border-current text-link-text; }
@@ -2074,7 +2074,7 @@ body:has(.sidebar-main .filters-opened) {
     .breadcrumbs-trail-middle, .breadcrumbs-trail-start { @apply flex-row justify-start; --breadcrumbs-fade-right: --spacing(15); }
     .breadcrumbs-trail-middle { @apply justify-center; --breadcrumbs-fade-left: --spacing(15); }
     /* The xs back-link form: a chevron and the parent page; the trail takes over from sm. */
-    .breadcrumbs-back { @apply flex w-fit items-center gap-0.5 font-medium text-stone-800; }
+    .breadcrumbs-back { @apply flex w-fit items-center gap-0.5 font-medium text-stone-700; }
     .breadcrumbs-back:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     .breadcrumbs-back-icon { @apply size-4 shrink-0 text-stone-400; }
     @container (width < 40rem) {
