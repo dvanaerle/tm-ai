@@ -1,0 +1,99 @@
+<!-- The default page header, from Figma (Tuinmaximaal Design System, "UI Header" 2255:737): green bar, sand search
+     and one USP below lg; the logo tab, search, shortcuts, menu bar and USP bar from lg. new-prototype.mjs inlines
+     each header/*.svg, so a prototype stays one file. -->
+<header>
+    <!-- Main, sm: menu left, logo centred, language and cart right -->
+    <div class="relative z-40 bg-tmx-primary-green text-white lg:hidden">
+        <div class="relative flex h-15 items-center justify-between px-4">
+            <button type="button" class="flex items-center gap-1.5 text-3 font-bold" aria-haspopup="dialog">
+                <img class="size-8" src="header/menu.svg" alt="" width="32" height="32">
+                MENU
+            </button>
+            <a href="#" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" aria-label="Tuinmaximaal, naar de startpagina">
+                <img class="h-11 w-auto" src="header/logo-mobile.svg" alt="" width="70" height="44">
+            </a>
+            <div class="flex items-center gap-4">
+                <button type="button" class="flex items-center gap-1" aria-label="Taal: Nederlands">
+                    <img class="size-5" src="header/flag-nl.svg" alt="" width="20" height="20">
+                    <img class="size-6" src="header/language-dropdown.svg" alt="" width="24" height="24">
+                </button>
+                <a href="#" class="flex items-center" aria-label="Winkelwagen, 2 artikelen">
+                    <img class="size-6" src="header/cart.svg" alt="" width="24" height="24">
+                    <span class="rounded-full bg-header-cartCount px-2 py-px text-3.5 font-bold" aria-hidden="true">2</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Container, sm: one USP and the search on sand -->
+    <div class="grid justify-items-center gap-3 bg-tmx-secondary-sand px-4 py-3 lg:hidden">
+        <p class="flex items-center gap-2 text-3.5"><img class="size-5" src="header/usp-check.svg" alt="" width="20" height="20"><span>Alles <strong class="font-semibold">modulair</strong></span></p>
+        <form class="w-full" role="search" action="#">
+            <label class="sr-only" for="figma-search-sm">Zoeken</label>
+            <div class="flex items-center gap-1.5 rounded-1 bg-white px-4 py-3">
+                <input class="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 shadow-none ring-0 outline-hidden text-3.5 font-medium placeholder:text-tmx-neutral-grey focus:outline-hidden" id="figma-search-sm" type="search" placeholder="Waar bent u naar opzoek?">
+                <img class="size-5 shrink-0" src="header/search-mobile.svg" alt="" width="20" height="20">
+            </div>
+        </form>
+    </div>
+
+    <!-- Main, lg: the logo as a tab, the search, the shortcuts -->
+    <div class="relative z-40 hidden bg-tmx-primary-green text-white lg:block">
+        <div class="container relative flex h-18 items-center gap-6">
+            <a href="#" class="absolute top-0 left-6 rounded-b-1 border-2 border-t-0 border-tmx-primary-darkGreen bg-tmx-primary-green px-6 pt-4 pb-6" aria-label="Tuinmaximaal, naar de startpagina">
+                <img class="h-15 w-auto" src="header/logo.svg" alt="" width="96" height="60">
+            </a>
+            <form class="ml-42 min-w-0 flex-1" role="search" action="#">
+                <label class="sr-only" for="figma-search-lg">Zoeken</label>
+                <div class="flex items-center gap-1.5 rounded-1 bg-tmx-primary-darkGreen px-4 py-3">
+                    <input class="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 shadow-none ring-0 outline-hidden text-3.5 font-medium text-white placeholder:text-white/60 focus:outline-hidden" id="figma-search-lg" type="search" placeholder="Waar bent u naar opzoek?">
+                    <img class="size-5 shrink-0" src="header/search.svg" alt="" width="20" height="20">
+                </div>
+            </form>
+            <ul class="flex shrink-0 items-center gap-4 text-3.5 font-bold">
+                <li><a href="#" class="flex items-center gap-1.5"><img class="size-6" src="header/contact.svg" alt="" width="24" height="24">Klantenservice</a></li>
+                <li class="h-5 w-px bg-white/30" aria-hidden="true"></li>
+                <li>
+                    <a href="#" class="relative flex items-center gap-1">
+                        <img class="size-6" src="header/login.svg" alt="" width="24" height="24">Inloggen
+                        <span class="absolute top-0 left-4 size-2 rounded-full bg-header-login-loggedOut" aria-hidden="true"></span>
+                    </a>
+                </li>
+                <li>
+                    <button type="button" class="flex items-center gap-2" aria-label="Taal: Nederlands">
+                        <img class="size-4" src="header/flag-nl.svg" alt="" width="16" height="16">
+                        <span class="flex items-center">NL<img class="size-6" src="header/language-dropdown.svg" alt="" width="24" height="24"></span>
+                    </button>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center" aria-label="Winkelwagen, 2 artikelen">
+                        <img class="size-6" src="header/cart.svg" alt="" width="24" height="24">
+                        <span class="rounded-full bg-header-cartCount px-2 py-px font-bold" aria-hidden="true">2</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!-- Nav bar, lg: on sand, right aligned -->
+    <nav class="hidden bg-tmx-secondary-sand py-3 lg:block" aria-label="Hoofdmenu">
+        <ul class="container flex items-center justify-end gap-6 text-3.75 font-bold">
+            <li><a href="#" class="hover:underline">Terrasoverkapping</a></li>
+            <li><a href="#" class="hover:underline">Schuifwand</a></li>
+            <li><a href="#" class="hover:underline">Carport</a></li>
+            <li><a href="#" class="hover:underline">Veranda</a></li>
+            <li><a href="#" class="hover:underline">Zonwering</a></li>
+            <li><a href="#" class="hover:underline">Serre</a></li>
+            <li><a href="#" class="hover:underline">Verlichting</a></li>
+            <li><a href="#" class="hover:underline">Showrooms</a></li>
+        </ul>
+    </nav>
+    <!-- USPs, lg -->
+    <div class="hidden border-b border-tmx-secondary-sand bg-tmx-secondary-beige py-3 lg:block">
+        <ul class="container flex items-center gap-6 text-3.5">
+            <li class="flex items-center gap-2"><img class="h-9 w-auto -rotate-2" src="header/usp-laagste-prijs.svg" alt="" width="101" height="36"><span class="leading-4"><strong class="font-semibold">Laagste prijs</strong><br>garantie</span></li>
+            <li class="flex flex-1 items-center justify-center gap-2"><img class="size-5" src="header/usp-check.svg" alt="" width="20" height="20"><span>Alles <strong class="font-semibold">modulair</strong></span></li>
+            <li class="flex flex-1 items-center justify-center gap-2"><img class="size-5" src="header/usp-check.svg" alt="" width="20" height="20"><span><strong class="font-semibold">Hoge</strong> service</span></li>
+            <li class="flex flex-1 items-center justify-center gap-2"><img class="size-5" src="header/usp-check.svg" alt="" width="20" height="20"><span><strong class="font-semibold">10 jaar</strong> garantie</span></li>
+            <li class="flex items-center gap-2"><img class="size-8" src="header/usp-klantenvertellen.svg" alt="" width="32" height="32"><span><strong class="font-semibold">8,6</strong> <a href="#" class="underline">Klantenvertellen</a></span></li>
+        </ul>
+    </div>
+</header>

@@ -5,7 +5,7 @@
  * edit the output.
  *
  * Usage: node new-prototype.mjs <name>.variants.html [out.html] [--shell "<breadcrumb label>"]   (default out: <name>.html)
- *        --shell: the live header, menu and footer instead of the logo bar, only for a question about them
+ *        --shell: the live header, menu and footer instead of the Figma header, only for a question about the live menu or footer
  *
  * The variants file holds, in any order:
  *   <script type="application/json" id="prototype-variants">[{ "key": "A", "name": "…", "tradeoff": "…" }]</script>
@@ -49,14 +49,21 @@ const headExtra = take(/<style[\s\S]*?<\/style>\n?|<script\b[^>]*\bsrc=[^>]*><\/
 const logo = asset('logo.svg').trim().replace(/<svg\b/, '<svg class="h-11 w-auto" aria-hidden="true"');
 const fill = (text, marker, value) => text.replace(marker, () => value);
 
+// Without an asset's leading comment, which describes the asset rather than the page
+const body = (file) => asset(file).replace(/^<!--[\s\S]*?-->\s*/, '');
+// The Figma header's images, inlined as data URIs so the prototype stays one file
+const figmaHeader = body('header.html').trim().replace(/src="header\/([\w-]+\.svg)"/g, (_, file) =>
+    `src="data:image/svg+xml,${encodeURIComponent(asset(`header/${file}`).trim())}"`);
+
 let html = asset('prototype-skeleton.html');
 if (values.shell !== undefined) {
-    // Only for a question about the header, menu or footer: the live site's full shell replaces the logo bar
-    // Without its leading comment, which names <header> and <main> itself
-    const shell = asset('page-shell.html').replace(/^<!--[\s\S]*?-->\s*/, '');
+    // Only for a question about the live menu or footer: the live site's full shell replaces the Figma header
+    const shell = body('page-shell.html');
     const top = fill(shell.slice(shell.indexOf('<header'), shell.indexOf('<main')).trim(), 'BREADCRUMB', values.shell);
     const footer = shell.slice(shell.indexOf('<footer'), shell.indexOf('</footer>') + '</footer>'.length);
-    html = html.replace(/<!-- ===== Page frame[\s\S]*?<\/header>/, () => top).replace('</main>', () => `</main>\n${footer}`);
+    html = fill(html, 'HEADER', top).replace('</main>', () => `</main>\n${footer}`);
+} else {
+    html = fill(html, 'HEADER', figmaHeader);
 }
 html = fill(html, '<!-- PLAN: PLAN_LINE -->', plan?.trim() ?? '');
 html = fill(html, 'THEME_CSS', asset('theme.css').trim());
