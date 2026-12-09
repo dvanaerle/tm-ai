@@ -1,7 +1,7 @@
 @layer components {
     /* components/accordion.html (and faq.html): Figma's Dynamic/Accordion, a <details> per row.
        Outlined: 1px light-grey border, rounded-1, 16px across and 12px down; plain: no border, no padding. */
-    .accordion { @apply grid rounded-1 border border-tmx-neutral-lightGrey; grid-template-rows: auto 0fr; transition: grid-template-rows 200ms ease-out; }
+    .accordion { @apply grid rounded-1 border border-stone-200; grid-template-rows: auto 0fr; transition: grid-template-rows 200ms ease-out; }
     .accordion[open] { grid-template-rows: auto 1fr; }
     /* The content opens by grid rows 0fr to 1fr (Motion); browsers without ::details-content just show it. */
     .accordion::details-content { @apply min-h-0 overflow-hidden; transition: content-visibility 200ms allow-discrete; }
@@ -9,7 +9,7 @@
     .accordion-summary::-webkit-details-marker { display: none; }
     .accordion-title { @apply min-w-0 flex-1 wrap-break-word; }
     /* items-start with a 1px nudge: the 20px icons sit centred on the title's first 22px line when a long title wraps. */
-    .accordion-icon, .accordion-toggle { @apply mt-px size-5 shrink-0 text-tmx-neutral-grey; }
+    .accordion-icon, .accordion-toggle { @apply mt-px size-5 shrink-0 text-stone-600; }
     .accordion-toggle { @apply transition-colors duration-200 ease-out; }
     /* Plus while closed, minus while open: the vertical bar goes. */
     .accordion[open] .accordion-toggle-bar { @apply hidden; }
@@ -17,7 +17,7 @@
         .accordion-summary:hover .accordion-toggle { @apply text-tmx-primary-green; }
     }
     /* The summary's 12px bottom padding is the gap between title and content. */
-    .accordion-content { @apply px-4 pb-3 text-3.5 leading-5 wrap-break-word text-tmx-neutral-grey; }
+    .accordion-content { @apply px-4 pb-3 text-3.5 leading-5 wrap-break-word text-stone-600; }
     .accordion-plain { @apply rounded-none border-0; }
     .accordion-plain .accordion-summary { @apply p-0; }
     .accordion-plain .accordion-content { @apply px-0 pt-3 pb-0; }

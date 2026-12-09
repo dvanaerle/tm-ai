@@ -1991,7 +1991,7 @@ body:has(.sidebar-main .filters-opened) {
 @layer components {
     /* components/accordion.html (and faq.html): Figma's Dynamic/Accordion, a <details> per row.
        Outlined: 1px light-grey border, rounded-1, 16px across and 12px down; plain: no border, no padding. */
-    .accordion { @apply grid rounded-1 border border-tmx-neutral-lightGrey; grid-template-rows: auto 0fr; transition: grid-template-rows 200ms ease-out; }
+    .accordion { @apply grid rounded-1 border border-stone-200; grid-template-rows: auto 0fr; transition: grid-template-rows 200ms ease-out; }
     .accordion[open] { grid-template-rows: auto 1fr; }
     /* The content opens by grid rows 0fr to 1fr (Motion); browsers without ::details-content just show it. */
     .accordion::details-content { @apply min-h-0 overflow-hidden; transition: content-visibility 200ms allow-discrete; }
@@ -1999,7 +1999,7 @@ body:has(.sidebar-main .filters-opened) {
     .accordion-summary::-webkit-details-marker { display: none; }
     .accordion-title { @apply min-w-0 flex-1 wrap-break-word; }
     /* items-start with a 1px nudge: the 20px icons sit centred on the title's first 22px line when a long title wraps. */
-    .accordion-icon, .accordion-toggle { @apply mt-px size-5 shrink-0 text-tmx-neutral-grey; }
+    .accordion-icon, .accordion-toggle { @apply mt-px size-5 shrink-0 text-stone-600; }
     .accordion-toggle { @apply transition-colors duration-200 ease-out; }
     /* Plus while closed, minus while open: the vertical bar goes. */
     .accordion[open] .accordion-toggle-bar { @apply hidden; }
@@ -2007,7 +2007,7 @@ body:has(.sidebar-main .filters-opened) {
         .accordion-summary:hover .accordion-toggle { @apply text-tmx-primary-green; }
     }
     /* The summary's 12px bottom padding is the gap between title and content. */
-    .accordion-content { @apply px-4 pb-3 text-3.5 leading-5 wrap-break-word text-tmx-neutral-grey; }
+    .accordion-content { @apply px-4 pb-3 text-3.5 leading-5 wrap-break-word text-stone-600; }
     .accordion-plain { @apply rounded-none border-0; }
     .accordion-plain .accordion-summary { @apply p-0; }
     .accordion-plain .accordion-content { @apply px-0 pt-3 pb-0; }
@@ -2137,9 +2137,9 @@ body:has(.sidebar-main .filters-opened) {
 
     /* Style=Tertiary: muted #636363 on a #E3E3E3 outline; hover and pressed turn the fill white,
        focus also darkens the outline to #636363 and adds a grey halo (Figma ring #A1A1A1 = neutral-400, no tmx token). */
-    .button-tertiary { @apply bg-transparent text-tmx-neutral-grey inset-ring inset-ring-tmx-neutral-lightGrey; }
+    .button-tertiary { @apply bg-transparent text-stone-600 inset-ring inset-ring-stone-200; }
     .button-tertiary:is(:hover, :active, :focus-visible, .button-hover, .button-focus, .button-pressed):not(:disabled, [aria-disabled='true']) { @apply bg-white; }
-    .button-tertiary:is(:focus-visible, .button-focus) { @apply ring-4 ring-neutral-400/50 inset-ring-tmx-neutral-grey; }
+    .button-tertiary:is(:focus-visible, .button-focus) { @apply ring-4 ring-neutral-400/50 inset-ring-stone-500; }
 
     /* Style=Transparent: a link-coloured label (#5C6B08, hover #4B570A); focus and pressed draw a 3px grey outline inside. */
     .button-transparent { @apply bg-transparent text-link-text; }
@@ -2152,7 +2152,7 @@ body:has(.sidebar-main .filters-opened) {
        (product-page.css .buy-box-row and its rule for the Page Builder USP items, scoped to .product-info-main there);
        move to the sync once merged. */
     /* Icon left, 16px green text, a light-grey line between rows; the first row has neither line nor top padding. */
-    .buy-box-row { @apply flex items-start gap-3 border-t border-tmx-neutral-lightGrey py-3.5 text-4 text-tmx-primary-green; }
+    .buy-box-row { @apply flex items-start gap-3 border-t border-stone-200 py-3.5 text-4 text-tmx-primary-green; }
     .buy-box-row:first-child { @apply border-t-0 pt-0; }
     /* The delivery row: "Bezorgen (i)" with "Controleer uw postcode" on the right of the same line. Where both don't fit
        (under 18rem of text column, so on a phone) the link would float right on a line of its own; there it moves
@@ -2206,7 +2206,7 @@ body:has(.sidebar-main .filters-opened) {
     /* components/choice-card.html. Figma Radiobutton in container (1426:30850) and Product Card (6969:1655); the input
      * inside is form.css's .check-radio. Figma wins over the theme's .olc-card: #E3E3E3 border, rounded-1.5 (container)
      * or rounded-2 (product card), the selected 2px #809700 drawn as border plus an inner outline so nothing shifts. */
-    .choice-card { @apply flex cursor-pointer flex-col gap-2.5 rounded-1.5 border border-tmx-neutral-lightGrey bg-white p-4 transition-colors motion-reduce:transition-none; }
+    .choice-card { @apply flex cursor-pointer flex-col gap-2.5 rounded-1.5 border border-stone-200 bg-white p-4 transition-colors motion-reduce:transition-none; }
     /* Inset in the padded rounded-1.5 card, so a smaller radius than the card (nested corners stay concentric). */
     .choice-card-media { @apply overflow-hidden rounded-1; }
     .choice-card-row { @apply flex items-start gap-2.5; }
@@ -2214,7 +2214,7 @@ body:has(.sidebar-main .filters-opened) {
     .choice-card-head { @apply flex items-start gap-2; }
     .choice-card-text { @apply flex min-w-0 flex-1 flex-col wrap-break-word; }
     .choice-card-label { @apply text-3.5 leading-5 font-medium text-tmx-primary-green; }
-    .choice-card-hint { @apply text-3.5 leading-5 text-tmx-neutral-grey; }
+    .choice-card-hint { @apply text-3.5 leading-5 text-stone-600; }
     /* 24px tall on a 20px first line: -my-0.5 centres it on that line without pushing the row down. */
     .choice-card-logo { @apply -my-0.5 h-6 w-9 shrink-0 overflow-hidden rounded-0.5; }
     /* Too small for its placeholder label: the label stays in the markup, unseen. */
@@ -2222,7 +2222,7 @@ body:has(.sidebar-main .filters-opened) {
     .choice-card-trailing { @apply text-3.75 leading-5.5 wrap-break-word text-tmx-primary-green; }
     .choice-card-error { @apply text-3.5 leading-5 text-tmx-status-error-text; }
 
-    .product-card { @apply relative flex cursor-pointer flex-col overflow-hidden rounded-2 border border-tmx-neutral-lightGrey bg-white transition-colors motion-reduce:transition-none; }
+    .product-card { @apply relative flex cursor-pointer flex-col overflow-hidden rounded-2 border border-stone-200 bg-white transition-colors motion-reduce:transition-none; }
     /* Vertical: the photo is flush with the card's top edge, so the card's clipping rounds it; its own radius would leave
        notches at the bottom corners. Horizontal: a free-standing thumbnail, rounded-1. */
     .product-card-media { @apply overflow-hidden; }
@@ -2235,7 +2235,7 @@ body:has(.sidebar-main .filters-opened) {
     /* The label stretches over the card, so a card that is a div (because it holds an info button) still ticks on click. */
     .product-card-label { @apply min-w-0 flex-1 text-3.5 leading-5 font-semibold text-tmx-primary-green; }
     .product-card-label::after { @apply absolute inset-0; content: ''; }
-    .product-card-hint, .product-card-trailing { @apply text-3.5 leading-5 text-tmx-neutral-grey; }
+    .product-card-hint, .product-card-trailing { @apply text-3.5 leading-5 text-stone-600; }
     /* Horizontal: a 16:9 image beside the text; the input sits bottom right after the trailing text. Figma's 160px image
        left about 90px for the text in a phone-width card, so it is 112px in a card under 24rem and Figma's 160px from
        24rem (the card is its own size container). */
@@ -2250,12 +2250,12 @@ body:has(.sidebar-main .filters-opened) {
 
     /* States, shared: hover and keyboard focus darken the border; checked is green on #F8FCE6 with a semibold label;
      * disabled drops to 50% (the container's logo to 30% on top). */
-    .choice-card:hover, .choice-card:has(:focus-visible), .product-card:hover, .product-card:has(:focus-visible) { @apply border-tmx-neutral-grey; }
+    .choice-card:hover, .choice-card:has(:focus-visible), .product-card:hover, .product-card:has(:focus-visible) { @apply border-stone-500; }
     .choice-card:has(:checked), .product-card:has(:checked) { @apply border-tmx-primary-lighterGreen bg-tmx-primary-lighterGreenSubtle outline-1 -outline-offset-2 outline-tmx-primary-lighterGreen; outline-style: solid; }
     .choice-card:has(:checked) .choice-card-label { @apply font-semibold; }
     .product-card .check-radio:focus-visible { box-shadow: none; }
     .product-card:has([aria-invalid='true']:not(:checked)) { @apply border-tmx-status-error; }
-    .choice-card:has(:disabled), .product-card:has(:disabled) { @apply cursor-not-allowed border-tmx-neutral-lightGrey opacity-50; }
+    .choice-card:has(:disabled), .product-card:has(:disabled) { @apply cursor-not-allowed border-stone-200 opacity-50; }
     .choice-card:has(:disabled) .choice-card-logo { @apply opacity-30; }
 }
 
@@ -2312,7 +2312,7 @@ body:has(.sidebar-main .filters-opened) {
 
     /* ui_card_b: the text left, a square thumbnail top right. Light-grey outline. Figma's 124px (xs) leaves the text a narrow
        column in a phone-width card, so the thumbnail is 96px under 24rem of card width, 124px from 24rem, 150px from 30rem. */
-    .content-card-thumb { @apply items-start gap-4 border-tmx-neutral-lightGrey p-4 lg:p-5; }
+    .content-card-thumb { @apply items-start gap-4 border-stone-200 p-4 lg:p-5; }
     /* The body fills the card's height: the link follows the text by 20px, or sits at the bottom beside a taller thumbnail. */
     .content-card-thumb-body { @apply flex min-w-0 flex-1 flex-col items-start justify-between gap-5 self-stretch; }
     .content-card-thumb .content-card-copy { @apply text-body/90; }
@@ -2344,7 +2344,7 @@ body:has(.sidebar-main .filters-opened) {
         .download-card-icon { @apply size-6 flex-none; }
         .download-card-text { @apply flex min-w-0 flex-col; }
         .download-card-title { @apply leading-snug font-semibold; }
-        .download-card-meta { @apply text-3 text-tmx-neutral-grey; }
+        .download-card-meta { @apply text-3 text-stone-600; }
         .download-card-go { @apply ml-auto size-5 flex-none transition-transform duration-200 ease-out motion-reduce:transition-none; }
         .download-card:hover .download-card-go { @apply translate-y-0.5; }
 }
@@ -2355,10 +2355,10 @@ body:has(.sidebar-main .filters-opened) {
     .dropdown-button { @apply min-h-11 cursor-pointer list-none gap-2; }
     .dropdown-button::-webkit-details-marker { display: none; }
     .dropdown-button:focus { outline: none; }
-    .dropdown[open] > .dropdown-button { @apply border-tmx-neutral-grey; }
+    .dropdown[open] > .dropdown-button { @apply border-stone-500; }
     .dropdown[open] > .dropdown-button .input-field-chevron { @apply rotate-180; }
     .dropdown-value { @apply min-w-0 flex-1 truncate text-3.75 leading-5.5 text-tmx-primary-green; }
-    .dropdown-trailing { @apply shrink-0 text-3.75 leading-5.5 whitespace-nowrap text-tmx-neutral-grey; }
+    .dropdown-trailing { @apply shrink-0 text-3.75 leading-5.5 whitespace-nowrap text-stone-600; }
     .dropdown-image { @apply size-6 shrink-0 overflow-hidden rounded-0.5; }
     .dropdown-image > .image-placeholder { @apply size-full p-0 text-2.5 leading-none text-transparent; }
 
@@ -2366,10 +2366,10 @@ body:has(.sidebar-main .filters-opened) {
     .dropdown-list { @apply mt-1 flex flex-col rounded-2 bg-white p-2 shadow-lg; }
     .dropdown-item { @apply flex cursor-pointer items-center gap-2 rounded-1 px-3.5 py-2.5 text-3.5 leading-5 text-tmx-primary-green; }
     .dropdown-item:hover, .dropdown-item:has(:checked) { @apply bg-container; }
-    .dropdown-item:has(:focus-visible) { @apply bg-container outline-2 -outline-offset-2 outline-tmx-neutral-grey; outline-style: solid; }
+    .dropdown-item:has(:focus-visible) { @apply bg-container outline-2 -outline-offset-2 outline-stone-500; outline-style: solid; }
     .dropdown-item-name { @apply min-w-0 flex-1 wrap-break-word; }
     .dropdown-item:has(:checked) .dropdown-item-name { @apply font-semibold; }
-    .dropdown-item-trailing { @apply shrink-0 whitespace-nowrap text-tmx-neutral-grey; }
+    .dropdown-item-trailing { @apply shrink-0 whitespace-nowrap text-stone-600; }
     .dropdown-item:has(:disabled) { @apply cursor-not-allowed bg-transparent opacity-50; }
     .dropdown-item:has(:disabled) .dropdown-item-trailing { @apply text-tmx-primary-green; }
 }
@@ -2396,27 +2396,27 @@ body:has(.sidebar-main .filters-opened) {
      * dropdown sit in the same box. Figma wins over the theme's .form-input: 15/22 text, the grey focus ring, a warning
      * state and a triangle error icon. */
     .input-field { @apply flex w-full flex-col gap-1.5; }
-    .input-field-label { @apply flex items-center gap-1.5 text-3.5 leading-5 font-medium text-tmx-neutral-grey; }
+    .input-field-label { @apply flex items-center gap-1.5 text-3.5 leading-5 font-medium text-stone-600; }
     .input-field-required .input-field-label { @apply after:icon-asterisk after:text-3 after:text-tmx-status-error; }
     /* A 20px icon; ::after widens the tap target to 24px without moving it. */
-    .input-field-info { @apply relative flex size-5 shrink-0 after:absolute after:-inset-0.5 cursor-pointer items-center justify-center rounded-full text-tmx-primary-green focus:outline-hidden focus-visible:ring-4 focus-visible:ring-tmx-neutral-mediumGrey/40; }
+    .input-field-info { @apply relative flex size-5 shrink-0 after:absolute after:-inset-0.5 cursor-pointer items-center justify-center rounded-full text-tmx-primary-green focus:outline-hidden focus-visible:ring-4 focus-visible:ring-stone-500/40; }
     .input-field-info > svg { @apply size-5; }
-    .input-field-hint { @apply text-3.5 leading-5 text-tmx-neutral-grey; }
+    .input-field-hint { @apply text-3.5 leading-5 text-stone-600; }
 
     /* Figma pads 14/10 inside a 1px inner stroke; CSS borders sit outside the padding, so the box pads 13/9 for the
      * same 44px height and 14px text inset. */
-    .input-field-box { @apply relative flex w-full items-center gap-1.5 rounded-1 border border-tmx-neutral-lightGrey bg-white px-3.25 py-2.25 text-left transition-shadow motion-reduce:transition-none; }
-    .input-field-box:hover { @apply border-tmx-neutral-grey; }
-    .input-field-box:focus-within { @apply border-tmx-neutral-grey ring-4 ring-tmx-neutral-mediumGrey/40; }
-    .input-field-control { @apply h-6 min-w-0 flex-1 appearance-none rounded-none border-0 bg-transparent bg-none p-0 text-4 leading-5.5 font-normal text-tmx-primary-green/90 placeholder:text-tmx-neutral-grey/90; }
+    .input-field-box { @apply relative flex w-full items-center gap-1.5 rounded-1 border border-stone-200 bg-white px-3.25 py-2.25 text-left transition-shadow motion-reduce:transition-none; }
+    .input-field-box:hover { @apply border-stone-500; }
+    .input-field-box:focus-within { @apply border-stone-500 ring-4 ring-stone-500/40; }
+    .input-field-control { @apply h-6 min-w-0 flex-1 appearance-none rounded-none border-0 bg-transparent bg-none p-0 text-4 leading-5.5 font-normal text-tmx-primary-green/90 placeholder:text-stone-500; }
     .input-field-control:focus { box-shadow: none; outline: none; }
-    .input-field-icon { @apply size-6 shrink-0 text-tmx-neutral-grey; }
+    .input-field-icon { @apply size-6 shrink-0 text-stone-600; }
     .input-field-status { @apply size-5 shrink-0 text-tmx-status-info; }
-    .input-field-chevron { @apply pointer-events-none size-5 shrink-0 text-tmx-neutral-grey; }
+    .input-field-chevron { @apply pointer-events-none size-5 shrink-0 text-stone-600; }
 
     /* Disabled: the whole field, label and hint included, at 50%. */
     .input-field:has(.input-field-control:disabled) { @apply opacity-50; }
-    .input-field:has(.input-field-control:disabled) .input-field-box { @apply border-tmx-neutral-lightGrey; }
+    .input-field:has(.input-field-control:disabled) .input-field-box { @apply border-stone-200; }
     .input-field-control:disabled { @apply cursor-not-allowed; }
 
     /* Textarea: a 160px box, text from the top. */
@@ -2429,8 +2429,8 @@ body:has(.sidebar-main .filters-opened) {
 
     /* Leading text: a grey prefix, then the input in its own bordered part that carries the feedback colour. */
     .input-field-box-prefixed { @apply gap-0 p-0; }
-    .input-field-prefix { @apply flex shrink-0 items-center self-stretch pr-3 pl-3.25 text-3.75 leading-5.5 text-tmx-neutral-grey; }
-    .input-field-inset { @apply -my-px -mr-px flex min-w-0 flex-1 items-center gap-1.5 self-stretch rounded-r-1 border border-tmx-neutral-lightGrey bg-white py-2.25 pr-3.25 pl-3; }
+    .input-field-prefix { @apply flex shrink-0 items-center self-stretch pr-3 pl-3.25 text-3.75 leading-5.5 text-stone-600; }
+    .input-field-inset { @apply -my-px -mr-px flex min-w-0 flex-1 items-center gap-1.5 self-stretch rounded-r-1 border border-stone-200 bg-white py-2.25 pr-3.25 pl-3; }
 
     /* Leading or trailing dropdown inside the field (country code, unit): value, then a chevron. */
     .input-field-addon { @apply relative flex shrink-0 items-center; }
@@ -2451,19 +2451,19 @@ body:has(.sidebar-main .filters-opened) {
     .input-field-success .input-field-box:focus-within { @apply ring-tmx-status-success/20; }
     .input-field-success .input-field-status { @apply text-tmx-status-success; }
     .input-field-success .input-field-hint { @apply text-tmx-status-success-text; }
-    .input-field-error .input-field-box-prefixed, .input-field-warning .input-field-box-prefixed, .input-field-success .input-field-box-prefixed { @apply border-tmx-neutral-lightGrey; }
+    .input-field-error .input-field-box-prefixed, .input-field-warning .input-field-box-prefixed, .input-field-success .input-field-box-prefixed { @apply border-stone-200; }
 
     /* Figma Base/_CheckRadio (1412:30587): checkbox, radio button and check circle at S 16, M 20 (default) and L 24.
      * Figma wins over the theme's .field.choice input: #E3E3E3 border (not #878787), the grey focus ring (not the green
      * outline), and the disabled checked box at 50% with a #E3E3E3 glyph. The glyphs are Figma's. */
-    .check-radio { @apply relative m-0 size-5 shrink-0 cursor-pointer appearance-none rounded-1 border border-tmx-neutral-lightGrey bg-white bg-center bg-no-repeat p-0 align-top transition-shadow motion-reduce:transition-none; background-size: 100% 100%; }
+    .check-radio { @apply relative m-0 size-5 shrink-0 cursor-pointer appearance-none rounded-1 border border-stone-200 bg-white bg-center bg-no-repeat p-0 align-top transition-shadow motion-reduce:transition-none; background-size: 100% 100%; }
     .check-radio[type='radio'], .check-radio-circle { @apply rounded-full; }
     .check-radio-sm { @apply size-4; }
     .check-radio-lg { @apply size-6; }
-    .check-radio:hover:not(:checked, :disabled, [type='checkbox']:indeterminate) { @apply border-tmx-neutral-grey bg-transparent; }
+    .check-radio:hover:not(:checked, :disabled, [type='checkbox']:indeterminate) { @apply border-stone-500 bg-transparent; }
     .check-radio:focus { box-shadow: none; outline: none; }
-    .check-radio:focus-visible { @apply ring-4 ring-tmx-neutral-mediumGrey/40; }
-    .check-radio:focus-visible:not(:checked, [type='checkbox']:indeterminate) { @apply border-tmx-neutral-grey; }
+    .check-radio:focus-visible { @apply ring-4 ring-stone-500/40; }
+    .check-radio:focus-visible:not(:checked, [type='checkbox']:indeterminate) { @apply border-stone-500; }
     .check-radio:checked, .check-radio[type='checkbox']:indeterminate { @apply border-transparent bg-tmx-primary-lighterGreen; }
     .check-radio[type='checkbox']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='white' fill-rule='evenodd' d='M14.48 5.12a1 1 0 0 1 .4 1.36l-4.4 8a1 1 0 0 1-1.58.23l-3.6-3.55a1 1 0 1 1 1.4-1.42l2.66 2.62 3.77-6.84a1 1 0 0 1 1.36-.4Z'/%3E%3C/svg%3E"); }
     .check-radio[type='checkbox']:indeterminate { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath stroke='white' stroke-linecap='round' stroke-width='2' d='M6 10h8'/%3E%3C/svg%3E"); }
@@ -2471,7 +2471,7 @@ body:has(.sidebar-main .filters-opened) {
     .check-radio-sm[type='radio']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E"); }
     .check-radio-lg[type='radio']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5' fill='white'/%3E%3C/svg%3E"); }
     .check-radio:disabled { @apply cursor-not-allowed opacity-50; }
-    .check-radio:disabled:checked { @apply border-tmx-neutral-lightGrey bg-white; }
+    .check-radio:disabled:checked { @apply border-stone-200 bg-white; }
     .check-radio[type='checkbox']:disabled:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23E3E3E3' fill-rule='evenodd' d='M14.48 5.12a1 1 0 0 1 .4 1.36l-4.4 8a1 1 0 0 1-1.58.23l-3.6-3.55a1 1 0 1 1 1.4-1.42l2.66 2.62 3.77-6.84a1 1 0 0 1 1.36-.4Z'/%3E%3C/svg%3E"); }
     .check-radio[type='radio']:disabled:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%23E3E3E3'/%3E%3C/svg%3E"); }
 
@@ -2486,7 +2486,7 @@ body:has(.sidebar-main .filters-opened) {
     .check-field-label { @apply flex items-center gap-1.5 text-3.5 leading-5 font-medium text-tmx-primary-green; }
     .check-field-lg .check-field-label { @apply text-3.75 leading-5.5; }
     .check-field:has(:checked) .check-field-label { @apply font-semibold; }
-    .check-field-hint { @apply text-3.5 leading-5 text-tmx-neutral-grey; }
+    .check-field-hint { @apply text-3.5 leading-5 text-stone-600; }
     .check-field:has(:disabled) { @apply cursor-not-allowed; }
 }
 
@@ -2520,7 +2520,7 @@ body:has(.sidebar-main .filters-opened) {
     /* components/info-disclosure.html: the (i) toggle and the inline panel it opens. From PR #277 (product-page.css, scoped
        to .product-info-main there); move to the sync once merged. */
     /* Grey at rest; green on hover, press and while open. ::after widens the tap target to 44px without moving the icon. */
-    .info-toggle { @apply relative grid place-items-center rounded-full text-tmx-neutral-grey transition-colors motion-reduce:transition-none; }
+    .info-toggle { @apply relative grid place-items-center rounded-full text-stone-600 transition-colors motion-reduce:transition-none; }
     .info-toggle::after { content: ""; position: absolute; inset: min(0px, (100% - 44px) / 2); }
     .info-toggle:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     .info-toggle:active, .info-toggle[aria-expanded="true"] { @apply text-tmx-primary-green; }
@@ -2542,12 +2542,12 @@ body:has(.sidebar-main .filters-opened) {
     .price-info { @apply basis-full; }
 
     /* The buy box's small print: CMS text and tables inside a panel, and the second line of a buy-box row. */
-    .buy-box-copy { @apply text-3.5 wrap-break-word text-tmx-neutral-grey; }
+    .buy-box-copy { @apply text-3.5 wrap-break-word text-stone-600; }
     /* Plain descendant selectors: the build drops the space before a leading :where()/:is() (".x :is(…)" compiles to
        ".x:is(…)"), so those rules never matched. */
     .buy-box-copy p + p, .buy-box-copy p + table, .buy-box-copy table + p { @apply mt-2; }
     .buy-box-copy table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
-    .buy-box-copy th, .buy-box-copy td { @apply border-b border-tmx-neutral-lightGrey py-1 pr-4 text-left align-top; }
+    .buy-box-copy th, .buy-box-copy td { @apply border-b border-stone-200 py-1 pr-4 text-left align-top; }
     .buy-box-copy th { @apply font-semibold text-tmx-primary-green; }
 }
 
@@ -2571,7 +2571,7 @@ body:has(.sidebar-main .filters-opened) {
 
     /* components/link-card.html: the upsell link card (Figma ui_card_c_upsell): white, a 1px #E3E3E3 outline, text left,
        a 140px photo flush right at full card height, at least 108px tall. The 36rem cap is the sheet's max-w-xl. */
-    .upsell-link-card { @apply relative flex min-h-27 w-full items-stretch overflow-clip rounded-2 border border-tmx-neutral-lightGrey bg-white transition-colors duration-100 ease-out motion-reduce:transition-none; container-type: inline-size; }
+    .upsell-link-card { @apply relative flex min-h-27 w-full items-stretch overflow-clip rounded-2 border border-stone-200 bg-white transition-colors duration-100 ease-out motion-reduce:transition-none; container-type: inline-size; }
     /* ui_card_c_upsell-on-surface: on a beige or sand band, no outline. */
     .upsell-link-card-on-surface { @apply border-0; }
     @media (hover: hover) and (pointer: fine) {
@@ -2612,7 +2612,7 @@ body:has(.sidebar-main .filters-opened) {
     .list-points .list-text { @apply text-3.5 font-normal; }
     .list-points > li::before { @apply flex size-5 shrink-0 items-center justify-center rounded-full text-3.5 leading-none font-bold text-white; }
     .list-points-plus::before { @apply bg-tmx-primary-lighterGreen; content: '+'; }
-    .list-points-minus::before { @apply bg-tmx-neutral-grey; content: '\2212'; }
+    .list-points-minus::before { @apply bg-stone-500; content: '\2212'; }
 }
 
 @layer components {
@@ -2620,7 +2620,7 @@ body:has(.sidebar-main .filters-opened) {
        this is the Figma version: p-4, gap-3, 14px on a 20px line at 90% opacity, rounded-1, no margin.
        Color variant: a status tint, the status-strong text and the status icon. Outline variant: no fill, a 1px light-grey
        border, neutral-text copy, the icon keeps its status colour. The base without a status is the neutral one. */
-    .alert { @apply flex w-full items-start gap-3 rounded-1 bg-tmx-neutral-lightestGrey p-4 text-3.5 leading-5 font-normal text-tmx-primary-black; }
+    .alert { @apply flex w-full items-start gap-3 rounded-1 bg-stone-50 p-4 text-3.5 leading-5 font-normal text-tmx-primary-black; }
     .alert > svg { @apply size-5 shrink-0; }
     .alert > span { @apply min-w-0 grow opacity-90; }
     .alert a { @apply underline; }
@@ -2633,7 +2633,7 @@ body:has(.sidebar-main .filters-opened) {
     .alert-error { @apply bg-tmx-status-error-subtle text-tmx-status-error-strong; }
     .alert-error > svg { @apply text-tmx-status-error; }
     /* After the statuses, so it wins on fill and text colour. */
-    .alert-outline { @apply border border-tmx-neutral-lightGrey bg-transparent text-tmx-status-neutral-text; }
+    .alert-outline { @apply border border-stone-200 bg-transparent text-tmx-status-neutral-text; }
 }
 
 @layer components {
@@ -2647,8 +2647,8 @@ body:has(.sidebar-main .filters-opened) {
     .modal-icon { @apply size-17 shrink-0 text-tmx-primary-yellow; }
     .modal-message { @apply flex w-full flex-col gap-2 @5xl:flex-1; }
     .modal-title { @apply text-5 leading-7 font-semibold text-tmx-primary-black; }
-    .modal-text { @apply text-3.75 leading-5.5 text-tmx-neutral-grey; }
-    .modal-actions { @apply flex flex-col gap-3 bg-tmx-neutral-lightestGrey px-6 py-4 @2xl:flex-row @2xl:justify-end; }
+    .modal-text { @apply text-3.75 leading-5.5 text-stone-600; }
+    .modal-actions { @apply flex flex-col gap-3 bg-stone-50 px-6 py-4 @2xl:flex-row @2xl:justify-end; }
     .modal-actions > .button { @apply w-full @2xl:w-auto @2xl:flex-1 @5xl:flex-none; }
 }
 
@@ -2663,15 +2663,15 @@ body:has(.sidebar-main .filters-opened) {
     .pagination-count { @apply lg:w-45; }
     /* Figma draws the strokes inside the box: the padding gives up the border's width, so every page is 42px high
        and the arrows 44px square. */
-    .pagination-page { @apply flex items-center justify-center rounded-1 border border-tmx-neutral-lightGrey px-4.75 py-2.25 text-3.75 leading-5.5 font-bold text-tmx-neutral-grey; }
+    .pagination-page { @apply flex items-center justify-center rounded-1 border border-stone-200 px-4.75 py-2.25 text-3.75 leading-5.5 font-bold text-stone-600; }
     .pagination-page[aria-current='page'] { @apply border-2 border-tmx-primary-lighterGreen bg-tmx-primary-lighterGreenSubtle px-4.5 py-2 text-tmx-primary-green; }
-    .pagination-arrow { @apply flex items-center justify-center rounded-1 border border-tmx-neutral-lightGrey p-2.25 text-tmx-neutral-grey; }
+    .pagination-arrow { @apply flex items-center justify-center rounded-1 border border-stone-200 p-2.25 text-stone-600; }
     .pagination-arrow[aria-disabled='true'] { @apply opacity-50; }
     .pagination-arrow > svg { @apply size-6; }
     :is(.pagination-page, .pagination-arrow):focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     .pagination-limiter { @apply flex items-baseline justify-end gap-4 lg:w-45; }
     .pagination-limiter-field { @apply relative w-20; }
-    .pagination-limiter-select { @apply block w-full appearance-none rounded-1 border border-tmx-neutral-lightGrey bg-white bg-none py-2.25 pr-10.25 pl-3.25 text-3.75 leading-5.5 text-tmx-primary-green focus:border-form-input-focus focus:ring-4 focus:ring-form-input/50; }
+    .pagination-limiter-select { @apply block w-full appearance-none rounded-1 border border-stone-200 bg-white bg-none py-2.25 pr-10.25 pl-3.25 text-3.75 leading-5.5 text-tmx-primary-green focus:border-form-input-focus focus:ring-4 focus:ring-form-input/50; }
     /* Narrower than a phone (a sidebar or a gallery frame): tighter pages and gaps, the arrows stay 44px. */
     @container (width < 21rem) {
         .pagination-list { @apply gap-1; }
@@ -2696,7 +2696,7 @@ body:has(.sidebar-main .filters-opened) {
     .pdp-gallery-thumb[aria-current="true"] { @apply border-tmx-primary-green; }
     .pdp-gallery-thumb > .image-placeholder { @apply p-1 text-2.5; }
     /* A stand-in line for a part that has its own sheet (the comment above it names the block). */
-    .pdp-slot { @apply rounded-1 border border-dashed border-stone-300 p-3 text-3.5 text-tmx-neutral-grey; }
+    .pdp-slot { @apply rounded-1 border border-dashed border-stone-300 p-3 text-3.5 text-stone-600; }
 
     /* Sticky buy bar (v14): white, docked full width at the bottom below 1360px, floating bottom-centre from 1360px with
        8px corners and the floating shadow, narrow enough to clear the chatbot (right) and the store switcher (left). One
@@ -2742,8 +2742,8 @@ body:has(.sidebar-main .filters-opened) {
     .pdp-section-toggle { @apply flex w-full items-center gap-3 py-4.5 text-left focus:outline-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tmx-primary-green; }
     .pdp-section-toggle-text { @apply flex min-w-0 flex-1 flex-col gap-0.5; }
     .pdp-section-toggle-title { @apply text-4.5 leading-snug font-black; }
-    .pdp-section-summary { @apply truncate text-3.5 font-normal text-tmx-neutral-grey; }
-    .pdp-section-toggle-icon { @apply size-6 flex-none text-tmx-neutral-grey; }
+    .pdp-section-summary { @apply truncate text-3.5 font-normal text-stone-600; }
+    .pdp-section-toggle-icon { @apply size-6 flex-none text-stone-600; }
     .pdp-section-toggle[aria-expanded="true"] .pdp-section-toggle-bar { @apply hidden; }
     .pdp-section-title { @apply max-md:hidden; }
     .pdp-section-content { @apply flex flex-col gap-8; }
@@ -2782,7 +2782,7 @@ body:has(.sidebar-main .filters-opened) {
     .popup-message { @apply mb-4 flex flex-col gap-2 text-center @5xl:text-left; }
     /* Figma has no xs: in a phone-wide pop-up (below @md, 448px) the title is 24/32, Figma's 30/36 (text-7) from there. */
     .popup-title { @apply text-6 leading-8 font-semibold wrap-break-word text-tmx-primary-black @md:text-7 @md:leading-9; }
-    .popup-text { @apply text-3.75 leading-5.5 text-tmx-neutral-grey; }
+    .popup-text { @apply text-3.75 leading-5.5 text-stone-600; }
     .popup-actions { @apply flex justify-end; }
     .popup-actions > .button { @apply w-full @5xl:w-auto; }
     /* The close sits flush in the pop-up's top-right corner, so the pop-up's overflow clips that corner. Figma's 40px
@@ -2862,7 +2862,7 @@ body:has(.sidebar-main .filters-opened) {
     /* components/review-card.html: the rating summary pill above the review cards. The radius is half the one-line
        height (20px), not rounded-full: one line is a pill, and a summary that wraps on a phone becomes a rounded box
        instead of an oval. The stars and the score stay together; the review count wraps under them. */
-    .review-summary { @apply inline-flex w-fit flex-wrap items-center gap-x-2 gap-y-1 rounded-5 border border-tmx-neutral-lightGrey bg-white px-4 py-2 text-3.5 text-body; }
+    .review-summary { @apply inline-flex w-fit flex-wrap items-center gap-x-2 gap-y-1 rounded-5 border border-stone-200 bg-white px-4 py-2 text-3.5 text-body; }
     .review-summary-rating { @apply inline-flex items-center gap-2 whitespace-nowrap; }
     .review-summary-score { @apply text-4 font-bold; }
     /* Five stars as a mask on an empty span: green up to --review-stars-fill, light grey after it.
@@ -2870,7 +2870,7 @@ body:has(.sidebar-main .filters-opened) {
     .review-stars {
         @apply block h-4 w-20 shrink-0;
         --review-stars-fill: 100%;
-        background: linear-gradient(to right, var(--color-tmx-primary-green) var(--review-stars-fill), var(--color-tmx-neutral-lightGrey) var(--review-stars-fill));
+        background: linear-gradient(to right, var(--color-tmx-primary-green) var(--review-stars-fill), var(--color-stone-200) var(--review-stars-fill));
         mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'><path id='s' d='M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401Z'/><use href='%23s' x='20'/><use href='%23s' x='40'/><use href='%23s' x='60'/><use href='%23s' x='80'/></svg>") center / 100% 100% no-repeat;
     }
     /* A rating under five, in half stars (each star is 20% of the row). */
@@ -2884,7 +2884,7 @@ body:has(.sidebar-main .filters-opened) {
     .review-stars-1 { --review-stars-fill: 20%; }
     /* A repeated card: outlined on white. The padding follows the card's own width (a percentage of its grid cell):
        16px in a phone-wide card, growing to 24px at 480px. */
-    .review-card { @apply flex flex-col gap-3 rounded-2 border border-tmx-neutral-lightGrey bg-white wrap-break-word; padding: clamp(1rem, 5%, 1.5rem); }
+    .review-card { @apply flex flex-col gap-3 rounded-2 border border-stone-200 bg-white wrap-break-word; padding: clamp(1rem, 5%, 1.5rem); }
     .review-card-title { @apply text-4 font-semibold text-body; }
     .review-card-text { @apply text-3.75 text-body; }
     .review-card-author { @apply mt-auto text-3.5 text-stone-600; }
@@ -2918,7 +2918,7 @@ body:has(.sidebar-main .filters-opened) {
         }
     }
     /* 52px tall, 14px semibold grey; hover turns the text green. */
-    .section-nav-link { @apply relative flex h-13 items-center text-3.5 font-semibold whitespace-nowrap text-tmx-neutral-grey no-underline transition-colors duration-100 ease-out motion-reduce:transition-none; }
+    .section-nav-link { @apply relative flex h-13 items-center text-3.5 font-semibold whitespace-nowrap text-stone-600 no-underline transition-colors duration-100 ease-out motion-reduce:transition-none; }
     @media (hover: hover) and (pointer: fine) {
         .section-nav-link:hover { @apply text-tmx-primary-green; }
     }
@@ -2946,15 +2946,15 @@ body:has(.sidebar-main .filters-opened) {
     /* The open panel: white, full width under the strip, over the page. */
     .shell-menu-panel { @apply absolute inset-x-0 top-full z-20 bg-tmx-neutral-white; }
     .shell-menu-group-title { @apply mb-1 text-4 font-semibold text-menu; }
-    .shell-menu-link { @apply block py-0.5 text-3.75 leading-6 text-tmx-neutral-grey hover:text-menu hover:underline active:opacity-70; }
-    .shell-menu-link-subtitle { @apply block text-3.5 leading-5 text-tmx-neutral-grey; }
+    .shell-menu-link { @apply block py-0.5 text-3.75 leading-6 text-stone-600 hover:text-menu hover:underline active:opacity-70; }
+    .shell-menu-link-subtitle { @apply block text-3.5 leading-5 text-stone-600; }
     .shell-menu-tile { @apply block active:opacity-70; }
     .shell-menu-tile-media { @apply aspect-video w-full rounded-2 object-cover; }
     .shell-menu-tile-title { @apply mt-4 text-4 font-semibold text-menu; }
     @media (hover: hover) and (pointer: fine) {
         .shell-menu-tile:hover .shell-menu-tile-title { @apply underline; }
     }
-    .shell-menu-tile-text { @apply mt-1 text-3.75 leading-5 text-tmx-neutral-grey; }
+    .shell-menu-tile-text { @apply mt-1 text-3.75 leading-5 text-stone-600; }
     /* Dims the page under the open panel; it sits under the header's stacking context, so the bars stay bright. */
     .shell-menu-scrim { @apply fixed inset-0 -z-10 bg-tmx-primary-black/20; }
 
@@ -2970,8 +2970,8 @@ body:has(.sidebar-main .filters-opened) {
     button.shell-drawer-title { @apply active:opacity-70; }
     .shell-drawer-body { @apply relative flex-1 overflow-y-auto overscroll-contain bg-menu-mobile; }
     .shell-drawer-row { @apply relative flex w-full select-none items-center justify-between gap-x-4 px-4 py-3 text-left text-3.75 leading-6 text-menu active:bg-tmx-primary-green/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current; }
-    .shell-drawer-row::after { @apply absolute inset-x-4 bottom-0 h-px bg-tmx-neutral-lightGrey; content: ''; }
-    .shell-drawer-row-subtitle { @apply block text-tmx-neutral-grey; }
+    .shell-drawer-row::after { @apply absolute inset-x-4 bottom-0 h-px bg-stone-200; content: ''; }
+    .shell-drawer-row-subtitle { @apply block text-stone-600; }
     .shell-drawer-tile { @apply block active:opacity-70; }
     .shell-drawer-tile-title { @apply mt-2 text-3.75 font-semibold leading-5 text-menu; }
     /* Two tiles side by side are ~150px wide on a phone: the stand-in's text shrinks and clips, so the tile stays 16:9. */
@@ -2994,14 +2994,14 @@ body:has(.sidebar-main .filters-opened) {
     /* A size axis: label, then a field-like button that opens the list of siblings with their prices. */
     .sibling-switcher-field { @apply flex min-w-0 flex-col gap-1.5; container-type: inline-size; }
     .sibling-switcher-label { @apply text-3.5 font-semibold text-tmx-primary-green; }
-    .sibling-switcher-button { @apply flex min-h-12 w-full grow items-center justify-between gap-2 rounded-1 border border-tmx-neutral-mediumGrey bg-white py-2 pr-3.5 pl-4 text-left text-4 font-semibold text-tmx-primary-green active:bg-tmx-neutral-lightGrey; }
+    .sibling-switcher-button { @apply flex min-h-12 w-full grow items-center justify-between gap-2 rounded-1 border border-stone-500 bg-white py-2 pr-3.5 pl-4 text-left text-4 font-semibold text-tmx-primary-green active:bg-stone-200; }
     /* Half a phone-wide buy box (under 10rem a field): tighter padding and a 15px value, so a value such as
        "6,06 m" or "Polycarbonaat" keeps its line. The field is the size container. */
     @container (width < 10rem) {
         .sibling-switcher-button { @apply gap-1 pr-2 pl-3 text-3.75; }
     }
     @media (hover: hover) and (pointer: fine) {
-        .sibling-switcher-button:hover { @apply bg-tmx-neutral-lightestGrey; }
+        .sibling-switcher-button:hover { @apply bg-stone-50; }
     }
     /* Open: the theme keys on :popover-open; data-open shows the same state in a static sheet. */
     .sibling-switcher-field:has(:popover-open) .sibling-switcher-button,
@@ -3020,7 +3020,7 @@ body:has(.sidebar-main .filters-opened) {
     [data-loading] > * > .sibling-switcher-spinner { @apply block; }
 
     /* The list: a popover under the button (anchor positioning), centred where the browser lacks it. */
-    .sibling-switcher-options { @apply max-h-84 overflow-auto overscroll-contain rounded-2 border border-tmx-neutral-lightGrey bg-white p-1.5 text-tmx-primary-green shadow-lg; width: min(20rem, 100vw - 2rem); }
+    .sibling-switcher-options { @apply max-h-84 overflow-auto overscroll-contain rounded-2 border border-stone-200 bg-white p-1.5 text-tmx-primary-green shadow-lg; width: min(20rem, 100vw - 2rem); }
     @supports (position-area: block-end) {
         .sibling-switcher-options[popover] {
             inset: auto;
@@ -3041,9 +3041,9 @@ body:has(.sidebar-main .filters-opened) {
     /* A static sheet's open state: the list hangs under the field like the anchored popover, over what follows. */
     .sibling-switcher-field[data-open] { @apply relative; }
     .sibling-switcher-field[data-open] > .sibling-switcher-options { @apply absolute top-full z-20 mt-1.5 w-max min-w-full; max-width: min(20rem, 100vw - 2rem); }
-    .sibling-switcher-option { @apply grid min-h-11 items-center gap-2 rounded-1 py-1.5 pr-3 pl-2 text-3.75 tabular-nums no-underline focus-visible:bg-tmx-neutral-lightestGrey active:bg-tmx-neutral-lightGrey; grid-template-columns: 1.25rem 1fr auto; }
+    .sibling-switcher-option { @apply grid min-h-11 items-center gap-2 rounded-1 py-1.5 pr-3 pl-2 text-3.75 tabular-nums no-underline focus-visible:bg-stone-50 active:bg-stone-200; grid-template-columns: 1.25rem 1fr auto; }
     @media (hover: hover) and (pointer: fine) {
-        .sibling-switcher-option:hover { @apply bg-tmx-neutral-lightestGrey; }
+        .sibling-switcher-option:hover { @apply bg-stone-50; }
     }
     .sibling-switcher-option[aria-current] { @apply font-bold; }
     .sibling-switcher-check { @apply invisible size-4 justify-self-center; }
@@ -3059,12 +3059,12 @@ body:has(.sidebar-main .filters-opened) {
     .sibling-switcher-swatches { @apply -ms-1 flex flex-wrap gap-1; }
     /* A 44px link around a 36px dot; the dot draws the ring. The link keeps a transparent outline for forced colours. */
     .sibling-switcher-swatch { @apply grid size-11 place-items-center rounded-full focus-visible:outline-transparent; }
-    .sibling-switcher-swatch-dot { @apply size-9 rounded-full border border-tmx-neutral-mediumGrey outline-2 outline-offset-3 outline-transparent; }
+    .sibling-switcher-swatch-dot { @apply size-9 rounded-full border border-stone-500 outline-2 outline-offset-3 outline-transparent; }
     @media (hover: hover) and (pointer: fine) {
-        .sibling-switcher-swatch:hover .sibling-switcher-swatch-dot { @apply outline-tmx-neutral-mediumGrey; }
+        .sibling-switcher-swatch:hover .sibling-switcher-swatch-dot { @apply outline-stone-500; }
     }
     .sibling-switcher-swatch[aria-current] .sibling-switcher-swatch-dot { @apply outline-tmx-primary-green; }
-    .sibling-switcher-swatch:focus-visible .sibling-switcher-swatch-dot { @apply ring-7 ring-tmx-neutral-grey/50 outline-tmx-primary-green; }
+    .sibling-switcher-swatch:focus-visible .sibling-switcher-swatch-dot { @apply ring-7 ring-stone-500/50 outline-tmx-primary-green; }
     .sibling-switcher-swatch:active .sibling-switcher-swatch-dot { @apply scale-95; }
     @media (prefers-reduced-motion: no-preference) {
         .sibling-switcher-swatch-dot { transition: outline-color 150ms ease-out, scale 150ms ease-out; }
@@ -3090,9 +3090,9 @@ body:has(.sidebar-main .filters-opened) {
     .compare-table-head { @apply flex flex-col items-center; }
     .compare-table-head > .image-placeholder, .compare-table-head > img { @apply w-full max-w-60 rounded-1 text-3 wrap-anywhere; }
     .compare-table-name { @apply mt-3 text-4 font-bold text-balance; }
-    .compare-table-sub { @apply mt-0.5 text-3 text-tmx-neutral-grey text-balance; }
+    .compare-table-sub { @apply mt-0.5 text-3 text-stone-600 text-balance; }
     /* The label column: grey 14px labels, left. It stays put on phones; its fill hides the columns scrolling beneath it. */
-    .compare-table .compare-table-label { @apply sticky left-0 z-10 w-32 max-w-32 bg-white pl-0 text-left text-3.5 leading-5 font-normal text-tmx-neutral-grey wrap-break-word max-md:border-r md:w-1/4 md:max-w-none; }
+    .compare-table .compare-table-label { @apply sticky left-0 z-10 w-32 max-w-32 bg-white pl-0 text-left text-3.5 leading-5 font-normal text-stone-600 wrap-break-word max-md:border-r md:w-1/4 md:max-w-none; }
     .compare-table thead .compare-table-label { @apply align-middle text-body; }
     /* The label column also covers the strip above the table, where the badge pokes out when it scrolls beneath. */
     .compare-table thead .compare-table-label::before { @apply absolute inset-x-0 bottom-full h-4 bg-inherit; content: ''; }
@@ -3102,20 +3102,20 @@ body:has(.sidebar-main .filters-opened) {
     .compare-table-intro-top { @apply font-bold md:hidden; }
     .compare-table .compare-table-group > :is(th, td) { @apply border-t-0 pt-7 pb-2 text-left text-4 font-bold text-body; }
     /* Values compared with the current column: equal ones step back in grey and regular weight. */
-    .compare-table .compare-table-same { @apply font-normal text-tmx-neutral-grey; }
+    .compare-table .compare-table-same { @apply font-normal text-stone-600; }
     .compare-table .compare-table-diff { @apply font-bold; }
     .compare-table .compare-table-price { @apply text-4 font-black; }
     /* The links row: a link per other product; the current column names itself. */
     .compare-table .compare-table-links > :is(th, td) { @apply pt-4 pb-5 font-normal; }
     .compare-table-link { @apply text-3.5 font-semibold text-link-text underline underline-offset-2 hover:text-link-textHover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tmx-primary-green; }
-    .compare-table-here { @apply text-3.5 font-semibold text-tmx-neutral-grey; }
+    .compare-table-here { @apply text-3.5 font-semibold text-stone-600; }
     /* The current product's column: a 2px orange frame from the header to the links row, the flat badge centred on its
        top edge. */
     .compare-table .compare-table-current { @apply border-x-2 border-x-tmx-primary-orange; }
     .compare-table thead .compare-table-current { @apply rounded-t-2 border-t-2 border-tmx-primary-orange; }
     .compare-table tbody:last-child tr:last-child .compare-table-current { @apply rounded-b-2 border-b-2 border-b-tmx-primary-orange; }
     .compare-table-badge { @apply absolute -top-3.25 left-1/2 z-1 w-max -translate-x-1/2 rounded-1 bg-tmx-primary-orange px-2 py-0.5 text-3.5 font-black whitespace-nowrap text-white; }
-    .compare-table-foot { @apply max-w-prose text-3.5 text-tmx-neutral-grey; }
+    .compare-table-foot { @apply max-w-prose text-3.5 text-stone-600; }
 
     /* compare-table-stack, for two or three products (v14): below md every column stays in view. Each label becomes a
        full-width line above its values; the label lines draw the current (first) column's orange frame as a background,
@@ -3182,7 +3182,7 @@ body:has(.sidebar-main .filters-opened) {
         .video-playlist-item[aria-current="true"] .video-playlist-badge { @apply hidden; }
         .video-playlist-text { @apply flex min-w-0 flex-col items-start gap-1; }
         .video-playlist-title { @apply leading-snug font-bold; }
-        .video-playlist-line { @apply text-3.5 text-tmx-neutral-grey; }
+        .video-playlist-line { @apply text-3.5 text-stone-600; }
         .video-playlist-now { @apply hidden h-5.5 items-center rounded-full border border-current bg-white px-2 text-3 leading-none font-bold; }
         .video-playlist-item[aria-current="true"] .video-playlist-line { @apply hidden; }
         .video-playlist-item[aria-current="true"] .video-playlist-now { @apply inline-flex; }

@@ -46,9 +46,9 @@
 
     /* Style=Tertiary: muted #636363 on a #E3E3E3 outline; hover and pressed turn the fill white,
        focus also darkens the outline to #636363 and adds a grey halo (Figma ring #A1A1A1 = neutral-400, no tmx token). */
-    .button-tertiary { @apply bg-transparent text-tmx-neutral-grey inset-ring inset-ring-tmx-neutral-lightGrey; }
+    .button-tertiary { @apply bg-transparent text-stone-600 inset-ring inset-ring-stone-200; }
     .button-tertiary:is(:hover, :active, :focus-visible, .button-hover, .button-focus, .button-pressed):not(:disabled, [aria-disabled='true']) { @apply bg-white; }
-    .button-tertiary:is(:focus-visible, .button-focus) { @apply ring-4 ring-neutral-400/50 inset-ring-tmx-neutral-grey; }
+    .button-tertiary:is(:focus-visible, .button-focus) { @apply ring-4 ring-neutral-400/50 inset-ring-stone-500; }
 
     /* Style=Transparent: a link-coloured label (#5C6B08, hover #4B570A); focus and pressed draw a 3px grey outline inside. */
     .button-transparent { @apply bg-transparent text-link-text; }

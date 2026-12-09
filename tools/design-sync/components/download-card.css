@@ -13,7 +13,7 @@
         .download-card-icon { @apply size-6 flex-none; }
         .download-card-text { @apply flex min-w-0 flex-col; }
         .download-card-title { @apply leading-snug font-semibold; }
-        .download-card-meta { @apply text-3 text-tmx-neutral-grey; }
+        .download-card-meta { @apply text-3 text-stone-600; }
         .download-card-go { @apply ml-auto size-5 flex-none transition-transform duration-200 ease-out motion-reduce:transition-none; }
         .download-card:hover .download-card-go { @apply translate-y-0.5; }
 }

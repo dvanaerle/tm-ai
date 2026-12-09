@@ -13,7 +13,7 @@
     .pdp-gallery-thumb[aria-current="true"] { @apply border-tmx-primary-green; }
     .pdp-gallery-thumb > .image-placeholder { @apply p-1 text-2.5; }
     /* A stand-in line for a part that has its own sheet (the comment above it names the block). */
-    .pdp-slot { @apply rounded-1 border border-dashed border-stone-300 p-3 text-3.5 text-tmx-neutral-grey; }
+    .pdp-slot { @apply rounded-1 border border-dashed border-stone-300 p-3 text-3.5 text-stone-600; }
 
     /* Sticky buy bar (v14): white, docked full width at the bottom below 1360px, floating bottom-centre from 1360px with
        8px corners and the floating shadow, narrow enough to clear the chatbot (right) and the store switcher (left). One
@@ -59,8 +59,8 @@
     .pdp-section-toggle { @apply flex w-full items-center gap-3 py-4.5 text-left focus:outline-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tmx-primary-green; }
     .pdp-section-toggle-text { @apply flex min-w-0 flex-1 flex-col gap-0.5; }
     .pdp-section-toggle-title { @apply text-4.5 leading-snug font-black; }
-    .pdp-section-summary { @apply truncate text-3.5 font-normal text-tmx-neutral-grey; }
-    .pdp-section-toggle-icon { @apply size-6 flex-none text-tmx-neutral-grey; }
+    .pdp-section-summary { @apply truncate text-3.5 font-normal text-stone-600; }
+    .pdp-section-toggle-icon { @apply size-6 flex-none text-stone-600; }
     .pdp-section-toggle[aria-expanded="true"] .pdp-section-toggle-bar { @apply hidden; }
     .pdp-section-title { @apply max-md:hidden; }
     .pdp-section-content { @apply flex flex-col gap-8; }
