@@ -2381,6 +2381,15 @@ body:has(.sidebar-main .filters-opened) {
     .filter-drawer-demo { @apply relative h-160 md:h-auto md:max-w-80; contain: layout paint; }
 }
 
+/* The shop's weights. Its self-hosted ArticulatCF files put the Medium cut at 500, DemiBold at 600, Bold at 700 and
+   Heavy at 900; the Typekit kit's own faces sit one cut lighter. These are the kit's files under the shop's mapping; the
+   kit's link in the page is the fallback if Adobe moves them. */
+@font-face { font-family: ArticulatCF; font-weight: 400; font-display: swap; src: url("https://use.typekit.net/af/2c0cee/000000000000000077524f49/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n4&v=3") format("woff2"); }
+@font-face { font-family: ArticulatCF; font-weight: 500; font-display: swap; src: url("https://use.typekit.net/af/d33214/000000000000000077524f4e/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n6&v=3") format("woff2"); }
+@font-face { font-family: ArticulatCF; font-weight: 600; font-display: swap; src: url("https://use.typekit.net/af/df7eab/000000000000000077524f45/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n7&v=3") format("woff2"); }
+@font-face { font-family: ArticulatCF; font-weight: 700; font-display: swap; src: url("https://use.typekit.net/af/7c6b28/000000000000000077524f40/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n8&v=3") format("woff2"); }
+@font-face { font-family: ArticulatCF; font-weight: 900; font-display: swap; src: url("https://use.typekit.net/af/768025/000000000000000077524f4a/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n9&v=3") format("woff2"); }
+
 @layer components {
     /* components/form.html and components/dropdown.html: the Figma Input field (1331:14308), Textarea input field (1333:20196)
      * and Dropdown button (1343:22101). The box draws the field; the input inside it is bare, so icons, a prefix and a

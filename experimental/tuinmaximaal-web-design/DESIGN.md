@@ -468,7 +468,7 @@ Every colour is a `tmx` token from the front matter, or a `stone` role below, by
 
 ## Typography
 
-One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype loads it from the Typekit kit in the skeleton (`articulat-cf`, 400–900), licensed for Tuinmaximaal projects: keep that link in every prototype and out of shop code, which self-hosts the font.
+One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype loads it from the Typekit kit in the skeleton (`articulat-cf`, 400–900), licensed for Tuinmaximaal projects: keep that link in every prototype and out of shop code, which self-hosts the font. `theme.css` maps the kit's files to the shop's weights, so a weight names the cut Figma names: 500 Medium, 600 DemiBold, 700 Bold, 900 Heavy.
 
 <!-- design-sync:headings -->
 | Level | Class | Size / line-height | Weight |
