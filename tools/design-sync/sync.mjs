@@ -307,7 +307,6 @@ add('menu-mobile', ['bg-menu-mobile', 'border', 'border-menuMobile']);
 add('menu-item-active', ['bg-menu-activeMenuItem']);
 add('usps', ['bg-usps', 'border', 'border-usps']);
 add('usps-mobile', ['bg-usps-mobile']);
-add('breadcrumbs', ['text-breadcrumbs']);
 add('category', ['bg-category']);
 add('content-block', ['border', 'border-contentBlock']);
 add('footer', ['bg-footer', 'text-white']);

@@ -18,9 +18,10 @@
 @layer components {
     .breadcrumbs { @apply @container bg-transparent text-3.5 leading-5; }
     .breadcrumbs-row { @apply flex items-center gap-1 px-6 py-3; timeline-scope: --breadcrumbs-trail; }
-    /* xs: one row; the trail scrolls sideways under 60px fades, the current page stays pinned on the right. */
+    /* xs: one row; the current page follows the trail. A trail too long for the row scrolls sideways under 60px fades,
+       which pins the current page to the right edge. */
     .breadcrumbs-trail {
-        @apply -ml-6 flex min-w-0 flex-1 flex-row-reverse items-center overflow-x-auto pl-6;
+        @apply -ml-6 flex min-w-0 flex-initial flex-row-reverse items-center overflow-x-auto pl-6;
         scrollbar-width: none;
         scroll-timeline: --breadcrumbs-trail inline;
         animation: breadcrumbs-trail-fade linear both;
@@ -29,19 +30,19 @@
             transparent calc(var(--breadcrumbs-fade-left) * 0.2), black var(--breadcrumbs-fade-left),
             black calc(100% - var(--breadcrumbs-fade-right)), transparent calc(100% - var(--breadcrumbs-fade-right) * 0.2));
     }
-    /* A short trail sits left (the auto margin); a long one overflows to the left, so the trail opens at its end. */
-    .breadcrumbs-list { @apply mr-auto flex shrink-0 items-center gap-1; }
+    /* A long trail overflows to the left, so it opens at its end. */
+    .breadcrumbs-list { @apply flex shrink-0 items-center gap-1; }
     .breadcrumbs-list > li { @apply flex shrink-0 items-center gap-1 whitespace-nowrap; }
     /* The hover underline is a 1px bottom border; -mb-px keeps the row at 44px. */
-    .breadcrumbs-link { @apply -mb-px border-b border-transparent text-tmx-primary-green; }
+    .breadcrumbs-link { @apply -mb-px border-b border-transparent text-stone-600; }
     .breadcrumbs-link:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     @media (hover: hover) and (pointer: fine) {
         .breadcrumbs-link:hover { @apply border-current text-link-text; }
     }
-    .breadcrumbs-separator { @apply size-3 shrink-0 text-tmx-neutral-mediumGrey; }
+    .breadcrumbs-separator { @apply size-3 shrink-0 text-stone-500; }
     /* The divider shows while the trail's end is cut off; its space stays reserved so scrolling never shifts the row.
        A long product title truncates at three fifths of the row, so the trail keeps room and nothing overflows the phone. */
-    .breadcrumbs-current { @apply relative max-w-3/5 shrink-0 truncate ps-3 text-tmx-neutral-grey; }
+    .breadcrumbs-current { @apply relative max-w-3/5 shrink-0 truncate ps-3 font-semibold text-stone-600; }
     .breadcrumbs-current::before {
         @apply absolute inset-y-0 start-0 border-s border-tmx-neutral-lightGrey opacity-0;
         content: '';
@@ -53,13 +54,12 @@
     .breadcrumbs-trail-end { --breadcrumbs-fade-left: --spacing(15); }
     .breadcrumbs-trail-middle, .breadcrumbs-trail-start { @apply flex-row justify-start; --breadcrumbs-fade-right: --spacing(15); }
     .breadcrumbs-trail-middle { @apply justify-center; --breadcrumbs-fade-left: --spacing(15); }
-    :is(.breadcrumbs-trail-middle, .breadcrumbs-trail-start) > .breadcrumbs-list { @apply mr-0; }
     .breadcrumbs-row:has(.breadcrumbs-trail-end, .breadcrumbs-trail-middle, .breadcrumbs-trail-start) .breadcrumbs-current::before { animation: none; }
     .breadcrumbs-row:has(.breadcrumbs-trail-middle, .breadcrumbs-trail-start) .breadcrumbs-current::before { @apply opacity-100; }
     /* The xs back-link form: a chevron and the parent page; the trail takes over from sm. */
-    .breadcrumbs-back { @apply flex w-fit items-center gap-0.5 font-medium text-tmx-primary-green; }
+    .breadcrumbs-back { @apply flex w-fit items-center gap-0.5 font-medium text-stone-600; }
     .breadcrumbs-back:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
-    .breadcrumbs-back-icon { @apply size-4 shrink-0 text-tmx-neutral-mediumGrey; }
+    .breadcrumbs-back-icon { @apply size-4 shrink-0 text-stone-500; }
     @container (width < 40rem) {
         .breadcrumbs-row:has(.breadcrumbs-back) > :is(.breadcrumbs-trail, .breadcrumbs-current) { @apply hidden; }
     }

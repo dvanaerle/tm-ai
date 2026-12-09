@@ -411,8 +411,6 @@
     "backgroundColor": "{colors.tmx-secondary-sand}"
   "usps-mobile":
     "backgroundColor": "{colors.tmx-secondary-sand}"
-  "breadcrumbs":
-    "textColor": "{colors.tmx-primary-brown}"
   "category":
     "backgroundColor": "{colors.tmx-secondary-beige}"
   "content-block-border":
