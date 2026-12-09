@@ -32,7 +32,7 @@ REGISTRY
      keep them. Only for a question about the live menu or footer: build with --shell "<breadcrumb label>". ===== -->
 HEADER
 
-<main class="pb-28">
+<main>
 VARIANTS
 </main>
 FOOTER
@@ -59,7 +59,9 @@ FOOTER
         try { return new URL(location.href).searchParams.get('variant'); } catch { return null; }
     };
     let current = Math.max(0, variants.findIndex((v) => v.key.toUpperCase() === (readParam() || '').toUpperCase()));
+    // The bar floats over the page's foot: room below the footer while it shows
     if (variants.length < 2) bar.hidden = true;
+    else document.body.style.paddingBottom = '7rem';
 
     // Works for static sections and for sections a React root renders later.
     function show(index, updateUrl) {

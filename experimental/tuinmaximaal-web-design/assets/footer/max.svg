@@ -1,5 +1,5 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="160" height="208.13" viewBox="0 0 160 208.13" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Max_basis-houding-rechts_SVG 2" clip-path="url(#clip0_0_1619)">
+<g id="Max_basis-houding-rechts_SVG 2" clip-path="url(#clip0_0_629)">
 <path id="Vector" d="M157.87 168.098L151.919 137.919C149.35 124.927 138.764 115.024 125.626 113.366L119.22 112.553L133.398 164.52L157.87 168.098Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
 <path id="Vector_2" d="M157.122 146.797C150.374 114.91 140.537 92.4389 129.447 88.504C118.358 84.569 95.561 78.8942 89.6423 78.8942C83.7236 78.8942 87.2358 78.9268 85.4309 78.0812C84.1951 77.5121 84.1138 78.2601 84.1138 78.2601C80.9268 75.5446 79.5935 72.0324 76.2764 72.3089L64.6829 75.691C64.6829 75.691 63.3496 75.8373 61.5122 76.5365C51.4634 80.4064 29.8862 83.9024 15.4471 92.8617C0.89428 101.886 0.715418 148.748 0.0812717 155.496L25.4796 119.252C23.9187 137.415 23.3983 142.276 20.3252 182.536C63.8049 182.78 93.0406 173.008 137.789 173.333C137.024 163.626 131.837 169.886 127.057 150.146L157.106 146.797H157.122Z" fill-rule="evenodd" clip-rule="evenodd" fill="#003017"/>
 <path id="Vector_3" d="M115.951 109.301L126 149.886" stroke-width="1.30081" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
@@ -58,7 +58,7 @@
 </g>
 </g>
 <defs>
-<clipPath id="clip0_0_1619">
+<clipPath id="clip0_0_629">
 <rect width="160" height="208.13" fill="white"/>
 </clipPath>
 </defs>
