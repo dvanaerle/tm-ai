@@ -5,3 +5,6 @@
 .post-card .post-card__more::after {
         background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 17'><path d='M9.80473 4.73579L13.5759 8.50702C13.8363 8.76735 13.8363 9.18949 13.5759 9.44982L9.80473 13.2211C9.5444 13.4814 9.12227 13.4814 8.86193 13.2211C8.60153 12.9608 8.60153 12.5386 8.86193 12.2783L11.4951 9.64509H2.66667C2.29848 9.64509 2 9.34662 2 8.97842C2 8.61022 2.29848 8.31175 2.66667 8.31175H11.4951L8.86193 5.6786C8.60153 5.41825 8.60153 4.99614 8.86193 4.73579C9.12227 4.47544 9.5444 4.47544 9.80473 4.73579Z' fill='%23003017'/></svg>");
     }
+/* Use the card padding and grid gap from DESIGN.md's spacing table. */
+.post-card__body { @apply p-4 lg:p-5; }
+.post-card-grid { @apply gap-4; }

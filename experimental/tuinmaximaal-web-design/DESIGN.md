@@ -356,7 +356,7 @@
     "rounded": "{rounded.2}"
     "backgroundColor": "{colors.tmx-neutral-white}"
     "textColor": "{colors.tmx-primary-green}"
-    "padding": "0.75rem 1rem"
+    "padding": "1rem"
   "product-tile-border":
     "size": "1px"
     "backgroundColor": "{colors.tmx-neutral-lightGrey}"
@@ -411,9 +411,6 @@
     "backgroundColor": "{colors.tmx-secondary-sand}"
   "usps-mobile":
     "backgroundColor": "{colors.tmx-secondary-sand}"
-  "breadcrumbs":
-    "backgroundColor": "{colors.tmx-secondary-beige}"
-    "textColor": "{colors.tmx-primary-brown}"
   "category":
     "backgroundColor": "{colors.tmx-secondary-beige}"
   "content-block-border":
@@ -471,7 +468,7 @@ Every colour is a `tmx` token from the front matter, or a `stone` role below, by
 
 ## Typography
 
-One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype loads it from the Typekit kit in the skeleton (`articulat-cf`, 400–900), licensed for Tuinmaximaal projects: keep that link in every prototype and out of shop code, which self-hosts the font.
+One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype loads it from the Typekit kit in the skeleton (`articulat-cf`, 400–900), licensed for Tuinmaximaal projects: keep that link in every prototype and out of shop code, which self-hosts the font. `theme.css` maps the kit's files to the shop's weights, so a weight names the cut Figma names: 500 Medium, 600 DemiBold, 700 Bold, 900 Heavy.
 
 <!-- design-sync:headings -->
 | Level | Class | Size / line-height | Weight |
@@ -488,6 +485,7 @@ One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype l
 - **Statement headings:** the point in green, then a second line with the proof in `stone-600`.
 - **Headings stand alone:** emphasis goes inside the heading as a highlight, never as an eyebrow or kicker label above it.
 - **Highlights:** `.heading-highlight`, and `.paragraph-highlight` at weight 900, put white text on the tilted orange chip: at most one per section, on a short phrase or a standalone label.
+- **Form fields** type at 16px (`text-4`) or larger: below that, iOS zooms the page when the field gets focus.
 - **Small text:** `.paragraph-sm` 12px, `.paragraph-esm` 10px; `.paragraph-tiny` (10px bold uppercase) inside badges and pills only.
 - **Font sizes** are a fixed list: <!-- design-sync:font-sizes -->`text-2.5` 10px, `text-3` 12px, `text-3.5` 14px, `text-3.75` 15px, `text-4` 16px, `text-4.5` 18px, `text-4.75` 19px (line-height 1), `text-5` 20px, `text-5.5` 22px, `text-6` 24px, `text-7` 28px<!-- /design-sync:font-sizes -->. Nothing is larger: scale comes from black weight, the highlight and the ratio of image to text.
 
@@ -495,7 +493,19 @@ One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype l
 
 - **Container:** content and images sit inside it; only shell chrome, the beige intro and bands of repeated cards on beige or sand run full width, their content contained.
 - **Multi-country:** every layout survives German and French strings, 30–40% longer than Dutch.
-- **Spacing:** whole and half steps of the 4px scale; 8–24px (`gap-2` to `gap-6`) inside components, 32–48px (`gap-8` to `gap-12`) between sections, more space above a heading than below it. Vary section spacing and alignment: uniform padding and centring everything read as a template.
+- **Spacing** is a scale. Sections, bands, blocks and cards take it from this table; inside a component, whole and half steps of the 4px scale:
+
+  | Space | Classes |
+  |---|---|
+  | Between sections; a band's top and bottom padding | `py-6 md:py-8 lg:py-10` (`pt-`, `mt-` likewise) |
+  | Between the parts of one section | `gap-6 md:gap-8` |
+  | An emphasis block's or banner's padding, and the gap between its columns | `p-4 sm:p-6 md:p-8 lg:p-10`, `gap-4 sm:gap-6 md:gap-8 lg:gap-10` |
+  | A section's or block's heading to its content | `gap-4` |
+  | Between cards or tiles in a grid, row or masonry gallery (`columns-2 md:columns-3`, `mb-4` per photo), campaign tiles too | `gap-4` |
+  | A card's padding, a green card too | `p-4 lg:p-5` |
+  | A card's title to its text | `gap-2` |
+
+  A heading gets more space above it than below. A text-on-photo tile sets its own chip and label spacing. Vary spacing and alignment between sections by deliberate steps on the scale: uniform padding and centring everything read as a template.
 - **Photography** is 16:9 (`aspect-video`), contained, with `rounded-2`.
 - **Missing values:** a prototype adds no tokens; the hand-over lists a value the scales lack.
 - **Beige intro.** Every page type opens with a beige band, then white:

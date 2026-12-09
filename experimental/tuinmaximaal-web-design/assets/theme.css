@@ -1959,7 +1959,7 @@ body:has(.sidebar-main .filters-opened) {
 /* Magento_Catalog/templates/product/list/item.phtml */
 @layer components {
     .product-tile { @apply flex flex-col h-full border border-productTile rounded-2 overflow-hidden transition-colors hover:border-productTile-hover hover:shadow-1px; }
-    .product-tile-info { @apply bg-white flex flex-col grow py-3 px-4; }
+    .product-tile-info { @apply bg-white flex flex-col grow p-4 lg:p-5; }
     .product-tile-name { @apply font-semibold text-3.75 lg:text-base line-clamp-3; }
 }
 /* Prototype-only classes (tools/design-sync/components.css), merged into assets/theme.css by sync.mjs.
@@ -2023,10 +2023,13 @@ body:has(.sidebar-main .filters-opened) {
 .post-card .post-card__more::after {
         background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 17'><path d='M9.80473 4.73579L13.5759 8.50702C13.8363 8.76735 13.8363 9.18949 13.5759 9.44982L9.80473 13.2211C9.5444 13.4814 9.12227 13.4814 8.86193 13.2211C8.60153 12.9608 8.60153 12.5386 8.86193 12.2783L11.4951 9.64509H2.66667C2.29848 9.64509 2 9.34662 2 8.97842C2 8.61022 2.29848 8.31175 2.66667 8.31175H11.4951L8.86193 5.6786C8.60153 5.41825 8.60153 4.99614 8.86193 4.73579C9.12227 4.47544 9.5444 4.47544 9.80473 4.73579Z' fill='%23003017'/></svg>");
     }
+/* Use the card padding and grid gap from DESIGN.md's spacing table. */
+.post-card__body { @apply p-4 lg:p-5; }
+.post-card-grid { @apply gap-4; }
 
 /* components/breadcrumbs.html. The nav is the query container: in a page it spans the viewport, so 40rem equals
-   Figma's sm breakpoint (xs below it). The trail's fades and the divider before the current page follow the
-   trail's scroll position (a scroll-driven animation); without support the trail still scrolls, unfaded. */
+   Figma's sm breakpoint (xs below it). The trail's fades follow its scroll
+   position (a scroll-driven animation); without support the trail still scrolls, unfaded. */
 @property --breadcrumbs-fade-left { syntax: '<length>'; inherits: false; initial-value: 0px; }
 @property --breadcrumbs-fade-right { syntax: '<length>'; inherits: false; initial-value: 0px; }
 /* The trail scrolls in row-reverse so it opens scrolled to its end: 0% shows the nearest parents, 100% shows Home. */
@@ -2036,17 +2039,14 @@ body:has(.sidebar-main .filters-opened) {
     95% { --breadcrumbs-fade-left: --spacing(15); }
     to { --breadcrumbs-fade-left: 0px; --breadcrumbs-fade-right: --spacing(15); }
 }
-@keyframes breadcrumbs-divider {
-    from { opacity: 0; }
-    5%, to { opacity: 1; }
-}
 
 @layer components {
-    .breadcrumbs { @apply @container bg-white text-3.5 leading-5; }
-    .breadcrumbs-row { @apply flex items-center gap-1 px-6 py-3; timeline-scope: --breadcrumbs-trail; }
-    /* xs: one row; the trail scrolls sideways under 60px fades, the current page stays pinned on the right. */
+    .breadcrumbs { @apply @container bg-transparent text-3.5 leading-5; }
+    .breadcrumbs-row { @apply flex items-baseline gap-1 px-6 py-3; timeline-scope: --breadcrumbs-trail; }
+    /* xs: one row; the current page follows the trail. A trail too long for the row scrolls sideways under 60px fades,
+       which pins the current page to the right edge. */
     .breadcrumbs-trail {
-        @apply -ml-6 flex min-w-0 flex-1 flex-row-reverse items-center overflow-x-auto pl-6;
+        @apply -ml-6 flex min-w-0 flex-initial flex-row-reverse items-baseline overflow-x-auto pl-6;
         scrollbar-width: none;
         scroll-timeline: --breadcrumbs-trail inline;
         animation: breadcrumbs-trail-fade linear both;
@@ -2055,37 +2055,28 @@ body:has(.sidebar-main .filters-opened) {
             transparent calc(var(--breadcrumbs-fade-left) * 0.2), black var(--breadcrumbs-fade-left),
             black calc(100% - var(--breadcrumbs-fade-right)), transparent calc(100% - var(--breadcrumbs-fade-right) * 0.2));
     }
-    /* A short trail sits left (the auto margin); a long one overflows to the left, so the trail opens at its end. */
-    .breadcrumbs-list { @apply mr-auto flex shrink-0 items-center gap-1; }
-    .breadcrumbs-list > li { @apply flex shrink-0 items-center gap-1 whitespace-nowrap; }
+    /* A long trail overflows to the left, so it opens at its end. */
+    .breadcrumbs-list { @apply flex shrink-0 items-baseline gap-1; }
+    .breadcrumbs-list > li { @apply flex shrink-0 items-baseline gap-1 whitespace-nowrap; }
     /* The hover underline is a 1px bottom border; -mb-px keeps the row at 44px. */
-    .breadcrumbs-link { @apply -mb-px border-b border-transparent text-tmx-primary-green; }
+    .breadcrumbs-link { @apply -mb-px border-b border-transparent text-stone-700; }
     .breadcrumbs-link:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     @media (hover: hover) and (pointer: fine) {
         .breadcrumbs-link:hover { @apply border-current text-link-text; }
     }
-    .breadcrumbs-separator { @apply size-3 shrink-0 text-tmx-neutral-mediumGrey; }
-    /* The divider shows while the trail's end is cut off; its space stays reserved so scrolling never shifts the row.
-       A long product title truncates at three fifths of the row, so the trail keeps room and nothing overflows the phone. */
-    .breadcrumbs-current { @apply relative max-w-3/5 shrink-0 truncate ps-3 text-tmx-neutral-grey; }
-    .breadcrumbs-current::before {
-        @apply absolute inset-y-0 start-0 border-s border-tmx-neutral-lightGrey opacity-0;
-        content: '';
-        animation: breadcrumbs-divider linear both;
-        animation-timeline: --breadcrumbs-trail;
-    }
+    /* Sits on the baseline, 2px down so its middle meets the middle of the lowercase letters. */
+    .breadcrumbs-separator { @apply size-3 shrink-0 translate-y-0.5 text-stone-500; }
+    /* A long product title truncates at three fifths of the row, so the trail keeps room and nothing overflows the phone. */
+    .breadcrumbs-current { @apply max-w-3/5 shrink-0 truncate text-stone-600; }
     /* Forced scroll states, only for showing them side by side: at its end (the opening state), mid-scroll, at its start. */
     .breadcrumbs-trail-end, .breadcrumbs-trail-middle, .breadcrumbs-trail-start { @apply overflow-hidden; animation: none; }
     .breadcrumbs-trail-end { --breadcrumbs-fade-left: --spacing(15); }
     .breadcrumbs-trail-middle, .breadcrumbs-trail-start { @apply flex-row justify-start; --breadcrumbs-fade-right: --spacing(15); }
     .breadcrumbs-trail-middle { @apply justify-center; --breadcrumbs-fade-left: --spacing(15); }
-    :is(.breadcrumbs-trail-middle, .breadcrumbs-trail-start) > .breadcrumbs-list { @apply mr-0; }
-    .breadcrumbs-row:has(.breadcrumbs-trail-end, .breadcrumbs-trail-middle, .breadcrumbs-trail-start) .breadcrumbs-current::before { animation: none; }
-    .breadcrumbs-row:has(.breadcrumbs-trail-middle, .breadcrumbs-trail-start) .breadcrumbs-current::before { @apply opacity-100; }
     /* The xs back-link form: a chevron and the parent page; the trail takes over from sm. */
-    .breadcrumbs-back { @apply flex w-fit items-center gap-0.5 font-medium text-tmx-primary-green; }
+    .breadcrumbs-back { @apply flex w-fit items-center gap-0.5 text-stone-700; }
     .breadcrumbs-back:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
-    .breadcrumbs-back-icon { @apply size-4 shrink-0 text-tmx-neutral-mediumGrey; }
+    .breadcrumbs-back-icon { @apply size-4 shrink-0 text-stone-500; }
     @container (width < 40rem) {
         .breadcrumbs-row:has(.breadcrumbs-back) > :is(.breadcrumbs-trail, .breadcrumbs-current) { @apply hidden; }
     }
@@ -2093,8 +2084,8 @@ body:has(.sidebar-main .filters-opened) {
     @container (width >= 40rem) {
         .breadcrumbs-row { @apply flex-wrap; }
         .breadcrumbs-trail, .breadcrumbs-list { @apply contents; }
-        .breadcrumbs-current { @apply max-w-full ps-0 whitespace-normal wrap-break-word; }
-        .breadcrumbs-current::before, .breadcrumbs-back { @apply hidden; }
+        .breadcrumbs-current { @apply max-w-full whitespace-normal wrap-break-word; }
+        .breadcrumbs-back { @apply hidden; }
     }
 }
 
@@ -2274,8 +2265,8 @@ body:has(.sidebar-main .filters-opened) {
        width (each half is at least 20rem, so the row wraps below that) and stack in source order under it. */
     .content-block { @apply flex flex-wrap overflow-clip rounded-2 bg-tmx-secondary-beige; container-type: inline-size; }
     .content-block > * { @apply min-w-0 grow basis-80; }
-    /* Padding 24px on a phone, 48px from 48rem and 80px from 64rem of box width (was md:p-12 xl:p-20 by viewport). */
-    .content-block-body { @apply flex flex-col items-start gap-6 p-6 wrap-break-word; }
+    /* Apply the block spacing scale in DESIGN.md by container width. */
+    .content-block-body { @apply flex flex-col items-start gap-4 p-4 wrap-break-word; }
     /* 24px on a phone, 28px from 30rem of box width. */
     .content-block-title { @apply text-6 font-black text-balance; }
     /* Stacked (a phone), the photo is 16:9; side by side it fills its half, at least 288px high. */
@@ -2283,15 +2274,14 @@ body:has(.sidebar-main .filters-opened) {
     .content-block-media > img, .content-block-media > .image-placeholder { @apply size-full object-cover; }
     @container (width >= 30rem) {
         .content-block-title { @apply text-7; }
+        .content-block-body { @apply p-6; }
     }
     @container (width >= 40rem) {
         .content-block-media { @apply aspect-auto min-h-72; }
+        .content-block-body { @apply p-8; }
     }
-    @container (width >= 48rem) {
-        .content-block-body { @apply p-12; }
-    }
-    @container (width >= 64rem) {
-        .content-block-body { @apply p-20; }
+    @container (width >= 56rem) {
+        .content-block-body { @apply p-10; }
     }
 }
 
@@ -2318,11 +2308,11 @@ body:has(.sidebar-main .filters-opened) {
     .content-card-stacked { @apply flex-col border-gray-300; }
     .content-card-stacked-media { @apply aspect-video w-full shrink-0; }
     .content-card-stacked-media > img, .content-card-stacked-media > .image-placeholder { @apply size-full object-cover; }
-    .content-card-stacked-body { @apply flex flex-col items-start gap-4 p-4; }
+    .content-card-stacked-body { @apply flex flex-col items-start gap-4 p-4 lg:p-5; }
 
     /* ui_card_b: the text left, a square thumbnail top right. Light-grey outline. Figma's 124px (xs) leaves the text a narrow
        column in a phone-width card, so the thumbnail is 96px under 24rem of card width, 124px from 24rem, 150px from 30rem. */
-    .content-card-thumb { @apply items-start gap-4 border-tmx-neutral-lightGrey p-4; }
+    .content-card-thumb { @apply items-start gap-4 border-tmx-neutral-lightGrey p-4 lg:p-5; }
     /* The body fills the card's height: the link follows the text by 20px, or sits at the bottom beside a taller thumbnail. */
     .content-card-thumb-body { @apply flex min-w-0 flex-1 flex-col items-start justify-between gap-5 self-stretch; }
     .content-card-thumb .content-card-copy { @apply text-body/90; }
@@ -2334,7 +2324,7 @@ body:has(.sidebar-main .filters-opened) {
     }
     @container (width >= 30rem) {
         .content-card-title { @apply text-6 leading-8; }
-        .content-card-stacked-body { @apply gap-6 p-6; }
+        .content-card-stacked-body { @apply gap-6; }
         .content-card-thumb-media { @apply size-37.5; }
     }
 }
@@ -2391,6 +2381,15 @@ body:has(.sidebar-main .filters-opened) {
     .filter-drawer-demo { @apply relative h-160 md:h-auto md:max-w-80; contain: layout paint; }
 }
 
+/* The shop's weights. Its self-hosted ArticulatCF files put the Medium cut at 500, DemiBold at 600, Bold at 700 and
+   Heavy at 900; the Typekit kit's own faces sit one cut lighter. These are the kit's files under the shop's mapping; the
+   kit's link in the page is the fallback if Adobe moves them. */
+@font-face { font-family: ArticulatCF; font-weight: 400; font-display: swap; src: url("https://use.typekit.net/af/2c0cee/000000000000000077524f49/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n4&v=3") format("woff2"); }
+@font-face { font-family: ArticulatCF; font-weight: 500; font-display: swap; src: url("https://use.typekit.net/af/d33214/000000000000000077524f4e/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n6&v=3") format("woff2"); }
+@font-face { font-family: ArticulatCF; font-weight: 600; font-display: swap; src: url("https://use.typekit.net/af/df7eab/000000000000000077524f45/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n7&v=3") format("woff2"); }
+@font-face { font-family: ArticulatCF; font-weight: 700; font-display: swap; src: url("https://use.typekit.net/af/7c6b28/000000000000000077524f40/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n8&v=3") format("woff2"); }
+@font-face { font-family: ArticulatCF; font-weight: 900; font-display: swap; src: url("https://use.typekit.net/af/768025/000000000000000077524f4a/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n9&v=3") format("woff2"); }
+
 @layer components {
     /* components/form.html and components/dropdown.html: the Figma Input field (1331:14308), Textarea input field (1333:20196)
      * and Dropdown button (1343:22101). The box draws the field; the input inside it is bare, so icons, a prefix and a
@@ -2409,7 +2408,7 @@ body:has(.sidebar-main .filters-opened) {
     .input-field-box { @apply relative flex w-full items-center gap-1.5 rounded-1 border border-tmx-neutral-lightGrey bg-white px-3.25 py-2.25 text-left transition-shadow motion-reduce:transition-none; }
     .input-field-box:hover { @apply border-tmx-neutral-grey; }
     .input-field-box:focus-within { @apply border-tmx-neutral-grey ring-4 ring-tmx-neutral-mediumGrey/40; }
-    .input-field-control { @apply h-6 min-w-0 flex-1 appearance-none rounded-none border-0 bg-transparent bg-none p-0 text-3.75 leading-5.5 font-normal text-tmx-primary-green/90 placeholder:text-tmx-neutral-grey/90; }
+    .input-field-control { @apply h-6 min-w-0 flex-1 appearance-none rounded-none border-0 bg-transparent bg-none p-0 text-4 leading-5.5 font-normal text-tmx-primary-green/90 placeholder:text-tmx-neutral-grey/90; }
     .input-field-control:focus { box-shadow: none; outline: none; }
     .input-field-icon { @apply size-6 shrink-0 text-tmx-neutral-grey; }
     .input-field-status { @apply size-5 shrink-0 text-tmx-status-info; }
@@ -2492,9 +2491,7 @@ body:has(.sidebar-main .filters-opened) {
 }
 
 @layer components {
-    /* components/image-tile.html. The tile is its own size container: the content box pads 16px in a phone-width tile,
-       24px from 30rem and 32px from 40rem of tile width (the homepage's 24/32 took the viewport, so a tile in a two-up
-       row at md got 32px in a 350px tile), and the heading is 24px in a narrow tile, the homepage's 28px from 30rem. */
+    /* Size padding and headings by tile width so narrow tiles fit in multi-column layouts. */
     .image-tile { @apply relative isolate overflow-hidden rounded-2 text-white; container-type: inline-size; }
     .image-tile-content { @apply flex min-h-80 flex-col items-start justify-between gap-6 p-4; }
     .image-tile-media { @apply absolute inset-0 -z-10; }
@@ -2513,6 +2510,9 @@ body:has(.sidebar-main .filters-opened) {
     }
     @container (width >= 40rem) {
         .image-tile-content { @apply min-h-96 p-8; }
+    }
+    @container (width >= 56rem) {
+        .image-tile-content { @apply p-10; }
     }
 }
 
@@ -2556,7 +2556,7 @@ body:has(.sidebar-main .filters-opened) {
     .intro-link-card { @apply relative flex overflow-hidden rounded-2 border-2 border-r-0 border-tmx-secondary-sand bg-tmx-secondary-beige; }
     .intro-link-card:has(.intro-link-card-link:focus-visible) { @apply ring-4 ring-form-input/50; }
     /* min-w-0 lets a long title wrap instead of pushing the photo past the card edge. */
-    .intro-link-card-body { @apply flex min-w-0 grow flex-col justify-center gap-3 p-6; }
+    .intro-link-card-body { @apply flex min-w-0 grow flex-col justify-center gap-3 p-4 lg:p-5; }
     /* The theme's size: 16px, 20px from lg. */
     .intro-link-card-title { @apply text-4 font-bold wrap-break-word text-body lg:text-5; }
     /* Green at rest; #8BA407 on hover only, it is 2.7:1 on beige. The ::after stretches the link over the card. */
@@ -2582,12 +2582,10 @@ body:has(.sidebar-main .filters-opened) {
     .upsell-link-card:active { @apply border-stone-500 bg-stone-50; }
     /* Keyboard focus: the 2px green outline around the whole card, not around the title. */
     .upsell-link-card:has(.upsell-link-card-link:focus-visible) { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
-    .upsell-link-card-body { @apply flex min-w-0 flex-1 flex-col justify-center gap-1 p-4; }
+    .upsell-link-card-body { @apply flex min-w-0 flex-1 flex-col justify-center gap-1 p-4 lg:p-5; }
     /* The title is the link: olive, bold, the underline only on hover; its ::after makes the whole card the hit area. */
     .upsell-link-card-link { @apply wrap-break-word text-3.5 leading-5 font-bold text-link-text underline decoration-transparent underline-offset-2 after:absolute after:inset-0 focus-visible:outline-none; }
-    /* From 30rem of card width: 20px padding and a 15/22 title. */
     @container (width >= 30rem) {
-        .upsell-link-card-body { @apply p-5; }
         .upsell-link-card-link { @apply text-3.75 leading-5.5; }
     }
     .upsell-link-card-text { @apply wrap-break-word text-3.5 leading-5 text-body/90; }

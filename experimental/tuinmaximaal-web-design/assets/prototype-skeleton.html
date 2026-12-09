@@ -28,19 +28,13 @@ HEAD_EXTRA
 REGISTRY
 </script>
 
-<!-- ===== Page frame: one green bar, h-15 with the logo at h-11 at every breakpoint. Shared by every variant; keep it.
-     Only for a question about the header, menu or footer: build with --shell "<breadcrumb label>". ===== -->
-<header class="bg-header">
-    <div class="container flex items-center justify-center lg:justify-start h-15">
-        <a href="#" aria-label="Tuinmaximaal, naar de startpagina">
-            LOGO_SVG
-        </a>
-    </div>
-</header>
+<!-- All variants share this frame. Use --shell for questions about the live menu or footer. -->
+HEADER
 
-<main class="pb-28">
+<main>
 VARIANTS
 </main>
+FOOTER
 
 <!-- ===== Prototype switcher: tool chrome, not part of the design. Keep it as is: ←/→ or 1–9 switch, ?variant= keeps the choice. ===== -->
 <div id="prototype-switcher" class="fixed inset-x-4 bottom-4 z-50 mx-auto w-fit max-w-full flex items-center gap-2 rounded-full bg-tmx-primary-black text-white shadow-arrow p-1.5 font-body">
@@ -64,7 +58,9 @@ VARIANTS
         try { return new URL(location.href).searchParams.get('variant'); } catch { return null; }
     };
     let current = Math.max(0, variants.findIndex((v) => v.key.toUpperCase() === (readParam() || '').toUpperCase()));
+    // Reserve space for the fixed switcher so the last footer links stay reachable.
     if (variants.length < 2) bar.hidden = true;
+    else document.body.style.paddingBottom = '7rem';
 
     // Works for static sections and for sections a React root renders later.
     function show(index, updateUrl) {

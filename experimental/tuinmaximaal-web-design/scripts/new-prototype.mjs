@@ -4,8 +4,9 @@
  * the logo, the switcher and the variants inlined. Edit the variants file and run this again; never
  * edit the output.
  *
- * Usage: node new-prototype.mjs <name>.variants.html [out.html] [--shell "<breadcrumb label>"]   (default out: <name>.html)
- *        --shell: the live header, menu and footer instead of the logo bar, only for a question about them
+ * Usage: node new-prototype.mjs <name>.variants.html [out.html] [--shell "<breadcrumb label>"] [--notification "<campaign text>"]
+ *        (default out: <name>.html)
+ *        Use --shell only for questions about the live menu or footer. --notification shows the header's orange campaign bar.
  *
  * The variants file holds, in any order:
  *   <script type="application/json" id="prototype-variants">[{ "key": "A", "name": "…", "tradeoff": "…" }]</script>
@@ -22,10 +23,10 @@ import { parseArgs } from 'node:util';
 
 import { fillIcons } from './icons.mjs';
 
-const { values, positionals } = parseArgs({ allowPositionals: true, options: { shell: { type: 'string' } } });
+const { values, positionals } = parseArgs({ allowPositionals: true, options: { shell: { type: 'string' }, notification: { type: 'string' } } });
 const [input, output = input?.replace(/\.variants\.html$/, '.html')] = positionals;
 if (!input || output === input) {
-    console.error('Usage: node new-prototype.mjs <name>.variants.html [out.html] [--shell "<breadcrumb label>"]');
+    console.error('Usage: node new-prototype.mjs <name>.variants.html [out.html] [--shell "<breadcrumb label>"] [--notification "<campaign text>"]');
     process.exit(1);
 }
 
@@ -49,14 +50,25 @@ const headExtra = take(/<style[\s\S]*?<\/style>\n?|<script\b[^>]*\bsrc=[^>]*><\/
 const logo = asset('logo.svg').trim().replace(/<svg\b/, '<svg class="h-11 w-auto" aria-hidden="true"');
 const fill = (text, marker, value) => text.replace(marker, () => value);
 
+// Strip the asset note before searching for markup because the note can contain tag names.
+const body = (file) => asset(file).replace(/^<!--[\s\S]*?-->\s*/, '');
+// Embed local frame images so the exported HTML can travel as one file.
+const figma = (file) => body(file).trim().replace(/src="((?:(?:header|footer)\/)?[\w-]+\.(svg|webp))"/g, (_, path, type) =>
+    `src="${type === 'svg'
+        ? `data:image/svg+xml,${encodeURIComponent(asset(path).trim())}`
+        : `data:image/webp;base64,${readFileSync(join(assets, path)).toString('base64')}`}"`);
+
 let html = asset('prototype-skeleton.html');
 if (values.shell !== undefined) {
-    // Only for a question about the header, menu or footer: the live site's full shell replaces the logo bar
-    // Without its leading comment, which names <header> and <main> itself
-    const shell = asset('page-shell.html').replace(/^<!--[\s\S]*?-->\s*/, '');
+    const shell = body('page-shell.html');
     const top = fill(shell.slice(shell.indexOf('<header'), shell.indexOf('<main')).trim(), 'BREADCRUMB', values.shell);
     const footer = shell.slice(shell.indexOf('<footer'), shell.indexOf('</footer>') + '</footer>'.length);
-    html = html.replace(/<!-- ===== Page frame[\s\S]*?<\/header>/, () => top).replace('</main>', () => `</main>\n${footer}`);
+    html = fill(fill(html, 'HEADER', top), 'FOOTER', footer);
+} else {
+    const header = values.notification === undefined
+        ? figma('header.html').replace(/[ \t]*<a [^>]*\bdata-notification\b[\s\S]*?<\/a>\n\n?/, '')
+        : fill(figma('header.html'), 'NOTIFICATION', values.notification);
+    html = fill(fill(html, 'HEADER', header), 'FOOTER', figma('footer.html'));
 }
 html = fill(html, '<!-- PLAN: PLAN_LINE -->', plan?.trim() ?? '');
 html = fill(html, 'THEME_CSS', asset('theme.css').trim());
