@@ -36,7 +36,8 @@
     @media (hover: hover) and (pointer: fine) {
         .breadcrumbs-link:hover { @apply border-current text-link-text; }
     }
-    .breadcrumbs-separator { @apply size-3 shrink-0 self-center text-stone-500; }
+    /* Sits on the baseline, 2px down so its middle meets the middle of the lowercase letters. */
+    .breadcrumbs-separator { @apply size-3 shrink-0 translate-y-0.5 text-stone-500; }
     /* A long product title truncates at three fifths of the row, so the trail keeps room and nothing overflows the phone. */
     .breadcrumbs-current { @apply max-w-3/5 shrink-0 truncate font-semibold text-stone-600; }
     /* Forced scroll states, only for showing them side by side: at its end (the opening state), mid-scroll, at its start. */
