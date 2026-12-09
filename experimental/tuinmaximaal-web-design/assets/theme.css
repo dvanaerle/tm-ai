@@ -1959,7 +1959,7 @@ body:has(.sidebar-main .filters-opened) {
 /* Magento_Catalog/templates/product/list/item.phtml */
 @layer components {
     .product-tile { @apply flex flex-col h-full border border-productTile rounded-2 overflow-hidden transition-colors hover:border-productTile-hover hover:shadow-1px; }
-    .product-tile-info { @apply bg-white flex flex-col grow py-3 px-4; }
+    .product-tile-info { @apply bg-white flex flex-col grow p-4 lg:p-5; }
     .product-tile-name { @apply font-semibold text-3.75 lg:text-base line-clamp-3; }
 }
 /* Prototype-only classes (tools/design-sync/components.css), merged into assets/theme.css by sync.mjs.
@@ -2831,8 +2831,6 @@ body:has(.sidebar-main .filters-opened) {
     a.product-tile { @apply focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-form-input/50; }
     /* On a beige or sand band the change of surface separates the tiles: no resting outline, the green hover stays. */
     .product-tile-borderless { @apply border-transparent; }
-    /* Use the card padding from DESIGN.md's spacing table. */
-    .product-tile-info { @apply p-4 lg:p-5; }
     /* The theme's dash-prefixed USPs (item.phtml's .product-usp), without its arbitrary before:content-['-']. */
     .product-tile-usps { @apply flex flex-col gap-1.5 text-3.5; }
     .product-tile-usp::before { @apply mr-1.5; content: '-'; }

@@ -356,7 +356,7 @@
     "rounded": "{rounded.2}"
     "backgroundColor": "{colors.tmx-neutral-white}"
     "textColor": "{colors.tmx-primary-green}"
-    "padding": "0.75rem 1rem"
+    "padding": "1rem"
   "product-tile-border":
     "size": "1px"
     "backgroundColor": "{colors.tmx-neutral-lightGrey}"
@@ -495,22 +495,19 @@ One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype l
 
 - **Container:** content and images sit inside it; only shell chrome, the beige intro and bands of repeated cards on beige or sand run full width, their content contained.
 - **Multi-country:** every layout survives German and French strings, 30–40% longer than Dutch.
-- **Spacing:** whole and half steps of the 4px scale, set by this table (phone / sm / md / lg):
+- **Spacing** is a scale. Sections, bands, blocks and cards take it from this table; inside a component, whole and half steps of the 4px scale:
 
-  | Space | Classes | px |
-  |---|---|---|
-  | Between sections; a band's top and bottom padding | `py-6 md:py-8 lg:py-10` (`pt-`, `mt-` likewise) | 24 / 24 / 32 / 40 |
-  | Between the parts of one section | `gap-6 md:gap-8` | 24 / 24 / 32 / 32 |
-  | A block's padding (a beige, sand or green emphasis block, a banner) | `p-4 sm:p-6 md:p-8 lg:p-10` | 16 / 24 / 32 / 40 |
-  | Between a block's columns (text and image) | its padding: `gap-4 sm:gap-6 md:gap-8 lg:gap-10` | 16 / 24 / 32 / 40 |
-  | A section's or block's heading to its content | `gap-4` | 16 |
-  | Between cards or tiles in a grid or row, large campaign tiles included; a masonry gallery (`columns-2 gap-4 md:columns-3`, `mb-4` per photo) | `gap-4` | 16 |
-  | A card's title to its text | `gap-2` | 8 |
-  | A card's padding (product, blog, service, link and step cards, the green blog card too) | `p-4 lg:p-5` | 16 / 16 / 16 / 20 |
+  | Space | Classes |
+  |---|---|
+  | Between sections; a band's top and bottom padding | `py-6 md:py-8 lg:py-10` (`pt-`, `mt-` likewise) |
+  | Between the parts of one section | `gap-6 md:gap-8` |
+  | An emphasis block's or banner's padding, and the gap between its columns | `p-4 sm:p-6 md:p-8 lg:p-10`, `gap-4 sm:gap-6 md:gap-8 lg:gap-10` |
+  | A section's or block's heading to its content | `gap-4` |
+  | Between cards or tiles in a grid, row or masonry gallery (`columns-2 md:columns-3`, `mb-4` per photo), campaign tiles too | `gap-4` |
+  | A card's padding, a green card too | `p-4 lg:p-5` |
+  | A card's title to its text | `gap-2` |
 
-  A text-on-photo tile's own details (its price chip, its labels) are set in its block.
-
-  So a heading has more space above it (24–40) than below it (16). Vary section spacing and alignment, since uniform padding and centring everything read as a template: a variation is a deliberate step on this scale.
+  A heading gets more space above it than below. A text-on-photo tile sets its own chip and label spacing. Vary spacing and alignment between sections by deliberate steps on the scale: uniform padding and centring everything read as a template.
 - **Photography** is 16:9 (`aspect-video`), contained, with `rounded-2`.
 - **Missing values:** a prototype adds no tokens; the hand-over lists a value the scales lack.
 - **Beige intro.** Every page type opens with a beige band, then white:
