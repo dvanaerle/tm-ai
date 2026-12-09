@@ -3,7 +3,7 @@
        (product-page.css .buy-box-row and its rule for the Page Builder USP items, scoped to .product-info-main there);
        move to the sync once merged. */
     /* Icon left, 16px green text, a light-grey line between rows; the first row has neither line nor top padding. */
-    .buy-box-row { @apply flex items-start gap-3 border-t border-tmx-neutral-lightGrey py-3.5 text-4 text-tmx-primary-green; }
+    .buy-box-row { @apply flex items-start gap-3 border-t border-stone-200 py-3.5 text-4 text-tmx-primary-green; }
     .buy-box-row:first-child { @apply border-t-0 pt-0; }
     /* The delivery row: "Bezorgen (i)" with "Controleer uw postcode" on the right of the same line. Where both don't fit
        (under 18rem of text column, so on a phone) the link would float right on a line of its own; there it moves

@@ -18,7 +18,7 @@
 
     /* components/link-card.html: the upsell link card (Figma ui_card_c_upsell): white, a 1px #E3E3E3 outline, text left,
        a 140px photo flush right at full card height, at least 108px tall. The 36rem cap is the sheet's max-w-xl. */
-    .upsell-link-card { @apply relative flex min-h-27 w-full items-stretch overflow-clip rounded-2 border border-tmx-neutral-lightGrey bg-white transition-colors duration-100 ease-out motion-reduce:transition-none; container-type: inline-size; }
+    .upsell-link-card { @apply relative flex min-h-27 w-full items-stretch overflow-clip rounded-2 border border-stone-200 bg-white transition-colors duration-100 ease-out motion-reduce:transition-none; container-type: inline-size; }
     /* ui_card_c_upsell-on-surface: on a beige or sand band, no outline. */
     .upsell-link-card-on-surface { @apply border-0; }
     @media (hover: hover) and (pointer: fine) {

@@ -452,17 +452,19 @@ Every colour is a `tmx` token from the front matter, or a `stone` role below, by
 - **Green (`tmx-primary-green`)** is structure: body text, the header, the footer, links and secondary buttons.
 - **Lighter green (`tmx-primary-lighterGreen`, alias `primary`)** is the one action colour: the primary button, checked controls, selected cards, link hover and the USP checks. **Light green (`tmx-primary-lightGreen`)** is its shadow: the primary button's bottom border and its hover fill.
 - **Orange (`tmx-primary-orange`)** is an accent: the price box, heading and paragraph highlights, badges, and selected filter or step states. Actions and small text stay green. Hover and the open menu item are a light green box (`bg-tmx-primary-green/5`).
-- **Surfaces.** White, beige (`tmx-secondary-beige`) and sand (`tmx-secondary-sand`) are the only page surfaces. On green, text is white; on beige and sand, green.
-- **Neutrals.** Grey for field labels, placeholders and hover or focus borders; light grey for resting borders on inputs, tiles and filters. For a neutral role the theme lacks, use the warm `stone` scale, one class per role:
+- **Surfaces.** White, beige (`tmx-secondary-beige`), sand (`tmx-secondary-sand`) and bone (`tmx-secondary-bone`) are the page surfaces, for bands and blocks. On green, text is white; on the warm surfaces, green.
+- **Neutrals** are the warm `stone` scale, one step per role. The theme's `tmx-neutral` greys in the front matter are the shop's; a prototype uses stone:
 
   | Role | Class |
   |---|---|
-  | Divider, hairline between rows | `stone-200` |
-  | Swatch boundary (3:1 on white and beige) | `stone-500`; hover `stone-600` |
-  | Muted text | `stone-600` (lighter fails AA on beige) |
+  | Secondary text: breadcrumb links, captions | `stone-700` |
+  | Muted text: field labels, the current breadcrumb, a statement heading's proof | `stone-600` (the lightest text step that passes AA on beige) |
+  | Placeholders in white fields; icons, markers, swatch boundaries; hover and focus borders | `stone-500` (3:1 on every surface; 4.5:1 on white only) |
+  | Resting borders on inputs, tiles and filters; dividers and hairlines | `stone-200` |
   | Hover and pressed fills on neutral controls | `stone-100`, `stone-200` |
+  | Quiet surfaces: an alert, a modal's action bar | `stone-50` |
 
-- **Status (`tmx-status-{info,error,success,warning,neutral}`)** colours messages and field feedback.
+- **Status (`tmx-status-{info,error,success,warning}`)** colours messages and field feedback; a neutral message is stone.
 
 **Contrast.** The lime primary button and the orange highlight fall below 4.5:1 by brand choice; use them as the sheets do, at their own colours.
 
@@ -521,7 +523,7 @@ Separate content by whitespace first, then by a change of surface, then by a 1px
 
 **The box decision.** Decide per block:
 
-1. **A repeated card** (a product tile, blog tile, review, link card or content card): white, `rounded-2`. On white it has a 1px light-grey outline; on a beige or sand band it has none.
+1. **A repeated card** (a product tile, blog tile, review, link card or content card): white, `rounded-2`. On white it has a 1px `stone-200` outline (the product tile keeps the theme's border); on a beige or sand band it has none.
 2. **One block that needs emphasis** (a quote, a content block, a promo): a beige `rounded-2` surface box. Sand is the stronger step; the one green block the strongest.
 3. **Everything else** (running text, text with an image, video, a gallery, the SEO text) has no box: it sits in the container on whitespace.
 

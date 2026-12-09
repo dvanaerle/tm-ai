@@ -2,7 +2,7 @@
     /* components/review-card.html: the rating summary pill above the review cards. The radius is half the one-line
        height (20px), not rounded-full: one line is a pill, and a summary that wraps on a phone becomes a rounded box
        instead of an oval. The stars and the score stay together; the review count wraps under them. */
-    .review-summary { @apply inline-flex w-fit flex-wrap items-center gap-x-2 gap-y-1 rounded-5 border border-tmx-neutral-lightGrey bg-white px-4 py-2 text-3.5 text-body; }
+    .review-summary { @apply inline-flex w-fit flex-wrap items-center gap-x-2 gap-y-1 rounded-5 border border-stone-200 bg-white px-4 py-2 text-3.5 text-body; }
     .review-summary-rating { @apply inline-flex items-center gap-2 whitespace-nowrap; }
     .review-summary-score { @apply text-4 font-bold; }
     /* Five stars as a mask on an empty span: green up to --review-stars-fill, light grey after it.
@@ -10,7 +10,7 @@
     .review-stars {
         @apply block h-4 w-20 shrink-0;
         --review-stars-fill: 100%;
-        background: linear-gradient(to right, var(--color-tmx-primary-green) var(--review-stars-fill), var(--color-tmx-neutral-lightGrey) var(--review-stars-fill));
+        background: linear-gradient(to right, var(--color-tmx-primary-green) var(--review-stars-fill), var(--color-stone-200) var(--review-stars-fill));
         mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'><path id='s' d='M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401Z'/><use href='%23s' x='20'/><use href='%23s' x='40'/><use href='%23s' x='60'/><use href='%23s' x='80'/></svg>") center / 100% 100% no-repeat;
     }
     /* A rating under five, in half stars (each star is 20% of the row). */
@@ -24,7 +24,7 @@
     .review-stars-1 { --review-stars-fill: 20%; }
     /* A repeated card: outlined on white. The padding follows the card's own width (a percentage of its grid cell):
        16px in a phone-wide card, growing to 24px at 480px. */
-    .review-card { @apply flex flex-col gap-3 rounded-2 border border-tmx-neutral-lightGrey bg-white wrap-break-word; padding: clamp(1rem, 5%, 1.5rem); }
+    .review-card { @apply flex flex-col gap-3 rounded-2 border border-stone-200 bg-white wrap-break-word; padding: clamp(1rem, 5%, 1.5rem); }
     .review-card-title { @apply text-4 font-semibold text-body; }
     .review-card-text { @apply text-3.75 text-body; }
     .review-card-author { @apply mt-auto text-3.5 text-stone-600; }
