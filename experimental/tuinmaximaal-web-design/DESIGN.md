@@ -464,7 +464,7 @@ Every colour is a `tmx` token from the front matter, or a `stone` role below, by
   | Hover and pressed fills on neutral controls | `stone-100`, `stone-200` |
   | Quiet surfaces: an alert, a modal's action bar | `stone-50` |
 
-- **Status (`tmx-status-{info,error,success,warning,neutral}`)** colours messages and field feedback.
+- **Status (`tmx-status-{info,error,success,warning}`)** colours messages and field feedback; a neutral message is stone.
 
 **Contrast.** The lime primary button and the orange highlight fall below 4.5:1 by brand choice; use them as the sheets do, at their own colours.
 
