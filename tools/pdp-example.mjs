@@ -109,10 +109,13 @@ ${blockByName.get('pdp-sticky-buy-bar')}
 </div>
 </section>`;
 
-// Breadcrumbs open the beige intro band, in the page container (Home › Terrasoverkapping › this product).
-const crumbs = blockByName.get('breadcrumbs')
-    .replace(/\s*<li><a href="#" class="breadcrumbs-link">\[PLACEHOLDER: subcategorie\]<\/a>[\s\S]*?<\/li>/, '')
+// Breadcrumbs open the beige intro band, in the page container: on phones the way back (‹ Terrasoverkapping),
+// from md the trail (Home › Terrasoverkapping › this product).
+const crumbs = blockByName.get('breadcrumbs-back')
+    .replace(/\s*<li><a href="#" class="breadcrumbs-link">\[PLACEHOLDER: parent page\]<\/a>[\s\S]*?<\/li>/, '')
     .replace('<div class="breadcrumbs-row">', '<div class="breadcrumbs-row container">')
+    .replace('<a href="#" class="breadcrumbs-back">', `<a href="${SITE}/terrasoverkapping" class="breadcrumbs-back">`)
+    .replace('<span>[PLACEHOLDER: parent page]</span>', '<span>Terrasoverkapping</span>')
     .replace('<a href="#" class="breadcrumbs-link">Home', `<a href="${SITE}/" class="breadcrumbs-link">Home`)
     .replace('<a href="#" class="breadcrumbs-link">[PLACEHOLDER: categorie]', `<a href="${SITE}/terrasoverkapping" class="breadcrumbs-link">Terrasoverkapping`)
     .replace('[PLACEHOLDER: titel]', () => name);
