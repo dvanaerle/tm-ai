@@ -1978,7 +1978,7 @@ body:has(.sidebar-main .filters-opened) {
 /* Magento_Catalog/templates/product/list/item.phtml */
 @layer components {
     .product-tile { @apply flex flex-col h-full border border-productTile rounded-2 overflow-hidden transition-colors hover:border-productTile-hover hover:shadow-1px; }
-    .product-tile-info { @apply bg-white flex flex-col grow py-3 px-4; }
+    .product-tile-info { @apply bg-white flex flex-col grow p-4; }
     .product-tile-name { @apply font-semibold text-3.75 lg:text-base line-clamp-3; }
 }
 /* Prototype-only classes (tools/design-sync/components.css), merged into assets/theme.css by sync.mjs.
@@ -2010,7 +2010,7 @@ body:has(.sidebar-main .filters-opened) {
 @layer components {
     /* components/accordion.html (and faq.html): Figma's Dynamic/Accordion, a <details> per row.
        Outlined: 1px light-grey border, rounded-1, 16px across and 12px down; plain: no border, no padding. */
-    .accordion { @apply grid rounded-1 border border-tmx-neutral-lightGrey; grid-template-rows: auto 0fr; transition: grid-template-rows 200ms ease-out; }
+    .accordion { @apply grid rounded-1 border border-stone-200; grid-template-rows: auto 0fr; transition: grid-template-rows 200ms ease-out; }
     .accordion[open] { grid-template-rows: auto 1fr; }
     /* The content opens by grid rows 0fr to 1fr (Motion); browsers without ::details-content just show it. */
     .accordion::details-content { @apply min-h-0 overflow-hidden; transition: content-visibility 200ms allow-discrete; }
@@ -2018,7 +2018,7 @@ body:has(.sidebar-main .filters-opened) {
     .accordion-summary::-webkit-details-marker { display: none; }
     .accordion-title { @apply min-w-0 flex-1 wrap-break-word; }
     /* items-start with a 1px nudge: the 20px icons sit centred on the title's first 22px line when a long title wraps. */
-    .accordion-icon, .accordion-toggle { @apply mt-px size-5 shrink-0 text-tmx-neutral-grey; }
+    .accordion-icon, .accordion-toggle { @apply mt-px size-5 shrink-0 text-stone-600; }
     .accordion-toggle { @apply transition-colors duration-200 ease-out; }
     /* Plus while closed, minus while open: the vertical bar goes. */
     .accordion[open] .accordion-toggle-bar { @apply hidden; }
@@ -2026,7 +2026,7 @@ body:has(.sidebar-main .filters-opened) {
         .accordion-summary:hover .accordion-toggle { @apply text-tmx-primary-green; }
     }
     /* The summary's 12px bottom padding is the gap between title and content. */
-    .accordion-content { @apply px-4 pb-3 text-3.5 leading-5 wrap-break-word text-tmx-neutral-grey; }
+    .accordion-content { @apply px-4 pb-3 text-3.5 leading-5 wrap-break-word text-stone-600; }
     .accordion-plain { @apply rounded-none border-0; }
     .accordion-plain .accordion-summary { @apply p-0; }
     .accordion-plain .accordion-content { @apply px-0 pt-3 pb-0; }
@@ -2042,10 +2042,13 @@ body:has(.sidebar-main .filters-opened) {
 .post-card .post-card__more::after {
         background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 17'><path d='M9.80473 4.73579L13.5759 8.50702C13.8363 8.76735 13.8363 9.18949 13.5759 9.44982L9.80473 13.2211C9.5444 13.4814 9.12227 13.4814 8.86193 13.2211C8.60153 12.9608 8.60153 12.5386 8.86193 12.2783L11.4951 9.64509H2.66667C2.29848 9.64509 2 9.34662 2 8.97842C2 8.61022 2.29848 8.31175 2.66667 8.31175H11.4951L8.86193 5.6786C8.60153 5.41825 8.60153 4.99614 8.86193 4.73579C9.12227 4.47544 9.5444 4.47544 9.80473 4.73579Z' fill='%23003017'/></svg>");
     }
+/* Use the card padding and grid gap from DESIGN.md's spacing table. */
+.post-card__body { @apply p-4; }
+.post-card-grid { @apply gap-4; }
 
 /* components/breadcrumbs.html. The nav is the query container: in a page it spans the viewport, so 40rem equals
-   Figma's sm breakpoint (xs below it). The trail's fades and the divider before the current page follow the
-   trail's scroll position (a scroll-driven animation); without support the trail still scrolls, unfaded. */
+   Figma's sm breakpoint (xs below it). The trail's fades follow its scroll
+   position (a scroll-driven animation); without support the trail still scrolls, unfaded. */
 @property --breadcrumbs-fade-left { syntax: '<length>'; inherits: false; initial-value: 0px; }
 @property --breadcrumbs-fade-right { syntax: '<length>'; inherits: false; initial-value: 0px; }
 /* The trail scrolls in row-reverse so it opens scrolled to its end: 0% shows the nearest parents, 100% shows Home. */
@@ -2055,17 +2058,14 @@ body:has(.sidebar-main .filters-opened) {
     95% { --breadcrumbs-fade-left: --spacing(15); }
     to { --breadcrumbs-fade-left: 0px; --breadcrumbs-fade-right: --spacing(15); }
 }
-@keyframes breadcrumbs-divider {
-    from { opacity: 0; }
-    5%, to { opacity: 1; }
-}
 
 @layer components {
-    .breadcrumbs { @apply @container bg-white text-3.5 leading-5; }
-    .breadcrumbs-row { @apply flex items-center gap-1 px-6 py-3; timeline-scope: --breadcrumbs-trail; }
-    /* xs: one row; the trail scrolls sideways under 60px fades, the current page stays pinned on the right. */
+    .breadcrumbs { @apply @container bg-transparent text-3.5 leading-5; }
+    .breadcrumbs-row { @apply flex items-baseline gap-1 px-6 py-3; timeline-scope: --breadcrumbs-trail; }
+    /* xs: one row; the current page follows the trail. A trail too long for the row scrolls sideways under 60px fades,
+       which pins the current page to the right edge. */
     .breadcrumbs-trail {
-        @apply -ml-6 flex min-w-0 flex-1 flex-row-reverse items-center overflow-x-auto pl-6;
+        @apply -ml-6 flex min-w-0 flex-initial flex-row-reverse items-baseline overflow-x-auto pl-6;
         scrollbar-width: none;
         scroll-timeline: --breadcrumbs-trail inline;
         animation: breadcrumbs-trail-fade linear both;
@@ -2074,37 +2074,28 @@ body:has(.sidebar-main .filters-opened) {
             transparent calc(var(--breadcrumbs-fade-left) * 0.2), black var(--breadcrumbs-fade-left),
             black calc(100% - var(--breadcrumbs-fade-right)), transparent calc(100% - var(--breadcrumbs-fade-right) * 0.2));
     }
-    /* A short trail sits left (the auto margin); a long one overflows to the left, so the trail opens at its end. */
-    .breadcrumbs-list { @apply mr-auto flex shrink-0 items-center gap-1; }
-    .breadcrumbs-list > li { @apply flex shrink-0 items-center gap-1 whitespace-nowrap; }
+    /* A long trail overflows to the left, so it opens at its end. */
+    .breadcrumbs-list { @apply flex shrink-0 items-baseline gap-1; }
+    .breadcrumbs-list > li { @apply flex shrink-0 items-baseline gap-1 whitespace-nowrap; }
     /* The hover underline is a 1px bottom border; -mb-px keeps the row at 44px. */
-    .breadcrumbs-link { @apply -mb-px border-b border-transparent text-tmx-primary-green; }
+    .breadcrumbs-link { @apply -mb-px border-b border-transparent text-stone-700; }
     .breadcrumbs-link:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     @media (hover: hover) and (pointer: fine) {
         .breadcrumbs-link:hover { @apply border-current text-link-text; }
     }
-    .breadcrumbs-separator { @apply size-3 shrink-0 text-tmx-neutral-mediumGrey; }
-    /* The divider shows while the trail's end is cut off; its space stays reserved so scrolling never shifts the row.
-       A long product title truncates at three fifths of the row, so the trail keeps room and nothing overflows the phone. */
-    .breadcrumbs-current { @apply relative max-w-3/5 shrink-0 truncate ps-3 text-tmx-neutral-grey; }
-    .breadcrumbs-current::before {
-        @apply absolute inset-y-0 start-0 border-s border-tmx-neutral-lightGrey opacity-0;
-        content: '';
-        animation: breadcrumbs-divider linear both;
-        animation-timeline: --breadcrumbs-trail;
-    }
+    /* Sits on the baseline, 2px down so its middle meets the middle of the lowercase letters. */
+    .breadcrumbs-separator { @apply size-3 shrink-0 translate-y-0.5 text-stone-500; }
+    /* A long product title truncates at three fifths of the row, so the trail keeps room and nothing overflows the phone. */
+    .breadcrumbs-current { @apply max-w-3/5 shrink-0 truncate text-stone-600; }
     /* Forced scroll states, only for showing them side by side: at its end (the opening state), mid-scroll, at its start. */
     .breadcrumbs-trail-end, .breadcrumbs-trail-middle, .breadcrumbs-trail-start { @apply overflow-hidden; animation: none; }
     .breadcrumbs-trail-end { --breadcrumbs-fade-left: --spacing(15); }
     .breadcrumbs-trail-middle, .breadcrumbs-trail-start { @apply flex-row justify-start; --breadcrumbs-fade-right: --spacing(15); }
     .breadcrumbs-trail-middle { @apply justify-center; --breadcrumbs-fade-left: --spacing(15); }
-    :is(.breadcrumbs-trail-middle, .breadcrumbs-trail-start) > .breadcrumbs-list { @apply mr-0; }
-    .breadcrumbs-row:has(.breadcrumbs-trail-end, .breadcrumbs-trail-middle, .breadcrumbs-trail-start) .breadcrumbs-current::before { animation: none; }
-    .breadcrumbs-row:has(.breadcrumbs-trail-middle, .breadcrumbs-trail-start) .breadcrumbs-current::before { @apply opacity-100; }
     /* The xs back-link form: a chevron and the parent page; the trail takes over from sm. */
-    .breadcrumbs-back { @apply flex w-fit items-center gap-0.5 font-medium text-tmx-primary-green; }
+    .breadcrumbs-back { @apply flex w-fit items-center gap-0.5 text-stone-700; }
     .breadcrumbs-back:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
-    .breadcrumbs-back-icon { @apply size-4 shrink-0 text-tmx-neutral-mediumGrey; }
+    .breadcrumbs-back-icon { @apply size-4 shrink-0 text-stone-500; }
     @container (width < 40rem) {
         .breadcrumbs-row:has(.breadcrumbs-back) > :is(.breadcrumbs-trail, .breadcrumbs-current) { @apply hidden; }
     }
@@ -2112,8 +2103,8 @@ body:has(.sidebar-main .filters-opened) {
     @container (width >= 40rem) {
         .breadcrumbs-row { @apply flex-wrap; }
         .breadcrumbs-trail, .breadcrumbs-list { @apply contents; }
-        .breadcrumbs-current { @apply max-w-full ps-0 whitespace-normal wrap-break-word; }
-        .breadcrumbs-current::before, .breadcrumbs-back { @apply hidden; }
+        .breadcrumbs-current { @apply max-w-full whitespace-normal wrap-break-word; }
+        .breadcrumbs-back { @apply hidden; }
     }
 }
 
@@ -2165,9 +2156,9 @@ body:has(.sidebar-main .filters-opened) {
 
     /* Style=Tertiary: muted #636363 on a #E3E3E3 outline; hover and pressed turn the fill white,
        focus also darkens the outline to #636363 and adds a grey halo (Figma ring #A1A1A1 = neutral-400, no tmx token). */
-    .button-tertiary { @apply bg-transparent text-tmx-neutral-grey inset-ring inset-ring-tmx-neutral-lightGrey; }
+    .button-tertiary { @apply bg-transparent text-stone-600 inset-ring inset-ring-stone-200; }
     .button-tertiary:is(:hover, :active, :focus-visible, .button-hover, .button-focus, .button-pressed):not(:disabled, [aria-disabled='true']) { @apply bg-white; }
-    .button-tertiary:is(:focus-visible, .button-focus) { @apply ring-4 ring-neutral-400/50 inset-ring-tmx-neutral-grey; }
+    .button-tertiary:is(:focus-visible, .button-focus) { @apply ring-4 ring-neutral-400/50 inset-ring-stone-500; }
 
     /* Style=Transparent: a link-coloured label (#5C6B08, hover #4B570A); focus and pressed draw a 3px grey outline inside. */
     .button-transparent { @apply bg-transparent text-link-text; }
@@ -2180,7 +2171,7 @@ body:has(.sidebar-main .filters-opened) {
        (product-page.css .buy-box-row and its rule for the Page Builder USP items, scoped to .product-info-main there);
        move to the sync once merged. */
     /* Icon left, 16px green text, a light-grey line between rows; the first row has neither line nor top padding. */
-    .buy-box-row { @apply flex items-start gap-3 border-t border-tmx-neutral-lightGrey py-3.5 text-4 text-tmx-primary-green; }
+    .buy-box-row { @apply flex items-start gap-3 border-t border-stone-200 py-3.5 text-4 text-tmx-primary-green; }
     .buy-box-row:first-child { @apply border-t-0 pt-0; }
     /* The delivery row: "Bezorgen (i)" with "Controleer uw postcode" on the right of the same line. Where both don't fit
        (under 18rem of text column, so on a phone) the link would float right on a line of its own; there it moves
@@ -2234,7 +2225,7 @@ body:has(.sidebar-main .filters-opened) {
     /* components/choice-card.html. Figma Radiobutton in container (1426:30850) and Product Card (6969:1655); the input
      * inside is form.css's .check-radio. Figma wins over the theme's .olc-card: #E3E3E3 border, rounded-1.5 (container)
      * or rounded-2 (product card), the selected 2px #809700 drawn as border plus an inner outline so nothing shifts. */
-    .choice-card { @apply flex cursor-pointer flex-col gap-2.5 rounded-1.5 border border-tmx-neutral-lightGrey bg-white p-4 transition-colors motion-reduce:transition-none; }
+    .choice-card { @apply flex cursor-pointer flex-col gap-2.5 rounded-1.5 border border-stone-200 bg-white p-4 transition-colors motion-reduce:transition-none; }
     /* Inset in the padded rounded-1.5 card, so a smaller radius than the card (nested corners stay concentric). */
     .choice-card-media { @apply overflow-hidden rounded-1; }
     .choice-card-row { @apply flex items-start gap-2.5; }
@@ -2242,7 +2233,7 @@ body:has(.sidebar-main .filters-opened) {
     .choice-card-head { @apply flex items-start gap-2; }
     .choice-card-text { @apply flex min-w-0 flex-1 flex-col wrap-break-word; }
     .choice-card-label { @apply text-3.5 leading-5 font-medium text-tmx-primary-green; }
-    .choice-card-hint { @apply text-3.5 leading-5 text-tmx-neutral-grey; }
+    .choice-card-hint { @apply text-3.5 leading-5 text-stone-600; }
     /* 24px tall on a 20px first line: -my-0.5 centres it on that line without pushing the row down. */
     .choice-card-logo { @apply -my-0.5 h-6 w-9 shrink-0 overflow-hidden rounded-0.5; }
     /* Too small for its placeholder label: the label stays in the markup, unseen. */
@@ -2250,7 +2241,7 @@ body:has(.sidebar-main .filters-opened) {
     .choice-card-trailing { @apply text-3.75 leading-5.5 wrap-break-word text-tmx-primary-green; }
     .choice-card-error { @apply text-3.5 leading-5 text-tmx-status-error-text; }
 
-    .product-card { @apply relative flex cursor-pointer flex-col overflow-hidden rounded-2 border border-tmx-neutral-lightGrey bg-white transition-colors motion-reduce:transition-none; }
+    .product-card { @apply relative flex cursor-pointer flex-col overflow-hidden rounded-2 border border-stone-200 bg-white transition-colors motion-reduce:transition-none; }
     /* Vertical: the photo is flush with the card's top edge, so the card's clipping rounds it; its own radius would leave
        notches at the bottom corners. Horizontal: a free-standing thumbnail, rounded-1. */
     .product-card-media { @apply overflow-hidden; }
@@ -2263,7 +2254,7 @@ body:has(.sidebar-main .filters-opened) {
     /* The label stretches over the card, so a card that is a div (because it holds an info button) still ticks on click. */
     .product-card-label { @apply min-w-0 flex-1 text-3.5 leading-5 font-semibold text-tmx-primary-green; }
     .product-card-label::after { @apply absolute inset-0; content: ''; }
-    .product-card-hint, .product-card-trailing { @apply text-3.5 leading-5 text-tmx-neutral-grey; }
+    .product-card-hint, .product-card-trailing { @apply text-3.5 leading-5 text-stone-600; }
     /* Horizontal: a 16:9 image beside the text; the input sits bottom right after the trailing text. Figma's 160px image
        left about 90px for the text in a phone-width card, so it is 112px in a card under 24rem and Figma's 160px from
        24rem (the card is its own size container). */
@@ -2278,12 +2269,12 @@ body:has(.sidebar-main .filters-opened) {
 
     /* States, shared: hover and keyboard focus darken the border; checked is green on #F8FCE6 with a semibold label;
      * disabled drops to 50% (the container's logo to 30% on top). */
-    .choice-card:hover, .choice-card:has(:focus-visible), .product-card:hover, .product-card:has(:focus-visible) { @apply border-tmx-neutral-grey; }
+    .choice-card:hover, .choice-card:has(:focus-visible), .product-card:hover, .product-card:has(:focus-visible) { @apply border-stone-500; }
     .choice-card:has(:checked), .product-card:has(:checked) { @apply border-tmx-primary-lighterGreen bg-tmx-primary-lighterGreenSubtle outline-1 -outline-offset-2 outline-tmx-primary-lighterGreen; outline-style: solid; }
     .choice-card:has(:checked) .choice-card-label { @apply font-semibold; }
     .product-card .check-radio:focus-visible { box-shadow: none; }
     .product-card:has([aria-invalid='true']:not(:checked)) { @apply border-tmx-status-error; }
-    .choice-card:has(:disabled), .product-card:has(:disabled) { @apply cursor-not-allowed border-tmx-neutral-lightGrey opacity-50; }
+    .choice-card:has(:disabled), .product-card:has(:disabled) { @apply cursor-not-allowed border-stone-200 opacity-50; }
     .choice-card:has(:disabled) .choice-card-logo { @apply opacity-30; }
 }
 
@@ -2293,8 +2284,8 @@ body:has(.sidebar-main .filters-opened) {
        width (each half is at least 20rem, so the row wraps below that) and stack in source order under it. */
     .content-block { @apply flex flex-wrap overflow-clip rounded-2 bg-tmx-secondary-beige; container-type: inline-size; }
     .content-block > * { @apply min-w-0 grow basis-80; }
-    /* Padding 24px on a phone, 48px from 48rem and 80px from 64rem of box width (was md:p-12 xl:p-20 by viewport). */
-    .content-block-body { @apply flex flex-col items-start gap-6 p-6 wrap-break-word; }
+    /* Apply the block spacing scale in DESIGN.md by container width. */
+    .content-block-body { @apply flex flex-col items-start gap-4 p-4 wrap-break-word; }
     /* 24px on a phone, 28px from 30rem of box width. */
     .content-block-title { @apply text-6 font-black text-balance; }
     /* Stacked (a phone), the photo is 16:9; side by side it fills its half, at least 288px high. */
@@ -2302,15 +2293,14 @@ body:has(.sidebar-main .filters-opened) {
     .content-block-media > img, .content-block-media > .image-placeholder { @apply size-full object-cover; }
     @container (width >= 30rem) {
         .content-block-title { @apply text-7; }
+        .content-block-body { @apply p-6; }
     }
     @container (width >= 40rem) {
         .content-block-media { @apply aspect-auto min-h-72; }
+        .content-block-body { @apply p-8; }
     }
-    @container (width >= 48rem) {
-        .content-block-body { @apply p-12; }
-    }
-    @container (width >= 64rem) {
-        .content-block-body { @apply p-20; }
+    @container (width >= 56rem) {
+        .content-block-body { @apply p-10; }
     }
 }
 
@@ -2341,7 +2331,7 @@ body:has(.sidebar-main .filters-opened) {
 
     /* ui_card_b: the text left, a square thumbnail top right. Light-grey outline. Figma's 124px (xs) leaves the text a narrow
        column in a phone-width card, so the thumbnail is 96px under 24rem of card width, 124px from 24rem, 150px from 30rem. */
-    .content-card-thumb { @apply items-start gap-4 border-tmx-neutral-lightGrey p-4; }
+    .content-card-thumb { @apply items-start gap-4 border-stone-200 p-4; }
     /* The body fills the card's height: the link follows the text by 20px, or sits at the bottom beside a taller thumbnail. */
     .content-card-thumb-body { @apply flex min-w-0 flex-1 flex-col items-start justify-between gap-5 self-stretch; }
     .content-card-thumb .content-card-copy { @apply text-body/90; }
@@ -2353,7 +2343,7 @@ body:has(.sidebar-main .filters-opened) {
     }
     @container (width >= 30rem) {
         .content-card-title { @apply text-6 leading-8; }
-        .content-card-stacked-body { @apply gap-6 p-6; }
+        .content-card-stacked-body { @apply gap-6; }
         .content-card-thumb-media { @apply size-37.5; }
     }
 }
@@ -2373,7 +2363,7 @@ body:has(.sidebar-main .filters-opened) {
         .download-card-icon { @apply size-6 flex-none; }
         .download-card-text { @apply flex min-w-0 flex-col; }
         .download-card-title { @apply leading-snug font-semibold; }
-        .download-card-meta { @apply text-3 text-tmx-neutral-grey; }
+        .download-card-meta { @apply text-3 text-stone-600; }
         .download-card-go { @apply ml-auto size-5 flex-none transition-transform duration-200 ease-out motion-reduce:transition-none; }
         .download-card:hover .download-card-go { @apply translate-y-0.5; }
 }
@@ -2384,10 +2374,10 @@ body:has(.sidebar-main .filters-opened) {
     .dropdown-button { @apply min-h-11 cursor-pointer list-none gap-2; }
     .dropdown-button::-webkit-details-marker { display: none; }
     .dropdown-button:focus { outline: none; }
-    .dropdown[open] > .dropdown-button { @apply border-tmx-neutral-grey; }
+    .dropdown[open] > .dropdown-button { @apply border-stone-500; }
     .dropdown[open] > .dropdown-button .input-field-chevron { @apply rotate-180; }
     .dropdown-value { @apply min-w-0 flex-1 truncate text-3.75 leading-5.5 text-tmx-primary-green; }
-    .dropdown-trailing { @apply shrink-0 text-3.75 leading-5.5 whitespace-nowrap text-tmx-neutral-grey; }
+    .dropdown-trailing { @apply shrink-0 text-3.75 leading-5.5 whitespace-nowrap text-stone-600; }
     .dropdown-image { @apply size-6 shrink-0 overflow-hidden rounded-0.5; }
     .dropdown-image > .image-placeholder { @apply size-full p-0 text-2.5 leading-none text-transparent; }
 
@@ -2395,10 +2385,10 @@ body:has(.sidebar-main .filters-opened) {
     .dropdown-list { @apply mt-1 flex flex-col rounded-2 bg-white p-2 shadow-lg; }
     .dropdown-item { @apply flex cursor-pointer items-center gap-2 rounded-1 px-3.5 py-2.5 text-3.5 leading-5 text-tmx-primary-green; }
     .dropdown-item:hover, .dropdown-item:has(:checked) { @apply bg-container; }
-    .dropdown-item:has(:focus-visible) { @apply bg-container outline-2 -outline-offset-2 outline-tmx-neutral-grey; outline-style: solid; }
+    .dropdown-item:has(:focus-visible) { @apply bg-container outline-2 -outline-offset-2 outline-stone-500; outline-style: solid; }
     .dropdown-item-name { @apply min-w-0 flex-1 wrap-break-word; }
     .dropdown-item:has(:checked) .dropdown-item-name { @apply font-semibold; }
-    .dropdown-item-trailing { @apply shrink-0 whitespace-nowrap text-tmx-neutral-grey; }
+    .dropdown-item-trailing { @apply shrink-0 whitespace-nowrap text-stone-600; }
     .dropdown-item:has(:disabled) { @apply cursor-not-allowed bg-transparent opacity-50; }
     .dropdown-item:has(:disabled) .dropdown-item-trailing { @apply text-tmx-primary-green; }
 }
@@ -2410,33 +2400,42 @@ body:has(.sidebar-main .filters-opened) {
     .filter-drawer-demo { @apply relative h-160 md:h-auto md:max-w-80; contain: layout paint; }
 }
 
+/* The shop's weights. Its self-hosted ArticulatCF files put the Medium cut at 500, DemiBold at 600, Bold at 700 and
+   Heavy at 900; the Typekit kit's own faces sit one cut lighter. These are the kit's files under the shop's mapping; the
+   kit's link in the page is the fallback if Adobe moves them. */
+@font-face { font-family: ArticulatCF; font-weight: 400; font-display: swap; src: url("https://use.typekit.net/af/2c0cee/000000000000000077524f49/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n4&v=3") format("woff2"); }
+@font-face { font-family: ArticulatCF; font-weight: 500; font-display: swap; src: url("https://use.typekit.net/af/d33214/000000000000000077524f4e/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n6&v=3") format("woff2"); }
+@font-face { font-family: ArticulatCF; font-weight: 600; font-display: swap; src: url("https://use.typekit.net/af/df7eab/000000000000000077524f45/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n7&v=3") format("woff2"); }
+@font-face { font-family: ArticulatCF; font-weight: 700; font-display: swap; src: url("https://use.typekit.net/af/7c6b28/000000000000000077524f40/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n8&v=3") format("woff2"); }
+@font-face { font-family: ArticulatCF; font-weight: 900; font-display: swap; src: url("https://use.typekit.net/af/768025/000000000000000077524f4a/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n9&v=3") format("woff2"); }
+
 @layer components {
     /* components/form.html and components/dropdown.html: the Figma Input field (1331:14308), Textarea input field (1333:20196)
      * and Dropdown button (1343:22101). The box draws the field; the input inside it is bare, so icons, a prefix and a
      * dropdown sit in the same box. Figma wins over the theme's .form-input: 15/22 text, the grey focus ring, a warning
      * state and a triangle error icon. */
     .input-field { @apply flex w-full flex-col gap-1.5; }
-    .input-field-label { @apply flex items-center gap-1.5 text-3.5 leading-5 font-medium text-tmx-neutral-grey; }
+    .input-field-label { @apply flex items-center gap-1.5 text-3.5 leading-5 font-medium text-stone-600; }
     .input-field-required .input-field-label { @apply after:icon-asterisk after:text-3 after:text-tmx-status-error; }
     /* A 20px icon; ::after widens the tap target to 24px without moving it. */
-    .input-field-info { @apply relative flex size-5 shrink-0 after:absolute after:-inset-0.5 cursor-pointer items-center justify-center rounded-full text-tmx-primary-green focus:outline-hidden focus-visible:ring-4 focus-visible:ring-tmx-neutral-mediumGrey/40; }
+    .input-field-info { @apply relative flex size-5 shrink-0 after:absolute after:-inset-0.5 cursor-pointer items-center justify-center rounded-full text-tmx-primary-green focus:outline-hidden focus-visible:ring-4 focus-visible:ring-stone-500/40; }
     .input-field-info > svg { @apply size-5; }
-    .input-field-hint { @apply text-3.5 leading-5 text-tmx-neutral-grey; }
+    .input-field-hint { @apply text-3.5 leading-5 text-stone-600; }
 
     /* Figma pads 14/10 inside a 1px inner stroke; CSS borders sit outside the padding, so the box pads 13/9 for the
      * same 44px height and 14px text inset. */
-    .input-field-box { @apply relative flex w-full items-center gap-1.5 rounded-1 border border-tmx-neutral-lightGrey bg-white px-3.25 py-2.25 text-left transition-shadow motion-reduce:transition-none; }
-    .input-field-box:hover { @apply border-tmx-neutral-grey; }
-    .input-field-box:focus-within { @apply border-tmx-neutral-grey ring-4 ring-tmx-neutral-mediumGrey/40; }
-    .input-field-control { @apply h-6 min-w-0 flex-1 appearance-none rounded-none border-0 bg-transparent bg-none p-0 text-3.75 leading-5.5 font-normal text-tmx-primary-green/90 placeholder:text-tmx-neutral-grey/90; }
+    .input-field-box { @apply relative flex w-full items-center gap-1.5 rounded-1 border border-stone-200 bg-white px-3.25 py-2.25 text-left transition-shadow motion-reduce:transition-none; }
+    .input-field-box:hover { @apply border-stone-500; }
+    .input-field-box:focus-within { @apply border-stone-500 ring-4 ring-stone-500/40; }
+    .input-field-control { @apply h-6 min-w-0 flex-1 appearance-none rounded-none border-0 bg-transparent bg-none p-0 text-4 leading-5.5 font-normal text-tmx-primary-green/90 placeholder:text-stone-500; }
     .input-field-control:focus { box-shadow: none; outline: none; }
-    .input-field-icon { @apply size-6 shrink-0 text-tmx-neutral-grey; }
+    .input-field-icon { @apply size-6 shrink-0 text-stone-600; }
     .input-field-status { @apply size-5 shrink-0 text-tmx-status-info; }
-    .input-field-chevron { @apply pointer-events-none size-5 shrink-0 text-tmx-neutral-grey; }
+    .input-field-chevron { @apply pointer-events-none size-5 shrink-0 text-stone-600; }
 
     /* Disabled: the whole field, label and hint included, at 50%. */
     .input-field:has(.input-field-control:disabled) { @apply opacity-50; }
-    .input-field:has(.input-field-control:disabled) .input-field-box { @apply border-tmx-neutral-lightGrey; }
+    .input-field:has(.input-field-control:disabled) .input-field-box { @apply border-stone-200; }
     .input-field-control:disabled { @apply cursor-not-allowed; }
 
     /* Textarea: a 160px box, text from the top. */
@@ -2449,8 +2448,8 @@ body:has(.sidebar-main .filters-opened) {
 
     /* Leading text: a grey prefix, then the input in its own bordered part that carries the feedback colour. */
     .input-field-box-prefixed { @apply gap-0 p-0; }
-    .input-field-prefix { @apply flex shrink-0 items-center self-stretch pr-3 pl-3.25 text-3.75 leading-5.5 text-tmx-neutral-grey; }
-    .input-field-inset { @apply -my-px -mr-px flex min-w-0 flex-1 items-center gap-1.5 self-stretch rounded-r-1 border border-tmx-neutral-lightGrey bg-white py-2.25 pr-3.25 pl-3; }
+    .input-field-prefix { @apply flex shrink-0 items-center self-stretch pr-3 pl-3.25 text-3.75 leading-5.5 text-stone-600; }
+    .input-field-inset { @apply -my-px -mr-px flex min-w-0 flex-1 items-center gap-1.5 self-stretch rounded-r-1 border border-stone-200 bg-white py-2.25 pr-3.25 pl-3; }
 
     /* Leading or trailing dropdown inside the field (country code, unit): value, then a chevron. */
     .input-field-addon { @apply relative flex shrink-0 items-center; }
@@ -2471,19 +2470,19 @@ body:has(.sidebar-main .filters-opened) {
     .input-field-success .input-field-box:focus-within { @apply ring-tmx-status-success/20; }
     .input-field-success .input-field-status { @apply text-tmx-status-success; }
     .input-field-success .input-field-hint { @apply text-tmx-status-success-text; }
-    .input-field-error .input-field-box-prefixed, .input-field-warning .input-field-box-prefixed, .input-field-success .input-field-box-prefixed { @apply border-tmx-neutral-lightGrey; }
+    .input-field-error .input-field-box-prefixed, .input-field-warning .input-field-box-prefixed, .input-field-success .input-field-box-prefixed { @apply border-stone-200; }
 
     /* Figma Base/_CheckRadio (1412:30587): checkbox, radio button and check circle at S 16, M 20 (default) and L 24.
      * Figma wins over the theme's .field.choice input: #E3E3E3 border (not #878787), the grey focus ring (not the green
      * outline), and the disabled checked box at 50% with a #E3E3E3 glyph. The glyphs are Figma's. */
-    .check-radio { @apply relative m-0 size-5 shrink-0 cursor-pointer appearance-none rounded-1 border border-tmx-neutral-lightGrey bg-white bg-center bg-no-repeat p-0 align-top transition-shadow motion-reduce:transition-none; background-size: 100% 100%; }
+    .check-radio { @apply relative m-0 size-5 shrink-0 cursor-pointer appearance-none rounded-1 border border-stone-200 bg-white bg-center bg-no-repeat p-0 align-top transition-shadow motion-reduce:transition-none; background-size: 100% 100%; }
     .check-radio[type='radio'], .check-radio-circle { @apply rounded-full; }
     .check-radio-sm { @apply size-4; }
     .check-radio-lg { @apply size-6; }
-    .check-radio:hover:not(:checked, :disabled, [type='checkbox']:indeterminate) { @apply border-tmx-neutral-grey bg-transparent; }
+    .check-radio:hover:not(:checked, :disabled, [type='checkbox']:indeterminate) { @apply border-stone-500 bg-transparent; }
     .check-radio:focus { box-shadow: none; outline: none; }
-    .check-radio:focus-visible { @apply ring-4 ring-tmx-neutral-mediumGrey/40; }
-    .check-radio:focus-visible:not(:checked, [type='checkbox']:indeterminate) { @apply border-tmx-neutral-grey; }
+    .check-radio:focus-visible { @apply ring-4 ring-stone-500/40; }
+    .check-radio:focus-visible:not(:checked, [type='checkbox']:indeterminate) { @apply border-stone-500; }
     .check-radio:checked, .check-radio[type='checkbox']:indeterminate { @apply border-transparent bg-tmx-primary-lighterGreen; }
     .check-radio[type='checkbox']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='white' fill-rule='evenodd' d='M14.48 5.12a1 1 0 0 1 .4 1.36l-4.4 8a1 1 0 0 1-1.58.23l-3.6-3.55a1 1 0 1 1 1.4-1.42l2.66 2.62 3.77-6.84a1 1 0 0 1 1.36-.4Z'/%3E%3C/svg%3E"); }
     .check-radio[type='checkbox']:indeterminate { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath stroke='white' stroke-linecap='round' stroke-width='2' d='M6 10h8'/%3E%3C/svg%3E"); }
@@ -2491,7 +2490,7 @@ body:has(.sidebar-main .filters-opened) {
     .check-radio-sm[type='radio']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E"); }
     .check-radio-lg[type='radio']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5' fill='white'/%3E%3C/svg%3E"); }
     .check-radio:disabled { @apply cursor-not-allowed opacity-50; }
-    .check-radio:disabled:checked { @apply border-tmx-neutral-lightGrey bg-white; }
+    .check-radio:disabled:checked { @apply border-stone-200 bg-white; }
     .check-radio[type='checkbox']:disabled:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23E3E3E3' fill-rule='evenodd' d='M14.48 5.12a1 1 0 0 1 .4 1.36l-4.4 8a1 1 0 0 1-1.58.23l-3.6-3.55a1 1 0 1 1 1.4-1.42l2.66 2.62 3.77-6.84a1 1 0 0 1 1.36-.4Z'/%3E%3C/svg%3E"); }
     .check-radio[type='radio']:disabled:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%23E3E3E3'/%3E%3C/svg%3E"); }
 
@@ -2506,14 +2505,12 @@ body:has(.sidebar-main .filters-opened) {
     .check-field-label { @apply flex items-center gap-1.5 text-3.5 leading-5 font-medium text-tmx-primary-green; }
     .check-field-lg .check-field-label { @apply text-3.75 leading-5.5; }
     .check-field:has(:checked) .check-field-label { @apply font-semibold; }
-    .check-field-hint { @apply text-3.5 leading-5 text-tmx-neutral-grey; }
+    .check-field-hint { @apply text-3.5 leading-5 text-stone-600; }
     .check-field:has(:disabled) { @apply cursor-not-allowed; }
 }
 
 @layer components {
-    /* components/image-tile.html. The tile is its own size container: the content box pads 16px in a phone-width tile,
-       24px from 30rem and 32px from 40rem of tile width (the homepage's 24/32 took the viewport, so a tile in a two-up
-       row at md got 32px in a 350px tile), and the heading is 24px in a narrow tile, the homepage's 28px from 30rem. */
+    /* Size padding and headings by tile width so narrow tiles fit in multi-column layouts. */
     .image-tile { @apply relative isolate overflow-hidden rounded-2 text-white; container-type: inline-size; }
     .image-tile-content { @apply flex min-h-80 flex-col items-start justify-between gap-6 p-4; }
     .image-tile-media { @apply absolute inset-0 -z-10; }
@@ -2521,7 +2518,7 @@ body:has(.sidebar-main .filters-opened) {
     /* The placeholder label sits bottom right, clear of the heading, the chip and the action. */
     .image-tile-media > .image-placeholder { @apply items-end justify-end text-right text-3 wrap-break-word; padding-left: 66%; }
     /* The scrim is required: white text never sits on a bare photo. */
-    .image-tile-media::before, .image-tile-media::after { @apply absolute inset-0 from-tmx-primary-black/60 via-transparent to-transparent; content: ''; }
+    .image-tile-media::before, .image-tile-media::after { @apply absolute inset-0 from-black/60 via-transparent to-transparent; content: ''; }
     .image-tile-media::before { @apply bg-gradient-to-br; }
     .image-tile-media::after { @apply bg-gradient-to-tr; }
     .image-tile-body { @apply flex flex-col items-start gap-3; }
@@ -2533,13 +2530,16 @@ body:has(.sidebar-main .filters-opened) {
     @container (width >= 40rem) {
         .image-tile-content { @apply min-h-96 p-8; }
     }
+    @container (width >= 56rem) {
+        .image-tile-content { @apply p-10; }
+    }
 }
 
 @layer components {
     /* components/info-disclosure.html: the (i) toggle and the inline panel it opens. From PR #277 (product-page.css, scoped
        to .product-info-main there); move to the sync once merged. */
     /* Grey at rest; green on hover, press and while open. ::after widens the tap target to 44px without moving the icon. */
-    .info-toggle { @apply relative grid place-items-center rounded-full text-tmx-neutral-grey transition-colors motion-reduce:transition-none; }
+    .info-toggle { @apply relative grid place-items-center rounded-full text-stone-600 transition-colors motion-reduce:transition-none; }
     .info-toggle::after { content: ""; position: absolute; inset: min(0px, (100% - 44px) / 2); }
     .info-toggle:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     .info-toggle:active, .info-toggle[aria-expanded="true"] { @apply text-tmx-primary-green; }
@@ -2561,12 +2561,12 @@ body:has(.sidebar-main .filters-opened) {
     .price-info { @apply basis-full; }
 
     /* The buy box's small print: CMS text and tables inside a panel, and the second line of a buy-box row. */
-    .buy-box-copy { @apply text-3.5 wrap-break-word text-tmx-neutral-grey; }
+    .buy-box-copy { @apply text-3.5 wrap-break-word text-stone-600; }
     /* Plain descendant selectors: the build drops the space before a leading :where()/:is() (".x :is(…)" compiles to
        ".x:is(…)"), so those rules never matched. */
     .buy-box-copy p + p, .buy-box-copy p + table, .buy-box-copy table + p { @apply mt-2; }
     .buy-box-copy table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
-    .buy-box-copy th, .buy-box-copy td { @apply border-b border-tmx-neutral-lightGrey py-1 pr-4 text-left align-top; }
+    .buy-box-copy th, .buy-box-copy td { @apply border-b border-stone-200 py-1 pr-4 text-left align-top; }
     .buy-box-copy th { @apply font-semibold text-tmx-primary-green; }
 }
 
@@ -2575,7 +2575,7 @@ body:has(.sidebar-main .filters-opened) {
     .intro-link-card { @apply relative flex overflow-hidden rounded-2 border-2 border-r-0 border-tmx-secondary-sand bg-tmx-secondary-beige; }
     .intro-link-card:has(.intro-link-card-link:focus-visible) { @apply ring-4 ring-form-input/50; }
     /* min-w-0 lets a long title wrap instead of pushing the photo past the card edge. */
-    .intro-link-card-body { @apply flex min-w-0 grow flex-col justify-center gap-3 p-6; }
+    .intro-link-card-body { @apply flex min-w-0 grow flex-col justify-center gap-3 p-4; }
     /* The theme's size: 16px, 20px from lg. */
     .intro-link-card-title { @apply text-4 font-bold wrap-break-word text-body lg:text-5; }
     /* Green at rest; #8BA407 on hover only, it is 2.7:1 on beige. The ::after stretches the link over the card. */
@@ -2590,7 +2590,7 @@ body:has(.sidebar-main .filters-opened) {
 
     /* components/link-card.html: the upsell link card (Figma ui_card_c_upsell): white, a 1px #E3E3E3 outline, text left,
        a 140px photo flush right at full card height, at least 108px tall. The 36rem cap is the sheet's max-w-xl. */
-    .upsell-link-card { @apply relative flex min-h-27 w-full items-stretch overflow-clip rounded-2 border border-tmx-neutral-lightGrey bg-white transition-colors duration-100 ease-out motion-reduce:transition-none; container-type: inline-size; }
+    .upsell-link-card { @apply relative flex min-h-27 w-full items-stretch overflow-clip rounded-2 border border-stone-200 bg-white transition-colors duration-100 ease-out motion-reduce:transition-none; container-type: inline-size; }
     /* ui_card_c_upsell-on-surface: on a beige or sand band, no outline. */
     .upsell-link-card-on-surface { @apply border-0; }
     @media (hover: hover) and (pointer: fine) {
@@ -2604,9 +2604,7 @@ body:has(.sidebar-main .filters-opened) {
     .upsell-link-card-body { @apply flex min-w-0 flex-1 flex-col justify-center gap-1 p-4; }
     /* The title is the link: olive, bold, the underline only on hover; its ::after makes the whole card the hit area. */
     .upsell-link-card-link { @apply wrap-break-word text-3.5 leading-5 font-bold text-link-text underline decoration-transparent underline-offset-2 after:absolute after:inset-0 focus-visible:outline-none; }
-    /* From 30rem of card width: 20px padding and a 15/22 title. */
     @container (width >= 30rem) {
-        .upsell-link-card-body { @apply p-5; }
         .upsell-link-card-link { @apply text-3.75 leading-5.5; }
     }
     .upsell-link-card-text { @apply wrap-break-word text-3.5 leading-5 text-body/90; }
@@ -2633,7 +2631,7 @@ body:has(.sidebar-main .filters-opened) {
     .list-points .list-text { @apply text-3.5 font-normal; }
     .list-points > li::before { @apply flex size-5 shrink-0 items-center justify-center rounded-full text-3.5 leading-none font-bold text-white; }
     .list-points-plus::before { @apply bg-tmx-primary-lighterGreen; content: '+'; }
-    .list-points-minus::before { @apply bg-tmx-neutral-grey; content: '\2212'; }
+    .list-points-minus::before { @apply bg-stone-500; content: '\2212'; }
 }
 
 @layer components {
@@ -2641,7 +2639,7 @@ body:has(.sidebar-main .filters-opened) {
        this is the Figma version: p-4, gap-3, 14px on a 20px line at 90% opacity, rounded-1, no margin.
        Color variant: a status tint, the status-strong text and the status icon. Outline variant: no fill, a 1px light-grey
        border, neutral-text copy, the icon keeps its status colour. The base without a status is the neutral one. */
-    .alert { @apply flex w-full items-start gap-3 rounded-1 bg-tmx-neutral-lightestGrey p-4 text-3.5 leading-5 font-normal text-tmx-primary-black; }
+    .alert { @apply flex w-full items-start gap-3 rounded-1 bg-stone-50 p-4 text-3.5 leading-5 font-normal text-tmx-primary-black; }
     .alert > svg { @apply size-5 shrink-0; }
     .alert > span { @apply min-w-0 grow opacity-90; }
     .alert a { @apply underline; }
@@ -2654,7 +2652,7 @@ body:has(.sidebar-main .filters-opened) {
     .alert-error { @apply bg-tmx-status-error-subtle text-tmx-status-error-strong; }
     .alert-error > svg { @apply text-tmx-status-error; }
     /* After the statuses, so it wins on fill and text colour. */
-    .alert-outline { @apply border border-tmx-neutral-lightGrey bg-transparent text-tmx-status-neutral-text; }
+    .alert-outline { @apply border border-stone-200 bg-transparent text-stone-700; }
 }
 
 @layer components {
@@ -2662,14 +2660,14 @@ body:has(.sidebar-main .filters-opened) {
        container breakpoints equal Figma's (xs below 672px, sm from @2xl, lg from @5xl = 1024px). A query measures the
        content box, so the backdrop has no inline padding (it would shift each breakpoint by 32px): the modal keeps its
        16px side margin itself (Figma xs: 328px in a 360px screen) and shrinks from its Figma width to fit. */
-    .modal-backdrop { @apply @container relative flex items-center justify-center bg-tmx-primary-black/40 py-12; }
+    .modal-backdrop { @apply @container relative flex items-center justify-center bg-black/40 py-12; }
     .modal { @apply mx-4 flex min-w-0 shrink grow-0 basis-148 flex-col overflow-hidden rounded-3 bg-white shadow-xl @5xl:basis-200; }
     .modal-body { @apply flex flex-col items-center gap-4 bg-white p-8 text-center @5xl:flex-row @5xl:items-start @5xl:gap-6 @5xl:text-left; }
     .modal-icon { @apply size-17 shrink-0 text-tmx-primary-yellow; }
     .modal-message { @apply flex w-full flex-col gap-2 @5xl:flex-1; }
     .modal-title { @apply text-5 leading-7 font-semibold text-tmx-primary-black; }
-    .modal-text { @apply text-3.75 leading-5.5 text-tmx-neutral-grey; }
-    .modal-actions { @apply flex flex-col gap-3 bg-tmx-neutral-lightestGrey px-6 py-4 @2xl:flex-row @2xl:justify-end; }
+    .modal-text { @apply text-3.75 leading-5.5 text-stone-600; }
+    .modal-actions { @apply flex flex-col gap-3 bg-stone-50 px-6 py-4 @2xl:flex-row @2xl:justify-end; }
     .modal-actions > .button { @apply w-full @2xl:w-auto @2xl:flex-1 @5xl:flex-none; }
 }
 
@@ -2684,15 +2682,15 @@ body:has(.sidebar-main .filters-opened) {
     .pagination-count { @apply lg:w-45; }
     /* Figma draws the strokes inside the box: the padding gives up the border's width, so every page is 42px high
        and the arrows 44px square. */
-    .pagination-page { @apply flex items-center justify-center rounded-1 border border-tmx-neutral-lightGrey px-4.75 py-2.25 text-3.75 leading-5.5 font-bold text-tmx-neutral-grey; }
+    .pagination-page { @apply flex items-center justify-center rounded-1 border border-stone-200 px-4.75 py-2.25 text-3.75 leading-5.5 font-bold text-stone-600; }
     .pagination-page[aria-current='page'] { @apply border-2 border-tmx-primary-lighterGreen bg-tmx-primary-lighterGreenSubtle px-4.5 py-2 text-tmx-primary-green; }
-    .pagination-arrow { @apply flex items-center justify-center rounded-1 border border-tmx-neutral-lightGrey p-2.25 text-tmx-neutral-grey; }
+    .pagination-arrow { @apply flex items-center justify-center rounded-1 border border-stone-200 p-2.25 text-stone-600; }
     .pagination-arrow[aria-disabled='true'] { @apply opacity-50; }
     .pagination-arrow > svg { @apply size-6; }
     :is(.pagination-page, .pagination-arrow):focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     .pagination-limiter { @apply flex items-baseline justify-end gap-4 lg:w-45; }
     .pagination-limiter-field { @apply relative w-20; }
-    .pagination-limiter-select { @apply block w-full appearance-none rounded-1 border border-tmx-neutral-lightGrey bg-white bg-none py-2.25 pr-10.25 pl-3.25 text-3.75 leading-5.5 text-tmx-primary-green focus:border-form-input-focus focus:ring-4 focus:ring-form-input/50; }
+    .pagination-limiter-select { @apply block w-full appearance-none rounded-1 border border-stone-200 bg-white bg-none py-2.25 pr-10.25 pl-3.25 text-3.75 leading-5.5 text-tmx-primary-green focus:border-form-input-focus focus:ring-4 focus:ring-form-input/50; }
     /* Narrower than a phone (a sidebar or a gallery frame): tighter pages and gaps, the arrows stay 44px. */
     @container (width < 21rem) {
         .pagination-list { @apply gap-1; }
@@ -2717,7 +2715,7 @@ body:has(.sidebar-main .filters-opened) {
     .pdp-gallery-thumb[aria-current="true"] { @apply border-tmx-primary-green; }
     .pdp-gallery-thumb > .image-placeholder { @apply p-1 text-2.5; }
     /* A stand-in line for a part that has its own sheet (the comment above it names the block). */
-    .pdp-slot { @apply rounded-1 border border-dashed border-stone-300 p-3 text-3.5 text-tmx-neutral-grey; }
+    .pdp-slot { @apply rounded-1 border border-dashed border-stone-300 p-3 text-3.5 text-stone-600; }
 
     /* Sticky buy bar (v14): white, docked full width at the bottom below 1360px, floating bottom-centre from 1360px with
        8px corners and the floating shadow, narrow enough to clear the chatbot (right) and the store switcher (left). One
@@ -2763,8 +2761,8 @@ body:has(.sidebar-main .filters-opened) {
     .pdp-section-toggle { @apply flex w-full items-center gap-3 py-4.5 text-left focus:outline-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tmx-primary-green; }
     .pdp-section-toggle-text { @apply flex min-w-0 flex-1 flex-col gap-0.5; }
     .pdp-section-toggle-title { @apply text-4.5 leading-snug font-black; }
-    .pdp-section-summary { @apply truncate text-3.5 font-normal text-tmx-neutral-grey; }
-    .pdp-section-toggle-icon { @apply size-6 flex-none text-tmx-neutral-grey; }
+    .pdp-section-summary { @apply truncate text-3.5 font-normal text-stone-600; }
+    .pdp-section-toggle-icon { @apply size-6 flex-none text-stone-600; }
     .pdp-section-toggle[aria-expanded="true"] .pdp-section-toggle-bar { @apply hidden; }
     .pdp-section-title { @apply max-md:hidden; }
     .pdp-section-content { @apply flex flex-col gap-8; }
@@ -2794,7 +2792,7 @@ body:has(.sidebar-main .filters-opened) {
        container breakpoint equals Figma's (sm below 1024px, lg from @5xl). A query measures the content box, so the
        backdrop has no inline padding (it would shift the breakpoint by 32px): the pop-up keeps its 16px side margin
        itself and shrinks from its Figma width to fit. */
-    .popup-backdrop { @apply @container relative flex items-center justify-center bg-tmx-primary-black/40 py-12; }
+    .popup-backdrop { @apply @container relative flex items-center justify-center bg-black/40 py-12; }
     .popup { @apply relative mx-4 flex min-w-0 shrink grow-0 basis-148 flex-col overflow-hidden rounded-2 bg-white shadow-xl @5xl:basis-220 @5xl:flex-row; }
     /* Figma sm: a 592×256 photo. Fixed at 256px it fills two thirds of a phone, so the photo is 16:9 up to Figma's 256px. */
     .popup-media { @apply aspect-video max-h-64 shrink-0 @5xl:aspect-auto @5xl:max-h-none @5xl:w-75; }
@@ -2803,7 +2801,7 @@ body:has(.sidebar-main .filters-opened) {
     .popup-message { @apply mb-4 flex flex-col gap-2 text-center @5xl:text-left; }
     /* Figma has no xs: in a phone-wide pop-up (below @md, 448px) the title is 24/32, Figma's 30/36 (text-7) from there. */
     .popup-title { @apply text-6 leading-8 font-semibold wrap-break-word text-tmx-primary-black @md:text-7 @md:leading-9; }
-    .popup-text { @apply text-3.75 leading-5.5 text-tmx-neutral-grey; }
+    .popup-text { @apply text-3.75 leading-5.5 text-stone-600; }
     .popup-actions { @apply flex justify-end; }
     .popup-actions > .button { @apply w-full @5xl:w-auto; }
     /* The close sits flush in the pop-up's top-right corner, so the pop-up's overflow clips that corner. Figma's 40px
@@ -2883,7 +2881,7 @@ body:has(.sidebar-main .filters-opened) {
     /* components/review-card.html: the rating summary pill above the review cards. The radius is half the one-line
        height (20px), not rounded-full: one line is a pill, and a summary that wraps on a phone becomes a rounded box
        instead of an oval. The stars and the score stay together; the review count wraps under them. */
-    .review-summary { @apply inline-flex w-fit flex-wrap items-center gap-x-2 gap-y-1 rounded-5 border border-tmx-neutral-lightGrey bg-white px-4 py-2 text-3.5 text-body; }
+    .review-summary { @apply inline-flex w-fit flex-wrap items-center gap-x-2 gap-y-1 rounded-5 border border-stone-200 bg-white px-4 py-2 text-3.5 text-body; }
     .review-summary-rating { @apply inline-flex items-center gap-2 whitespace-nowrap; }
     .review-summary-score { @apply text-4 font-bold; }
     /* Five stars as a mask on an empty span: green up to --review-stars-fill, light grey after it.
@@ -2891,7 +2889,7 @@ body:has(.sidebar-main .filters-opened) {
     .review-stars {
         @apply block h-4 w-20 shrink-0;
         --review-stars-fill: 100%;
-        background: linear-gradient(to right, var(--color-tmx-primary-green) var(--review-stars-fill), var(--color-tmx-neutral-lightGrey) var(--review-stars-fill));
+        background: linear-gradient(to right, var(--color-tmx-primary-green) var(--review-stars-fill), var(--color-stone-200) var(--review-stars-fill));
         mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'><path id='s' d='M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401Z'/><use href='%23s' x='20'/><use href='%23s' x='40'/><use href='%23s' x='60'/><use href='%23s' x='80'/></svg>") center / 100% 100% no-repeat;
     }
     /* A rating under five, in half stars (each star is 20% of the row). */
@@ -2905,7 +2903,7 @@ body:has(.sidebar-main .filters-opened) {
     .review-stars-1 { --review-stars-fill: 20%; }
     /* A repeated card: outlined on white. The padding follows the card's own width (a percentage of its grid cell):
        16px in a phone-wide card, growing to 24px at 480px. */
-    .review-card { @apply flex flex-col gap-3 rounded-2 border border-tmx-neutral-lightGrey bg-white wrap-break-word; padding: clamp(1rem, 5%, 1.5rem); }
+    .review-card { @apply flex flex-col gap-3 rounded-2 border border-stone-200 bg-white wrap-break-word; padding: clamp(1rem, 5%, 1.5rem); }
     .review-card-title { @apply text-4 font-semibold text-body; }
     .review-card-text { @apply text-3.75 text-body; }
     .review-card-author { @apply mt-auto text-3.5 text-stone-600; }
@@ -2939,7 +2937,7 @@ body:has(.sidebar-main .filters-opened) {
         }
     }
     /* 52px tall, 14px semibold grey; hover turns the text green. */
-    .section-nav-link { @apply relative flex h-13 items-center text-3.5 font-semibold whitespace-nowrap text-tmx-neutral-grey no-underline transition-colors duration-100 ease-out motion-reduce:transition-none; }
+    .section-nav-link { @apply relative flex h-13 items-center text-3.5 font-semibold whitespace-nowrap text-stone-600 no-underline transition-colors duration-100 ease-out motion-reduce:transition-none; }
     @media (hover: hover) and (pointer: fine) {
         .section-nav-link:hover { @apply text-tmx-primary-green; }
     }
@@ -2955,7 +2953,7 @@ body:has(.sidebar-main .filters-opened) {
        An item is a button; hover, the open item (aria-expanded="true") and the pressed item get a light green box on the
        label, never orange. The open item shows a white caret pointing into the panel. */
     .shell-menu-item { @apply relative flex items-center py-4 text-base font-semibold text-menu focus-visible:outline-hidden xl:py-2; }
-    .shell-menu-item::after { @apply absolute bottom-0 left-1/2 hidden -translate-x-1/2 border-x-8 border-b-8 border-x-transparent border-b-tmx-neutral-white; content: ''; }
+    .shell-menu-item::after { @apply absolute bottom-0 left-1/2 hidden -translate-x-1/2 border-x-8 border-b-8 border-x-transparent border-b-white; content: ''; }
     .shell-menu-item[aria-expanded="true"]::after { @apply block; }
     .shell-menu-item-label { @apply rounded-sm px-3 py-1 transition-colors duration-200; }
     .shell-menu-item[aria-expanded="true"] > .shell-menu-item-label { @apply bg-tmx-primary-green/5; }
@@ -2965,19 +2963,19 @@ body:has(.sidebar-main .filters-opened) {
     .shell-menu-item:active > .shell-menu-item-label { @apply bg-tmx-primary-green/10; }
     .shell-menu-item:focus-visible > .shell-menu-item-label { @apply outline-2 outline-offset-2 outline-current; }
     /* The open panel: white, full width under the strip, over the page. */
-    .shell-menu-panel { @apply absolute inset-x-0 top-full z-20 bg-tmx-neutral-white; }
+    .shell-menu-panel { @apply absolute inset-x-0 top-full z-20 bg-white; }
     .shell-menu-group-title { @apply mb-1 text-4 font-semibold text-menu; }
-    .shell-menu-link { @apply block py-0.5 text-3.75 leading-6 text-tmx-neutral-grey hover:text-menu hover:underline active:opacity-70; }
-    .shell-menu-link-subtitle { @apply block text-3.5 leading-5 text-tmx-neutral-grey; }
+    .shell-menu-link { @apply block py-0.5 text-3.75 leading-6 text-stone-600 hover:text-menu hover:underline active:opacity-70; }
+    .shell-menu-link-subtitle { @apply block text-3.5 leading-5 text-stone-600; }
     .shell-menu-tile { @apply block active:opacity-70; }
     .shell-menu-tile-media { @apply aspect-video w-full rounded-2 object-cover; }
     .shell-menu-tile-title { @apply mt-4 text-4 font-semibold text-menu; }
     @media (hover: hover) and (pointer: fine) {
         .shell-menu-tile:hover .shell-menu-tile-title { @apply underline; }
     }
-    .shell-menu-tile-text { @apply mt-1 text-3.75 leading-5 text-tmx-neutral-grey; }
+    .shell-menu-tile-text { @apply mt-1 text-3.75 leading-5 text-stone-600; }
     /* Dims the page under the open panel; it sits under the header's stacking context, so the bars stay bright. */
-    .shell-menu-scrim { @apply fixed inset-0 -z-10 bg-tmx-primary-black/20; }
+    .shell-menu-scrim { @apply fixed inset-0 -z-10 bg-black/20; }
 
     /* components/shell.html → shell-menu-mobile: the mega menu's full-height drawer, after header/mega-menu/mobile.phtml.
        A <dialog> opened with showModal(): green header row, sand title bar (the title, or a back button once drilled in),
@@ -2985,14 +2983,14 @@ body:has(.sidebar-main .filters-opened) {
     .shell-drawer { @apply m-0 h-dvh max-h-none w-full max-w-none flex-col bg-transparent p-0 backdrop:bg-transparent open:flex; }
     .shell-drawer-header { @apply h-15 shrink-0 bg-header py-2; }
     /* The header's Menu, Sluiten and cart: 24px icons on a phone, so the hit area reaches 10px past them (44px tall). */
-    .shell-drawer-action { @apply relative flex items-center gap-x-2 text-3.75 font-semibold text-tmx-neutral-white after:absolute after:-inset-2.5 active:opacity-70; }
+    .shell-drawer-action { @apply relative flex items-center gap-x-2 text-3.75 font-semibold text-white after:absolute after:-inset-2.5 active:opacity-70; }
     .shell-drawer-bar { @apply flex h-15 shrink-0 items-center gap-x-4 bg-menu px-4; }
     .shell-drawer-title { @apply flex min-w-0 flex-1 select-none items-center gap-x-3 text-left text-4 font-semibold leading-5 text-menu; }
     button.shell-drawer-title { @apply active:opacity-70; }
     .shell-drawer-body { @apply relative flex-1 overflow-y-auto overscroll-contain bg-menu-mobile; }
     .shell-drawer-row { @apply relative flex w-full select-none items-center justify-between gap-x-4 px-4 py-3 text-left text-3.75 leading-6 text-menu active:bg-tmx-primary-green/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current; }
-    .shell-drawer-row::after { @apply absolute inset-x-4 bottom-0 h-px bg-tmx-neutral-lightGrey; content: ''; }
-    .shell-drawer-row-subtitle { @apply block text-tmx-neutral-grey; }
+    .shell-drawer-row::after { @apply absolute inset-x-4 bottom-0 h-px bg-stone-200; content: ''; }
+    .shell-drawer-row-subtitle { @apply block text-stone-600; }
     .shell-drawer-tile { @apply block active:opacity-70; }
     .shell-drawer-tile-title { @apply mt-2 text-3.75 font-semibold leading-5 text-menu; }
     /* Two tiles side by side are ~150px wide on a phone: the stand-in's text shrinks and clips, so the tile stays 16:9. */
@@ -3015,14 +3013,14 @@ body:has(.sidebar-main .filters-opened) {
     /* A size axis: label, then a field-like button that opens the list of siblings with their prices. */
     .sibling-switcher-field { @apply flex min-w-0 flex-col gap-1.5; container-type: inline-size; }
     .sibling-switcher-label { @apply text-3.5 font-semibold text-tmx-primary-green; }
-    .sibling-switcher-button { @apply flex min-h-12 w-full grow items-center justify-between gap-2 rounded-1 border border-tmx-neutral-mediumGrey bg-white py-2 pr-3.5 pl-4 text-left text-4 font-semibold text-tmx-primary-green active:bg-tmx-neutral-lightGrey; }
+    .sibling-switcher-button { @apply flex min-h-12 w-full grow items-center justify-between gap-2 rounded-1 border border-stone-500 bg-white py-2 pr-3.5 pl-4 text-left text-4 font-semibold text-tmx-primary-green active:bg-stone-200; }
     /* Half a phone-wide buy box (under 10rem a field): tighter padding and a 15px value, so a value such as
        "6,06 m" or "Polycarbonaat" keeps its line. The field is the size container. */
     @container (width < 10rem) {
         .sibling-switcher-button { @apply gap-1 pr-2 pl-3 text-3.75; }
     }
     @media (hover: hover) and (pointer: fine) {
-        .sibling-switcher-button:hover { @apply bg-tmx-neutral-lightestGrey; }
+        .sibling-switcher-button:hover { @apply bg-stone-50; }
     }
     /* Open: the theme keys on :popover-open; data-open shows the same state in a static sheet. */
     .sibling-switcher-field:has(:popover-open) .sibling-switcher-button,
@@ -3041,7 +3039,7 @@ body:has(.sidebar-main .filters-opened) {
     [data-loading] > * > .sibling-switcher-spinner { @apply block; }
 
     /* The list: a popover under the button (anchor positioning), centred where the browser lacks it. */
-    .sibling-switcher-options { @apply max-h-84 overflow-auto overscroll-contain rounded-2 border border-tmx-neutral-lightGrey bg-white p-1.5 text-tmx-primary-green shadow-lg; width: min(20rem, 100vw - 2rem); }
+    .sibling-switcher-options { @apply max-h-84 overflow-auto overscroll-contain rounded-2 border border-stone-200 bg-white p-1.5 text-tmx-primary-green shadow-lg; width: min(20rem, 100vw - 2rem); }
     @supports (position-area: block-end) {
         .sibling-switcher-options[popover] {
             inset: auto;
@@ -3062,9 +3060,9 @@ body:has(.sidebar-main .filters-opened) {
     /* A static sheet's open state: the list hangs under the field like the anchored popover, over what follows. */
     .sibling-switcher-field[data-open] { @apply relative; }
     .sibling-switcher-field[data-open] > .sibling-switcher-options { @apply absolute top-full z-20 mt-1.5 w-max min-w-full; max-width: min(20rem, 100vw - 2rem); }
-    .sibling-switcher-option { @apply grid min-h-11 items-center gap-2 rounded-1 py-1.5 pr-3 pl-2 text-3.75 tabular-nums no-underline focus-visible:bg-tmx-neutral-lightestGrey active:bg-tmx-neutral-lightGrey; grid-template-columns: 1.25rem 1fr auto; }
+    .sibling-switcher-option { @apply grid min-h-11 items-center gap-2 rounded-1 py-1.5 pr-3 pl-2 text-3.75 tabular-nums no-underline focus-visible:bg-stone-50 active:bg-stone-200; grid-template-columns: 1.25rem 1fr auto; }
     @media (hover: hover) and (pointer: fine) {
-        .sibling-switcher-option:hover { @apply bg-tmx-neutral-lightestGrey; }
+        .sibling-switcher-option:hover { @apply bg-stone-50; }
     }
     .sibling-switcher-option[aria-current] { @apply font-bold; }
     .sibling-switcher-check { @apply invisible size-4 justify-self-center; }
@@ -3080,12 +3078,12 @@ body:has(.sidebar-main .filters-opened) {
     .sibling-switcher-swatches { @apply -ms-1 flex flex-wrap gap-1; }
     /* A 44px link around a 36px dot; the dot draws the ring. The link keeps a transparent outline for forced colours. */
     .sibling-switcher-swatch { @apply grid size-11 place-items-center rounded-full focus-visible:outline-transparent; }
-    .sibling-switcher-swatch-dot { @apply size-9 rounded-full border border-tmx-neutral-mediumGrey outline-2 outline-offset-3 outline-transparent; }
+    .sibling-switcher-swatch-dot { @apply size-9 rounded-full border border-stone-500 outline-2 outline-offset-3 outline-transparent; }
     @media (hover: hover) and (pointer: fine) {
-        .sibling-switcher-swatch:hover .sibling-switcher-swatch-dot { @apply outline-tmx-neutral-mediumGrey; }
+        .sibling-switcher-swatch:hover .sibling-switcher-swatch-dot { @apply outline-stone-500; }
     }
     .sibling-switcher-swatch[aria-current] .sibling-switcher-swatch-dot { @apply outline-tmx-primary-green; }
-    .sibling-switcher-swatch:focus-visible .sibling-switcher-swatch-dot { @apply ring-7 ring-tmx-neutral-grey/50 outline-tmx-primary-green; }
+    .sibling-switcher-swatch:focus-visible .sibling-switcher-swatch-dot { @apply ring-7 ring-stone-500/50 outline-tmx-primary-green; }
     .sibling-switcher-swatch:active .sibling-switcher-swatch-dot { @apply scale-95; }
     @media (prefers-reduced-motion: no-preference) {
         .sibling-switcher-swatch-dot { transition: outline-color 150ms ease-out, scale 150ms ease-out; }
@@ -3111,9 +3109,9 @@ body:has(.sidebar-main .filters-opened) {
     .compare-table-head { @apply flex flex-col items-center; }
     .compare-table-head > .image-placeholder, .compare-table-head > img { @apply w-full max-w-60 rounded-1 text-3 wrap-anywhere; }
     .compare-table-name { @apply mt-3 text-4 font-bold text-balance; }
-    .compare-table-sub { @apply mt-0.5 text-3 text-tmx-neutral-grey text-balance; }
+    .compare-table-sub { @apply mt-0.5 text-3 text-stone-600 text-balance; }
     /* The label column: grey 14px labels, left. It stays put on phones; its fill hides the columns scrolling beneath it. */
-    .compare-table .compare-table-label { @apply sticky left-0 z-10 w-32 max-w-32 bg-white pl-0 text-left text-3.5 leading-5 font-normal text-tmx-neutral-grey wrap-break-word max-md:border-r md:w-1/4 md:max-w-none; }
+    .compare-table .compare-table-label { @apply sticky left-0 z-10 w-32 max-w-32 bg-white pl-0 text-left text-3.5 leading-5 font-normal text-stone-600 wrap-break-word max-md:border-r md:w-1/4 md:max-w-none; }
     .compare-table thead .compare-table-label { @apply align-middle text-body; }
     /* The label column also covers the strip above the table, where the badge pokes out when it scrolls beneath. */
     .compare-table thead .compare-table-label::before { @apply absolute inset-x-0 bottom-full h-4 bg-inherit; content: ''; }
@@ -3123,20 +3121,20 @@ body:has(.sidebar-main .filters-opened) {
     .compare-table-intro-top { @apply font-bold md:hidden; }
     .compare-table .compare-table-group > :is(th, td) { @apply border-t-0 pt-7 pb-2 text-left text-4 font-bold text-body; }
     /* Values compared with the current column: equal ones step back in grey and regular weight. */
-    .compare-table .compare-table-same { @apply font-normal text-tmx-neutral-grey; }
+    .compare-table .compare-table-same { @apply font-normal text-stone-600; }
     .compare-table .compare-table-diff { @apply font-bold; }
     .compare-table .compare-table-price { @apply text-4 font-black; }
     /* The links row: a link per other product; the current column names itself. */
     .compare-table .compare-table-links > :is(th, td) { @apply pt-4 pb-5 font-normal; }
     .compare-table-link { @apply text-3.5 font-semibold text-link-text underline underline-offset-2 hover:text-link-textHover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tmx-primary-green; }
-    .compare-table-here { @apply text-3.5 font-semibold text-tmx-neutral-grey; }
+    .compare-table-here { @apply text-3.5 font-semibold text-stone-600; }
     /* The current product's column: a 2px orange frame from the header to the links row, the flat badge centred on its
        top edge. */
     .compare-table .compare-table-current { @apply border-x-2 border-x-tmx-primary-orange; }
     .compare-table thead .compare-table-current { @apply rounded-t-2 border-t-2 border-tmx-primary-orange; }
     .compare-table tbody:last-child tr:last-child .compare-table-current { @apply rounded-b-2 border-b-2 border-b-tmx-primary-orange; }
     .compare-table-badge { @apply absolute -top-3.25 left-1/2 z-1 w-max -translate-x-1/2 rounded-1 bg-tmx-primary-orange px-2 py-0.5 text-3.5 font-black whitespace-nowrap text-white; }
-    .compare-table-foot { @apply max-w-prose text-3.5 text-tmx-neutral-grey; }
+    .compare-table-foot { @apply max-w-prose text-3.5 text-stone-600; }
 
     /* compare-table-stack, for two or three products (v14): below md every column stays in view. Each label becomes a
        full-width line above its values; the label lines draw the current (first) column's orange frame as a background,
@@ -3181,7 +3179,7 @@ body:has(.sidebar-main .filters-opened) {
     /* pdp-cro-prototype-v14.html (VideoBlock, PlItem), 2026-12-07 */
     /* From lg the player takes 8 columns and the list 4; below lg the list follows the player. */
         .video-playlist { @apply grid gap-4 lg:grid-cols-12 lg:gap-8; }
-        .video-player { @apply relative aspect-video overflow-hidden rounded-2 bg-tmx-primary-black lg:col-span-8; }
+        .video-player { @apply relative aspect-video overflow-hidden rounded-2 bg-black lg:col-span-8; }
         .video-player-poster { @apply absolute inset-0 size-full object-cover transition-transform duration-300 ease-out motion-reduce:transition-none; }
         .video-player:hover .video-player-poster { @apply scale-[1.015]; }
         .video-player > iframe { @apply absolute inset-0 size-full border-0; }
@@ -3203,7 +3201,7 @@ body:has(.sidebar-main .filters-opened) {
         .video-playlist-item[aria-current="true"] .video-playlist-badge { @apply hidden; }
         .video-playlist-text { @apply flex min-w-0 flex-col items-start gap-1; }
         .video-playlist-title { @apply leading-snug font-bold; }
-        .video-playlist-line { @apply text-3.5 text-tmx-neutral-grey; }
+        .video-playlist-line { @apply text-3.5 text-stone-600; }
         .video-playlist-now { @apply hidden h-5.5 items-center rounded-full border border-current bg-white px-2 text-3 leading-none font-bold; }
         .video-playlist-item[aria-current="true"] .video-playlist-line { @apply hidden; }
         .video-playlist-item[aria-current="true"] .video-playlist-now { @apply inline-flex; }
@@ -3227,6 +3225,7 @@ body:has(.sidebar-main .filters-opened) {
 [{ "key": "PDP", "name": "Glass Line Modern, 6,06 × 4 m", "tradeoff": "A filled example: real facts from the shop, generated stand-ins where it has none" }]
 </script>
 
+<!-- All variants share this frame. Use --shell for questions about the live menu or footer. -->
 <header class="relative z-40 bg-header text-white">
     <div class="container relative flex items-center gap-6 h-15">
         <button type="button" class="lg:hidden flex items-center gap-2 text-3 font-bold uppercase" aria-label="Menu">
@@ -3303,7 +3302,7 @@ body:has(.sidebar-main .filters-opened) {
     </div>
 </nav>
 
-<main class="pb-28">
+<main>
 <section data-variant="PDP">
 <div class="product-info-main">
     <section class="pdp-intro" aria-label="Product">
@@ -3336,7 +3335,7 @@ body:has(.sidebar-main .filters-opened) {
 <a class="pdp-gallery-thumb" href="#montage" aria-label="Naar de montagevideo"><img src="https://www.tuinmaximaal.nl/media/wysiwyg/tm/nl-nl/afbeeldingen/Montageinformatie/Terrasoverkapping/Veranda_Installationvideo_Thumbnail.jpg" alt="" class="aspect-video w-full object-cover" decoding="async"></a>
 </div>
                 </div>
-                <div class="buy-box-wrapper rounded-2 bg-tmx-neutral-white p-4 md:p-6 lg:col-span-5 lg:p-8">
+                <div class="buy-box-wrapper rounded-2 bg-white p-4 md:p-6 lg:col-span-5 lg:p-8">
                     <div class="buy-box flex flex-col gap-6">
                         <!-- The buy box's content: `@pages/pdp.html#pdp-buy-box` (what is inside its .buy-box) -->
                         <div class="flex flex-col gap-3">
@@ -3409,7 +3408,7 @@ body:has(.sidebar-main .filters-opened) {
             <svg class="sibling-switcher-spinner" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle stroke-opacity=".35" cx="19" cy="19" r="16"/><path d="M35 19c0-8.84-7.16-16-16-16"/></svg>
         </p>
         <ul class="sibling-switcher-swatches" aria-labelledby="sibling-switcher-color-label">
-            <li><a href="https://www.tuinmaximaal.nl/moderne-terrasoverkapping-in-mat-antraciet-van-6-06-x-4-meter-met-glazen-dak" class="sibling-switcher-swatch" aria-current="page"><span class="sr-only">Mat antraciet (RAL 7016)</span><span class="sibling-switcher-swatch-dot bg-tmx-neutral-grey" aria-hidden="true"></span></a></li>
+            <li><a href="https://www.tuinmaximaal.nl/moderne-terrasoverkapping-in-mat-antraciet-van-6-06-x-4-meter-met-glazen-dak" class="sibling-switcher-swatch" aria-current="page"><span class="sr-only">Mat antraciet (RAL 7016)</span><span class="sibling-switcher-swatch-dot bg-[#383E42]" aria-hidden="true"></span></a></li>
             <li><a href="https://www.tuinmaximaal.nl/moderne-terrasoverkapping-in-mat-wit-van-6-06-x-4-meter-met-glazen-dak" class="sibling-switcher-swatch"><span class="sr-only">Mat wit (RAL 9016)</span><span class="sibling-switcher-swatch-dot bg-white" aria-hidden="true"></span></a></li>
             <li><a href="https://www.tuinmaximaal.nl/moderne-terrasoverkapping-in-mat-zwart-van-6-06-x-4-meter-met-glazen-dak" class="sibling-switcher-swatch"><span class="sr-only">Mat zwart (RAL 9005)</span><span class="sibling-switcher-swatch-dot bg-tmx-primary-black" aria-hidden="true"></span></a></li>
         </ul>
@@ -4174,15 +4173,15 @@ document.addEventListener('DOMContentLoaded', () => {
 </footer>
 
 <!-- ===== Prototype switcher: tool chrome, not part of the design. Keep it as is: ←/→ or 1–9 switch, ?variant= keeps the choice. ===== -->
-<div id="prototype-switcher" class="fixed inset-x-4 bottom-4 z-50 mx-auto w-fit max-w-full flex items-center gap-2 rounded-full bg-tmx-primary-black text-white shadow-arrow p-1.5 font-body">
-    <button type="button" data-step="-1" class="flex items-center justify-center size-11 shrink-0 rounded-full hover:bg-tmx-neutral-darkGrey focus:outline-hidden focus-visible:ring-4 focus-visible:ring-tmx-neutral-lightGrey" aria-label="Vorige variant">
+<div id="prototype-switcher" class="fixed inset-x-4 bottom-4 z-50 mx-auto w-fit max-w-full flex items-center gap-2 rounded-full bg-stone-900 text-white shadow-arrow p-1.5 font-body">
+    <button type="button" data-step="-1" class="flex items-center justify-center size-11 shrink-0 rounded-full hover:bg-stone-700 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-stone-300" aria-label="Vorige variant">
         <svg class="size-5" data-icon="mingcute:left-line" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m10.414 12l4.95 4.95c.422.481.381 1.233-.207 1.573c-.407.235-.868.139-1.207-.159l-5.657-5.657C8.114 12.503 8 12.278 8 12s.114-.503.293-.707l5.657-5.657c.204-.179.429-.293.707-.293c.927 0 1.281 1.053.707 1.707Z"/></svg>
     </button>
     <div class="min-w-0 px-2 text-center" aria-live="polite">
         <p data-label class="text-3.5 font-semibold"></p>
-        <p data-tradeoff class="text-3 text-tmx-neutral-lightGrey line-clamp-2 md:line-clamp-none"></p>
+        <p data-tradeoff class="text-3 text-stone-300 line-clamp-2 md:line-clamp-none"></p>
     </div>
-    <button type="button" data-step="1" class="flex items-center justify-center size-11 shrink-0 rounded-full hover:bg-tmx-neutral-darkGrey focus:outline-hidden focus-visible:ring-4 focus-visible:ring-tmx-neutral-lightGrey" aria-label="Volgende variant">
+    <button type="button" data-step="1" class="flex items-center justify-center size-11 shrink-0 rounded-full hover:bg-stone-700 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-stone-300" aria-label="Volgende variant">
         <svg class="size-5" data-icon="mingcute:right-line" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m13.586 12l-4.95-4.95c-.574-.654-.22-1.707.707-1.707c.278 0 .503.114.707.293l5.657 5.657c.179.204.293.429.293.707s-.114.503-.293.707l-5.657 5.657c-.339.298-.8.394-1.207.159c-.588-.34-.629-1.092-.207-1.573Z"/></svg>
     </button>
 </div>
@@ -4195,7 +4194,9 @@ document.addEventListener('DOMContentLoaded', () => {
         try { return new URL(location.href).searchParams.get('variant'); } catch { return null; }
     };
     let current = Math.max(0, variants.findIndex((v) => v.key.toUpperCase() === (readParam() || '').toUpperCase()));
+    // Reserve space for the fixed switcher so the last footer links stay reachable.
     if (variants.length < 2) bar.hidden = true;
+    else document.body.style.paddingBottom = '7rem';
 
     // Works for static sections and for sections a React root renders later.
     function show(index, updateUrl) {
