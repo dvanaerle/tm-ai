@@ -1,18 +1,19 @@
 <!-- The default page header, from Figma (Tuinmaximaal Design System, "UI Header" 2255:737): the orange notification bar,
-     a green bar, sand search and one USP below lg; the logo tab, search, shortcuts, menu bar and USP bar from lg. new-prototype.mjs inlines
-     each header/*.svg, so a prototype stays one file. -->
+     a green bar, sand search and one USP below lg; the logo tab, search, shortcuts, menu bar and USP bar from lg. Its icons
+     are Figma's, from the packs (data-icon names each); the logo, flag and USP marks are header/*.svg, which
+     new-prototype.mjs inlines, so a prototype stays one file. -->
 <header>
     <!-- Notification -->
     <a href="#" class="flex items-center justify-center gap-1 bg-tmx-primary-orange px-4 py-2 text-center text-3.5 font-semibold text-white">
         <span>Tot 10% korting op geselecteerde overkappingen en carports</span>
-        <img class="size-4 shrink-0" src="header/notification-chevron.svg" alt="" width="16" height="16">
+        <svg data-icon="heroicons-outline:chevron-right" class="size-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m9 5l7 7l-7 7"/></svg>
     </a>
 
     <!-- Main, sm: menu left, logo centred, language and cart right -->
     <div class="relative z-40 bg-tmx-primary-green text-white lg:hidden">
         <div class="relative flex h-15 items-center justify-between px-4">
             <button type="button" class="flex items-center gap-1.5 text-3 font-bold" aria-haspopup="dialog">
-                <img class="size-8" src="header/menu.svg" alt="" width="32" height="32">
+                <svg data-icon="heroicons:bars-3" class="size-8" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
                 MENU
             </button>
             <a href="#" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" aria-label="Tuinmaximaal, naar de startpagina">
@@ -21,22 +22,22 @@
             <div class="flex items-center gap-4">
                 <button type="button" class="flex items-center gap-1" aria-label="Taal: Nederlands">
                     <img class="size-5" src="header/flag-nl.svg" alt="" width="20" height="20">
-                    <img class="size-6" src="header/language-dropdown.svg" alt="" width="24" height="24">
+                    <svg data-icon="ri:arrow-drop-down-line" class="size-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m12 15l-4.243-4.242l1.415-1.414L12 12.172l2.828-2.828l1.415 1.414z"/></svg>
                 </button>
                 <a href="#" class="flex items-center" aria-label="Winkelwagen">
-                    <img class="size-6" src="header/cart.svg" alt="" width="24" height="24">
+                    <svg data-icon="mingcute:shopping-cart-2-line" class="size-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M15.741 21.966a1 1 0 0 1-.607-.466c-.439-.76.29-1.69 1.127-1.466c.254.068.475.238.607.466c.439.76-.29 1.69-1.127 1.466m-7 0a1 1 0 0 1-.607-.466c-.439-.76.29-1.69 1.127-1.466c.254.068.475.238.607.466c.438.76-.29 1.69-1.127 1.466m-.205-6.091l.264 1.119l.052.006H17.5c.755.05 1.269.802.866 1.5c-.186.322-.506.476-.866.5H8.796a2.05 2.05 0 0 1-1.949-1.55l-.52-2.25L4.2 5.98c-.04-.143-.07-.24-.15-.362a1.1 1.1 0 0 0-.27-.283L2.4 4.3c-.343-.294-.503-.737-.328-1.173a1 1 0 0 1 .535-.547c.342-.146.691-.077.993.12l1.416 1.062c.429.344.732.743.963 1.241L6 5h12.867c.254.009.503.05.74.144c.854.341 1.324 1.205 1.245 2.104l-.457 3.656c-.168 1.126-.651 2.14-1.461 2.947c-.831.829-1.929 1.291-3.085 1.415ZM6.488 7l1.594 6.906l7.572-.631a3.3 3.3 0 0 0 1.026-.264c.972-.444 1.573-1.346 1.734-2.384l.446-3.573l.001-.049Z"/></svg>
                 </a>
             </div>
         </div>
     </div>
     <!-- Container, sm: one USP and the search on sand -->
     <div class="grid justify-items-center gap-3 bg-tmx-secondary-sand px-4 py-3 lg:hidden">
-        <p class="flex items-center gap-2 text-3.5"><img class="size-5" src="header/usp-check.svg" alt="" width="20" height="20"><span>Alles <strong class="font-semibold">modulair</strong></span></p>
+        <p class="flex items-center gap-2 text-3.5"><svg data-icon="ri:checkbox-circle-fill" class="size-5 text-tmx-primary-lighterGreen" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10m5.457-12.543L11 15.914l-4.207-4.207l1.414-1.414L11 13.086l5.043-5.043z"/></svg><span>Alles <strong class="font-semibold">modulair</strong></span></p>
         <form class="w-full" role="search" action="#">
             <label class="sr-only" for="figma-search-sm">Zoeken</label>
             <div class="flex items-center gap-1.5 rounded-1 bg-white px-4 py-3">
                 <input class="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 shadow-none ring-0 outline-hidden text-3.5 font-medium placeholder:text-tmx-neutral-grey focus:outline-hidden" id="figma-search-sm" type="search" placeholder="Waar bent u naar opzoek?">
-                <img class="size-5 shrink-0" src="header/search-mobile.svg" alt="" width="20" height="20">
+                <svg data-icon="mingcute:mic-line" class="size-5 shrink-0 text-tmx-primary-green" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M11 19.932c-2.814-.369-5.273-2.204-6.378-4.831a8 8 0 0 1-.416-1.285c-.126-.545-.272-1.159.214-1.575a1.01 1.01 0 0 1 1.553.327c.104.217.139.606.183.796c.114.491.291.966.524 1.413A6.05 6.05 0 0 0 12 17.999a6.05 6.05 0 0 0 5.319-3.222c.234-.447.411-.922.524-1.413c.083-.355.078-.725.327-1.015a1.01 1.01 0 0 1 1.584.086c.286.418.145.929.04 1.381q-.154.66-.416 1.285c-1.105 2.627-3.564 4.462-6.378 4.831V21l-.034.259c-.226.842-1.396.996-1.832.241c-.101-.175-.121-.302-.134-.5Zm6-7.903c-.093 3.218-2.956 5.588-6.146 4.841a5.03 5.03 0 0 1-2.391-1.333C7.521 14.594 7.038 13.35 7 12.029V6.971c.038-1.321.521-2.565 1.463-3.508C11.042.884 15.481 1.88 16.71 5.314c.193.539.274 1.087.29 1.657Zm-5.351-8.007C10.084 4.203 9.044 5.496 9 7.029v4.942c.048 1.668 1.285 3.027 3 3.027s2.952-1.359 3-3.027V7.029c-.052-1.814-1.498-3.222-3.351-3.007"/></svg>
             </div>
         </form>
     </div>
@@ -51,27 +52,27 @@
                 <label class="sr-only" for="figma-search-lg">Zoeken</label>
                 <div class="flex items-center gap-1.5 rounded-1 bg-tmx-primary-darkGreen px-4 py-3">
                     <input class="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 shadow-none ring-0 outline-hidden text-3.5 font-medium text-white placeholder:text-white/60 focus:outline-hidden" id="figma-search-lg" type="search" placeholder="Waar bent u naar opzoek?">
-                    <img class="size-5 shrink-0" src="header/search.svg" alt="" width="20" height="20">
+                    <svg data-icon="mingcute:search-line" class="size-5 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m17.176 15.762l3.652 3.652c.359.41.405 1.01 0 1.414c-.404.405-1.004.359-1.414 0l-3.652-3.652c-1.145.85-2.399 1.459-3.814 1.702C5.871 19.921.72 14.327 2.272 8.355a8.5 8.5 0 0 1 1.979-3.618A8.55 8.55 0 0 1 7.68 2.478c6.112-2.146 12.292 3.095 11.198 9.47c-.243 1.415-.852 2.669-1.702 3.814M9.938 4.025a6.5 6.5 0 0 0-3.844 1.697a6.5 6.5 0 0 0-1.727 2.622c-1.558 4.436 2.021 9.03 6.695 8.631a6.5 6.5 0 0 0 3.844-1.697a6.5 6.5 0 0 0 1.727-2.622c1.558-4.436-2.021-9.03-6.695-8.631"/></svg>
                 </div>
             </form>
             <ul class="flex shrink-0 items-center gap-4 text-3.5 font-bold">
-                <li><a href="#" class="flex items-center gap-1.5"><img class="size-6" src="header/contact.svg" alt="" width="24" height="24">Klantenservice</a></li>
+                <li><a href="#" class="flex items-center gap-1.5"><svg data-icon="ri:customer-service-line" class="size-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M22 17.002a6 6 0 0 1-4.713 5.86l-.638-1.914A4 4 0 0 0 19.465 19H17a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h2.938a8.001 8.001 0 0 0-15.876 0H7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5C2 6.477 6.477 2 12 2s10 4.477 10 10zM20 17v-4h-3v4zM4 13v4h3v-4z"/></svg>Klantenservice</a></li>
                 <li class="h-5 w-px bg-white/30" aria-hidden="true"></li>
                 <li>
                     <a href="#" class="relative flex items-center gap-1">
-                        <img class="size-6" src="header/login.svg" alt="" width="24" height="24">Inloggen
+                        <svg data-icon="mingcute:user-2-line" class="size-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M16.582 14.032c2.562.297 4.345 2.403 4.418 4.939c.005.164.04 1.119-.046 1.487a2.02 2.02 0 0 1-1.072 1.344c-.301.147-.499.179-.825.198H4.943c-.745-.043-1.411-.435-1.745-1.118c-.284-.58-.216-1.298-.198-1.911l.032-.553c.297-2.562 2.403-4.345 4.939-4.418h8.058ZM5.006 19.994h13.988c.02-.539.051-1.144-.075-1.683c-.329-1.404-1.54-2.27-2.948-2.311H8.029c-1.408.041-2.619.907-2.948 2.311c-.126.539-.095 1.144-.075 1.683m7.576-17.962a5.03 5.03 0 0 1 2.955 1.431a5.03 5.03 0 0 1 1.333 2.391c.787 3.362-2.024 6.511-5.452 6.114a5.03 5.03 0 0 1-2.955-1.431A5.03 5.03 0 0 1 7.13 8.146c-.787-3.362 2.024-6.511 5.452-6.114m-.933 1.99a3 3 0 0 0-1.524.638c-2.339 1.876-.751 5.663 2.226 5.318a3 3 0 0 0 1.524-.638c2.339-1.876.751-5.663-2.226-5.318"/></svg>Inloggen
                         <span class="absolute top-0 left-4 size-2 rounded-full bg-header-login-loggedOut" aria-hidden="true"></span>
                     </a>
                 </li>
                 <li>
                     <button type="button" class="flex items-center gap-2" aria-label="Taal: Nederlands">
                         <img class="size-4" src="header/flag-nl.svg" alt="" width="16" height="16">
-                        <span class="flex items-center">NL<img class="size-6" src="header/language-dropdown.svg" alt="" width="24" height="24"></span>
+                        <span class="flex items-center">NL<svg data-icon="ri:arrow-drop-down-line" class="size-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m12 15l-4.243-4.242l1.415-1.414L12 12.172l2.828-2.828l1.415 1.414z"/></svg></span>
                     </button>
                 </li>
                 <li>
                     <a href="#" class="flex items-center" aria-label="Winkelwagen">
-                        <img class="size-6" src="header/cart.svg" alt="" width="24" height="24">
+                        <svg data-icon="mingcute:shopping-cart-2-line" class="size-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M15.741 21.966a1 1 0 0 1-.607-.466c-.439-.76.29-1.69 1.127-1.466c.254.068.475.238.607.466c.439.76-.29 1.69-1.127 1.466m-7 0a1 1 0 0 1-.607-.466c-.439-.76.29-1.69 1.127-1.466c.254.068.475.238.607.466c.438.76-.29 1.69-1.127 1.466m-.205-6.091l.264 1.119l.052.006H17.5c.755.05 1.269.802.866 1.5c-.186.322-.506.476-.866.5H8.796a2.05 2.05 0 0 1-1.949-1.55l-.52-2.25L4.2 5.98c-.04-.143-.07-.24-.15-.362a1.1 1.1 0 0 0-.27-.283L2.4 4.3c-.343-.294-.503-.737-.328-1.173a1 1 0 0 1 .535-.547c.342-.146.691-.077.993.12l1.416 1.062c.429.344.732.743.963 1.241L6 5h12.867c.254.009.503.05.74.144c.854.341 1.324 1.205 1.245 2.104l-.457 3.656c-.168 1.126-.651 2.14-1.461 2.947c-.831.829-1.929 1.291-3.085 1.415ZM6.488 7l1.594 6.906l7.572-.631a3.3 3.3 0 0 0 1.026-.264c.972-.444 1.573-1.346 1.734-2.384l.446-3.573l.001-.049Z"/></svg>
                     </a>
                 </li>
             </ul>
@@ -94,9 +95,9 @@
     <div class="hidden border-b border-tmx-secondary-sand bg-tmx-secondary-beige py-3 lg:block">
         <ul class="container flex items-center gap-6 text-3.5">
             <li class="flex items-center gap-2"><img class="h-9 w-auto -rotate-2" src="header/usp-laagste-prijs.svg" alt="" width="101" height="36"><span class="leading-4"><strong class="font-semibold">Laagste prijs</strong><br>garantie</span></li>
-            <li class="flex flex-1 items-center justify-center gap-2"><img class="size-5" src="header/usp-check.svg" alt="" width="20" height="20"><span>Alles <strong class="font-semibold">modulair</strong></span></li>
-            <li class="flex flex-1 items-center justify-center gap-2"><img class="size-5" src="header/usp-check.svg" alt="" width="20" height="20"><span><strong class="font-semibold">Hoge</strong> service</span></li>
-            <li class="flex flex-1 items-center justify-center gap-2"><img class="size-5" src="header/usp-check.svg" alt="" width="20" height="20"><span><strong class="font-semibold">10 jaar</strong> garantie</span></li>
+            <li class="flex flex-1 items-center justify-center gap-2"><svg data-icon="ri:checkbox-circle-fill" class="size-5 text-tmx-primary-lighterGreen" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10m5.457-12.543L11 15.914l-4.207-4.207l1.414-1.414L11 13.086l5.043-5.043z"/></svg><span>Alles <strong class="font-semibold">modulair</strong></span></li>
+            <li class="flex flex-1 items-center justify-center gap-2"><svg data-icon="ri:checkbox-circle-fill" class="size-5 text-tmx-primary-lighterGreen" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10m5.457-12.543L11 15.914l-4.207-4.207l1.414-1.414L11 13.086l5.043-5.043z"/></svg><span><strong class="font-semibold">Hoge</strong> service</span></li>
+            <li class="flex flex-1 items-center justify-center gap-2"><svg data-icon="ri:checkbox-circle-fill" class="size-5 text-tmx-primary-lighterGreen" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10m5.457-12.543L11 15.914l-4.207-4.207l1.414-1.414L11 13.086l5.043-5.043z"/></svg><span><strong class="font-semibold">10 jaar</strong> garantie</span></li>
             <li class="flex items-center gap-2"><img class="size-8" src="header/usp-klantenvertellen.svg" alt="" width="32" height="32"><span><strong class="font-semibold">7,6</strong> <a href="#" class="underline">Klantenvertellen</a></span></li>
         </ul>
     </div>
