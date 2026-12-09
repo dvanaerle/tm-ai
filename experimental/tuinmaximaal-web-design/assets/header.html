@@ -1,7 +1,7 @@
 <!-- The default page header, from Figma (Tuinmaximaal Design System, "UI Header" 2255:737): the orange notification bar,
      a green bar, sand search and one USP below lg; the logo tab, search, shortcuts, menu bar and USP bar from lg. Its icons
-     are Figma's, from the packs (data-icon names each); the logo, flag and USP marks are header/*.svg, which
-     new-prototype.mjs inlines, so a prototype stays one file. -->
+     are Figma's, from the packs (data-icon names each); the logo is the theme's logo.svg at both
+     sizes, the flag and USP marks are header/*.svg; new-prototype.mjs inlines them, so a prototype stays one file. -->
 <header>
     <!-- Notification -->
     <a href="#" class="flex items-center justify-center gap-1 bg-tmx-primary-orange px-4 py-2 text-center text-3.5 font-semibold text-white">
@@ -17,7 +17,7 @@
                 MENU
             </button>
             <a href="#" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" aria-label="Tuinmaximaal, naar de startpagina">
-                <img class="h-11 w-auto" src="header/logo-mobile.svg" alt="" width="70" height="44">
+                <img class="h-11 w-auto" src="logo.svg" alt="" width="70" height="44">
             </a>
             <div class="flex items-center gap-4">
                 <button type="button" class="flex items-center gap-1" aria-label="Taal: Nederlands">
@@ -46,7 +46,7 @@
     <div class="relative z-40 hidden bg-tmx-primary-green text-white lg:block">
         <div class="container relative flex h-18 items-center gap-6">
             <a href="#" class="absolute top-0 left-6 rounded-b-1 border-2 border-t-0 border-tmx-primary-darkGreen bg-tmx-primary-green px-6 pt-4 pb-6" aria-label="Tuinmaximaal, naar de startpagina">
-                <img class="h-15 w-auto" src="header/logo.svg" alt="" width="96" height="60">
+                <img class="h-15 w-auto" src="logo.svg" alt="" width="96" height="60">
             </a>
             <form class="ml-42 min-w-0 flex-1" role="search" action="#">
                 <label class="sr-only" for="figma-search-lg">Zoeken</label>

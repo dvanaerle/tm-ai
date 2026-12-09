@@ -51,8 +51,8 @@ const fill = (text, marker, value) => text.replace(marker, () => value);
 
 // Without an asset's leading comment, which describes the asset rather than the page
 const body = (file) => asset(file).replace(/^<!--[\s\S]*?-->\s*/, '');
-// The Figma header's and footer's images, inlined as data URIs so the prototype stays one file
-const figma = (file) => body(file).trim().replace(/src="((?:header|footer)\/[\w-]+\.(svg|webp))"/g, (_, path, type) =>
+// The Figma header's and footer's images (and the theme's logo.svg), inlined as data URIs so the prototype stays one file
+const figma = (file) => body(file).trim().replace(/src="((?:(?:header|footer)\/)?[\w-]+\.(svg|webp))"/g, (_, path, type) =>
     `src="${type === 'svg'
         ? `data:image/svg+xml,${encodeURIComponent(asset(path).trim())}`
         : `data:image/webp;base64,${readFileSync(join(assets, path)).toString('base64')}`}"`);
