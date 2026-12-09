@@ -281,7 +281,7 @@ add('price-box', classesOf(pricesCss, '^\\.price-container', '\\.price'), { typo
 // so it has no component CSS to read; this is the one place that mirrors it, with DESIGN.md's card padding for its py-3 px-4.
 const productTile = {
     '.product-tile': ['flex', 'flex-col', 'h-full', 'border', 'border-productTile', 'rounded-2', 'overflow-hidden', 'transition-colors', 'hover:border-productTile-hover', 'hover:shadow-1px'],
-    '.product-tile-info': ['bg-white', 'flex', 'flex-col', 'grow', 'p-4', 'lg:p-5'],
+    '.product-tile-info': ['bg-white', 'flex', 'flex-col', 'grow', 'p-4'],
     '.product-tile-name': ['font-semibold', 'text-3.75', 'lg:text-base', 'line-clamp-3'],
 };
 const hoverOf = (classes) => classes.filter((name) => name.startsWith('hover:')).map((name) => name.slice('hover:'.length));

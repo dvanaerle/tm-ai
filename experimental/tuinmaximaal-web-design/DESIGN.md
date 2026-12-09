@@ -505,7 +505,7 @@ One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype l
   | An emphasis block's or banner's padding, and the gap between its columns | `p-4 sm:p-6 md:p-8 lg:p-10`, `gap-4 sm:gap-6 md:gap-8 lg:gap-10` |
   | A section's or block's heading to its content | `gap-4` |
   | Between cards or tiles in a grid, row or masonry gallery (`columns-2 md:columns-3`, `mb-4` per photo), campaign tiles too | `gap-4` |
-  | A card's padding, a green card too | `p-4 lg:p-5` |
+  | A card's padding, a green card and a product tile too | `p-4` |
   | A card's title to its text | `gap-2` |
 
   A heading gets more space above it than below. A text-on-photo tile sets its own chip and label spacing. Vary spacing and alignment between sections by deliberate steps on the scale: uniform padding and centring everything read as a template.
