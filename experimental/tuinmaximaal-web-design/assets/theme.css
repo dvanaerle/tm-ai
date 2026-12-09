@@ -2499,7 +2499,7 @@ body:has(.sidebar-main .filters-opened) {
     /* The placeholder label sits bottom right, clear of the heading, the chip and the action. */
     .image-tile-media > .image-placeholder { @apply items-end justify-end text-right text-3 wrap-break-word; padding-left: 66%; }
     /* The scrim is required: white text never sits on a bare photo. */
-    .image-tile-media::before, .image-tile-media::after { @apply absolute inset-0 from-tmx-primary-black/60 via-transparent to-transparent; content: ''; }
+    .image-tile-media::before, .image-tile-media::after { @apply absolute inset-0 from-black/60 via-transparent to-transparent; content: ''; }
     .image-tile-media::before { @apply bg-gradient-to-br; }
     .image-tile-media::after { @apply bg-gradient-to-tr; }
     .image-tile-body { @apply flex flex-col items-start gap-3; }
@@ -2641,7 +2641,7 @@ body:has(.sidebar-main .filters-opened) {
        container breakpoints equal Figma's (xs below 672px, sm from @2xl, lg from @5xl = 1024px). A query measures the
        content box, so the backdrop has no inline padding (it would shift each breakpoint by 32px): the modal keeps its
        16px side margin itself (Figma xs: 328px in a 360px screen) and shrinks from its Figma width to fit. */
-    .modal-backdrop { @apply @container relative flex items-center justify-center bg-tmx-primary-black/40 py-12; }
+    .modal-backdrop { @apply @container relative flex items-center justify-center bg-black/40 py-12; }
     .modal { @apply mx-4 flex min-w-0 shrink grow-0 basis-148 flex-col overflow-hidden rounded-3 bg-white shadow-xl @5xl:basis-200; }
     .modal-body { @apply flex flex-col items-center gap-4 bg-white p-8 text-center @5xl:flex-row @5xl:items-start @5xl:gap-6 @5xl:text-left; }
     .modal-icon { @apply size-17 shrink-0 text-tmx-primary-yellow; }
@@ -2773,7 +2773,7 @@ body:has(.sidebar-main .filters-opened) {
        container breakpoint equals Figma's (sm below 1024px, lg from @5xl). A query measures the content box, so the
        backdrop has no inline padding (it would shift the breakpoint by 32px): the pop-up keeps its 16px side margin
        itself and shrinks from its Figma width to fit. */
-    .popup-backdrop { @apply @container relative flex items-center justify-center bg-tmx-primary-black/40 py-12; }
+    .popup-backdrop { @apply @container relative flex items-center justify-center bg-black/40 py-12; }
     .popup { @apply relative mx-4 flex min-w-0 shrink grow-0 basis-148 flex-col overflow-hidden rounded-2 bg-white shadow-xl @5xl:basis-220 @5xl:flex-row; }
     /* Figma sm: a 592×256 photo. Fixed at 256px it fills two thirds of a phone, so the photo is 16:9 up to Figma's 256px. */
     .popup-media { @apply aspect-video max-h-64 shrink-0 @5xl:aspect-auto @5xl:max-h-none @5xl:w-75; }
@@ -2956,7 +2956,7 @@ body:has(.sidebar-main .filters-opened) {
     }
     .shell-menu-tile-text { @apply mt-1 text-3.75 leading-5 text-stone-600; }
     /* Dims the page under the open panel; it sits under the header's stacking context, so the bars stay bright. */
-    .shell-menu-scrim { @apply fixed inset-0 -z-10 bg-tmx-primary-black/20; }
+    .shell-menu-scrim { @apply fixed inset-0 -z-10 bg-black/20; }
 
     /* components/shell.html → shell-menu-mobile: the mega menu's full-height drawer, after header/mega-menu/mobile.phtml.
        A <dialog> opened with showModal(): green header row, sand title bar (the title, or a back button once drilled in),
@@ -3160,7 +3160,7 @@ body:has(.sidebar-main .filters-opened) {
     /* pdp-cro-prototype-v14.html (VideoBlock, PlItem), 2026-12-07 */
     /* From lg the player takes 8 columns and the list 4; below lg the list follows the player. */
         .video-playlist { @apply grid gap-4 lg:grid-cols-12 lg:gap-8; }
-        .video-player { @apply relative aspect-video overflow-hidden rounded-2 bg-tmx-primary-black lg:col-span-8; }
+        .video-player { @apply relative aspect-video overflow-hidden rounded-2 bg-black lg:col-span-8; }
         .video-player-poster { @apply absolute inset-0 size-full object-cover transition-transform duration-300 ease-out motion-reduce:transition-none; }
         .video-player:hover .video-player-poster { @apply scale-[1.015]; }
         .video-player > iframe { @apply absolute inset-0 size-full border-0; }

@@ -3,7 +3,7 @@
        container breakpoint equals Figma's (sm below 1024px, lg from @5xl). A query measures the content box, so the
        backdrop has no inline padding (it would shift the breakpoint by 32px): the pop-up keeps its 16px side margin
        itself and shrinks from its Figma width to fit. */
-    .popup-backdrop { @apply @container relative flex items-center justify-center bg-tmx-primary-black/40 py-12; }
+    .popup-backdrop { @apply @container relative flex items-center justify-center bg-black/40 py-12; }
     .popup { @apply relative mx-4 flex min-w-0 shrink grow-0 basis-148 flex-col overflow-hidden rounded-2 bg-white shadow-xl @5xl:basis-220 @5xl:flex-row; }
     /* Figma sm: a 592×256 photo. Fixed at 256px it fills two thirds of a phone, so the photo is 16:9 up to Figma's 256px. */
     .popup-media { @apply aspect-video max-h-64 shrink-0 @5xl:aspect-auto @5xl:max-h-none @5xl:w-75; }

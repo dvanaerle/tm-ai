@@ -26,7 +26,7 @@
     }
     .shell-menu-tile-text { @apply mt-1 text-3.75 leading-5 text-stone-600; }
     /* Dims the page under the open panel; it sits under the header's stacking context, so the bars stay bright. */
-    .shell-menu-scrim { @apply fixed inset-0 -z-10 bg-tmx-primary-black/20; }
+    .shell-menu-scrim { @apply fixed inset-0 -z-10 bg-black/20; }
 
     /* components/shell.html → shell-menu-mobile: the mega menu's full-height drawer, after header/mega-menu/mobile.phtml.
        A <dialog> opened with showModal(): green header row, sand title bar (the title, or a back button once drilled in),

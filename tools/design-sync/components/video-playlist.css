@@ -2,7 +2,7 @@
     /* pdp-cro-prototype-v14.html (VideoBlock, PlItem), 2026-12-07 */
     /* From lg the player takes 8 columns and the list 4; below lg the list follows the player. */
         .video-playlist { @apply grid gap-4 lg:grid-cols-12 lg:gap-8; }
-        .video-player { @apply relative aspect-video overflow-hidden rounded-2 bg-tmx-primary-black lg:col-span-8; }
+        .video-player { @apply relative aspect-video overflow-hidden rounded-2 bg-black lg:col-span-8; }
         .video-player-poster { @apply absolute inset-0 size-full object-cover transition-transform duration-300 ease-out motion-reduce:transition-none; }
         .video-player:hover .video-player-poster { @apply scale-[1.015]; }
         .video-player > iframe { @apply absolute inset-0 size-full border-0; }

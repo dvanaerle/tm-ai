@@ -463,6 +463,7 @@ Every colour is a `tmx` token from the front matter, or a `stone` role below, by
   | Resting borders on inputs, tiles and filters; dividers and hairlines | `stone-200` |
   | Hover and pressed fills on neutral controls | `stone-100`, `stone-200` |
   | Quiet surfaces: an alert, a modal's action bar | `stone-50` |
+  | Scrims: modal and popup backdrops (`/40`), the menu scrim (`/20`), the image-tile gradient (`/60`); the video player's letterbox | Tailwind's `black` |
 
 - **Status (`tmx-status-{info,error,success,warning}`)** colours messages and field feedback; a neutral message is stone.
 
