@@ -51,19 +51,21 @@ const fill = (text, marker, value) => text.replace(marker, () => value);
 
 // Without an asset's leading comment, which describes the asset rather than the page
 const body = (file) => asset(file).replace(/^<!--[\s\S]*?-->\s*/, '');
-// The Figma header's images, inlined as data URIs so the prototype stays one file
-const figmaHeader = body('header.html').trim().replace(/src="header\/([\w-]+\.svg)"/g, (_, file) =>
-    `src="data:image/svg+xml,${encodeURIComponent(asset(`header/${file}`).trim())}"`);
+// The Figma header's and footer's images, inlined as data URIs so the prototype stays one file
+const figma = (file) => body(file).trim().replace(/src="((?:header|footer)\/[\w-]+\.(svg|webp))"/g, (_, path, type) =>
+    `src="${type === 'svg'
+        ? `data:image/svg+xml,${encodeURIComponent(asset(path).trim())}`
+        : `data:image/webp;base64,${readFileSync(join(assets, path)).toString('base64')}`}"`);
 
 let html = asset('prototype-skeleton.html');
 if (values.shell !== undefined) {
-    // Only for a question about the live menu or footer: the live site's full shell replaces the Figma header
+    // Only for a question about the live menu or footer: the live site's full shell replaces the Figma header and footer
     const shell = body('page-shell.html');
     const top = fill(shell.slice(shell.indexOf('<header'), shell.indexOf('<main')).trim(), 'BREADCRUMB', values.shell);
     const footer = shell.slice(shell.indexOf('<footer'), shell.indexOf('</footer>') + '</footer>'.length);
-    html = fill(html, 'HEADER', top).replace('</main>', () => `</main>\n${footer}`);
+    html = fill(fill(html, 'HEADER', top), 'FOOTER', footer);
 } else {
-    html = fill(html, 'HEADER', figmaHeader);
+    html = fill(fill(html, 'HEADER', figma('header.html')), 'FOOTER', figma('footer.html'));
 }
 html = fill(html, '<!-- PLAN: PLAN_LINE -->', plan?.trim() ?? '');
 html = fill(html, 'THEME_CSS', asset('theme.css').trim());

@@ -1,7 +1,13 @@
-<!-- The default page header, from Figma (Tuinmaximaal Design System, "UI Header" 2255:737): green bar, sand search
-     and one USP below lg; the logo tab, search, shortcuts, menu bar and USP bar from lg. new-prototype.mjs inlines
+<!-- The default page header, from Figma (Tuinmaximaal Design System, "UI Header" 2255:737): the orange notification bar,
+     a green bar, sand search and one USP below lg; the logo tab, search, shortcuts, menu bar and USP bar from lg. new-prototype.mjs inlines
      each header/*.svg, so a prototype stays one file. -->
 <header>
+    <!-- Notification -->
+    <a href="#" class="flex items-center justify-center gap-1 bg-tmx-primary-orange px-4 py-2 text-center text-3.5 font-semibold text-white">
+        <span>Tot 10% korting op geselecteerde overkappingen en carports</span>
+        <img class="size-4 shrink-0" src="header/notification-chevron.svg" alt="" width="16" height="16">
+    </a>
+
     <!-- Main, sm: menu left, logo centred, language and cart right -->
     <div class="relative z-40 bg-tmx-primary-green text-white lg:hidden">
         <div class="relative flex h-15 items-center justify-between px-4">
@@ -17,9 +23,8 @@
                     <img class="size-5" src="header/flag-nl.svg" alt="" width="20" height="20">
                     <img class="size-6" src="header/language-dropdown.svg" alt="" width="24" height="24">
                 </button>
-                <a href="#" class="flex items-center" aria-label="Winkelwagen, 2 artikelen">
+                <a href="#" class="flex items-center" aria-label="Winkelwagen">
                     <img class="size-6" src="header/cart.svg" alt="" width="24" height="24">
-                    <span class="rounded-full bg-header-cartCount px-2 py-px text-3.5 font-bold" aria-hidden="true">2</span>
                 </a>
             </div>
         </div>
@@ -65,9 +70,8 @@
                     </button>
                 </li>
                 <li>
-                    <a href="#" class="flex items-center" aria-label="Winkelwagen, 2 artikelen">
+                    <a href="#" class="flex items-center" aria-label="Winkelwagen">
                         <img class="size-6" src="header/cart.svg" alt="" width="24" height="24">
-                        <span class="rounded-full bg-header-cartCount px-2 py-px font-bold" aria-hidden="true">2</span>
                     </a>
                 </li>
             </ul>
