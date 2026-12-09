@@ -504,9 +504,11 @@ One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype l
   | A block's padding (a beige, sand or green emphasis block, a banner) | `p-4 sm:p-6 md:p-8 lg:p-10` | 16 / 24 / 32 / 40 |
   | Between a block's columns (text and image) | its padding: `gap-4 sm:gap-6 md:gap-8 lg:gap-10` | 16 / 24 / 32 / 40 |
   | A section's or block's heading to its content | `gap-4` | 16 |
-  | Between cards or tiles in a grid or row, large campaign tiles included | `gap-4` | 16 |
+  | Between cards or tiles in a grid or row, large campaign tiles included; a masonry gallery (`columns-2 gap-4 md:columns-3`, `mb-4` per photo) | `gap-4` | 16 |
   | A card's title to its text | `gap-2` | 8 |
-  | A card's padding (product, blog, link and service cards) | `p-4` or `p-5` | 16–20 |
+  | A card's padding (product, blog, service, link and step cards, the green blog card too) | `p-4 lg:p-5` | 16 / 16 / 16 / 20 |
+
+  A text-on-photo tile's own details (its price chip, its labels) are set in its block.
 
   So a heading has more space above it (24–40) than below it (16). Vary section spacing and alignment, since uniform padding and centring everything read as a template: a variation is a deliberate step on this scale.
 - **Photography** is 16:9 (`aspect-video`), contained, with `rounded-2`.

@@ -3,6 +3,8 @@
     a.product-tile { @apply focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-form-input/50; }
     /* On a beige or sand band the change of surface separates the tiles: no resting outline, the green hover stays. */
     .product-tile-borderless { @apply border-transparent; }
+    /* Card padding on the scale (DESIGN.md, Spacing), for the theme's 12/16. */
+    .product-tile-info { @apply p-4 lg:p-5; }
     /* The theme's dash-prefixed USPs (item.phtml's .product-usp), without its arbitrary before:content-['-']. */
     .product-tile-usps { @apply flex flex-col gap-1.5 text-3.5; }
     .product-tile-usp::before { @apply mr-1.5; content: '-'; }

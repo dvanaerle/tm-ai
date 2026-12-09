@@ -3,7 +3,7 @@
     .intro-link-card { @apply relative flex overflow-hidden rounded-2 border-2 border-r-0 border-tmx-secondary-sand bg-tmx-secondary-beige; }
     .intro-link-card:has(.intro-link-card-link:focus-visible) { @apply ring-4 ring-form-input/50; }
     /* min-w-0 lets a long title wrap instead of pushing the photo past the card edge. */
-    .intro-link-card-body { @apply flex min-w-0 grow flex-col justify-center gap-3 p-6; }
+    .intro-link-card-body { @apply flex min-w-0 grow flex-col justify-center gap-3 p-4 lg:p-5; }
     /* The theme's size: 16px, 20px from lg. */
     .intro-link-card-title { @apply text-4 font-bold wrap-break-word text-body lg:text-5; }
     /* Green at rest; #8BA407 on hover only, it is 2.7:1 on beige. The ::after stretches the link over the card. */
@@ -29,12 +29,11 @@
     .upsell-link-card:active { @apply border-stone-500 bg-stone-50; }
     /* Keyboard focus: the 2px green outline around the whole card, not around the title. */
     .upsell-link-card:has(.upsell-link-card-link:focus-visible) { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
-    .upsell-link-card-body { @apply flex min-w-0 flex-1 flex-col justify-center gap-1 p-4; }
+    .upsell-link-card-body { @apply flex min-w-0 flex-1 flex-col justify-center gap-1 p-4 lg:p-5; }
     /* The title is the link: olive, bold, the underline only on hover; its ::after makes the whole card the hit area. */
     .upsell-link-card-link { @apply wrap-break-word text-3.5 leading-5 font-bold text-link-text underline decoration-transparent underline-offset-2 after:absolute after:inset-0 focus-visible:outline-none; }
-    /* From 30rem of card width: 20px padding and a 15/22 title. */
+    /* From 30rem of card width: a 15/22 title. */
     @container (width >= 30rem) {
-        .upsell-link-card-body { @apply p-5; }
         .upsell-link-card-link { @apply text-3.75 leading-5.5; }
     }
     .upsell-link-card-text { @apply wrap-break-word text-3.5 leading-5 text-body/90; }

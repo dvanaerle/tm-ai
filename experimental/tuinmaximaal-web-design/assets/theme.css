@@ -2023,6 +2023,9 @@ body:has(.sidebar-main .filters-opened) {
 .post-card .post-card__more::after {
         background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 17'><path d='M9.80473 4.73579L13.5759 8.50702C13.8363 8.76735 13.8363 9.18949 13.5759 9.44982L9.80473 13.2211C9.5444 13.4814 9.12227 13.4814 8.86193 13.2211C8.60153 12.9608 8.60153 12.5386 8.86193 12.2783L11.4951 9.64509H2.66667C2.29848 9.64509 2 9.34662 2 8.97842C2 8.61022 2.29848 8.31175 2.66667 8.31175H11.4951L8.86193 5.6786C8.60153 5.41825 8.60153 4.99614 8.86193 4.73579C9.12227 4.47544 9.5444 4.47544 9.80473 4.73579Z' fill='%23003017'/></svg>");
     }
+/* Card padding and the gap between cards on the scale (DESIGN.md, Spacing), for the theme's 16/20×24 and 20px. */
+.post-card__body { @apply p-4 lg:p-5; }
+.post-card-grid { @apply gap-4; }
 
 /* components/breadcrumbs.html. The nav is the query container: in a page it spans the viewport, so 40rem equals
    Figma's sm breakpoint (xs below it). The trail's fades and the divider before the current page follow the
@@ -2317,11 +2320,11 @@ body:has(.sidebar-main .filters-opened) {
     .content-card-stacked { @apply flex-col border-gray-300; }
     .content-card-stacked-media { @apply aspect-video w-full shrink-0; }
     .content-card-stacked-media > img, .content-card-stacked-media > .image-placeholder { @apply size-full object-cover; }
-    .content-card-stacked-body { @apply flex flex-col items-start gap-4 p-4; }
+    .content-card-stacked-body { @apply flex flex-col items-start gap-4 p-4 lg:p-5; }
 
     /* ui_card_b: the text left, a square thumbnail top right. Light-grey outline. Figma's 124px (xs) leaves the text a narrow
        column in a phone-width card, so the thumbnail is 96px under 24rem of card width, 124px from 24rem, 150px from 30rem. */
-    .content-card-thumb { @apply items-start gap-4 border-tmx-neutral-lightGrey p-4; }
+    .content-card-thumb { @apply items-start gap-4 border-tmx-neutral-lightGrey p-4 lg:p-5; }
     /* The body fills the card's height: the link follows the text by 20px, or sits at the bottom beside a taller thumbnail. */
     .content-card-thumb-body { @apply flex min-w-0 flex-1 flex-col items-start justify-between gap-5 self-stretch; }
     .content-card-thumb .content-card-copy { @apply text-body/90; }
@@ -2333,7 +2336,7 @@ body:has(.sidebar-main .filters-opened) {
     }
     @container (width >= 30rem) {
         .content-card-title { @apply text-6 leading-8; }
-        .content-card-stacked-body { @apply gap-6 p-6; }
+        .content-card-stacked-body { @apply gap-6; }
         .content-card-thumb-media { @apply size-37.5; }
     }
 }
@@ -2559,7 +2562,7 @@ body:has(.sidebar-main .filters-opened) {
     .intro-link-card { @apply relative flex overflow-hidden rounded-2 border-2 border-r-0 border-tmx-secondary-sand bg-tmx-secondary-beige; }
     .intro-link-card:has(.intro-link-card-link:focus-visible) { @apply ring-4 ring-form-input/50; }
     /* min-w-0 lets a long title wrap instead of pushing the photo past the card edge. */
-    .intro-link-card-body { @apply flex min-w-0 grow flex-col justify-center gap-3 p-6; }
+    .intro-link-card-body { @apply flex min-w-0 grow flex-col justify-center gap-3 p-4 lg:p-5; }
     /* The theme's size: 16px, 20px from lg. */
     .intro-link-card-title { @apply text-4 font-bold wrap-break-word text-body lg:text-5; }
     /* Green at rest; #8BA407 on hover only, it is 2.7:1 on beige. The ::after stretches the link over the card. */
@@ -2585,12 +2588,11 @@ body:has(.sidebar-main .filters-opened) {
     .upsell-link-card:active { @apply border-stone-500 bg-stone-50; }
     /* Keyboard focus: the 2px green outline around the whole card, not around the title. */
     .upsell-link-card:has(.upsell-link-card-link:focus-visible) { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
-    .upsell-link-card-body { @apply flex min-w-0 flex-1 flex-col justify-center gap-1 p-4; }
+    .upsell-link-card-body { @apply flex min-w-0 flex-1 flex-col justify-center gap-1 p-4 lg:p-5; }
     /* The title is the link: olive, bold, the underline only on hover; its ::after makes the whole card the hit area. */
     .upsell-link-card-link { @apply wrap-break-word text-3.5 leading-5 font-bold text-link-text underline decoration-transparent underline-offset-2 after:absolute after:inset-0 focus-visible:outline-none; }
-    /* From 30rem of card width: 20px padding and a 15/22 title. */
+    /* From 30rem of card width: a 15/22 title. */
     @container (width >= 30rem) {
-        .upsell-link-card-body { @apply p-5; }
         .upsell-link-card-link { @apply text-3.75 leading-5.5; }
     }
     .upsell-link-card-text { @apply wrap-break-word text-3.5 leading-5 text-body/90; }
@@ -2833,6 +2835,8 @@ body:has(.sidebar-main .filters-opened) {
     a.product-tile { @apply focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-form-input/50; }
     /* On a beige or sand band the change of surface separates the tiles: no resting outline, the green hover stays. */
     .product-tile-borderless { @apply border-transparent; }
+    /* Card padding on the scale (DESIGN.md, Spacing), for the theme's 12/16. */
+    .product-tile-info { @apply p-4 lg:p-5; }
     /* The theme's dash-prefixed USPs (item.phtml's .product-usp), without its arbitrary before:content-['-']. */
     .product-tile-usps { @apply flex flex-col gap-1.5 text-3.5; }
     .product-tile-usp::before { @apply mr-1.5; content: '-'; }
