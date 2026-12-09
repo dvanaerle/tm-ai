@@ -44,35 +44,6 @@
     .compare-table-badge { @apply absolute -top-3.25 left-1/2 z-1 w-max -translate-x-1/2 rounded-1 bg-tmx-primary-orange px-2 py-0.5 text-3.5 font-black whitespace-nowrap text-white; }
     .compare-table-foot { @apply max-w-prose text-3.5 text-stone-600; }
 
-    /* compare-table-stack, for two or three products (v14): below md every column stays in view. Each label becomes a
-       full-width line above its values; the label lines draw the current (first) column's orange frame as a background,
-       so the frame stays one line. Four or more products keep the sideways scroll. */
-    @media (width < 48rem) {
-        .compare-table-stack { --compare-table-n: 2; }
-        .compare-table-stack:has(thead th:nth-child(4)) { --compare-table-n: 3; }
-        .compare-table-stack .compare-table-scroll { @apply overflow-visible; }
-        .compare-table-stack .compare-table, .compare-table-stack .compare-table > :is(thead, tbody) { @apply block w-full; }
-        .compare-table-stack .compare-table tr { display: grid; grid-template-columns: repeat(var(--compare-table-n), minmax(0, 1fr)); }
-        .compare-table-stack .compare-table tr > :is(th, td) { @apply block w-auto min-w-0; }
-        .compare-table-stack .compare-table thead th { @apply px-1.5 pt-4 pb-3; }
-        .compare-table-stack .compare-table-name { @apply mt-2 text-3.5; }
-        .compare-table-stack .compare-table-sub { @apply text-3; }
-        .compare-table-stack .compare-table-badge { @apply px-1.5 text-3; }
-        .compare-table-stack .compare-table thead > tr > .compare-table-label,
-        .compare-table-stack .compare-table .compare-table-group > td,
-        .compare-table-stack .compare-table .compare-table-links > th { @apply hidden; }
-        .compare-table-stack .compare-table tbody > tr > .compare-table-label {
-            @apply static w-auto max-w-none border-r-0 px-2 pt-2.5 pb-0.5 text-3;
-            grid-column: 1 / -1;
-            /* A white halo round the letters, so a long label reads over the frame line it crosses. */
-            text-shadow: 2px 0 #fff, -2px 0 #fff, 0 2px #fff, 0 -2px #fff;
-            background: linear-gradient(to right, var(--color-tmx-primary-orange) 0 2px, transparent 2px calc(100% / var(--compare-table-n) - 2px), var(--color-tmx-primary-orange) 0 calc(100% / var(--compare-table-n)), transparent 0), #fff;
-        }
-        .compare-table-stack .compare-table .compare-table-group > .compare-table-label { @apply pt-5 text-3.75 text-body; }
-        .compare-table-stack .compare-table tbody > tr > td { @apply border-t-0 px-1.5 pt-0.5 pb-2.5 text-3.5 leading-5; }
-        .compare-table-stack .compare-table .compare-table-links > td { @apply border-t border-stone-200 pt-3 pb-4; }
-    }
-
     /* components/table.html → spec-list, spec-list-short: one column of label–value rows in groups, stone-200 hairlines
        between rows. read-more-specs is the read-more <details> with a taller clamp for the spec list. */
     .read-more-specs .read-more-body { @apply max-h-60; }
