@@ -12,7 +12,7 @@
     .popup-message { @apply mb-4 flex flex-col gap-2 text-center @5xl:text-left; }
     /* Figma has no xs: in a phone-wide pop-up (below @md, 448px) the title is 24/32, Figma's 30/36 (text-7) from there. */
     .popup-title { @apply text-6 leading-8 font-semibold wrap-break-word text-tmx-primary-black @md:text-7 @md:leading-9; }
-    .popup-text { @apply text-3.75 leading-5.5 text-tmx-neutral-grey; }
+    .popup-text { @apply text-3.75 leading-5.5 text-stone-600; }
     .popup-actions { @apply flex justify-end; }
     .popup-actions > .button { @apply w-full @5xl:w-auto; }
     /* The close sits flush in the pop-up's top-right corner, so the pop-up's overflow clips that corner. Figma's 40px

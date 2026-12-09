@@ -16,15 +16,15 @@
     /* The open panel: white, full width under the strip, over the page. */
     .shell-menu-panel { @apply absolute inset-x-0 top-full z-20 bg-tmx-neutral-white; }
     .shell-menu-group-title { @apply mb-1 text-4 font-semibold text-menu; }
-    .shell-menu-link { @apply block py-0.5 text-3.75 leading-6 text-tmx-neutral-grey hover:text-menu hover:underline active:opacity-70; }
-    .shell-menu-link-subtitle { @apply block text-3.5 leading-5 text-tmx-neutral-grey; }
+    .shell-menu-link { @apply block py-0.5 text-3.75 leading-6 text-stone-600 hover:text-menu hover:underline active:opacity-70; }
+    .shell-menu-link-subtitle { @apply block text-3.5 leading-5 text-stone-600; }
     .shell-menu-tile { @apply block active:opacity-70; }
     .shell-menu-tile-media { @apply aspect-video w-full rounded-2 object-cover; }
     .shell-menu-tile-title { @apply mt-4 text-4 font-semibold text-menu; }
     @media (hover: hover) and (pointer: fine) {
         .shell-menu-tile:hover .shell-menu-tile-title { @apply underline; }
     }
-    .shell-menu-tile-text { @apply mt-1 text-3.75 leading-5 text-tmx-neutral-grey; }
+    .shell-menu-tile-text { @apply mt-1 text-3.75 leading-5 text-stone-600; }
     /* Dims the page under the open panel; it sits under the header's stacking context, so the bars stay bright. */
     .shell-menu-scrim { @apply fixed inset-0 -z-10 bg-tmx-primary-black/20; }
 
@@ -40,8 +40,8 @@
     button.shell-drawer-title { @apply active:opacity-70; }
     .shell-drawer-body { @apply relative flex-1 overflow-y-auto overscroll-contain bg-menu-mobile; }
     .shell-drawer-row { @apply relative flex w-full select-none items-center justify-between gap-x-4 px-4 py-3 text-left text-3.75 leading-6 text-menu active:bg-tmx-primary-green/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current; }
-    .shell-drawer-row::after { @apply absolute inset-x-4 bottom-0 h-px bg-tmx-neutral-lightGrey; content: ''; }
-    .shell-drawer-row-subtitle { @apply block text-tmx-neutral-grey; }
+    .shell-drawer-row::after { @apply absolute inset-x-4 bottom-0 h-px bg-stone-200; content: ''; }
+    .shell-drawer-row-subtitle { @apply block text-stone-600; }
     .shell-drawer-tile { @apply block active:opacity-70; }
     .shell-drawer-tile-title { @apply mt-2 text-3.75 font-semibold leading-5 text-menu; }
     /* Two tiles side by side are ~150px wide on a phone: the stand-in's text shrinks and clips, so the tile stays 16:9. */

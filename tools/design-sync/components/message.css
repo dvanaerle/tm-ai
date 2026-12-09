@@ -3,7 +3,7 @@
        this is the Figma version: p-4, gap-3, 14px on a 20px line at 90% opacity, rounded-1, no margin.
        Color variant: a status tint, the status-strong text and the status icon. Outline variant: no fill, a 1px light-grey
        border, neutral-text copy, the icon keeps its status colour. The base without a status is the neutral one. */
-    .alert { @apply flex w-full items-start gap-3 rounded-1 bg-tmx-neutral-lightestGrey p-4 text-3.5 leading-5 font-normal text-tmx-primary-black; }
+    .alert { @apply flex w-full items-start gap-3 rounded-1 bg-stone-50 p-4 text-3.5 leading-5 font-normal text-tmx-primary-black; }
     .alert > svg { @apply size-5 shrink-0; }
     .alert > span { @apply min-w-0 grow opacity-90; }
     .alert a { @apply underline; }
@@ -16,5 +16,5 @@
     .alert-error { @apply bg-tmx-status-error-subtle text-tmx-status-error-strong; }
     .alert-error > svg { @apply text-tmx-status-error; }
     /* After the statuses, so it wins on fill and text colour. */
-    .alert-outline { @apply border border-tmx-neutral-lightGrey bg-transparent text-tmx-status-neutral-text; }
+    .alert-outline { @apply border border-stone-200 bg-transparent text-tmx-status-neutral-text; }
 }

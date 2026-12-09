@@ -6,5 +6,5 @@
     .list-points .list-text { @apply text-3.5 font-normal; }
     .list-points > li::before { @apply flex size-5 shrink-0 items-center justify-center rounded-full text-3.5 leading-none font-bold text-white; }
     .list-points-plus::before { @apply bg-tmx-primary-lighterGreen; content: '+'; }
-    .list-points-minus::before { @apply bg-tmx-neutral-grey; content: '\2212'; }
+    .list-points-minus::before { @apply bg-stone-500; content: '\2212'; }
 }
