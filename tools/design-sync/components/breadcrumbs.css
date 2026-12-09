@@ -13,7 +13,6 @@
 
 @layer components {
     .breadcrumbs { @apply @container bg-transparent text-3.5 leading-5; }
-    /* Baseline, not centre: the regular and semibold font files have different metrics, so centred boxes sit 1px apart. */
     .breadcrumbs-row { @apply flex items-baseline gap-1 px-6 py-3; timeline-scope: --breadcrumbs-trail; }
     /* xs: one row; the current page follows the trail. A trail too long for the row scrolls sideways under 60px fades,
        which pins the current page to the right edge. */
@@ -31,7 +30,7 @@
     .breadcrumbs-list { @apply flex shrink-0 items-baseline gap-1; }
     .breadcrumbs-list > li { @apply flex shrink-0 items-baseline gap-1 whitespace-nowrap; }
     /* The hover underline is a 1px bottom border; -mb-px keeps the row at 44px. */
-    .breadcrumbs-link { @apply -mb-px border-b border-transparent text-stone-600; }
+    .breadcrumbs-link { @apply -mb-px border-b border-transparent font-medium text-stone-700; }
     .breadcrumbs-link:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     @media (hover: hover) and (pointer: fine) {
         .breadcrumbs-link:hover { @apply border-current text-link-text; }
@@ -39,14 +38,14 @@
     /* Sits on the baseline, 2px down so its middle meets the middle of the lowercase letters. */
     .breadcrumbs-separator { @apply size-3 shrink-0 translate-y-0.5 text-stone-500; }
     /* A long product title truncates at three fifths of the row, so the trail keeps room and nothing overflows the phone. */
-    .breadcrumbs-current { @apply max-w-3/5 shrink-0 truncate font-semibold text-stone-600; }
+    .breadcrumbs-current { @apply max-w-3/5 shrink-0 truncate font-medium text-stone-600; }
     /* Forced scroll states, only for showing them side by side: at its end (the opening state), mid-scroll, at its start. */
     .breadcrumbs-trail-end, .breadcrumbs-trail-middle, .breadcrumbs-trail-start { @apply overflow-hidden; animation: none; }
     .breadcrumbs-trail-end { --breadcrumbs-fade-left: --spacing(15); }
     .breadcrumbs-trail-middle, .breadcrumbs-trail-start { @apply flex-row justify-start; --breadcrumbs-fade-right: --spacing(15); }
     .breadcrumbs-trail-middle { @apply justify-center; --breadcrumbs-fade-left: --spacing(15); }
     /* The xs back-link form: a chevron and the parent page; the trail takes over from sm. */
-    .breadcrumbs-back { @apply flex w-fit items-center gap-0.5 font-medium text-stone-600; }
+    .breadcrumbs-back { @apply flex w-fit items-center gap-0.5 font-medium text-stone-700; }
     .breadcrumbs-back:focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     .breadcrumbs-back-icon { @apply size-4 shrink-0 text-stone-500; }
     @container (width < 40rem) {
