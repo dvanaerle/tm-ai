@@ -2274,8 +2274,8 @@ body:has(.sidebar-main .filters-opened) {
        width (each half is at least 20rem, so the row wraps below that) and stack in source order under it. */
     .content-block { @apply flex flex-wrap overflow-clip rounded-2 bg-tmx-secondary-beige; container-type: inline-size; }
     .content-block > * { @apply min-w-0 grow basis-80; }
-    /* Padding 24px on a phone, 48px from 48rem and 80px from 64rem of box width (was md:p-12 xl:p-20 by viewport). */
-    .content-block-body { @apply flex flex-col items-start gap-6 p-6 wrap-break-word; }
+    /* Padding on the block scale (DESIGN.md, Spacing) by box width: 16px, 24px from 30rem, 32px from 40rem, 40px from 56rem. */
+    .content-block-body { @apply flex flex-col items-start gap-4 p-4 wrap-break-word; }
     /* 24px on a phone, 28px from 30rem of box width. */
     .content-block-title { @apply text-6 font-black text-balance; }
     /* Stacked (a phone), the photo is 16:9; side by side it fills its half, at least 288px high. */
@@ -2283,15 +2283,14 @@ body:has(.sidebar-main .filters-opened) {
     .content-block-media > img, .content-block-media > .image-placeholder { @apply size-full object-cover; }
     @container (width >= 30rem) {
         .content-block-title { @apply text-7; }
+        .content-block-body { @apply p-6; }
     }
     @container (width >= 40rem) {
         .content-block-media { @apply aspect-auto min-h-72; }
+        .content-block-body { @apply p-8; }
     }
-    @container (width >= 48rem) {
-        .content-block-body { @apply p-12; }
-    }
-    @container (width >= 64rem) {
-        .content-block-body { @apply p-20; }
+    @container (width >= 56rem) {
+        .content-block-body { @apply p-10; }
     }
 }
 
@@ -2493,7 +2492,7 @@ body:has(.sidebar-main .filters-opened) {
 
 @layer components {
     /* components/image-tile.html. The tile is its own size container: the content box pads 16px in a phone-width tile,
-       24px from 30rem and 32px from 40rem of tile width (the homepage's 24/32 took the viewport, so a tile in a two-up
+       24px from 30rem, 32px from 40rem and 40px from 56rem (a banner) of tile width (the homepage's 24/32 took the viewport, so a tile in a two-up
        row at md got 32px in a 350px tile), and the heading is 24px in a narrow tile, the homepage's 28px from 30rem. */
     .image-tile { @apply relative isolate overflow-hidden rounded-2 text-white; container-type: inline-size; }
     .image-tile-content { @apply flex min-h-80 flex-col items-start justify-between gap-6 p-4; }
@@ -2513,6 +2512,10 @@ body:has(.sidebar-main .filters-opened) {
     }
     @container (width >= 40rem) {
         .image-tile-content { @apply min-h-96 p-8; }
+    }
+    /* A banner-wide tile pads 40px, the top of the block scale (DESIGN.md, Spacing). */
+    @container (width >= 56rem) {
+        .image-tile-content { @apply p-10; }
     }
 }
 

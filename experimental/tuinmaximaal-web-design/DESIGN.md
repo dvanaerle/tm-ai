@@ -495,7 +495,19 @@ One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype l
 
 - **Container:** content and images sit inside it; only shell chrome, the beige intro and bands of repeated cards on beige or sand run full width, their content contained.
 - **Multi-country:** every layout survives German and French strings, 30–40% longer than Dutch.
-- **Spacing:** whole and half steps of the 4px scale; 8–24px (`gap-2` to `gap-6`) inside components, 32–48px (`gap-8` to `gap-12`) between sections, more space above a heading than below it. Vary section spacing and alignment: uniform padding and centring everything read as a template.
+- **Spacing:** whole and half steps of the 4px scale, set by this table (phone / sm / md / lg):
+
+  | Space | Classes | px |
+  |---|---|---|
+  | Between sections; a band's top and bottom padding | `py-6 md:py-8 lg:py-10` (`pt-`, `mt-` likewise) | 24 / 24 / 32 / 40 |
+  | Between the parts of one section | `gap-6 md:gap-8` | 24 / 24 / 32 / 32 |
+  | A block's padding (a beige, sand or green emphasis block, a banner) | `p-4 sm:p-6 md:p-8 lg:p-10` | 16 / 24 / 32 / 40 |
+  | Between a block's columns (text and image) | its padding: `gap-4 sm:gap-6 md:gap-8 lg:gap-10` | 16 / 24 / 32 / 40 |
+  | A section's or block's heading to its content | `gap-4` | 16 |
+  | A card's title to its text | `gap-2` | 8 |
+  | A card's padding (product, blog, link and service cards) | `p-4` or `p-5` | 16–20 |
+
+  So a heading has more space above it (24–40) than below it (16). Vary section spacing and alignment, since uniform padding and centring everything read as a template: a variation is a deliberate step on this scale.
 - **Photography** is 16:9 (`aspect-video`), contained, with `rounded-2`.
 - **Missing values:** a prototype adds no tokens; the hand-over lists a value the scales lack.
 - **Beige intro.** Every page type opens with a beige band, then white:
