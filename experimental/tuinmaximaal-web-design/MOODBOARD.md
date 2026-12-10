@@ -27,3 +27,9 @@ Write the pick as the **slot list** in your message: the idea and the pages it c
 The user picks per slot, "A2 · B5 with B3's tabs · C: 1 or 4?", and may add, merge or question a slot in the same reply; update the list, and board a new open slot in the next round. Done when every open slot has a tile or a "?": that is the plan. With the user absent, pick yourself; the reasons go in the hand-over.
 
 A moodboard's check is a look at its own screenshot; `shoot.mjs` and `check-prototype.mjs` are for prototypes.
+
+## 5. Prototype and drift
+
+The plan's prototype is one composition of the picks, a variant for each "?" that differs only in that slot, and the **wildcard** `W`: the first screen rebuilt from the boards' wildcard, left out when the user says so.
+
+When the user says the prototype has **drifted** from the moodboard, set each section beside its picked tile; rebuilding the differences is the next version.
