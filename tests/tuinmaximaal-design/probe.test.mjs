@@ -2,14 +2,14 @@
 // Skips when Playwright or Chromium is missing.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { after, before, test } from 'node:test';
 import { skillDir as skill } from '../../tools/design-skill.mjs';
 
-const { playwright } = await import(pathToFileURL(join(skill, 'scripts/lib.mjs')).href);
+const { playwright, tailwindReady } = await import(pathToFileURL(join(skill, 'scripts/lib.mjs')).href);
 const fixture = (name) => readFileSync(join(import.meta.dirname, 'fixtures', name), 'utf8');
 const probeSource = readFileSync(join(skill, 'scripts/probe.js'), 'utf8');
 let browser;
@@ -30,7 +30,7 @@ async function probeBlock(block, width) {
     execFileSync('node', [join(skill, 'scripts/new-prototype.mjs'), join(dir, 'p-v1.variants.html')]);
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     await page.goto(`${pathToFileURL(join(dir, 'p-v1.html')).href}?variant=A`, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(500);
+    await tailwindReady(page);
     await page.addScriptTag({ content: probeSource });
     const result = await page.evaluate(() => probe());
     await page.close();
@@ -70,5 +70,7 @@ test('shoot.mjs: a skeleton build survives the long German heading at 390', asyn
     writeFileSync(join(dir, 'p-v1.variants.html'), fixture('variants-clean.variants.html').replaceAll('<div>FIXTURE</div>', `<div>${fixture('clean-block.html')}</div>`));
     execFileSync('node', [join(skill, 'scripts/new-prototype.mjs'), join(dir, 'p-v1.variants.html')]);
     const run = spawnSync('node', [join(skill, 'scripts/shoot.mjs'), join(dir, 'p-v1.html'), '--widths', '390', '--out', join(dir, 'shots')], { encoding: 'utf8' });
+    assert.equal(run.status, 0, run.stdout + run.stderr);
+    assert.ok(existsSync(join(dir, 'shots/p-v1-A-390.png')), run.stdout);
     assert.doesNotMatch(run.stdout, /long-string/, run.stdout);
 });

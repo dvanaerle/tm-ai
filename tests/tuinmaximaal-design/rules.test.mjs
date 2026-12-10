@@ -54,7 +54,7 @@ const cases = [
     ['emoji', '<li>✅ 10 jaar garantie</li>'],
 ];
 for (const [rule, html] of cases) {
-    test(`${rule}: ${html}`, () => assert.ok(errors(html).includes(rule), `expected ${rule}, got ${errors(html).join(', ') || 'none'}`));
+    test(`${rule}: ${html}`, () => assert.deepEqual([...new Set(errors(html))], [rule]));
 }
 
 const allowed = [
@@ -122,7 +122,7 @@ test('check-prototype: a prototype without the Typekit kit is an error', () => {
 });
 
 test('tilt: -rotate-2 on a theme highlight doubles the tilt', () => {
-    assert.ok(errors('<span class="heading-highlight -rotate-2">x</span>').includes('tilt'));
+    assert.deepEqual(errors('<span class="heading-highlight -rotate-2">x</span>'), ['tilt']);
 });
 
 test('check-prototype: layout classes on a variant section are an error, overflow-hidden is not', () => {
