@@ -1,7 +1,5 @@
 # Website copy
 
-Use `tuinmaximaal-magento-content` for placement, rendered checks and measurement.
-
 ## Page copy
 
 Answer one reader question per element and lead to the next step.
