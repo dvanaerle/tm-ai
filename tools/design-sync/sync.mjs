@@ -451,15 +451,20 @@ for (const [line, number] of body.split('\n').map((text, index) => [text, bodySt
     }
 }
 // The email and present skills quote values by hand too: the email design-system table and print.md; the present
-// skill's SKILL.md, references and sources, which name variables from tokens.css instead
+// skill's SKILL.md, references and sources, which name variables from tokens.css instead.
+// A file or folder on this list that is gone is an error: skipping it would stop the check without a word.
 const presentReferences = join(presentSkillDir, 'references');
-const quoted = [
+const quotedList = [
     ...['SKILL.md', 'references/print.md'].map((file) => [emailSkillDir, 'tuinmaximaal-email', file]),
     ...['SKILL.md', 'assets/deck-source.html', 'assets/bento-source.html',
         ...(existsSync(presentReferences) ? readdirSync(presentReferences, { recursive: true }).filter((name) => name.endsWith('.md'))
-            .map((name) => `references/${name.replaceAll('\\', '/')}`) : [])]
+            .map((name) => `references/${name.replaceAll('\\', '/')}`) : ['references/'])]
         .map((file) => [presentSkillDir, 'tuinmaximaal-present', file]),
-].filter(([dir, , file]) => existsSync(join(dir, file)));
+];
+for (const [dir, label, file] of quotedList.filter(([dir, , file]) => !existsSync(join(dir, file)))) {
+    drift.push(`${label}/${file} is missing: update the list in tools/design-sync/sync.mjs`);
+}
+const quoted = quotedList.filter(([dir, , file]) => existsSync(join(dir, file)));
 for (const [dir, label, file] of quoted) {
     readFileSync(join(dir, file), 'utf8').split(/\r?\n/).forEach((line, index) => {
         for (const [hex] of line.matchAll(/(?<!\[|#|\/)#[0-9A-Fa-f]{6}\b/g)) {
@@ -470,6 +475,10 @@ for (const [dir, label, file] of quoted) {
 for (const message of drift) console.log(`error   prose: ${message}`);
 
 /** The sheets (components/*.html, pages/*.html) quote theme colours too, and may only use classes that produce CSS. */
+for (const folder of ['components', 'pages'].filter((folder) => !existsSync(join(skillDir, folder)))) {
+    drift.push(`${folder}/ is missing from the web design skill`);
+    console.log(`error   ${folder}/ is missing from the web design skill: update the list in tools/design-sync/sync.mjs`);
+}
 const sheets = ['components', 'pages'].filter((folder) => existsSync(join(skillDir, folder))).flatMap((folder) => readdirSync(join(skillDir, folder))
     .filter((name) => name.endsWith('.html'))
     .map((name) => ({ file: `${folder}/${name}`, source: readFileSync(join(skillDir, folder, name), 'utf8').replace(/\r\n/g, '\n') })));

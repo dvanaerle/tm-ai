@@ -78,16 +78,7 @@ Done when every item holds for every combination, or the miss is in the hand-ove
 
 ## 5. Rounds
 
-Keep, beside `BRIEF.md`, one file per round (`-vN` in the name; the previous version stays untouched) and `DECISIONS.md`: one line per decision under **Accepted**, **Rejected** or **Open**, each with the version it was made in.
-
-Each round:
-
-1. Read the brief and the decisions before touching the email.
-2. Split the feedback into numbered items, one per point; ask before building where an item is ambiguous.
-3. Build the next version from the previous one. Done when every item has a change or a reason it has none.
-4. Check that every Accepted decision is still in the new version, then run the check above.
-5. Report each item with what changed and where to see it, then a separate **My own calls (veto any)** list for changes the user didn't ask for. Removing an element the user accepted, or one the live email has, is a Voorstel: the email keeps it until the user says yes.
-6. Update `DECISIONS.md`.
+Each round of feedback, on an email or its PDF, follows [references/rounds.md](references/rounds.md): versioned files, `DECISIONS.md`, and a report the user can veto.
 
 ## Delivery
 
