@@ -2,11 +2,11 @@
 
 The moodboard finds a page's structure with the user: whole pages first, for the **idea** and the order, then the **slots** that idea leaves open, one section at a time.
 
-**Depth follows the scope:** a whole page runs both stages; one section runs only its section board; a component, or the next version of a base, runs none. Exploring with a base puts the base on the page board as one of the pages.
+**Depth follows the scope:** a whole page runs both stages; one section runs only its section board.
 
 ## 1. Jobs
 
-For a whole page, one interview round settles its **jobs**: what the page must get done for the visitor. Bring the live page's contents, each with keep, move (to the menu or another page) or drop, and three to five jobs it could take on, drawn from the brief and from pages in other sectors; ask which job leads and what a phone shows first. Done when the user has ranked the jobs; every page on the board answers at least one.
+For a whole page, one interview round settles its **jobs**: what the page must get done for the visitor. Bring the live page's contents, each with keep, move (to the menu or another page) or drop, and three to five jobs it could take on, drawn from the brief and from pages in other sectors; ask which job leads. Done when the user has ranked the jobs; every page on the board answers at least one.
 
 ## 2. References
 
@@ -16,7 +16,7 @@ The skill's `scripts/capture-ref.mjs <url> …`, run from the workspace, writes 
 
 ## 3. Page board (v0)
 
-Copy the skill's `assets/moodboard.html` as `<slug>-v0-pages.html`, keep its pages stage and fill 6–9 pages: the phone capture, the desktop capture (`data-desktop`), the source, the sequence from the index, and the page's idea in one line as its caption. Open it in the user's browser (`start`, `open` or `xdg-open`). An idea and an order ("P1's order, P2's line-up after the hero") is a pick, and so is only what appeals. Done when the user has picked; when nothing appeals, build a new page board with other ideas.
+Copy the skill's `assets/moodboard.html` as `<slug>-v0-pages.html`, keep its pages stage and fill 6–9 pages: the phone capture, the desktop capture (`data-desktop`), the source, the sequence from the index, and the page's idea in one line as its caption. Open it in the user's browser. An idea and an order ("P1's order, P2's line-up after the hero") is a pick, and so is only what appeals. Done when the user has picked; when nothing appeals, build a new page board with other ideas.
 
 ## 4. Slot list and section boards (v0b), in the same turn
 

@@ -471,7 +471,7 @@ Every colour is a `tmx` token from the front matter, or a `stone` role below, by
 
 ## Typography
 
-One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype loads it from the Typekit kit in the skeleton (`articulat-cf`, 400–900), licensed for Tuinmaximaal projects: keep that link in every prototype and out of shop code, which self-hosts the font. `theme.css` maps the kit's files to the shop's weights, so a weight names the cut Figma names: 500 Medium, 600 DemiBold, 700 Bold, 900 Heavy.
+One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype loads it from the Typekit kit in the skeleton (`articulat-cf`, 400–900), licensed for Tuinmaximaal projects; shop code self-hosts the font instead. `theme.css` maps the kit's files to the shop's weights, so a weight names the cut Figma names: 500 Medium, 600 DemiBold, 700 Bold, 900 Heavy.
 
 <!-- design-sync:headings -->
 | Level | Class | Size / line-height | Weight |
@@ -486,11 +486,11 @@ One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype l
 
 - **Tools and flows** (a configurator, a checkout step, a filter panel) keep headings at h4–h6; the larger levels belong to pages. `.heading-small` steps h1 down to `text-6` and h2 to `text-5`.
 - **Statement headings:** the point in green, then a second line with the proof in `stone-600`.
-- **Headings stand alone:** emphasis goes inside the heading as a highlight, never as an eyebrow or kicker label above it.
+- **Headings stand alone:** the heading opens its section, and emphasis goes inside it as a highlight.
 - **Highlights:** `.heading-highlight`, and `.paragraph-highlight` at weight 900, put white text on the tilted orange chip: at most one per section, on a short phrase or a standalone label.
 - **Form fields** type at 16px (`text-4`) or larger: below that, iOS zooms the page when the field gets focus.
 - **Small text:** `.paragraph-sm` 12px, `.paragraph-esm` 10px; `.paragraph-tiny` (10px bold uppercase) inside badges and pills only.
-- **Font sizes** are a fixed list: <!-- design-sync:font-sizes -->`text-2.5` 10px, `text-3` 12px, `text-3.5` 14px, `text-3.75` 15px, `text-4` 16px, `text-4.5` 18px, `text-4.75` 19px (line-height 1), `text-5` 20px, `text-5.5` 22px, `text-6` 24px, `text-7` 28px<!-- /design-sync:font-sizes -->. Nothing is larger: scale comes from black weight, the highlight and the ratio of image to text.
+- **Font sizes** are a fixed list: <!-- design-sync:font-sizes -->`text-2.5` 10px, `text-3` 12px, `text-3.5` 14px, `text-3.75` 15px, `text-4` 16px, `text-4.5` 18px, `text-4.75` 19px (line-height 1), `text-5` 20px, `text-5.5` 22px, `text-6` 24px, `text-7` 28px<!-- /design-sync:font-sizes -->. Scale beyond `text-7` comes from black weight, the highlight and the ratio of image to text.
 
 ## Layout
 
@@ -518,7 +518,7 @@ One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype l
 
 ## Elevation & Depth
 
-Separate content by whitespace first, then by a change of surface, then by a 1px border only where it does work: on the components that own one, a repeated card on white, a filter box, a hairline between rows of data, or where two white surfaces meet. Depth comes from tone, not shadows.
+Separate content by whitespace first, then by a change of surface, then by a 1px border only where it does work: on the components that own one, a repeated card on white, a filter box, a hairline between rows of data, or where two white surfaces meet. Depth comes from tone.
 
 **Surfaces.** On white: beige, then sand for a stronger step. On beige: white. On sand: white or green. Green: at most one emphasis block per page.
 
