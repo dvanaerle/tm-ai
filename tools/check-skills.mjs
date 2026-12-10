@@ -11,14 +11,15 @@
  * inline-code @-reference in DESIGN.md's prose or a sheet (`@components/button.html#button-primary`) resolves inside the skill
  * folder to an existing file, and its fragment to an element id or a COMPONENT marker there.
  *
- * Usage: npm run skills:check
+ * Usage: npm run skills:check   (or node tools/check-skills.mjs <folder of skills> ...; the tests pass their own)
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join, relative, resolve, sep } from 'node:path';
 import { parse } from 'yaml';
 
 // experimental/ holds skills on trial: not released, but held to the same rules
-const roots = ['../skills', '../experimental'].map((dir) => resolve(import.meta.dirname, dir)).filter((dir) => existsSync(dir));
+const given = process.argv.slice(2).map((dir) => resolve(dir));
+const roots = given.length ? given : ['../skills', '../experimental'].map((dir) => resolve(import.meta.dirname, dir)).filter((dir) => existsSync(dir));
 const errors = [];
 for (const [root, entry] of roots.flatMap((root) => readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => [root, e]))) {
     const file = join(root, entry.name, 'SKILL.md');
