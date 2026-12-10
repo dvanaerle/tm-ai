@@ -11,7 +11,7 @@ A fixed set of prompts for judging whether a change to the skill made results be
 
 The rules live in the skill; the criteria point at them, so a rule change is a one-place edit.
 
-- **Every prompt:** SKILL.md → Plain language and Proof, references/dutch.md for Dutch output, references/names.md, the channel reference and references/claims.md hold. No number, spec or condition appears that the prompt or the skill doesn't supply. A missing fact is asked for or flagged, not invented.
+- **Every prompt:** SKILL.md → Plain language, Proof and Names, references/dutch.md for Dutch output, the channel reference and references/claims.md hold. No number, spec or condition appears that the prompt or the skill doesn't supply. A missing fact is asked for or flagged, not invented.
 - **Selling copy (1–4):** SKILL.md → Benefit-first holds per block; the lowest price appears only as a result of the chain (brand.md → The three core USPs).
 - **Localisation (2, 3, 8, 9):** every product term matches the glossary for the language; localisation.md → Markets holds; prices are not converted.
 - **Web (1, 3, 4, 5):** web.md → the matching section holds (title and meta lengths, USP bar labels, the UX copy rules).

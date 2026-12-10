@@ -1,6 +1,6 @@
 ---
 name: tuinmaximaal-magento-content
-description: "Magento content for Tuinmaximaal and Gumax: CMS pages and blocks, categories, FAQ, blog posts, webforms, custom variables, email templates, parity reviews, localisation, search wording, SEO/CRO, Page Builder elements, image exports and upload paths, Marketing Deploy releases. Excludes Catalog Products."
+description: "Magento content for Tuinmaximaal and Gumax: CMS pages and blocks, Page Builder elements, categories, FAQ, blog posts, webforms, custom variables and email templates. Use to fix or build content, build landing pages with SEO/CRO, localise, word site search, export images with upload paths, decide parity findings, or plan and release with Marketing Deploy. Excludes Catalog Products."
 ---
 
 Magento work runs in the user's signed-in browser. Catalog > Products (product records, galleries, assignments, listing order, pricing, stock) stays untouched.
@@ -9,7 +9,7 @@ Magento work runs in the user's signed-in browser. Catalog > Products (product r
 - **Element**: one Page Builder content type, filled through its own form. Every section a write adds is an element, so an editor without technical knowledge can change it, and a design, screenshot or HTML in the request is rebuilt as elements beside the page's existing ones; details in [pagebuilder.md](references/pagebuilder.md).
 - **Fingerprint**: a field or file reduced to its length, short SHA-256 and hit counts for the strings in play.
 - **Blast radius**: every store, page and rendering context a source reaches. Resolve it before the write, verify across it after; a sample names its URLs and the radius they stand for.
-- **Market**: each store view stands on its own facts, links, contacts and claims, also when it shares a language or identical HTML with another.
+- **Market**: one store view with its own facts, links, contacts, units and claims, also when it shares a language or identical HTML with another. Content is true for every market it reaches.
 - **Lead**: something to check, never evidence: a workbook value, a toast, a user's "saved". The live value and the reloaded fingerprint decide.
 - **Handoff**: one report item with owner and a reproducible next action, after which the rest continues. For code, theme, technical SEO (redirects, structured data), fields Akeneo owns (product data, labels, the category Mega menu fieldset), Cloudflare Maintenance, access, business policy, and a structural change the task does not name (URL keys, hierarchy, category deletion, retiring routes, shared assets); a named URL key or hierarchy change carries a redirect plan.
 
@@ -44,10 +44,9 @@ Use the stage the task names; without one, `published` on staging. `scheduled` a
 ## Routes
 
 - **Exact spelling, punctuation, approved wording/link/alt or small metadata fix in an existing CMS block/page, FAQ record or category field:** [quick-route.md](references/quick-route.md), the whole route. Read it before any Magento content write: its scripts and its persisted and output checks verify every route's writes.
-- **New pages, page settings, structure/layout, custom variables, media and assets, unclear ownership:** [edit.md](references/edit.md), with elements per [pagebuilder.md](references/pagebuilder.md).
+- **New pages, landing pages with SEO/CRO, page settings, structure/layout, custom variables, media and assets, unclear ownership:** [edit.md](references/edit.md), with elements per [pagebuilder.md](references/pagebuilder.md).
 - **Image exports, filenames, upload paths:** [pagebuilder-media.md](references/pagebuilder-media.md); stop at delivery unless the task also asks for a Magento change.
 - **Parity worklist:** [parity.md](references/parity.md).
-- **Landing page / SEO / CRO:** [pages-seo-cro.md](references/pages-seo-cro.md).
 - **Category, FAQ, blog posts, webforms, email templates, localisation, search wording:** [content-operations.md](references/content-operations.md).
 - **Backlog, campaign, schedules, production release, retirement:** [lifecycle.md](references/lifecycle.md).
 - **Uncertain save, revert, stale output or cache, timeout:** [recovery.md](references/recovery.md).
@@ -55,11 +54,11 @@ Use the stage the task names; without one, `published` on staging. `scheduled` a
 ## Rules
 
 - Proceed without asking when source, blast radius, wording and recovery are known. Ask only for what blocks the next step and finish independent work meanwhile.
-- Copy and localisation follow `tuinmaximaal-copy` when it is loaded, apart from quick-route fixes.
+- Copy, page titles, meta descriptions and localisation are written with the `tuinmaximaal-copy` skill (titles and descriptions by its web reference); without it installed, ask the user for approved wording. Quick-route fixes take the wording the task gives.
 - Tuinmaximaal > Category Clean Up deletes every category: leave that page closed.
 - Writes run serially: one writer and one edit in flight per entity, all its changes in one save cycle, each entity verified before the next.
 - Preserve commercial and transactional conditions, warranty limits, technical qualifications, URL keys, identifiers, variables, directives, template placeholders and technical names. Write `Gumax®` with exactly one ®.
-- Internal links: `href="{{store direct_url=<url-key>}}"` in every store, so a link survives staging → production and copying between stores, BE-FR's `/fr/` prefix included. Leave a plain URL key unquoted; a path with a query string takes single quotes inside the double-quoted attribute: `href="{{store direct_url='tuinhuizen?kleur=groen'}}"`. A field that rejects the directive takes `/<url-key>` on stores without a path prefix. The storefront check confirms each rendered `href`.
+- Internal links: `href="{{store direct_url=<url-key>}}"` in every store, so a link survives staging → production and copying between stores, BE-FR's `/fr/` prefix included. Leave a plain URL key unquoted; a path with a query string takes single quotes inside the double-quoted attribute: `href="{{store direct_url='tuinhuizen?kleur=groen'}}"`. A field that rejects the directive takes `/<url-key>` on stores without a path prefix.
 - Test forms, CTAs and messages up to the submit, order or send step and report that limit; customer messages stay unsent and forms unsubmitted.
 
 ## Report

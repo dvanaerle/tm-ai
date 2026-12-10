@@ -2,7 +2,7 @@
 
 The moodboard finds a page's structure with the user: whole pages first, for the **idea** and the order, then the **slots** that idea leaves open, one section at a time.
 
-**Depth follows the scope:** a whole page runs both stages; one section runs only its section board.
+**Depth follows the scope:** a whole page runs every step; one section skips steps 1 and 3, its job is the brief's and its slot list that one slot. A moodboard's check is a look at its own screenshot; `shoot.mjs` and `check-prototype.mjs` are for prototypes.
 
 ## 1. Jobs
 
@@ -14,22 +14,18 @@ Find references per job, fresh each run: ask which other sector has the same job
 
 Every board keeps the **mix**: at least three sectors; at most one page from garden and outdoor-living retail (a home store's garden page counts as home retail); at least half from less obvious sites (smaller shops, other countries, award winners), a famous brand earning its place only by being the best at the job; and at least one **wildcard**, an award-winning or experimental site, from the user, a gallery that responds, or a winner you know.
 
-The skill's `scripts/capture-ref.mjs <url> …`, run from the workspace, writes each page at 390 and 1440 into `refs/`, one slice per section, the section sequence in `refs/index.json`, and numbered contact sheets: judge the slices from the sheets. Replace a page it reports as a bot wall. Done when every job has pages captured, every page answers a job, and the mix holds.
+`scripts/capture-ref.mjs <url> …` captures each page into `refs/`, sliced per section, with its section sequence in `index.json` and contact sheets of the slices: judge the slices from the sheets. Replace a page it reports as a bot wall. Done when every job has pages captured, every page answers a job, and the mix holds.
 
 ## 3. Page board (v0)
 
-Copy the skill's `assets/moodboard.html` as `<slug>-v0-pages.html`, keep its pages stage and fill 6–9 pages: the phone capture, the desktop capture (`data-desktop`), the source, the sequence from the index, and the page's idea in one line as its caption. Open it in the user's browser. An idea and an order ("P1's order, P2's line-up after the hero") is a **pick**, and so is only what appeals. Done when the user has picked; when nothing appeals, build a new page board with other ideas.
+Copy `assets/moodboard.html` as `<slug>-v0-pages.html`, keep its pages stage and fill 6–9 pages: the phone capture, the desktop capture (`data-desktop`), the source, the sequence from the index, and the page's idea in one line as its caption. Open it in the user's browser. An idea and an order ("P1's order, P2's line-up after the hero") is a **pick**, and so is only what appeals. Done when the user has picked; when nothing appeals, build a new page board with other ideas.
 
 ## 4. Slot list and section boards (v0b), in the same turn
 
-Write the pick as the **slot list** in your message: the idea and the pages it comes from, then every slot in page order, named by its job ("Choose by situation"), each **open**, **block** (a sheet covers it; name the block) or **fixed** (header, footer). Copy the template as `<slug>-v0-sections.html`, keep its sections stage and give each open slot a board, three at most (with more, board the three that carry the idea and let the rest follow their page): two or three bullets on what the slot has to do, photography among them where it carries the slot, and 6 tiles, mostly slices you already have, in the mix. Open it.
+Write the pick as the **slot list** in your message: the idea and the pages it comes from, then every slot in page order, named by its job ("Choose by situation"), each **open**, **block** (a sheet covers it; name the block) or **fixed** (header, footer). Copy `assets/moodboard.html` as `<slug>-v0-sections.html`, keep its sections stage and give each open slot a board, three at most (with more, board the three that carry the idea and let the rest follow their page): two or three bullets on what the slot has to do, photography among them where it carries the slot, and 6 tiles, mostly slices you already have, in the mix. Open it.
 
-The user picks per slot, "A2 · B5 with B3's tabs · C: 1 or 4?", and may add, merge or question a slot in the same reply; update the list, and board a new open slot in the next round. Done when every open slot has a tile or a "?": that is the plan. With the user absent, pick yourself; the reasons go in the hand-over.
+The user picks per slot, "A2 · B5 with B3's tabs · C: 1 or 4?", and may add, merge or question a slot in the same reply; update the list, and board a new open slot in the next round. Done when every open slot has a tile or a "?": that is the plan. With the user absent, pick yourself.
 
-A moodboard's check is a look at its own screenshot; `shoot.mjs` and `check-prototype.mjs` are for prototypes.
+## 5. Prototype
 
-## 5. Prototype and drift
-
-The plan's prototype is one composition of the picks, a variant for each "?" that differs only in that slot, and the **wildcard** `W`: the first screen rebuilt from the boards' wildcard, left out when the user says so.
-
-When the user says the prototype has **drifted** from the moodboard, set each section beside its picked tile; rebuilding the differences is the next version.
+The plan's prototype is one composition of the picks, a variant for each "?" that differs only in that slot, and the wildcard variant `W`: the first screen rebuilt from the boards' wildcard, left out when the user says so. Done when each variant's registry `name` names the picked tiles it is built from.
