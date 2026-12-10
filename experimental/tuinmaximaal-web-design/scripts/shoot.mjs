@@ -13,7 +13,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { longStringOverflow, playwright } from './lib.mjs';
+import { longStringOverflow, playwright, tailwindReady } from './lib.mjs';
 
 const { values, positionals } = parseArgs({
     allowPositionals: true,
@@ -59,7 +59,7 @@ for (const variant of variants) {
         await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; }));
         await page.waitForFunction(() => [...document.images].every((img) => img.complete), null, { timeout: 15000 }).catch(() => {});
         await page.evaluate(() => document.fonts.ready);
-        await page.waitForTimeout(500); // @tailwindcss/browser compiles after load
+        await tailwindReady(page).catch(() => report.push(`  warn  tailwind: the browser build wrote no CSS at ${width}; offline, or the script did not load`));
         if (!live && !(await page.evaluate(() => [...document.fonts].some((face) => /articulat/i.test(face.family) && face.status === 'loaded')))) report.push(`  warn  font: the Typekit kit (articulat-cf) did not load at ${width}; offline, or the skeleton's link is missing`);
         const shot = join(out, `${name}${variant ? `-${variant}` : ''}-${width}.png`);
         await page.screenshot({ path: shot, fullPage: true });

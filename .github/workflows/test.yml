@@ -1,0 +1,32 @@
+# On every pull request and push to main: the skill checks and the tests, with Chromium installed so the
+# browser tests (probe, shoot, capture-ref) run instead of skipping. The release workflow runs the same
+# checks, but only when skills/ changes; most tested scripts live in experimental/.
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run skills:check
+      - run: npm test

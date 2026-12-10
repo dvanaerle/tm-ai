@@ -30,6 +30,7 @@ jobs:
       - name: Check the skills
         run: |
           npm ci
+          npx playwright install --with-deps chromium
           npm run skills:check
           npm test
 

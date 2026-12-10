@@ -39,6 +39,7 @@ test('check-prototype: an Iconify icon and a block icon pass; Remix is named for
     const blockSvg = readFileSync(join(skill, 'components/breadcrumbs.html'), 'utf8').match(/<svg\b[\s\S]*?<\/svg>/)[0];
     const { out, run } = build(`<p class="paragraph">{{mingcute:truck-line size-5}} {{ri:plant-line}} ${blockSvg}</p>`);
     assert.match(out, /Remix icons, to name in the hand-over: ri:plant-line/);
+    assert.equal(run.status, 0, run.stdout);
     assert.doesNotMatch(run.stdout, /drawn SVG/);
 });
 

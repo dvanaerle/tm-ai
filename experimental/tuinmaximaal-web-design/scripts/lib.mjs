@@ -40,6 +40,16 @@ export function args(argv = process.argv.slice(2)) {
   return { flags, rest };
 }
 
+// @tailwindcss/browser compiles after load and writes its CSS, headed by its licence banner, into a <style> it
+// appends to the head. Resolves once that CSS is there; at once on a page without the browser build.
+export function tailwindReady(page, timeout = 15000) {
+  return page.waitForFunction(
+    () => !document.querySelector('script[src*="@tailwindcss/browser"]') || [...document.querySelectorAll('style')].some((s) => s.textContent.includes('! tailwindcss v')),
+    null,
+    { timeout },
+  );
+}
+
 // Long-string stress: puts the longest German product name in the visible variant's first h1 or h2 and returns
 // how many pixels the page then overflows sideways.
 export const LONG_DE = 'Aluminium-Terrassenüberdachung mit Schiebewänden aus Sicherheitsglas, anthrazit, 5,06 × 3,00 m';
