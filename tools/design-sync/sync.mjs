@@ -450,8 +450,8 @@ for (const [line, number] of body.split('\n').map((text, index) => [text, bodySt
         if (actual && actual !== value) drift.push(`line ${number}: ${name} is ${actual} in the theme, not ${value}`);
     }
 }
-// The email and present skills quote values by hand too: the email design-system table and print.md; the deck and
-// bento rules (every reference) and sources, which name variables from tokens.css instead
+// The email and present skills quote values by hand too: the email design-system table and print.md; the present
+// skill's SKILL.md, references and sources, which name variables from tokens.css instead
 const presentReferences = join(presentSkillDir, 'references');
 const quoted = [
     ...['SKILL.md', 'references/print.md'].map((file) => [emailSkillDir, 'tuinmaximaal-email', file]),
