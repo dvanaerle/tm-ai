@@ -12,7 +12,7 @@
    | Pitch | idea → for whom → how it looks → plan and ask |
 
    The last slide answers the cover's question: the **bookend**. A pitch ends on an ask slide; in a case study or report the presenter asks out loud. Done when every slide has its question, its claim and its pattern beside it, its highlight is chosen, the highlights form the throughline from cover to bookend, and the user has agreed the outline. Ten slides is plenty.
-3. **The data file.** Every number on a slide or in its notes lives in `<dir>/data.json`, sourced. Done when every planned number has an entry.
+3. **The data file.** Every number on a slide or in its notes lives in `<dir>/data.json`, sourced. Done when every number the outline plans has a sourced entry.
 4. **Build.** Copy `assets/deck-source.html` to `<dir>/deck.src.html`; keep the shell, the cover and the pattern each slide needs, and apply the comment above each part you keep. Replace each `.ph` stand-in with its image ([images.md](images.md)). Run `node scripts/build-deck.mjs <dir>/deck.src.html --out <dir>/<name>-vN`. Done when its check reports 0 findings, no `.ph` is left, and you have looked at every `check/slide-N.png`.
 5. **Review slide by slide** with the user: settle one slide, apply it, then the next. Done when the user has accepted every slide.
 

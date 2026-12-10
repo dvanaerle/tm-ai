@@ -1,6 +1,6 @@
 ---
 name: tuinmaximaal-present
-description: Tuinmaximaal presentations, as a slide deck (a design case study, a report or a pitch) or a bento sheet of what a finished project delivered.
+description: Tuinmaximaal presentations, as a slide deck (a design case study, a report or a pitch) or a bento sheet of what a finished project delivered. Use for a new deck or sheet, a feedback round, or another format of an accepted one (PowerPoint, Figma, an animation).
 ---
 
 # Tuinmaximaal present
@@ -45,4 +45,4 @@ Every **round** is a new version; record the user's reaction in the brief's feed
 
 ## Hand-over
 
-Deliver the HTML and its PDF (and the bento's PNG). Other formats (PowerPoint, Claude Slides, Figma, an animation) come on request, converted from the accepted version and delivered beside its HTML; a `.pptx` carries the charts as images. Decisions and open questions come first; the last line is always `Not checked here: <skipped checks, or none>`.
+Deliver the HTML and its PDF (and the bento's PNG). Other formats (PowerPoint, Claude Slides, Figma, an animation) come on request, converted from the accepted version and delivered beside its HTML; a `.pptx` carries the charts as images. Decisions and open questions come first; the last line is always `Not checked here: <every check a step asks for that this run skipped, or none>`.
