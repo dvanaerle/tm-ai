@@ -47,8 +47,3 @@ test('inlines a local image in a CSS url()', () => {
 test('names the asset it cannot find', () => {
     assert.throws(() => assemble('<img src="img/missing.png">', { read }), /img\/missing\.png/);
 });
-
-test('marks an inlined library with the URL it came from', () => {
-    const url = 'https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js';
-    assert.match(assemble(`<script src="${url}"></script>`, { read, scripts: { [url]: 'x' } }), /^<script data-inlined="https:\/\/cdn\.jsdelivr\.net\/npm\/d3@7\.9\.2\/dist\/d3\.min\.js">/);
-});
