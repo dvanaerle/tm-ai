@@ -178,3 +178,15 @@ Prompts 1–6, 8 and 13 ran in separate fresh GPT-6.2-Astra (medium) sessions ag
 | 6 | Default, focus, error and success states, offline. Variant C is the live French form. | form-fieldset ×3, button-primary ×3, message-success ×3, form-field-error ×1, form-field-success ×1 |
 | 8 | All planted violations flagged, quote CTA as P0; checker reported 8 errors. The first run skipped the report shape; the format sentence went back into audit.md and the rerun followed it. | — |
 | 13 | HTML, PNG and PDF at 1600 × 900. Axe 0 violations, minimum contrast 5.81:1, minimum source density 2.00×. The web probe's bento findings went unexplained in the handover. | — |
+
+## Claude web and ChatGPT, 2026-12-10
+
+Release `v2026.12.10.4` (Brand & Style), uploaded as personal skills and run in fresh chats on a phone. ChatGPT ran in both Chat and Work. The skills are supported on ChatGPT for copy and Magento content only; for the design skills ChatGPT is a fallback, and these rows record its limits rather than gate a release.
+
+| Prompt | App | Pass? | Observed outcome |
+|---|---|---|---|
+| 14 | claude.ai | Pass | Loaded unnamed from the Dutch prompt. Moodboard, then two named variants (A "Emma", W wildcard "Cowboy"). Markup check 0 errors; axe ran (footer contrast in the frame, 4 items for review on W). Hand-over named the stand-ins, the delivery-time source (/levergebied, region 1, other stores differ) and MingCute only. Weak: "Ca. 3 weken" three times in A; product-line cards above with an empty image column. |
+| 14 | ChatGPT | Pass, weak | Loaded unnamed; interview round with recommended answers; no moodboard. `check-prototype` passed; no browser, so `shoot.mjs` did not run, and the hand-over said so. Desktop layout broken ("weke / n", button over three lines), which a screenshot would have caught. |
+| 12 | ChatGPT | Pass, weak | Facts sent before the prompt. Five slides, PDF and HTML; every number with source, period and n, marked fictional. Brief skipped (no confirmation before the build); two focal points on slide 2; one highlight in the deck, so no throughline; slide 3 without proof; slide 4 repeats the numbers. Check-script result not seen in the reply. |
+
+**Viewers:** in Claude's and ChatGPT's file viewers the Typekit kit (ArticulatCF) does not load and external shop photos are blocked, so a prototype shows a fallback font and empty image slots. A downloaded prototype needs a browser with internet and JavaScript: it loads Tailwind's browser build and the kit at runtime, so a phone's file preview shows it unstyled.
