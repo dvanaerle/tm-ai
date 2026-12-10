@@ -1,6 +1,6 @@
 # Feedback rounds
 
-Each round writes the next version as a new file, `-vN` in its name (`body-v2.html` and its `preview-v2.html` for Customer Insights, `<name>-v2.html` for Magento and print), and leaves the previous one untouched. Beside `BRIEF.md`, `DECISIONS.md` holds one line per decision under **Accepted**, **Rejected** or **Open**, each with the version it was made in.
+Each round writes the next version as a new file, `-vN` in its name (`body-v2.html` and its `preview-v2.html` for Customer Insights, `<name>-v2.html` for a Magento body built by hand or a PDF; in `tm-mjml`, git holds the versions), and leaves the previous one untouched. Beside `BRIEF.md`, `DECISIONS.md` holds one line per decision under **Accepted**, **Rejected** or **Open**, each with the version it was made in.
 
 Each round:
 
