@@ -1,6 +1,6 @@
 ---
 name: tuinmaximaal-present
-description: Tuinmaximaal presentations, as a slide deck (a design case study, a report or a pitch) or a bento sheet of what a finished project delivered. Use for a new deck or sheet, a feedback round, or another format of an accepted one (PowerPoint, Figma, an animation).
+description: Tuinmaximaal presentations (presentatie, deck, slides, PowerPoint), as a slide deck (a design case study, a report or a pitch) or a bento sheet of what a finished project delivered. Use for any new presentation or sheet, whatever format is asked, a feedback round, or converting an accepted one to PowerPoint, Figma or an animation.
 ---
 
 # Tuinmaximaal present
