@@ -1,6 +1,6 @@
 # Bento: what a finished project delivered, on one sheet
 
-Each sheet starts fresh from its own project's facts. The brief's feedback table overrides the tile rules in steps 3 and 5.
+The brief's feedback table overrides the tile rules in steps 3 and 5.
 
 ## Steps
 
