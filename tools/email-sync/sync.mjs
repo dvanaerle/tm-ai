@@ -23,7 +23,14 @@ if (!existsSync(join(marketing, 'components/header.mjml'))) {
     process.exit(1);
 }
 
-const sections = readFileSync(join(import.meta.dirname, 'sections.mjml'), 'utf8').replace(/^<!--[\s\S]*?-->\s*/, '');
+// The kit writes var(--name) from the skill's tokens.css (design:sync); mail clients need the values themselves
+const tokens = Object.fromEntries([...readFileSync(join(emailSkillDir, 'assets/tokens.css'), 'utf8').matchAll(/--([\w\\.-]+):\s*([^;]+);/g)]
+    .map(([, name, value]) => [name.replaceAll('\\', ''), value.endsWith('rem') ? `${parseFloat(value) * 16}px` : value.trim()]));
+const sections = readFileSync(join(import.meta.dirname, 'sections.mjml'), 'utf8').replace(/^<!--[\s\S]*?-->\s*/, '')
+    .replace(/var\(--([\w.-]+)\)/g, (all, name) => {
+        if (!(name in tokens)) throw new Error(`sections.mjml: ${all} is not in assets/tokens.css`);
+        return tokens[name];
+    });
 const source = `<mjml lang="nl" dir="ltr">
   <mj-head>
     <mj-include path="./head.mjml" type="mj-head" />

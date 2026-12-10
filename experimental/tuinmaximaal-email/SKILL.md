@@ -38,9 +38,10 @@ Done when every field is filled or marked open, and the user confirms the brief.
 
 Follow the platform reference. Shared by both:
 
+- **Design system.** Colours, type, shapes and the logo follow the web design skill's [DESIGN.md](../tuinmaximaal-web-design/DESIGN.md); every value is a variable from `assets/tokens.css`, generated from the theme, written out as its value where mail clients need it.
 - **One goal per email:** beige holds the core message and the one primary button, labelled with its action; white holds the details.
 - **The email reads with images off:** headlines and prices are live text, and every image has alt text that carries its message.
-- **Contrast** meets WCAG AA, except white on `#809700` (the brand's primary button) and white on `#FF8000` on heavy text.
+- **Contrast** meets WCAG AA, except white on `--lighter-green` (the brand's primary button) and white on `--orange` on heavy text.
 - **Header, footer and company details** stay as the platform has them; a proposed change or omission is a **Voorstel** in the report.
 
 Done when the platform's check holds, or each miss is in the hand-over.

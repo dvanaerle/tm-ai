@@ -18,7 +18,7 @@ import { parseArgs } from 'node:util';
 import { compile } from 'tailwindcss';
 import { lint } from '@google/design.md/linter';
 import { skillDir as defaultSkillDir, emailSkillDir, presentSkillDir } from '../design-skill.mjs';
-import { presentTokensCss } from './present-tokens.mjs';
+import { designTokensCss } from './tokens-css.mjs';
 
 const workspace = resolve(import.meta.dirname, '../..');
 const defaultThemePath = resolve(workspace, '../ecom2-m2-magento/app/design/frontend/Tuinmaximaal/base');
@@ -382,46 +382,6 @@ body = replaceRegion(body, 'font-sizes', fontSizeList, { inline: true });
 const designMd = `---\n${toYaml(frontMatter)}\n---\n${body}`;
 writeFileSync(designPath, designMd);
 
-// --- Email tokens ----------------------------------------------------------------
-
-/** The same values as hex and px, for outputs that can't use theme classes: email and the PDFs sent with it. */
-const pxOf = (value) => (String(value).endsWith('rem') ? px(value) : value);
-const byPx = (entries) => entries.sort(([, a], [, b]) => parseFloat(a) - parseFloat(b));
-const colorGroups = Object.entries(colors).reduce((groups, [name, hex]) => {
-    const group = name.match(/^tmx-(\w+)-/)?.[1] ?? 'other';
-    (groups[group] ??= []).push(`\`${name}\` ${hex}`);
-    return groups;
-}, {});
-const typeRows = Object.entries(typography)
-    .filter(([name]) => !name.startsWith('text-'))
-    .map(([name, t]) => `| ${name} | ${pxOf(t.fontSize)} / ${pxOf(t.lineHeight ?? '–')} | ${t.fontWeight ?? '–'} |`);
-const tokensMd = [
-    '# Tokens',
-    '',
-    '<!-- Generated from the Tuinmaximaal base theme by tools/design-sync/sync.mjs. Do not edit by hand. -->',
-    '',
-    'The design system as values, for email and the PDFs sent with it, where classes and variables don\'t reach. The web font is ArticulatCF; an email sets its own font stack.',
-    '',
-    '## Colours',
-    '',
-    ...Object.entries(colorGroups).map(([group, list]) => `- **${group}:** ${list.join(', ')}`),
-    '',
-    '## Type',
-    '',
-    '| Role | Size / line-height | Weight |',
-    '|---|---|---|',
-    ...typeRows,
-    '',
-    `Size scale: ${byPx(Object.entries(typography).filter(([name]) => name.startsWith('text-')).map(([name, t]) => [name, pxOf(t.fontSize)])).map(([name, size]) => `\`${name}\` ${size}`).join(', ')}.`,
-    '',
-    '## Radii and spacing',
-    '',
-    `- **Radii:** ${byPx(Object.entries(rounded).map(([key, value]) => [key, pxOf(value)])).map(([key, value]) => `\`rounded-${key}\` ${value}`).join(', ')}`,
-    `- **Spacing:** ${byPx(Object.entries(spacing).map(([key, value]) => [key, pxOf(value)])).map(([key, value]) => `\`${key}\` ${value}`).join(', ')}`,
-    '',
-].join('\n');
-writeFileSync(join(emailSkillDir, 'references/tokens.md'), tokensMd);
-
 // --- Prose drift -----------------------------------------------------------------
 
 /** Values the prose quotes by hand, checked against the theme so a theme change can't leave stale guidance behind. */
@@ -516,16 +476,26 @@ const checkSheetClasses = (compiler) => {
 const logoSvg = readFileSync(join(themePath, 'web/images/logo.svg'), 'utf8').replace(/\r\n/g, '\n');
 writeFileSync(join(skillDir, 'assets/logo.svg'), logoSvg);
 
-// --- Present skill (assets/tokens.css, assets/logo.svg) ----------------------------
+// --- Present and email skills (assets/tokens.css; the present skill's assets/logo.svg) ---
 
 writeFileSync(join(presentSkillDir, 'assets/logo.svg'), logoSvg);
 const tailwindTheme = readFileSync(createRequire(import.meta.url).resolve('tailwindcss/theme.css'), 'utf8');
-writeFileSync(join(presentSkillDir, 'assets/tokens.css'), presentTokensCss({
+const typeRole = (name) => ({ size: typography[name].fontSize, lineHeight: typography[name].lineHeight, weight: typography[name].fontWeight });
+const sharedTokens = designTokensCss({
     colors,
     stone: Object.fromEntries([...tailwindTheme.matchAll(/--color-(stone-\d+):\s*([^;]+);/g)].map(([, name, value]) => [name, value])),
     radii: Object.fromEntries(Object.entries(theme.borderRadius).map(([key, value]) => [key.replaceAll('\\', ''), value])),
     fontBody: vars['font-body'],
-}));
+    type: {
+        ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((level) => [`h${level}`, typeRole(`h${level}`)])),
+        body: typeRole('body-md'),
+        small: typeRole('paragraph-sm'),
+        highlight: typeRole('paragraph-highlight'),
+        button: typeRole('button-label'),
+        price: typeRole('price'),
+    },
+});
+for (const dir of [presentSkillDir, emailSkillDir]) writeFileSync(join(dir, 'assets/tokens.css'), sharedTokens);
 
 // --- Prototype stylesheet (assets/theme.css) -------------------------------------
 

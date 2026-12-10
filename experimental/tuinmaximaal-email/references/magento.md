@@ -47,18 +47,19 @@ Upload to `/media/wysiwyg/tm/<locale>/<bucket>/<file>` (`global` when the image 
 
 Write `<name>-v1.html`: table HTML at 600px wide with inline styles, the way MJML outputs it. Where the `mjml` compiler runs, write `<name>-v1.mjml` instead, following [mjml.md](mjml.md), and compile it to the HTML.
 
-**Design system**, as values (email clients drop classes and variables); the rest are in [tokens.md](tokens.md):
+**Design system:** the roles below name tokens; write each as its value from `../assets/tokens.css` (email clients drop classes and variables).
 
-| Role | Value |
+| Role | Tokens |
 |---|---|
-| Text, headings, header and footer band | `#003017` |
-| Primary button | `#809700`, white 16px label at 600, 4px radius, padding 12px 24px 8px, a 4px `#6D8005` bottom border drawn so Outlook keeps it |
-| Price box, heading highlight | `#FF8000` with white text, on heavy text only |
-| Beige band (intro), sand block | `#FFF5ED`, `#F5E6D7` |
-| Hairlines, card outlines | `#E3E3E3`, 1px |
-| Muted text | `#636363` |
-| Cards and images | 8px radius; spacing in 4px steps |
-| Font | Open Sans, then Arial and Helvetica; 800 for headings |
+| Text, headings, header and footer band | `--green` |
+| Headings, body | `--h1-…` to `--h6-…`, `--body-…` (size, line, weight) |
+| Primary button | `--lighter-green`, white `--button-…` label, `--radius-1`, padding 12px 24px 8px, a 4px `--light-green` bottom border drawn so Outlook keeps it |
+| Price box, heading highlight | `--orange` with white `--price-…` or `--highlight-…` text, square corners |
+| Beige band (intro), sand block | `--beige`, `--sand` |
+| Hairlines, card outlines | `--light-grey`, 1px |
+| Muted text | `--grey` |
+| Cards and images | `--radius-2`; spacing in 4px steps |
+| Font | Open Sans (transactional), then Arial and Helvetica |
 
 - **The −2° tilt** on the price box and highlights: Outlook and Gmail drop CSS transforms, so each gets a flat fallback that still reads as the brand chip.
 - **Logo:** the hosted logo image of E001, on its green box. `../assets/logo.svg` (white) is for the review page only; email clients don't show SVG.

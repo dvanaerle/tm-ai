@@ -30,6 +30,14 @@ test('the kit has the sections the reference names', () => {
     assert.deepEqual(Object.keys(sections).sort(), ['hero', 'image', 'product', 'products', 'text', 'usps']);
 });
 
+test('the kit takes every design value from tokens.css, the one file the present skill shares', () => {
+    const source = readFileSync(join(emailSkillDir, '../../tools/email-sync/sections.mjml'), 'utf8');
+    assert.doesNotMatch(source, /(?<!&)#[0-9a-f]{3,6}\b/i, 'a colour is var(--name), never hex');
+    assert.doesNotMatch(source, /(font-size|line-height|font-weight)(="|:)(?!var\()[\d]/, 'type is var(--h1-size) and the like');
+    assert.equal(readFileSync(join(emailSkillDir, 'assets/tokens.css'), 'utf8'),
+        readFileSync(join(emailSkillDir, '../tuinmaximaal-present/assets/tokens.css'), 'utf8'));
+});
+
 test('every frame image has its file, so the preview shows the whole email', () => {
     const images = JSON.parse(readFileSync(join(kit, 'frame-images.json'), 'utf8'));
     for (const [url] of frame.matchAll(/https:\/\/[^"\s]+\/digitalassets\/images\/[^"\s]+/g)) {
