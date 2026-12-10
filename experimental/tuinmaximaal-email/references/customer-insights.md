@@ -29,13 +29,13 @@ Show `preview.html` as a file: it is the whole email with every image, viewable 
 
 When the user approves the preview:
 
-1. `node S export body.html upload`: the images, numbered in order (`01-veranda-glass-sliding-doors.jpg` …), and `links.txt`. Deliver the images as one zip.
+1. `node S export body.html upload`: the images, numbered in order (`01-veranda-glass-sliding-doors.jpg` …), and `links.txt`. Header and Footer images whose library link is gone come along as `frame-…` files (all of them when the links can't be checked from here); they are uploaded the same way. Deliver the images as one zip.
 2. The marketer uploads them in Customer Insights (**Assets → Library**), copies each image's link, and pastes the links into the chat, each after its file name.
 3. Write the links into `upload/links.txt`, one `01-name.jpg https://…` per line.
 
 ## Final email
 
-`node S final body.html upload/links.txt email.html` swaps the library links in, checks that every image link exists, and refuses an email with an open `[PLACEHOLDER: …]` or a missing link. A Header or Footer image that is gone from the library is the developer's to fix; tell the user it is waiting on that. Done when it prints `FINAL`; deliver `email.html` as a file to copy.
+`node S final body.html upload/links.txt email.html` swaps the library links in, checks that every image link exists, and refuses an email with an open `[PLACEHOLDER: …]` or a missing link. Each `frame-…` image's link replaces the Header or Footer's own; the developer puts lasting links in the frame, after which only the email's own images are exported. Done when it prints `FINAL`; deliver `email.html` as a file to copy.
 
 ## Hand-over
 

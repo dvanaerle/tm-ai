@@ -4,7 +4,9 @@
  * assets/customer-insights/sections.html, filled in; its images are files beside it (src="images/hero.jpg").
  *
  *   preview <body.html> <preview.html>   the whole email with every image embedded, to look at in Claude or a browser
- *   export  <body.html> <folder>         the body's images, numbered (01-hero.jpg …), for the Customer Insights library
+ *   export  <body.html> <folder>         the body's images, numbered (01-hero.jpg …), for the Customer Insights library,
+ *                                        plus each Header/Footer image whose link is gone (frame-tm-logo.png …),
+ *                                        or all of them when the links can't be checked
  *   final   <body.html> <links.txt> <email.html>
  *                                        the email to paste: each image's library link from links.txt
  *                                        (one "01-hero.jpg https://…" per line), checked
@@ -88,19 +90,40 @@ function preview(bodyPath, outPath) {
     console.log(`PREVIEW  ${outPath}: the email as it will look, images embedded (${Math.round(Buffer.byteLength(html) / 1024)} KB, for viewing only)`);
 }
 
-function exportImages(bodyPath, folder) {
-    const images = localImages(readFileSync(bodyPath, 'utf8'));
-    const errors = images.filter(({ src }) => !existsSync(resolve(dirname(bodyPath), src))).map(({ src }) => `Image file not found: ${src}`);
+/** 'ok', 'gone' (404/410) or 'unknown' (no network) for an image link. */
+export async function linkState(url) {
+    try {
+        const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(5000) });
+        return response.status === 404 || response.status === 410 ? 'gone' : 'ok';
+    } catch {
+        return 'unknown';
+    }
+}
+
+/** The frame's images ({ url, file, name }) whose library link is gone, or all of them when the links can't be checked. */
+async function frameImagesToUpload() {
+    const frameImages = Object.entries(JSON.parse(readFileSync(join(kit, 'frame-images.json'), 'utf8')))
+        .map(([url, file]) => ({ url, file: join(kit, file), name: `frame-${basename(file)}` }));
+    const states = await Promise.all(frameImages.map(({ url }) => linkState(url)));
+    const unchecked = states.includes('unknown');
+    return { images: frameImages.filter((_, index) => unchecked || states[index] === 'gone'), unchecked };
+}
+
+async function exportImages(bodyPath, folder) {
+    const images = localImages(readFileSync(bodyPath, 'utf8')).map((image) => ({ ...image, file: resolve(dirname(bodyPath), image.src) }));
+    const errors = images.filter(({ file }) => !existsSync(file)).map(({ src }) => `Image file not found: ${src}`);
     if (!report({ errors, warnings: [] })) return;
+    const frame = await frameImagesToUpload();
+    if (frame.unchecked) console.log('WARNING  Could not check the Header/Footer links from here: their images are in the export too, to be safe');
+    else if (frame.images.length) console.log(`WARNING  ${frame.images.length} Header/Footer images are gone from the library: they are in the export, to upload with the rest`);
     mkdirSync(folder, { recursive: true });
-    for (const { src, name } of images) {
-        const file = resolve(dirname(bodyPath), src);
+    for (const { file, name } of [...images, ...frame.images]) {
         copyFileSync(file, join(folder, name));
         const kb = Math.round(statSync(file).size / 1024);
         console.log(`IMAGE    ${name} (${kb} KB)${kb > 1024 ? ': WARNING over 1 MB loads slowly; resize it to about 1200px wide' : ''}`);
     }
-    writeFileSync(join(folder, 'links.txt'), images.map(({ name }) => `${name} `).join('\n') + '\n');
-    console.log(`EXPORT   ${images.length} images in ${folder}, with links.txt to fill in`);
+    writeFileSync(join(folder, 'links.txt'), [...images, ...frame.images].map(({ name }) => `${name} `).join('\n') + '\n');
+    console.log(`EXPORT   ${images.length + frame.images.length} images in ${folder}, with links.txt to fill in`);
 }
 
 async function final(bodyPath, linksPath, outPath) {
@@ -109,21 +132,24 @@ async function final(bodyPath, linksPath, outPath) {
         .map((line) => line.trim().match(/^(\S+?):?\s+(https:\/\/\S+)$/)).filter(Boolean).map((m) => [m[1], m[2]]));
     const byName = Object.fromEntries(localImages(body).map(({ src, name }) => [src, links[name]]));
     const linked = swapImages(body, (src) => byName[src]);
-    const result = buildEmail(readFileSync(join(kit, 'frame.html'), 'utf8'), linked, { final: true });
-    for (const { name } of localImages(body)) if (!links[name]) result.errors.push(`No library link for ${name} in ${basename(linksPath)}`);
+    // A Header/Footer image the marketer uploaded (frame-<file> in links.txt) replaces the frame's own link
     const frameImages = JSON.parse(readFileSync(join(kit, 'frame-images.json'), 'utf8'));
-    for (const src of new Set([...result.html.matchAll(/<img\b[^>]*\bsrc="(https:[^"]+)"/gi)].map((m) => m[1].replaceAll('&amp;', '&')))) {
-        try {
-            const response = await fetch(src, { method: 'HEAD', signal: AbortSignal.timeout(5000) });
-            if (response.status === 404 || response.status === 410) {
-                result.errors.push(frameImages[src]
-                    ? `Header/Footer image ${basename(frameImages[src])} is gone from the Customer Insights library: the developer re-uploads it and updates the frame`
-                    : `Image link does not exist (${response.status}): ${src}`);
-            }
-        } catch {
-            result.warnings.push('Could not reach the image links from here: the test send shows whether they load');
-            break;
-        }
+    const frameLinks = Object.fromEntries(Object.entries(frameImages).map(([url, file]) => [url, links[`frame-${basename(file)}`]]));
+    const frame = swapImages(readFileSync(join(kit, 'frame.html'), 'utf8'), (src) => frameLinks[src]);
+    const result = buildEmail(frame, linked, { final: true });
+    for (const { name } of localImages(body)) if (!links[name]) result.errors.push(`No library link for ${name} in ${basename(linksPath)}`);
+    const sources = [...new Set([...result.html.matchAll(/<img\b[^>]*\bsrc="(https:[^"]+)"/gi)].map((m) => m[1].replaceAll('&amp;', '&')))];
+    const states = await Promise.all(sources.map(linkState));
+    sources.forEach((src, index) => {
+        if (states[index] !== 'gone') return;
+        result.errors.push(frameImages[src]
+            ? `Header/Footer image ${basename(frameImages[src])} is gone from the library: upload frame-${basename(frameImages[src])} from the export and add its link`
+            : `Image link does not exist: ${src}`);
+    });
+    if (states.includes('unknown')) {
+        const missing = Object.entries(frameLinks).filter(([, link]) => !link).map(([url]) => `frame-${basename(frameImages[url])}`);
+        if (missing.length) result.errors.push(`Could not check the Header/Footer links from here, so they need their uploaded links too: ${missing.join(', ')}`);
+        result.warnings.push('Could not reach the image links from here: the test send shows whether they load');
     }
     if (!report(result)) return;
     writeFileSync(outPath, result.html);

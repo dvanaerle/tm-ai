@@ -83,9 +83,31 @@ test('preview embeds every image; export numbers them; final swaps in the librar
     assert.equal(run(['export', 'body.html', 'upload'], dir).code, 0);
     assert.ok(existsSync(join(dir, 'upload/01-hero.png')));
 
-    writeFileSync(join(dir, 'upload/links.txt'), '01-hero.png: https://assets-eur.mkt.dynamics.com/x/digitalassets/images/new\n');
+    const exported = readFileSync(join(dir, 'upload/links.txt'), 'utf8').split('\n').map((line) => line.trim()).filter(Boolean);
+    assert.equal(exported[0], '01-hero.png');
+    for (const name of exported.slice(1)) {
+        assert.match(name, /^frame-/, 'after the body images come only Header/Footer images');
+        assert.ok(existsSync(join(dir, 'upload', name)), name);
+    }
+
+    // Every Header/Footer image gets an uploaded link, whatever the export found: the frame then holds no old link
+    const frameNames = Object.values(JSON.parse(readFileSync(join(kit, 'frame-images.json'), 'utf8'))).map((file) => `frame-${file.split('/').pop()}`);
+    const link = 'https://www.tuinmaximaal.nl/media/wysiwyg/tm/global/icons/email-mail-white.png';
+    writeFileSync(join(dir, 'upload/links.txt'), ['01-hero.png', ...frameNames].map((name) => `${name}: ${link}`).join('\n'));
     const final = run(['final', 'body.html', 'upload/links.txt', 'email.html'], dir);
-    assert.match(final.out, /https:\/\/assets-eur|ERROR|WARNING|FINAL/);
-    if (final.code === 0) assert.match(readFileSync(join(dir, 'email.html'), 'utf8'), /digitalassets\/images\/new/);
-    assert.doesNotMatch(final.out, /not uploaded|No library link/);
+    assert.equal(final.code, 0, final.out);
+    const email = readFileSync(join(dir, 'email.html'), 'utf8');
+    assert.doesNotMatch(email, /digitalassets\/images/, 'no Header/Footer image keeps its old library link');
+    assert.doesNotMatch(email, /src="images\//, 'no image stays a local file');
+});
+
+test('final names the Header/Footer images to upload when their links are gone or unchecked', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'email-'));
+    writeFileSync(join(dir, 'body.html'), fill(sections.hero, 'https://www.tuinmaximaal.nl/media/wysiwyg/tm/global/icons/email-mail-white.png'));
+    writeFileSync(join(dir, 'links.txt'), '');
+    const final = run(['final', 'body.html', 'links.txt', 'email.html'], dir);
+    // The old library links are gone (404 since 2026-12), and offline they can't be checked: both ask for the uploads.
+    // Once the frame holds working links again, final passes without them.
+    if (final.code !== 0) assert.match(final.out, /frame-tm-logo\.png/);
+    for (const line of final.out.split('\n').filter((l) => l.startsWith('ERROR'))) assert.match(line, /Header\/Footer/, line);
 });
