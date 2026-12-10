@@ -1,5 +1,5 @@
 // Fetches Iconify icons into <dir>/icons.json, keyed as written in the source: {{mingcute:check-line}}.
-// Usage: node icons.mjs <dir> mingcute:check-line circle-flags:nl ...   (MingCute first, then ri:; browse at https://icon-sets.iconify.design/mingcute)
+// Usage: node icons.mjs <dir> mingcute:check-line circle-flags:nl ...   (browse at https://icon-sets.iconify.design/mingcute)
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 

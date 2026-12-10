@@ -1,4 +1,4 @@
-// Screenshots of a live product at 2x, driven by a JSON config (used from references/bento/images.md).
+// Screenshots of a live product at 2x, driven by a JSON config (used from references/images.md).
 // Usage: node capture.mjs <config.json>
 //
 // The config ("out" is relative to the config file; "settle" in ms, default 3000; "locale", default en-GB):

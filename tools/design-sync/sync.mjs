@@ -450,13 +450,14 @@ for (const [line, number] of body.split('\n').map((text, index) => [text, bodySt
         if (actual && actual !== value) drift.push(`line ${number}: ${name} is ${actual} in the theme, not ${value}`);
     }
 }
-// The email and present skills quote values by hand too: the email design-system table and print.md; the deck and
-// bento rules and sources, which name variables from tokens.css instead
-const presentBento = join(presentSkillDir, 'references/bento');
+// The email and present skills quote values by hand too: the email design-system table and print.md; the present
+// skill's SKILL.md, references and sources, which name variables from tokens.css instead
+const presentReferences = join(presentSkillDir, 'references');
 const quoted = [
     ...['SKILL.md', 'references/print.md'].map((file) => [emailSkillDir, 'tuinmaximaal-email', file]),
-    ...['SKILL.md', 'references/deck.md', 'assets/deck-source.html', 'assets/bento-source.html',
-        ...(existsSync(presentBento) ? readdirSync(presentBento).map((name) => `references/bento/${name}`) : [])]
+    ...['SKILL.md', 'assets/deck-source.html', 'assets/bento-source.html',
+        ...(existsSync(presentReferences) ? readdirSync(presentReferences, { recursive: true }).filter((name) => name.endsWith('.md'))
+            .map((name) => `references/${name.replaceAll('\\', '/')}`) : [])]
         .map((file) => [presentSkillDir, 'tuinmaximaal-present', file]),
 ].filter(([dir, , file]) => existsSync(join(dir, file)));
 for (const [dir, label, file] of quoted) {
