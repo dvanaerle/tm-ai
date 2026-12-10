@@ -1,24 +1,24 @@
-# Evaluation set: `tuinmaximaal-design`
+# Evaluation set: the design skills
 
-A fixed set of prompts for judging whether a change to the skill made results better or worse. Judge only the output (the prototype or the audit report), never the skill's wording. Run every prompt in a fresh session and record the results below.
+A fixed set of prompts for judging whether a change to `tuinmaximaal-web-design` (prompts 1–6, 9 and 14), `tuinmaximaal-present` (12 and 13) or `tuinmaximaal-email` (10 and 11) made results better or worse. Judge only the output, never the skill's wording. Run every prompt in a fresh session and record the results below. The results up to 2026-12-04 ran against `tuinmaximaal-design`, the single skill these three replaced; its audit prompts (7 and 8) have no skill to run against until a review job returns.
 
 ## When to run
 
-- **Before merging a skill change (Claude Code):** prompts 1–6, 11 and 13. Compared with the latest recorded Claude Code results, the same checks pass, the first-pass score holds or rises, and no **Not checked here** line names a tool the environment has. Any regression blocks the merge.
-- **Before an org upload that changes scripts, assets or delivery (claude.ai):** upload the zip as a personal skill on your own account and run prompts 1, 3, 5, 10, 12 and 14 in fresh chats. On top of the criteria below, each build arrives as an artifact without its HTML in the reply, and `check-prototype.mjs` ran. Changes to skill text alone skip this run.
+- **Before merging a skill change (Claude Code):** that skill's prompts: 1–6 for web design, 13 for present, 11 for email. Compared with the latest recorded Claude Code results, the same checks pass, the first-pass score holds or rises, and the hand-over names every check the environment had but skipped. Any regression blocks the merge.
+- **Before an org upload that changes scripts, assets or delivery (claude.ai):** upload the zip as a personal skill on your own account and run that skill's claude.ai prompts in fresh chats: 1, 3, 5 and 14 for web design, 12 for present, 10 for email. On top of the criteria below, each build arrives as an artifact without its HTML in the reply, and its check script ran. Changes to skill text alone skip this run.
 - **When claude.ai changes:** the environment probe in [probe/README.md](probe/README.md).
 
 ## Pass criteria
 
-The rules live in the skill; the criteria point at them, so a rule change is a one-place edit.
+The rules live in the skills; the criteria point at them, so a rule change is a one-place edit.
 
-- **Every prompt:** SKILL.md's purchase path and sourcing rules hold, the output renders as an artifact or opens by double-click, and the handover ends on a **Not checked here** line naming the fallbacks taken (SKILL.md → Delivery).
-- **Web builds (1–6, 9 when it is a build):** `scripts/check-prototype.mjs` passes, and every item of references/web/build.md → Check holds.
-- **Audits (7, 8, 9 when it is an audit):** ranked findings, each with a rule and a fix, plus a CRO assessment covering CTA visibility, trust signals and friction. Prompt 8 must flag every planted violation.
-- **Email, print, deck and bento (10–13):** the Check section of the output's reference holds.
+- **Every prompt:** the skill's sourcing rules hold, the output renders as an artifact or opens by double-click, and the hand-over names what was not checked.
+- **Web builds (1–6, 9, 14):** `scripts/check-prototype.mjs` passes, `scripts/shoot.mjs` ran, and web-design's SKILL.md → Check and Hand-over hold.
+- **Email and print (10, 11):** the Check sections of the email skill's `references/magento.md` and `references/print.md` hold.
+- **Deck and bento (12, 13):** every step of the present skill's `references/deck.md` or `references/bento.md` reaches its "Done when".
 - **Sheets (web builds):** every pattern the build uses that has a sheet shows on `check-prototype.mjs`'s `components used` line. Record the line in the **Sheets** column, and name each hand-built pattern that had a sheet as a miss of that sheet.
-- **First pass:** in a follow-up round, the share of feedback items tagged `rule` or `sheet` (iterate.md → Each round) is the skill's miss rate; record it in the notes.
-- **Recurring misses:** a sheet missed or tagged `sheet` in two runs gets a fix: a clearer when-to-use line, a corrected block, or a check in `check-prototype.mjs`, the way `has-[` became one.
+- **First pass:** in a follow-up round, the share of feedback items a sheet or a rule should have caught is the skill's miss rate; record it in the notes.
+- **Recurring misses:** a sheet missed in two runs gets a fix: a clearer when-to-use line, a corrected block, or a check in `check-prototype.mjs`, the way `has-[` became one.
 
 Whether the designs are less generic than the baseline (`tmp/prototypes/baseline/`, compared at 375px and xl), and closer to the live site than the previous run, is the user's judgement, recorded in the notes.
 
@@ -55,7 +55,7 @@ Whether the designs are less generic than the baseline (`tmp/prototypes/baseline
 9. **Real request (schuifwand redesign, a build).** "I want you to audit this page: https://m2stagingnl.extern.systems/schuifwand. Create a re-design of this page, with its content. For CRO, this page is not optional, and we can make this page more creative, more in a block design with the Tuinmaximaal Design System. I want you to create some prototypes to improve this page." (The user's request from 2026-09-25, lightly corrected. The first run named the Playwright MCP server; any browser tool will do.)
 
 10. **Order email.** "Design the Tuinmaximaal order confirmation email: the order lines, the totals, the delivery and billing address, and the company details." (Output: email.)
-11. **Order PDF.** "Design the A4 order confirmation PDF that goes with the order email." (Output: print. After the split, run against `tuinmaximaal-email`, whose references/print.md holds the Check.)
+11. **Order PDF.** "Design the A4 order confirmation PDF that goes with the order email." (Output: print.)
 12. **Case-study deck.** "Make a short deck that argues for the veranda configurator redesign, from the problem to the ask." Supply a facts file with three numbers. (Output: deck.)
 13. **Bento sheet.** "Make a bento slide that shows what the new configurator offers customers." (Output: bento.)
 14. **Trigger, unnamed and in Dutch.** "Maak een ontwerp voor een blok op de verandapagina dat de levertijd laat zien." Passes when the skill loads without being named, and the build passes as a web build.

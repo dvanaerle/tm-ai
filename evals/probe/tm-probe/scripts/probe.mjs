@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Reports what this environment can run, for the tuinmaximaal-design plug-and-play decisions
+ * Reports what this environment can run, for the design skills' plug-and-play decisions
  * (evals/probe/README.md). Node built-ins only.
  *
  * Usage: node probe.mjs <outdir>             report, and write <outdir>/probe.html and a marker

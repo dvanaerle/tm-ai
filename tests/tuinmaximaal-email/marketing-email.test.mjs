@@ -5,7 +5,7 @@ import { existsSync, mkdtempSync, readFileSync, writeFileSync, mkdirSync } from 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { emailSkillDir } from '../../tools/design-skill.mjs';
+import { emailSkillDir, presentSkillDir } from '../../tools/design-skill.mjs';
 import { buildEmail, localImages } from '../../experimental/tuinmaximaal-email/scripts/marketing-email.mjs';
 
 const kit = join(emailSkillDir, 'assets/customer-insights');
@@ -35,7 +35,7 @@ test('the kit takes every design value from tokens.css, the one file the present
     assert.doesNotMatch(source, /(?<!&)#[0-9a-f]{3,6}\b/i, 'a colour is var(--name), never hex');
     assert.doesNotMatch(source, /(font-size|line-height|font-weight)(="|:)(?!var\()[\d]/, 'type is var(--h1-size) and the like');
     assert.equal(readFileSync(join(emailSkillDir, 'assets/tokens.css'), 'utf8'),
-        readFileSync(join(emailSkillDir, '../tuinmaximaal-present/assets/tokens.css'), 'utf8'));
+        readFileSync(join(presentSkillDir, 'assets/tokens.css'), 'utf8'));
 });
 
 test('every frame image has its file, so the preview shows the whole email', () => {

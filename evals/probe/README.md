@@ -1,6 +1,6 @@
 # Environment probe for claude.ai
 
-A throwaway skill, `tm-probe`, that reports what claude.ai's sandbox can run. Its answers settle the assumptions the plug-and-play plan for `tuinmaximaal-design` rests on. Run it before building on them, and again when claude.ai changes. It is never released: the release workflow only zips `skills/`.
+A throwaway skill, `tm-probe`, that reports what claude.ai's sandbox can run. Its answers settle the assumptions the plug-and-play plan for the design skills rests on. Run it before building on them, and again when claude.ai changes. It is never released: the release workflow only zips `skills/`.
 
 ## Build the zips
 

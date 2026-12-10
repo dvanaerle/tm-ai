@@ -2491,7 +2491,7 @@ body:has(.sidebar-main .filters-opened) {
 }
 
 @layer components {
-    /* Size padding and headings by tile width so narrow tiles fit in multi-column layouts. */
+    /* Padding and headings follow the tile's width, not the viewport: by viewport, a 350px tile in a two-column row got 32px padding at md. */
     .image-tile { @apply relative isolate overflow-hidden rounded-2 text-white; container-type: inline-size; }
     .image-tile-content { @apply flex min-h-80 flex-col items-start justify-between gap-6 p-4; }
     .image-tile-media { @apply absolute inset-0 -z-10; }
