@@ -1,6 +1,6 @@
 ---
 name: tuinmaximaal-copy
-description: Tuinmaximaal and Gumax® customer copy: write, translate or review web pages, SEO, UX copy, social posts and webcare, check product claims, and map product terms to German, French, UK English or Polish.
+description: "Tuinmaximaal and Gumax® customer copy: write, translate or review web pages, SEO, UX copy, social posts and webcare, check product claims, and map product terms to German, French, UK English or Polish."
 ---
 
 # Tuinmaximaal copy
