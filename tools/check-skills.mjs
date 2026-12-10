@@ -15,6 +15,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join, relative, resolve, sep } from 'node:path';
+import { parse } from 'yaml';
 
 // experimental/ holds skills on trial: not released, but held to the same rules
 const roots = ['../skills', '../experimental'].map((dir) => resolve(import.meta.dirname, dir)).filter((dir) => existsSync(dir));
@@ -30,9 +31,16 @@ for (const [root, entry] of roots.flatMap((root) => readdirSync(root, { withFile
         errors.push(`${entry.name}: SKILL.md has no front matter`);
         continue;
     }
-    const field = (key) => front.match(new RegExp(`^${key}:\\s*(.*)$`, 'm'))?.[1].trim().replace(/^(['"])(.*)\1$/, '$2') ?? '';
-    const name = field('name');
-    const description = field('description');
+    // Parsed as strict YAML, as claude.ai does: a colon-space inside an unquoted value breaks the upload
+    let meta;
+    try {
+        meta = parse(front) ?? {};
+    } catch (error) {
+        errors.push(`${entry.name}: front matter is not valid YAML (${error.message.split('\n')[0]}); quote the value or drop the colon-space`);
+        continue;
+    }
+    const name = String(meta.name ?? '');
+    const description = String(meta.description ?? '');
     if (name !== entry.name) errors.push(`${entry.name}: name "${name}" does not match the folder`);
     if (!/^[a-z0-9-]{1,64}$/.test(name)) errors.push(`${entry.name}: name must be 1–64 lowercase letters, digits or hyphens`);
     if (/anthropic|claude/.test(name)) errors.push(`${entry.name}: name may not contain "anthropic" or "claude"`);
