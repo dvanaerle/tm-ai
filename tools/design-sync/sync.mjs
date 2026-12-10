@@ -17,7 +17,8 @@ import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { compile } from 'tailwindcss';
 import { lint } from '@google/design.md/linter';
-import { skillDir as defaultSkillDir, emailSkillDir } from '../design-skill.mjs';
+import { skillDir as defaultSkillDir, emailSkillDir, presentSkillDir } from '../design-skill.mjs';
+import { presentTokensCss } from './present-tokens.mjs';
 
 const workspace = resolve(import.meta.dirname, '../..');
 const defaultThemePath = resolve(workspace, '../ecom2-m2-magento/app/design/frontend/Tuinmaximaal/base');
@@ -449,11 +450,19 @@ for (const [line, number] of body.split('\n').map((text, index) => [text, bodySt
         if (actual && actual !== value) drift.push(`line ${number}: ${name} is ${actual} in the theme, not ${value}`);
     }
 }
-// The email skill quotes values by hand too (its design-system table, print.md)
-for (const file of ['SKILL.md', 'references/print.md'].filter((name) => existsSync(join(emailSkillDir, name)))) {
-    readFileSync(join(emailSkillDir, file), 'utf8').split(/\r?\n/).forEach((line, index) => {
+// The email and present skills quote values by hand too: the email design-system table and print.md; the deck and
+// bento rules and sources, which name variables from tokens.css instead
+const presentBento = join(presentSkillDir, 'references/bento');
+const quoted = [
+    ...['SKILL.md', 'references/print.md'].map((file) => [emailSkillDir, 'tuinmaximaal-email', file]),
+    ...['SKILL.md', 'references/deck.md', 'assets/deck-source.html', 'assets/bento-source.html',
+        ...(existsSync(presentBento) ? readdirSync(presentBento).map((name) => `references/bento/${name}`) : [])]
+        .map((file) => [presentSkillDir, 'tuinmaximaal-present', file]),
+].filter(([dir, , file]) => existsSync(join(dir, file)));
+for (const [dir, label, file] of quoted) {
+    readFileSync(join(dir, file), 'utf8').split(/\r?\n/).forEach((line, index) => {
         for (const [hex] of line.matchAll(/(?<!\[|#|\/)#[0-9A-Fa-f]{6}\b/g)) {
-            if (!hexes.has(normalizeHex(hex))) drift.push(`tuinmaximaal-email/${file} line ${index + 1}: ${hex} is not a theme colour`);
+            if (!hexes.has(normalizeHex(hex))) drift.push(`${label}/${file} line ${index + 1}: ${hex} is not a theme colour`);
         }
     });
 }
@@ -494,7 +503,19 @@ const checkSheetClasses = (compiler) => {
 // --- Logo ------------------------------------------------------------------------
 
 // Prototypes inline this file, so they stay self-contained on every surface.
-writeFileSync(join(skillDir, 'assets/logo.svg'), readFileSync(join(themePath, 'web/images/logo.svg'), 'utf8').replace(/\r\n/g, '\n'));
+const logoSvg = readFileSync(join(themePath, 'web/images/logo.svg'), 'utf8').replace(/\r\n/g, '\n');
+writeFileSync(join(skillDir, 'assets/logo.svg'), logoSvg);
+
+// --- Present skill (assets/tokens.css, assets/logo.svg) ----------------------------
+
+writeFileSync(join(presentSkillDir, 'assets/logo.svg'), logoSvg);
+const tailwindTheme = readFileSync(createRequire(import.meta.url).resolve('tailwindcss/theme.css'), 'utf8');
+writeFileSync(join(presentSkillDir, 'assets/tokens.css'), presentTokensCss({
+    colors,
+    stone: Object.fromEntries([...tailwindTheme.matchAll(/--color-(stone-\d+):\s*([^;]+);/g)].map(([, name, value]) => [name, value])),
+    radii: Object.fromEntries(Object.entries(theme.borderRadius).map(([key, value]) => [key.replaceAll('\\', ''), value])),
+    fontBody: vars['font-body'],
+}));
 
 // --- Prototype stylesheet (assets/theme.css) -------------------------------------
 
