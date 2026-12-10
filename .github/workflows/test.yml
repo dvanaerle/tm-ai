@@ -1,6 +1,6 @@
 # On every pull request and push to main: the skill checks and the tests, with Chromium installed so the
 # browser tests (probe, shoot, capture-ref) run instead of skipping. The release workflow runs the same
-# checks, but only when skills/ changes; most tested scripts live in experimental/.
+# checks, but only when skills/ changes, so this one also covers experimental/.
 name: Test
 
 on:
