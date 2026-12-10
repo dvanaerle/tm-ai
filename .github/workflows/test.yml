@@ -17,7 +17,9 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Pinned: the ubuntu-26.04 image of 2026-12-07 has no Ubuntu archive in apt, so Playwright's --with-deps
+    # can't install Chromium's font packages. Move to ubuntu-latest once that installs again.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
