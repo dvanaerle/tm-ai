@@ -1,5 +1,13 @@
 # Full editing route
 
+## Landing pages, SEO and CRO
+
+A landing page, SEO or CRO task adds these to the steps below:
+
+- **Brief**, before § 1: settle audience, market, product, intent and conversion destination from the request and the live site. Done when the brief names the customer's question, the evidenced answer and the next action (an existing configurator, cart, contact or info flow), with factual gaps listed apart from editorial choices.
+- **CRO:** tie each change to an observed friction, and claim gains only from data the user supplies.
+- **Check**, after § 4, per assigned store (preview for drafts, live URL for published). Done when persisted fields, head values, headings, images and CTA targets are right in each, and a new page also shows its uniqueness, enabled state and recovery action.
+
 ## 1. Resolve the active source
 
 Tie the visible text to the entity that actually renders it: enabled status, URL key, store assignment and a fingerprint hit. Titles mislead; visible category content may come from a block while a similarly titled CMS page is disabled. When the text sits outside the page body, trace the owner:
@@ -14,12 +22,12 @@ Done when the output is tied to one source and its blast radius is known. When t
 ## 2. Recovery before the write
 
 - **Structural Page Builder change or variable conversion:** save a named **Save as Template** backup and confirm it appears in the template list. Templates hold layout only, so note the entity fields (title, identifier, stores, status, metadata) separately. Without templates, read the full field once and keep it in the conversation as the baseline. Without any recovery path, the change stays a draft.
-- **New page:** confirm the URL key is free (storefront 404, pages grid, redirects), fill the [page form](#page-form), and build it disabled. Recovery is disabling it; publishing is enabling it after checks, then checking the real route.
+- **New page:** confirm the URL key is free (storefront 404, pages grid, redirects), fill the [page form](#3-page-form), and build it disabled. Recovery is disabling it; publishing is enabling it after checks, then checking the real route.
 
 ## 3. Page form
 
 - **Page in Websites:** one page may serve the store views of one language (NL + BE-NL, FR + BE-FR) when it is true for each [market](../SKILL.md); a value that differs per market becomes a [custom variable](#5-custom-variables) with per-store values, and copy that differs becomes one page per store view.
-- **Search Engine Optimization:** URL Key, Meta Title and Meta Description per [SEO](pages-seo-cro.md#seo). Meta Keywords and Canonical Link stay empty: the theme builds the canonical from the store's base URL plus the URL key. Robots stays `Default`. **Amasty Xml Sitemap UUID for Hreflangs** links a page's language versions: a localised page takes its source page's UUID. Ready for Production leaves the UUID behind, so its production value is a report item.
+- **Search Engine Optimization:** Meta Title and Meta Description take the title and description `tuinmaximaal-copy` writes (its SEO rules); after the save, read the rendered head with one page script (`title`, meta description, `h1`, canonical, robots). Meta Keywords and Canonical Link stay empty: the theme builds the canonical from the store's base URL plus the URL key. Robots stays `Default`. **Amasty Xml Sitemap UUID for Hreflangs** links a page's language versions: a localised page takes its source page's UUID. Ready for Production leaves the UUID behind, so its production value is a report item.
 - **Design:** Layout `Page -- Full Width` for a new page; Row appearance sets each section's width. Custom Layout Update and Custom Design Update keep their values; a change to them is a handoff.
 
 ## 4. Edit and save

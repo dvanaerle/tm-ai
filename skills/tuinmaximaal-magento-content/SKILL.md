@@ -1,6 +1,6 @@
 ---
 name: tuinmaximaal-magento-content
-description: "Magento content for Tuinmaximaal and Gumax: CMS pages and blocks, categories, FAQ, blog posts, webforms, custom variables, email templates, parity reviews, localisation, search wording, SEO/CRO, Page Builder elements, image exports and upload paths, Marketing Deploy releases. Excludes Catalog Products."
+description: "Magento content for Tuinmaximaal and Gumax: CMS pages and blocks, Page Builder elements, categories, FAQ, blog posts, webforms, custom variables and email templates. Use to fix or build content, build landing pages with SEO/CRO, localise, word site search, export images with upload paths, decide parity findings, or plan and release with Marketing Deploy. Excludes Catalog Products."
 ---
 
 Magento work runs in the user's signed-in browser. Catalog > Products (product records, galleries, assignments, listing order, pricing, stock) stays untouched.
@@ -44,10 +44,9 @@ Use the stage the task names; without one, `published` on staging. `scheduled` a
 ## Routes
 
 - **Exact spelling, punctuation, approved wording/link/alt or small metadata fix in an existing CMS block/page, FAQ record or category field:** [quick-route.md](references/quick-route.md), the whole route. Read it before any Magento content write: its scripts and its persisted and output checks verify every route's writes.
-- **New pages, page settings, structure/layout, custom variables, media and assets, unclear ownership:** [edit.md](references/edit.md), with elements per [pagebuilder.md](references/pagebuilder.md).
+- **New pages, landing pages with SEO/CRO, page settings, structure/layout, custom variables, media and assets, unclear ownership:** [edit.md](references/edit.md), with elements per [pagebuilder.md](references/pagebuilder.md).
 - **Image exports, filenames, upload paths:** [pagebuilder-media.md](references/pagebuilder-media.md); stop at delivery unless the task also asks for a Magento change.
 - **Parity worklist:** [parity.md](references/parity.md).
-- **Landing page / SEO / CRO:** [pages-seo-cro.md](references/pages-seo-cro.md).
 - **Category, FAQ, blog posts, webforms, email templates, localisation, search wording:** [content-operations.md](references/content-operations.md).
 - **Backlog, campaign, schedules, production release, retirement:** [lifecycle.md](references/lifecycle.md).
 - **Uncertain save, revert, stale output or cache, timeout:** [recovery.md](references/recovery.md).

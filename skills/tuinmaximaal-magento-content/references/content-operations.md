@@ -24,7 +24,7 @@ Blog posts are written in the Magefan Blog menu > Posts > Add New Post:
 - **Short Content** feeds the post card's excerpt as plain text (without it, the start of Content does). Fill **Meta Description** with the same summary.
 - **Featured List Image** is the card image, shown at 16:9 (640×360); without it the **Post Image** is used. Alt text: Featured List Image Alt, else Featured Image Alt, else the title.
 - **Categories:** the first category shows as the card's chip and filters the blog overview.
-- **Store View** decides where the post appears; the blog overview and blog teasers show only posts published in the current store view. Set **Publish Date**, **Author** and **URL Key** too.
+- **Store View** and **Publish Date** decide where and from when the post appears: the blog overview and a post's related posts list only enabled posts of the current store view whose publish date has passed. Set **Author** and **URL Key** too.
 
 Done per store: the post shows on `/blog` with its card image, chip and excerpt, and the post page renders its title, content and meta description.
 
@@ -36,7 +36,7 @@ For batches, list each source/field/store with its proposed text, then write. Do
 
 ## Search wording
 
-Base wording on query data the user supplies, with its date; otherwise label choices as hypotheses. For synonyms: check store/language scope and expected results; keep distinct products distinct. Verify with a few representative queries in the affected store and watch for over-broad matches. Search ranking and placements are a handoff.
+Base wording on query data the user supplies, with its date; otherwise label choices as hypotheses. For synonyms: check store/language scope and expected results; keep distinct products distinct. Done when, in each affected store, every changed term's queries return the expected products and none returns a product the term does not mean. Search ranking and placements are a handoff.
 
 ## Webforms
 
@@ -51,4 +51,4 @@ The `tm-mjml` repository builds the email templates, since hand-written HTML rar
 - **New template, layout or structure change:** a handoff to `tm-mjml`, with the brief: purpose, store, subject, copy, variables.
 - **Text change in an existing template:** Marketing > Communications > Email Templates. Find the active template, its store, locale and variables, and edit its content fields. Report one line: "copy into tm-mjml, or its next build overwrites this".
 
-Verify the saved source plus the admin preview with sample data (subject, links, variables, narrow width). An unavailable preview is a reported limitation, and the template stays unverified.
+Done when the saved source and the admin preview with sample data show the right subject, links and variables, also at narrow width. An unavailable preview is a reported limitation, and the template stays unverified.
