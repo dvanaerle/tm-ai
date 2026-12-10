@@ -36,4 +36,4 @@ Every round is a new version; record the user's reaction in the brief's feedback
 
 ## Delivery
 
-Deliver the HTML and its PDF (and the bento's PNG); a `.pptx` only on request. Decisions and open questions come first; the last line is always `Not checked here: <skipped checks, or none>`.
+Deliver the HTML and its PDF (and the bento's PNG). Other formats (PowerPoint, Claude Slides, Figma, an animation) only on request, converted from the accepted version and delivered beside its HTML; a `.pptx` carries the charts as images. Decisions and open questions come first; the last line is always `Not checked here: <skipped checks, or none>`.
