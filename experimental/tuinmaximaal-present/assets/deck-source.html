@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
-  Deck source: the shell and one slide per pattern (references/deck.md). Colours are variables from tokens.css.
-  "DESIGN.md › Section" points to the web design skill's rule a component implements.
+  Deck source: the shell and one slide per pattern (references/deck.md). The comment above a part holds that part's
+  rules. "DESIGN.md › Section" points to the web design skill's rule a component implements.
 -->
 <html lang="nl">
 <head>
@@ -18,7 +18,7 @@
   .slide { position: absolute; width: 1920px; height: 1080px; padding: 80px 120px 0; display: none; flex-direction: column;
     background: var(--white); overflow: hidden; }
   .slide.is-current, .measuring .slide { display: flex; }
-  /* Type: DESIGN.md › Typography, at slide sizes (deck.md › Design system). */
+  /* Type: DESIGN.md › Typography, at these slide sizes for 1920 × 1080; DESIGN.md's 28px cap is for screens. */
   h1 { margin: 0; max-width: 1500px; font-size: 52px; font-weight: 900; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
   .key { margin: 20px 0 0; max-width: 1500px; font-size: 34px; font-weight: 500; line-height: 1.3; text-wrap: pretty; }
   /* Highlight: DESIGN.md › Typography (Highlights), › Shapes. The plate tilts, the text stays level. */
@@ -33,7 +33,7 @@
   .show-notes .slide.is-current .notes { display: block; position: absolute; inset: auto 120px 96px; padding: 24px 32px; font-size: 24px;
     line-height: 1.4; background: var(--beige); }
   svg { overflow: visible; font-family: var(--font); }
-  /* Logo: DESIGN.md › Logo; bare on the green ask slide, on the text edge. */
+  /* Logo: DESIGN.md › Logo; on the cover and the ask only, bare on the green ask slide, on the text edge. */
   .logo { position: absolute; top: 40px; left: 120px; height: 112px; padding: 20px 30px; background: var(--green); }
   .logo img { display: block; height: 100%; }
   .ask .logo { padding-left: 0; background: none; }
@@ -148,9 +148,10 @@
 <script id="data" type="application/json">{{DATA}}</script>
 <main class="deck">
 
-  <!-- Cover. Its visual by deck type: a design proposal, the design (desktop off the edge, the phone in front, below);
-       a choice, the recommended variant; research, the key finding's diagram; results, the headline chart; a product or
-       campaign, a beeldbank photo of it in use; a before/after with no problem slide, the pair. -->
+  <!-- Cover. Its visual is proof of the answer's subject, by deck type: a design proposal, the design (desktop off the
+       edge, the phone in front, below); a choice, the recommended variant; research, the key finding's diagram; results,
+       the headline chart; a product or campaign, a beeldbank photo of it in use; a before/after with no problem slide,
+       the pair. The source label gives subject · audience · date. -->
   <section class="slide cover">
     <div class="logo"><img src="logo.svg" alt="Tuinmaximaal"></div>
     <div class="text">
@@ -165,7 +166,7 @@
     <aside class="notes">De vraag van vandaag, en het antwoord in één beeld.</aside>
   </section>
 
-  <!-- Annotated design. A pin (--x, --y in % of the image) earns its place (deck.md › Focal point), clear of numbers in the UI;
+  <!-- Annotated design. A pin (--x, --y in % of the image) earns its place, clear of numbers in the UI;
        its note says what to notice. Numbering runs across the slide. -->
   <section class="slide">
     <h1>Configureren is de <span class="hl">hoofdactie</span></h1>
@@ -293,7 +294,9 @@
 <script type="module">
   const { Plot } = globalThis;
 
-  // Brand helper: the colours and labels of deck.md › Charts.
+  // Charts: Plot draws quantities from the data file; the patterns draw structure. One focus series in green (orange
+  // when it is the slide's point), the rest stone, at most three category colours (green, lighter green, brown).
+  // Labels sit on the marks themselves.
   const D = JSON.parse(document.getElementById('data').textContent);
   const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
   const C = { focus: token('green'), point: token('orange'), rest: token('stone-300'), muted: token('stone-600'),

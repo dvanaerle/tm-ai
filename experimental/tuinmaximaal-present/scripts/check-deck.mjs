@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Checks a deck against the rules in references/deck.md that a script can see. build-deck.mjs runs it on every build;
-// run it alone on a deck built elsewhere:
+// Checks a deck against the rules that a script can see (SKILL.md, references/deck.md, the source's comments).
+// build-deck.mjs runs it on every build; run it alone on a deck built elsewhere:
 //   node scripts/check-deck.mjs <deck.html> [--data data.json]
 // Static: off-theme hex, arrow glyphs as connectors, version suffixes in slide text, more than one highlight, a data
 // slide without a source label, a plot without its data. Rendered (with Playwright): overflow past the slide, a
