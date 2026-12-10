@@ -36,7 +36,6 @@
   <section class="t" style="grid-area: D" aria-labelledby="d-kop"><h2 id="d-kop">Tile D</h2></section>
 </main></div>
 <script>
-  // Scale to the screen when viewed; build.mjs sets --s to 1 for PNG and PDF.
   const css = getComputedStyle(document.documentElement);
   const W = parseFloat(css.getPropertyValue('--w')), H = parseFloat(css.getPropertyValue('--h'));
   const fit = () => document.documentElement.style.setProperty('--s', matchMedia('print').matches ? 1 : Math.min((innerWidth - 48) / W, (innerHeight - 48) / H));
