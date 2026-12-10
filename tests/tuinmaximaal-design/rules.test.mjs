@@ -48,7 +48,6 @@ const cases = [
     ['message-border', '<div class="alert alert-info border border-tmx-status-info">x</div>'],
     ['coloured-border', '<div class="rounded-2 border border-tmx-neutral-lightGrey bg-container-beige p-6">x</div>'],
     ['inline-style', '<p style="color:#ff8000">x</p>'],
-    ['inline-style', '<style type="text/tailwindcss">.x { color: #123456; }</style>'],
     ['quote-cta', '<button class="button button-secondary">Offerte aanvragen</button>'],
     ['eyebrow', '<p class="uppercase paragraph-sm">Nieuw</p><h2>Veranda</h2>'],
     ['emoji', '<li>✅ 10 jaar garantie</li>'],

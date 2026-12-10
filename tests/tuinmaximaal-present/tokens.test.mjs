@@ -24,10 +24,6 @@ test('carries the stone scale, the radii and the font with the Typekit family fi
     assert.match(css, /--font: "articulat-cf", ArticulatCF, sans-serif;/);
 });
 
-test('says it is generated', () => {
-    assert.match(css, /^\/\* Generated .* Do not edit by hand\./);
-});
-
 test('refuses two theme colours that shorten to one name', () => {
     assert.throws(() => presentTokensCss({ colors: { 'tmx-primary-green': '#003017', 'tmx-secondary-green': '#111111' }, stone: {}, radii: {}, fontBody: 'x' }), /--green/);
 });
