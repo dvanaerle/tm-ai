@@ -14,7 +14,7 @@ The rules live in the skills; the criteria point at them, so a rule change is a 
 
 - **Every prompt:** the skill's sourcing rules hold, the output renders as an artifact or opens by double-click, and the hand-over names what was not checked.
 - **Web builds (1–6, 9, 14):** `scripts/check-prototype.mjs` passes, `scripts/shoot.mjs` ran, and web-design's SKILL.md → Check and Hand-over hold.
-- **Email and print (10, 11):** the Check sections of the email skill's `references/magento.md` and `references/print.md` hold.
+- **Email and print (10, 11):** the Check sections of the email skill's `references/magento-without-tm-mjml.md` and `references/print.md` hold.
 - **Deck and bento (12, 13):** every step of the present skill's `references/deck.md` or `references/bento.md` reaches its "Done when".
 - **Sheets (web builds):** every pattern the build uses that has a sheet shows on `check-prototype.mjs`'s `components used` line. Record the line in the **Sheets** column, and name each hand-built pattern that had a sheet as a miss of that sheet.
 - **First pass:** in a follow-up round, the share of feedback items a sheet or a rule should have caught is the skill's miss rate; record it in the notes.
