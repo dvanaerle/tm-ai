@@ -2,7 +2,7 @@
 /**
  * Builds one viewable gallery of the web design skill's component sheets (components/*.html and
  * pages/*.html) into tmp/components/index.html (one named sheet: tmp/components/<sheet>.html): the prototype skeleton's head (pinned Tailwind
- * browser build, assets/theme.css, the base layer) and logo bar, a nav of the sheets, and per sheet
+ * browser build, assets/theme.css, the base layer), a logo bar, a nav of the sheets, and per sheet
  * its Use line and each COMPONENT block on white under its marker name. Repo-only; not shipped.
  *
  * Usage: npm run sheets -- [sheet]   (one sheet name, such as image-tile, builds only that one)
@@ -39,7 +39,12 @@ const head = skeleton.slice(skeleton.indexOf('<html'), skeleton.indexOf('</head>
     .replace('THEME_CSS', () => read('assets/theme.css').trim())
     .replace(/\n?HEAD_EXTRA/, '');
 const logo = read('assets/logo.svg').trim().replace(/<svg\b/, '<svg class="h-11 w-auto" aria-hidden="true"');
-const header = skeleton.match(/<header[\s\S]*?<\/header>/)[0].replace('LOGO_SVG', () => logo);
+// A logo bar of its own: the skeleton's HEADER is the Figma header, which new-prototype.mjs fills in
+const header = `<header class="bg-header">
+    <div class="container flex items-center justify-center lg:justify-start h-15">
+        <a href="#" aria-label="Tuinmaximaal, naar de startpagina">${logo}</a>
+    </div>
+</header>`;
 
 // The open desktop menu needs room below its strip and a containing block for its fixed scrim.
 const sectionOf = ({ file, name, use, blocks }) => `
