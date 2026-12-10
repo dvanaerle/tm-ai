@@ -6,7 +6,7 @@ A transactional email is one the webshop sends on a customer event (order, accou
 
 The `tm-mjml` repository is the source of every template: MJML per E-code, strings per language, a build that compiles, checks and splits it into paste files. Where you can open it, build there and follow its `src/transactional/README.md` (layout, body design rules, build checks, paste steps) and `docs/adr/` (which texts a release may change). Its build checks replace the Magento items of the Check below.
 
-Without it, deliver one table-HTML body per language variant using the conventions below, marked "Preview: a developer moves this into tm-mjml". The table's last column says where each variant's text came from.
+Without it, deliver one table-HTML body per language variant using the conventions below, marked "Preview: a developer moves this into tm-mjml". Name, per variant, where its text came from.
 
 ## Template shape
 
@@ -30,18 +30,18 @@ The variables a template may use are the ones its original uses (Template Variab
 
 | Need | Directive |
 |---|---|
-| Order, customer or store value | `{{var order.increment_id}}`, `{{var customer.name}}`, as the original template uses them |
+| Order, customer or store value | `{{var order.increment_id}}`, `{{var customer.name}}` |
 | Shop link, per store host | `{{store direct_url='klantenservice'}}` |
 | Store info with a Magento field (phone, e-mail, address, base URL) | `{{config path="general/store_information/phone"}}` |
 | Other per-store text (WhatsApp, KvK, VAT, service texts) | `{{customVar code=…}}`; inside an attribute only one whose value is bare text, never markup |
-| Order items, totals, payment, pickup date | `{{layout handle="sales_email_order_items" order_id=$order_id}}` and the other handles the original calls: a `.phtml` renders them, so the body places the handle and the design goes to the developer as a reference snippet |
+| Order items, totals, payment, pickup date | `{{layout handle="sales_email_order_items" order_id=$order_id}}` and the other handles the original calls: a `.phtml` renders them, so the body places the handle |
 | Conditional text | `{{if …}}…{{else}}…{{/if}}`, `{{depend …}}…{{/depend}}`, never nested |
 
 `{{for}}` loops can't format prices or show product images: order lines always come from a layout handle.
 
 ## Images
 
-Upload to `/media/wysiwyg/tm/<locale>/<bucket>/<file>` (`global` when the image is the same in every store), lowercase kebab-case names, customer-facing images prefixed `tuinmaximaal-`. In the HTML, use the full shop URL of the upload.
+Upload to `/media/wysiwyg/tm/<locale>/<bucket>/<file>` (`global` when the image is the same in every store), lowercase kebab-case names. In the HTML, use the full shop URL of the upload.
 
 ## Build
 
@@ -64,7 +64,7 @@ Write `<name>-v1.html`: table HTML at 600px wide with inline styles, the way MJM
 - **The −2° tilt** on the price box and highlights: Outlook and Gmail drop CSS transforms, so each gets a flat fallback that still reads as the brand chip.
 - **Logo:** the hosted logo image of E001, on its green box. `../assets/logo.svg` (white) is for the review page only; email clients don't show SVG.
 - **Limits:** up to three columns side by side; the HTML stays under about 100 KB, where Gmail clips.
-- A new layout keeps every element of the current email. Text comes from the existing template; copy rewrites go through `tuinmaximaal-copy`, and `tm-mjml`'s ADRs say which a release may change.
+- A new layout keeps every element of the current email. Text comes from the existing template; copy rewrites go through `tuinmaximaal-copy`.
 
 Done when every brief item is in the email or listed as a placeholder.
 
