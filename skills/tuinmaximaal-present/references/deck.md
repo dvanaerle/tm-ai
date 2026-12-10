@@ -11,24 +11,24 @@
    | Report | headline → what changed → why → next |
    | Pitch | idea → for whom → how it looks → plan and ask |
 
-   The last slide answers the cover's question: the **bookend**. An ask slide only in a pitch; elsewhere the presenter asks out loud. Done when every slide has its question, its claim and its pattern beside it, its highlight is chosen, the highlights form the throughline from cover to bookend, and the user has agreed the outline. Ten slides is plenty.
-3. **The data file.** Every number on a slide or in its notes lives in `<dir>/data.json` with its source, period, n and caveat. Done when every planned number has an entry.
+   The last slide answers the cover's question: the **bookend**. A pitch ends on an ask slide; in a case study or report the presenter asks out loud. Done when every slide has its question, its claim and its pattern beside it, its highlight is chosen, the highlights form the throughline from cover to bookend, and the user has agreed the outline. Ten slides is plenty.
+3. **The data file.** Every number on a slide or in its notes lives in `<dir>/data.json`, sourced. Done when every planned number has an entry.
 4. **Build.** Copy `assets/deck-source.html` to `<dir>/deck.src.html`; keep the shell, the cover and the pattern each slide needs, and apply the comment above each part you keep. Replace each `.ph` stand-in with its image ([images.md](images.md)). Run `node scripts/build-deck.mjs <dir>/deck.src.html --out <dir>/<name>-vN`. Done when its check reports 0 findings, no `.ph` is left, and you have looked at every `check/slide-N.png`.
 5. **Review slide by slide** with the user: settle one slide, apply it, then the next. Done when the user has accepted every slide.
 
 ## Slide rules
 
-- **About 30 words** of visible text per slide at most (labels in a diagram don't count).
-- **The title is the claim**; a slide that only shows material in a report (posts, screens) takes a plain title, what it is. A key sentence only when it earns its place beside the title and the proof. The **highlight** marks the word that carries the claim, so the highlights read in order are the deck's **throughline**.
+- **About 30 words** of visible text per slide at most, diagram labels aside.
+- **The title is the claim**; a slide that only shows material in a report (posts, screens) takes a plain title, what it is. A key sentence stays when it earns its place beside the title and the proof. The **highlight** marks the word that carries the claim, so the highlights read in order are the deck's **throughline**.
 - **A direct link to each prototype.** Variants go by letter or name; version numbers stay in file names.
 - **Source label** on every data slide: source · period · n ("Hotjar · 11 nov – 1 dec · 3 weken, laagseizoen"). Notes: what the speaker says, one source line and the caveats.
-- **Surfaces.** Argument slides are white; green fills only the ask; beige only as a container inside a pattern.
+- **Surfaces.** Argument slides are white, the ask slide green; beige is a container inside a pattern.
 - **The pattern follows the claim**, each a slide in `deck-source.html`:
 
   | Claim | Pattern |
   |---|---|
   | This is the design | annotated design |
-  | It happens in this order | rail (a real sequence only) |
+  | It happens in this order | rail, when the order is real |
   | Of these options, this one | option tree, or variants side by side for designs |
   | This option wins on what matters | comparison table |
   | We lose them here | bars, a journey with drop-off |

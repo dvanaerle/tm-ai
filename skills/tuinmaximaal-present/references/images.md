@@ -16,4 +16,4 @@ Photos come from the beeldbank, `V:\Tuinmaximaal\02. Beeldbank\01. Foto's\01. Fo
 
 - `node scripts/contact-sheet.mjs <folder> [prefix] [out.png]` lays the JPGs out on one sheet to choose from.
 - `node scripts/resize.mjs <out-dir> <file>...` copies the chosen originals, scaled down.
-- Library paths given by people often carry annotations ("(read only)") that are not part of the folder name; list the parent folder when a path fails.
+- Library paths given by people often carry annotations ("(read only)"); strip them, and list the parent folder when a path still fails.
