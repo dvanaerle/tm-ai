@@ -34,7 +34,6 @@
   .logo { position: absolute; top: 40px; left: 120px; height: 112px; padding: 20px 30px; background: var(--green); }
   .logo img { display: block; height: 100%; }
   .ask .logo { padding-left: 0; background: none; }
-  /* Stand-in for a screenshot or photo: replace each .ph with an <img>. */
   .ph { display: grid; place-items: center; background: var(--stone-100); color: var(--stone-600); font-size: 24px; font-weight: 500; }
 
   .cover { padding-top: 0; }
@@ -302,7 +301,6 @@
   const signed = (value, digits = 1) => (value > 0 ? '+' : value < 0 ? '−' : '') + nl(Math.abs(value), digits);
   const sum = (values) => values.reduce((total, value) => total + (value ?? 0), 0);
   const running = (values) => values.reduce((out, value, i) => [...out, (out[i - 1] ?? 0) + (value ?? 0)], []);
-  /** A branded Plot chart, sized to its box. */
   const chart = (id, options) => {
     const box = document.getElementById(id);
     box.append(Plot.plot({ width: box.clientWidth, height: box.clientHeight, marginTop: 24, marginBottom: 48,

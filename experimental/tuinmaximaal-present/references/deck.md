@@ -18,8 +18,6 @@
 
 ## Slide rules
 
-Every slide follows these.
-
 - **One focal point**: one diagram, chart or image, and up to about 30 words of visible text (labels in a diagram don't count).
 - **The title is the claim**; a slide that only shows material in a report (posts, screens) takes a plain title, what it is. A key sentence only when it earns its place beside the title and the proof. The **highlight** marks at most one word per slide, the word that carries the claim, so the highlights read in order are the deck's **throughline**.
 - **The design is shown itself**, with a direct link to each prototype. Variants go by letter or name; version numbers stay in file names.

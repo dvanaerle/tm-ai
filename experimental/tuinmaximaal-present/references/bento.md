@@ -1,12 +1,12 @@
 # Bento: what a finished project delivered, on one sheet
 
-A bento wraps up a project for people who weren't in it (shareholders, the team). Each sheet starts fresh from its own project's facts. The tile rules in steps 3 and 5 are lessons from the feedback on past sheets; the brief's feedback table overrides them.
+Each sheet starts fresh from its own project's facts. The tile rules in steps 3 and 5 are lessons from the feedback on past sheets; the brief's feedback table overrides them.
 
 ## Steps
 
 1. **The facts.** List in the brief's Material every fact the sheet may show, each checked against its source (git, `gh`, closed issues, a measurement) with its period. Done when every fact has a source, and the user has struck what stays off the sheet.
 2. **The style reference.** Ask the user for one, or propose one (a sheet on bentogrids.com, a product launch page) and note in the brief what it does: tile sizes, how images fill, how headings sit. Done when the user agrees it.
-3. **The tiles.** Few, large tiles: one fact per tile, its proof carrying a heading of at most six words, and a number only when the number is the point. Proof here is a real screenshot, the real UI part, a photo of the product in use, a count drawn as marks. Group facts until 5 to 8 tiles carry the story on a slide (3 to 6 on a social post): one hero as the focal point, a few mediums. Done when each tile has its heading, its proof and its place in the grid.
+3. **The tiles.** Few, large tiles: one fact per tile, its proof carrying a heading of at most six words, and a number only when the number is the point. Group facts until 5 to 8 tiles carry the story on a slide (3 to 6 on a social post): one hero as the focal point, a few mediums. Done when each tile has its heading, its proof and its place in the grid.
 4. **Images.** Capture or gather them ([images.md](images.md)). Done when every tile has its image, at the size images.md asks.
 5. **Build.** Copy `assets/bento-source.html` to `<dir>/source.html` and design the tiles in it:
    - **Full bleed.** The image fills its tile edge to edge and the tile crops it.
