@@ -443,8 +443,6 @@
 ---
 # Tuinmaximaal design system
 
-The front matter and the regions between `design-sync` comments are generated from the Tuinmaximaal `base` theme by `tools/design-sync/sync.mjs`; change the theme, not them.
-
 ## Colors
 
 Every colour is a `tmx` token from the front matter, or a `stone` role below, by class; a hex value or a near-match is an invented colour.
@@ -471,7 +469,7 @@ Every colour is a `tmx` token from the front matter, or a `stone` role below, by
 
 ## Typography
 
-One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype loads it from the Typekit kit in the skeleton (`articulat-cf`, 400–900), licensed for Tuinmaximaal projects; shop code self-hosts the font instead. `theme.css` maps the kit's files to the shop's weights, so a weight names the cut Figma names: 500 Medium, 600 DemiBold, 700 Bold, 900 Heavy.
+One family, **ArticulatCF**; hierarchy comes from weight and size. `theme.css` maps the kit's files to the shop's weights, so a weight names the cut Figma names: 500 Medium, 600 DemiBold, 700 Bold, 900 Heavy.
 
 <!-- design-sync:headings -->
 | Level | Class | Size / line-height | Weight |

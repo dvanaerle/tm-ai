@@ -21,4 +21,4 @@ description: Prototype Tuinmaximaal web pages, sections and components, moodboar
 
 **Next version:** feedback makes `-vN`: copy the last `.variants.html`, edit it and rebuild. The built file carries the whole theme and frame, so read and edit the variants file. When the user says the prototype has **drifted** from the moodboard, follow [MOODBOARD.md](MOODBOARD.md) step 5.
 
-**Hand-over:** every check error left; what you built outside the sheets; every invented stand-in value, label or navigation pattern; every Remix icon; every value the scales lack; picks you made for an absent user, with the reasons. Done when every one of these the run produced, and every item a reference you read sends to the hand-over, is named.
+**Hand-over:** every check error left; what you built outside the sheets; every invented stand-in value, label or navigation pattern; every Remix icon; picks you made for an absent user, with the reasons. Done when every one of these the run produced, and every item a reference you read sends to the hand-over, is named.
