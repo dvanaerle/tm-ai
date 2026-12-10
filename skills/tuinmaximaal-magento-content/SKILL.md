@@ -59,7 +59,7 @@ Use the stage the task names; without one, `published` on staging. `scheduled` a
 - Tuinmaximaal > Category Clean Up deletes every category: leave that page closed.
 - Writes run serially: one writer and one edit in flight per entity, all its changes in one save cycle, each entity verified before the next.
 - Preserve commercial and transactional conditions, warranty limits, technical qualifications, URL keys, identifiers, variables, directives, template placeholders and technical names. Write `Gumax®` with exactly one ®.
-- Internal links: `href="{{store direct_url=<url-key>}}"` in every store, so a link survives staging → production and copying between stores, BE-FR's `/fr/` prefix included. Leave a plain URL key unquoted; a path with a query string takes single quotes inside the double-quoted attribute: `href="{{store direct_url='tuinhuizen?kleur=groen'}}"`. A field that rejects the directive takes `/<url-key>` on stores without a path prefix. The storefront check confirms each rendered `href`.
+- Internal links: `href="{{store direct_url=<url-key>}}"` in every store, so a link survives staging → production and copying between stores, BE-FR's `/fr/` prefix included. Leave a plain URL key unquoted; a path with a query string takes single quotes inside the double-quoted attribute: `href="{{store direct_url='tuinhuizen?kleur=groen'}}"`. A field that rejects the directive takes `/<url-key>` on stores without a path prefix.
 - Test forms, CTAs and messages up to the submit, order or send step and report that limit; customer messages stay unsent and forms unsubmitted.
 
 ## Report

@@ -32,17 +32,17 @@ Done per store: the post shows on `/blog` with its card image, chip and excerpt,
 
 ## Localisation
 
-Fix the source version and target stores, then localise with the copy skill's per-language glossaries. Its examples set tone; numerical and technical claims come from the source. Resolve a glossary conflict with Marketing before publishing the term.
+Fix the source version and target stores, then localise with the copy skill's per-language glossaries. Resolve a glossary conflict with Marketing before publishing the term.
 
 For batches, list each source/field/store with its proposed text, then write. Done per target: persisted text, working variables, market-correct links, contacts, units and claims, visible layout. A missing language version goes on the backlog as missing.
 
 ## Search wording
 
-Base wording on query data the user supplies, with its date; otherwise label choices as hypotheses. For synonyms: check store/language scope and expected results; keep distinct products distinct. Verify with a few representative queries in the affected store and watch for over-broad matches. Navigation labels keep their targets and hierarchy. Search ranking and placements are a handoff.
+Base wording on query data the user supplies, with its date; otherwise label choices as hypotheses. For synonyms: check store/language scope and expected results; keep distinct products distinct. Verify with a few representative queries in the affected store and watch for over-broad matches. Search ranking and placements are a handoff.
 
 ## Webforms
 
-MageMe WebForms (the admin header's WebForms menu) holds forms, fieldsets, fields, logic and messages; build and edit them on staging. Place a form on a page through the [WebForms form widget](pagebuilder.md#widgets) in a Text element. A change to who receives a form's notification emails is a business decision: report the proposed recipients as a handoff.
+MageMe WebForms (the admin header's WebForms menu) holds forms, fieldsets, fields, logic and messages. Place a form on a page through the [WebForms form widget](pagebuilder.md#widgets) in a Text element. A change to who receives a form's notification emails is a business decision: report the proposed recipients as a handoff.
 
 Done per store: the form renders with its fields, labels, logic and messages, and every required field and validation message is checked.
 
@@ -51,6 +51,6 @@ Done per store: the form renders with its fields, labels, logic and messages, an
 The `tm-mjml` repository builds the email templates, since hand-written HTML rarely survives older mail clients.
 
 - **New template, layout or structure change:** a handoff to `tm-mjml`, with the brief: purpose, store, subject, copy, variables.
-- **Text change in an existing template:** Marketing > Communications > Email Templates on staging. Find the active template, its store, locale and variables, and edit its content fields. Report one line: "copy into tm-mjml, or its next build overwrites this".
+- **Text change in an existing template:** Marketing > Communications > Email Templates. Find the active template, its store, locale and variables, and edit its content fields. Report one line: "copy into tm-mjml, or its next build overwrites this".
 
 Verify the saved source plus the admin preview with sample data (subject, links, variables, narrow width). An unavailable preview is a reported limitation, and the template stays unverified.

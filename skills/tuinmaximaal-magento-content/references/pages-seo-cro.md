@@ -12,11 +12,11 @@ Back each benefit with verified product facts; the closing next step links an ex
 
 ## SEO
 
-Label keyword choices as hypotheses unless the user supplies query data. Fill the [page form](edit.md#3-page-form)'s SEO fields, then read the rendered head with one page script (`title`, meta description, `h1`, canonical, robots). Meta Title follows `<Subject> | <action> | Tuinmaximaal` with the action in the store's language (`Glass sliding door lock | Configure & order | Tuinmaximaal`). Title and description: true to the visible page, each keyword once.
+Fill the [page form](edit.md#3-page-form)'s SEO fields, then read the rendered head with one page script (`title`, meta description, `h1`, canonical, robots). Meta Title follows `<Subject> | <action> | Tuinmaximaal` with the action in the store's language (`Glass sliding door lock | Configure & order | Tuinmaximaal`). Title and description: true to the visible page, each keyword once.
 
 ## CRO
 
-Tie each change to an observed friction. Availability and urgency stay truthful. Claim gains only from data the user supplies.
+Tie each change to an observed friction. Claim gains only from data the user supplies.
 
 ## Done
 

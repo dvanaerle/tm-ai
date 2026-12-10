@@ -6,7 +6,7 @@ Tie the visible text to the entity that actually renders it: enabled status, URL
 
 - Category → CMS block or Page Builder content.
 - CMS page → FAQ widget → FAQ question record ([FAQ](content-operations.md#faq)).
-- Theme-wired blocks, by identifier: `header-*` and `footer_*` reach every page of the store (`footer_social` renders twice), `pop-usps` every category listing, `product_buy_box_usp` and `product_service_block` every product page, `succes_betaling_<payment method>` the order success page, `bdc_info_*` and `ssc_info_*` the configurator info texts.
+- Theme-wired blocks, by identifier: `header-*`, `header_*` and `footer_*` reach every page of the store (`footer_social` renders twice), `pop-usps` every category listing and search result, `product_buy_box_usp`, `product_footer_usp` and `product_service_block` every product page, `shopping_cart_usp` the cart, `succes_betaling_<payment method>` the order success page, `bdc_info_*` and `ssc_info_*` the configurator info texts.
 - Widget/calculator labels → often application code: a handoff.
 
 Done when the output is tied to one source and its blast radius is known. When the blast radius stays unknown, leave an active entity unsaved and report the missing radius as the blocker; a new or disabled entity may be saved disabled.
@@ -28,9 +28,9 @@ New sections and layout follow [Compose](pagebuilder.md#compose); a text change 
 
 ## 5. Custom variables
 
-System > Custom Variables. A variable is a single source: its value changes once and every page, block and email using it follows. Create one for a value that repeats across content and changes over time (rating, phone number, shipping cost); write one-off text directly. Reuse an existing variable when its meaning and per-store values match.
+System > Custom Variables. Create one for a value that repeats across content and changes over time (rating, phone number, shipping cost); write one-off text directly. Reuse an existing variable when its meaning and per-store values match.
 
-- **New variable:** Variable Code in English lowercase snake_case, `<subject>_<attribute>` (`trustedshops_rating`); Variable Name its readable form (`Trusted Shops rating`). Neither names a market: each store view's value is set through the Scope switcher. Existing codes keep their spelling and casing.
+- **New variable:** Variable Code in English lowercase snake_case, `<subject>_<attribute>` (`trustedshops_rating`); Variable Name its readable form (`Trusted Shops rating`). Neither names a market: each store view's value is set through the Scope switcher.
 - **Values:** Plain Value always; HTML Value only when the value needs markup, since without it Magento renders the escaped Plain Value.
 - **Insert** through the editor's **(x)** Insert Variable button. Keep channels distinct: a display value may break inside `tel:` or an attribute.
 
