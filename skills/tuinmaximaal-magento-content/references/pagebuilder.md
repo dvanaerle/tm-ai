@@ -25,6 +25,7 @@ A field that opens as one HTML Code element holds content from outside Page Buil
 | USP bar | Usps (Tuinmaximaal) | One Usps Item per USP: `<p><strong>Laagste prijs</strong> garantie</p>` |
 | Image + text cards | Image Text Content (Tuinmaximaal) | Per item: image 280×280, title, plain-text description, link |
 | Photo grid with lightbox | Image Gallery (Tuinmaximaal) | Its items show as "Image Text Item" on the stage |
+| Cards teasing blog posts | Blog Posts (Tuinmaximaal) | Title and main button; per card: image at least 400×250, mobile image at least 540×340, tag, title, text, link. Each card is filled by hand, so it changes only when edited here; a carousel up to 1024px |
 | Questions and answers for this page only | Accordion (Tuinmaximaal) | First item open; "Add collapse button on Mobile" shows 3 + "View all FAQs" |
 | FAQ from FAQ records, with FAQPage data | Text + FAQ [widget](#widgets) | [content-operations.md → FAQ](content-operations.md#faq) |
 | Links to FAQ topics | FAQ Topics (Tuinmaximaal) | |

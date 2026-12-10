@@ -8,15 +8,13 @@ Description and "Add CMS Block" render above the listing, "Add Bottom CMS Block"
 
 ## FAQ
 
-FAQ records live under Tuinmaximaal > FAQ. The FAQ [widget](pagebuilder.md#widgets) lists the active questions of its chosen FAQ categories whose Store View includes the current store.
+FAQ records live under Tuinmaximaal > FAQ. The FAQ [widget](pagebuilder.md#widgets) lists the active questions of its chosen FAQ categories whose Store View includes the current store: a question's own Status and Store View show or hide it, whatever its category's. Questions linked to products (Products tab) also show on those product pages.
 
 1. **Category.** Manage Categories: reuse a category whose questions belong together, or add one (Title, Store View, Status). Note its ID. Done when the category exists with its ID.
 2. **Questions.** Manage Questions > Add: Question Title, Category, Store View, Answer, Status Enabled. Write the answer as inline text, links and `<strong>`; it renders inside a `<p>`. A question in several languages is one record per store, or one on All Store Views. Done when each question is saved with its category and stores.
 3. **Order.** Manage Categories > the category > Questions tab: set the position column; the question's own Position field does not order the widget. Done when the positions follow the intended order.
 4. **Place.** In the page or block, insert the widget in a Text element with the category IDs; one FAQ widget per page, since each emits its own FAQPage structured data. Done when the element is saved and the page saves.
 5. **Check.** Run the [storefront check](quick-route.md#storefront-check) on each store in the blast radius, with every question opened. Done when every planned question shows in order, in the right stores only.
-
-Hide a question through its own Status or Store View: the category's status and stores do not filter the widget. Questions linked to products (Products tab) also show on those product pages.
 
 ## Blog posts
 
@@ -34,7 +32,7 @@ Done per store: the post shows on `/blog` with its card image, chip and excerpt,
 
 Fix the source version and target stores, then localise with the copy skill's per-language glossaries. Resolve a glossary conflict with Marketing before publishing the term.
 
-For batches, list each source/field/store with its proposed text, then write. Done per target: persisted text, working variables, market-correct links, contacts, units and claims, visible layout. A missing language version goes on the backlog as missing.
+For batches, list each source/field/store with its proposed text, then write. Done per target: persisted text, working variables, content true for its market, visible layout. A missing language version goes on the backlog as missing.
 
 ## Search wording
 

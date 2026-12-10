@@ -8,11 +8,11 @@ Settle audience, market, product, intent and conversion destination from the req
 
 ## Compose
 
-Back each benefit with verified product facts; the closing next step links an existing configurator, cart, contact or info flow.
+The closing next step links an existing configurator, cart, contact or info flow.
 
 ## SEO
 
-Fill the [page form](edit.md#3-page-form)'s SEO fields, then read the rendered head with one page script (`title`, meta description, `h1`, canonical, robots). Meta Title follows `<Subject> | <action> | Tuinmaximaal` with the action in the store's language (`Glass sliding door lock | Configure & order | Tuinmaximaal`). Title and description: true to the visible page, each keyword once.
+Fill the [page form](edit.md#3-page-form)'s SEO fields with the title and description `tuinmaximaal-copy` writes (its SEO rules), then read the rendered head with one page script (`title`, meta description, `h1`, canonical, robots).
 
 ## CRO
 

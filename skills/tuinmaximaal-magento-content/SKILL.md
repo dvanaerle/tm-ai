@@ -9,7 +9,7 @@ Magento work runs in the user's signed-in browser. Catalog > Products (product r
 - **Element**: one Page Builder content type, filled through its own form. Every section a write adds is an element, so an editor without technical knowledge can change it, and a design, screenshot or HTML in the request is rebuilt as elements beside the page's existing ones; details in [pagebuilder.md](references/pagebuilder.md).
 - **Fingerprint**: a field or file reduced to its length, short SHA-256 and hit counts for the strings in play.
 - **Blast radius**: every store, page and rendering context a source reaches. Resolve it before the write, verify across it after; a sample names its URLs and the radius they stand for.
-- **Market**: each store view stands on its own facts, links, contacts and claims, also when it shares a language or identical HTML with another.
+- **Market**: one store view with its own facts, links, contacts, units and claims, also when it shares a language or identical HTML with another. Content is true for every market it reaches.
 - **Lead**: something to check, never evidence: a workbook value, a toast, a user's "saved". The live value and the reloaded fingerprint decide.
 - **Handoff**: one report item with owner and a reproducible next action, after which the rest continues. For code, theme, technical SEO (redirects, structured data), fields Akeneo owns (product data, labels, the category Mega menu fieldset), Cloudflare Maintenance, access, business policy, and a structural change the task does not name (URL keys, hierarchy, category deletion, retiring routes, shared assets); a named URL key or hierarchy change carries a redirect plan.
 

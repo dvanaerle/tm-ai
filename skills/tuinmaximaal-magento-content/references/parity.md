@@ -8,7 +8,7 @@ The worklist's All Stores view lists every finding; filter it by page and store 
 - **General pass** (no page named): start with Copy changed, Alt text changed, Description changed, Title changed and Case or punctuation; add other types when requested. Page status stays as it is.
 - **Resumed scope**: continue the scope the task or handover gives.
 
-Decide per **finding ID + store + page occurrence**; a group count differs from an occurrence count. `Sibling` findings compare two stores of the new site: decide them on accuracy alone, without Production as reference. Read one row or comparison at a time. Read the full paragraph around a highlighted fragment, since a qualifier may sit outside it. Existing proof stays valid while content, source, market and time-sensitive facts are unchanged; a historical dismissal covers only the string it was made on.
+Decide per **finding ID + store + page occurrence**, each store on its own output and [market](../SKILL.md): one shared change can mean Mark corrected in NL and Dismiss in BE-NL. A group count differs from an occurrence count. `Sibling` findings compare two stores of the new site: decide them on accuracy alone, without Production as reference. Read one row or comparison at a time. Read the full paragraph around a highlighted fragment, since a qualifier may sit outside it. Existing proof stays valid while content, source, market and time-sensitive facts are unchanged; a historical dismissal covers only the string it was made on.
 
 ## Outcome
 
@@ -20,7 +20,7 @@ Decide per **finding ID + store + page occurrence**; a group count differs from 
 | Fact, scope or function uncertain | Leave open with the exact missing evidence |
 | Product record, listing content or application code | Leave open as a handoff, with product SKU/ID or component |
 
-Production is a comparison, and accuracy decides: the new site's claim must be true for its market. **Text missing** can be dismissed when the content and function are still reachable under a changed structure; describe the observed equivalence. One shared change can mean Mark corrected in NL and Dismiss in BE-NL: decide each store on its own output. For Mark corrected, note both compared values as exact strings (an observed `alt=""` counts).
+Production is a comparison; what decides is whether the new site is true for its market. **Text missing** can be dismissed when the content and function are still reachable under a changed structure; describe the observed equivalence. For Mark corrected, note both compared values as exact strings (an observed `alt=""` counts).
 
 ## Execute
 
