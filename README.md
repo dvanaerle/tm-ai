@@ -68,8 +68,8 @@ The organization's copies load next to your links. To keep only the links, set `
 `tuinmaximaal-design` is split into three skills on trial in `experimental/`. `skills:install` links them next to the released skill; none is released yet.
 
 - `tuinmaximaal-web-design`: Tuinmaximaal web pages in the design system: an interview, then prototypes built from the component sheets.
-- `tuinmaximaal-email`: campaign, service and transactional emails, from a brief to a review page and table HTML; works without Node.
-- `tuinmaximaal-present`: model-invoked; slide decks (case studies, reports, pitches) and bento sheets wrapping up a finished project. Its scripts need Node and Playwright, which claude.ai has; `npm run design:sync` writes its `assets/tokens.css` and `logo.svg`.
+- `tuinmaximaal-email`: marketing emails for Dynamics 365 Customer Insights and transactional templates for Magento, from a brief to a review page and paste-ready HTML; works without Node.
+- `tuinmaximaal-present`: model-invoked; slide decks (case studies, reports, pitches) and bento sheets wrapping up a finished project. Its scripts need Node and Playwright, which claude.ai has; `npm run design:sync` writes its `assets/tokens.css` (shared with the email skill) and `logo.svg`.
 
 Until the switch-over, the released `tuinmaximaal-design` is frozen. The sync, sheet and component tools and the tests use the web-design folder [`tools/design-skill.mjs`](tools/design-skill.mjs) names, and nothing outside the old skill reaches into it (`tests/tuinmaximaal-design/release-ready.test.mjs` holds that). Releasing is a `git mv` of the web-design folder to `skills/`, that one path, and deleting the old skill.
 
@@ -79,6 +79,12 @@ The web design skill takes its DESIGN.md tokens, stylesheet (`assets/theme.css`)
 
 ```
 npm run design:sync -- [themePath]   # default: ../ecom2-m2-magento/app/design/frontend/Tuinmaximaal/base
+```
+
+The email skill's Customer Insights kit (`assets/customer-insights/`: the frame and the sections) is compiled from the Dynamics marketing Header and Footer in `tm-mjml` and the sections in [`tools/email-sync/sections.mjml`](tools/email-sync/sections.mjml); the frame's images are copied from `tm-mjml/img/` by the id in their library URL ([`tools/email-sync/frame-images.json`](tools/email-sync/frame-images.json)), so the skill's preview shows them offline. After a change to any of these (a new library URL means a new id in that file), run the line below and look at `tmp/email-kit.html` at 600 and 375px:
+
+```
+npm run email:sync -- [tmMjmlPath]   # default: ../tm-mjml
 ```
 
 ## Component sheets

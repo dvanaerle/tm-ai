@@ -1,17 +1,21 @@
 ---
 name: tuinmaximaal-email
-description: Design Tuinmaximaal emails and the transactional PDFs sent with them in the design system, from a brief to a reviewable prototype and finished table HTML (MJML where available). Use for campaign, service and transactional emails, their PDFs (order confirmation, invoice, offerte), redesigns and feedback rounds.
+description: Tuinmaximaal emails in the design system, from brief to paste-ready HTML - marketing emails for Dynamics 365 Customer Insights - Journeys (newsletters, product promotions), transactional templates for Magento, and the PDFs sent with them (order confirmation, invoice, offerte). Use for new emails, redesigns and feedback rounds.
 ---
 
 # Tuinmaximaal email
 
-An email goes brief → build → review page → check, then feedback rounds until the user accepts it. A PDF sent with an email follows [references/print.md](references/print.md) for build, review and check. Every step works without Node or a browser; use the MJML compiler and a browser where the environment has them.
+An email goes brief → build → review → check, then feedback rounds until the user accepts it. Settle the **platform** first; its reference holds the build, review, check and hand-over:
 
-Every fact in an email comes from the brief, the existing template, the user or the live shop; a missing one is a visible `[PLACEHOLDER: …]`. Brand facts (USPs, guarantees, service hours) come from the `tuinmaximaal-copy` skill's `references/brand.md` when it is installed; otherwise ask in the brief.
+- **Customer Insights**: marketing emails to subscribers, usually asked for by a marketer in Claude on the web or desktop. [references/customer-insights.md](references/customer-insights.md): plain-language conversation, the section kit and the script that assembles and checks the email.
+- **Magento**: transactional emails the webshop sends, worked on by a developer. [references/magento.md](references/magento.md).
+- **A PDF sent with an email** (order confirmation, invoice, offerte): [references/print.md](references/print.md).
+
+Every fact in an email comes from the brief, the existing template, the user or the live shop; a missing one is a visible `[PLACEHOLDER: …]`. Data that differs per recipient is the platform's personalisation, never a placeholder. Brand facts (USPs, guarantees, service hours) come from the `tuinmaximaal-copy` skill's `references/brand.md` when it is installed; otherwise ask in the brief.
 
 ## 1. Brief
 
-Read the request, everything attached and the existing email the new one replaces or builds on; ask for its HTML or a screenshot when you can't open it. Facts you can look up are yours to find; decisions are the user's.
+Read the request, everything attached and the email the new one replaces or builds on. Facts you can look up are yours to find; decisions are the user's.
 
 Ask what is still open in rounds: number each question, give your recommended answer, and word it so "yes" accepts it. Recompute what is open from the answers and ask the next round.
 
@@ -21,65 +25,31 @@ Write `BRIEF.md` in a working folder, or a Markdown artifact where there is no f
 # Brief: <name>
 
 **Goal:** what the reader does after reading.
-**Type:** campaign, service or transactional; when it is sent and to whom.
-**Base:** the existing email or template it builds on; what of it holds.
+**Platform:** Customer Insights or Magento; for Magento the E-code and language variants.
+**Audience:** who receives it and when; marketing (commercial) or transactional.
 **Content:** each text, image, link and price with its source. Unknowns: [PLACEHOLDER: …].
-**Combinations:** the axes the review page switches (address type, footer, company block, copy, market, width).
+**Personalisation:** each per-recipient value and its fallback.
 **Out of scope:** …
 ```
 
 Done when every field is filled or marked open, and the user confirms the brief.
 
-## 2. Build
+## 2. Build, review, check
 
-Write `<name>-v1.html`: table HTML at 600px wide with inline styles, the way MJML outputs it. Where the `mjml` compiler runs, write `<name>-v1.mjml` instead, following [references/mjml.md](references/mjml.md), and compile it to the HTML.
+Follow the platform reference. Shared by both:
 
-**Design system**, as values (email clients drop classes and variables); the rest are in [references/tokens.md](references/tokens.md):
+- **Design system.** Colours, type, shapes and the logo follow the web design skill's [DESIGN.md](../tuinmaximaal-web-design/DESIGN.md); every value is a variable from `assets/tokens.css`, generated from the theme, written out as its value where mail clients need it.
+- **One goal per email:** beige holds the core message and the one primary button, labelled with its action; white holds the details.
+- **The email reads with images off:** headlines and prices are live text, and every image has alt text that carries its message.
+- **Contrast** meets WCAG AA, except white on `--lighter-green` (the brand's primary button) and white on `--orange` on heavy text.
+- **Header, footer and company details** stay as the platform has them; a proposed change or omission is a **Voorstel** in the report.
 
-| Role | Value |
-|---|---|
-| Text, headings, header and footer band | `#003017` |
-| Primary button | `#809700`, white 16px label at 600, 4px radius, padding 12px 24px 8px, a 4px `#6D8005` bottom border drawn so Outlook keeps it |
-| Price box, heading highlight | `#FF8000` with white text, on heavy text only |
-| Beige band (intro), sand block | `#FFF5ED`, `#F5E6D7` |
-| Hairlines, card outlines | `#E3E3E3`, 1px |
-| Muted text | `#636363` |
-| Cards and images | 8px radius; spacing in 4px steps |
-| Font | Open Sans, then Arial and Helvetica; 800 for headings |
+Done when the platform's check holds, or each miss is in the hand-over.
 
-- **The −2° tilt** on the price box and highlights: Outlook and Gmail drop CSS transforms, so each gets a flat fallback that still reads as the brand chip.
-- **Logo:** the hosted logo image of the existing template, on its green box. `assets/logo.svg` (white) is for the review page only; email clients don't show SVG.
-- **Limits:** up to three columns side by side; the HTML stays under about 100 KB, where Gmail clips.
-
-**Content:**
-
-- Header, footer, company details and address blocks follow the existing templates and the live site's footer. A new layout keeps every element of the current email.
-- Repeated address, order-line and total blocks keep one position for each part across instances.
-- Text comes from the existing template or the user. Copy rewrites go through `tuinmaximaal-copy` when it is installed; without it, the old text stays.
-
-Done when every brief item is in the email or listed as a placeholder.
-
-## 3. Review page
-
-An email has more combinations than variants. Build one review page that shows the email in an iframe per combination, with a switcher per axis (`?address=…&footer=…&width=375`). It opens by double-click: compile beforehand and inline the images as data URIs.
-
-Done when every combination in the brief opens in the review page.
-
-## 4. Check
-
-- Every combination fits 600px and a true 375px viewport without horizontal overflow.
-- Contrast meets WCAG AA, except white on `#809700` (the brand's primary button) and white on `#FF8000` on heavy text; a heading that fails at its size goes up a step and keeps its colour.
-- Every tilted element still reads with transforms disabled.
-- Company details are present. Record any other proposed omission from the live email as a **Voorstel** in the report.
-
-With a browser, check in it; without one, ask the user for screenshots at 600 and 375, or name the check on the `Not checked here` line. Every review is a browser preview: the hand-over says "Preview: a developer builds it in MJML and checks it in Outlook and Gmail".
-
-Done when every item holds for every combination, or the miss is in the hand-over.
-
-## 5. Rounds
+## 3. Rounds
 
 Each round of feedback, on an email or its PDF, follows [references/rounds.md](references/rounds.md): versioned files, `DECISIONS.md`, and a report the user can veto.
 
 ## Delivery
 
-Deliver the HTML (and the `.mjml` source where it compiled) and the review page as files or artifacts. Decisions and open questions come first; the last line is always `Not checked here: <skipped checks and fallbacks, or none>`.
+Deliver the files the platform reference names, as downloadable files where the environment has a file system, otherwise as artifacts. Decisions and open questions come first; the last line is always `Not checked here: <skipped checks and fallbacks, or none>`, in the developer block when the user is a marketer.

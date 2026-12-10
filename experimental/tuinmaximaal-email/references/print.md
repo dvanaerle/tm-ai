@@ -1,10 +1,10 @@
 # Print: the PDF sent with an email
 
-Order confirmations, invoices, receipts and offertes are A4 documents that Magento renders to PDF with dompdf (2.x). The brief and rounds run as for an email; this reference replaces the build, the review page and the check.
+Order confirmations, invoices, receipts and offertes are A4 documents that Magento renders to PDF with dompdf (2.x). The brief and rounds run as for an email; this reference holds its build, review and check.
 
 ## Build
 
-- **Values, not classes:** colours, sizes and radii as hex, px or mm from [tokens.md](tokens.md).
+- **Values, not classes:** colours, type and radii as the values of `../assets/tokens.css`, in px or mm.
 - **Layout:** tables only (dompdf has no flexbox or grid), on a 178 mm content width (A4 minus the margins). Production renders at 110 dpi; check at that.
 - **Font:** ArticulatCF works here, each heavy cut under its own `@font-face` name. dompdf draws it about 20% taller, so line-height drops to 1.2–1.25. A space before a bold run gets lost: put it inside the bold run.
 - **Page numbers** ("Pagina x van y") come from dompdf's `page_script`.
