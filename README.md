@@ -16,6 +16,9 @@ Agent skills for Tuinmaximaal and Gumax®, the tools that keep them in step with
 
 Claude and ChatGPT use an installed skill whenever a task fits. Download its zip from the table above, then upload it. Each change on `main` publishes a [release](https://github.com/dvanaerle/tm-ai/releases/latest) whose notes list the changed zips; to update, delete the skill and upload the new zip.
 
+- **Claude or ChatGPT:** `tuinmaximaal-copy` and `tuinmaximaal-magento-content` work in both. For `tuinmaximaal-web-design` and `tuinmaximaal-present`, use Claude: it screenshots its own work and fixes the layout. ChatGPT runs their scripts but has no browser, so check every prototype and deck yourself at desktop and phone width.
+- **Viewing a design:** Claude's and ChatGPT's file viewers show a fallback font instead of ArticulatCF and leave out the shop's photos. For the true look, download the HTML and open it in a browser on a computer, online: the theme and the font load from the web, so a phone's file preview shows it unstyled.
+
 <details>
 <summary><b>Claude</b> (claude.ai or the desktop app)</summary>
 

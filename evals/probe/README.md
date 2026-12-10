@@ -27,7 +27,7 @@ Paste into the chat with the maintainer agent: the report block from step 2, the
 
 | Probe | Pass | Decision it settles | On a fail |
 |---|---|---|---|
-| Upload of a 201-character description | accepted | Q6: the description limit | Stay at 200 or less; `tools/check-skills.mjs` enforces it |
+| Upload of a 201-character description | accepted | Q6: the description limit | Stay within the limit the upload reports; `tools/check-skills.mjs` enforces the 1024 of the skill format |
 | Trigger without naming | skill used | Q6: triggering | Make the description pushier; retest |
 | `node` line | a version | Q9: Node scripts | Python port or hand assembly reopens |
 | `playwright`, `browser binaries` | anything found | Q3: visual checks in the sandbox | Expected: checks listed as "not checked" |
@@ -44,5 +44,6 @@ Paste into the chat with the maintainer agent: the report block from step 2, the
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-03 | web | accepted with 201 characters | yes, unnamed Dutch prompt | v22.23.5, Python 3.13 | 1.63 with Chromium in `/opt/pw-browsers` (`PLAYWRIGHT_BROWSERS_PATH`) | 200 | 200 | no | PASS | PASS | PASS | PASS | FAIL (blocked) | yes, after 2 min |
 | | desktop | | | | | | | | | | | | | |
+| 2026-12-10 | ChatGPT (Chat and Work) | accepted (the released zips, up to 383 characters) | yes, unnamed Dutch prompt | yes (`check-prototype.mjs` ran) | no browser (`shoot.mjs` could not run) | | | | | | | | | |
 
 Notes, 2026-12-03 web: Iconify API, jsDelivr and unpkg reachable from the sandbox, so this organisation's egress is wider than the default. `sharp`, `pdf-lib`, `pptxgenjs` and `playwright` are installed globally. Claude took a 390 px screenshot with Playwright and, asked to look at the PNG, described its layout and line wraps: screenshots work as a self-check.
