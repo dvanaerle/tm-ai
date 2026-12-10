@@ -2,7 +2,7 @@
 
 Each template has an **E-code** (E311 is the order confirmation) and a **language variant** per store language: nl, be, fr, fr_FR, de, en_GB. It lives in Marketing → Communications → Email Templates and is pasted there on staging. Marketing Deploy's `Email Template` job then copies staging's whole table to production.
 
-**Text** comes from the existing template; `tm-mjml`'s `docs/adr/` say which texts a release may change. A design you write follows [design-system.md](design-system.md): DESIGN.md, the tokens per role and the contrast rule.
+**Text** comes from the existing template; `tm-mjml`'s `docs/adr/` say which texts a release may change. A design you write follows [design-system.md](design-system.md): Brand & Style, the tokens per role and the contrast rule.
 
 ## In tm-mjml
 

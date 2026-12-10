@@ -8,7 +8,7 @@ Order confirmations, invoices, receipts and offertes are A4 documents that Magen
 - **Layout:** tables only (dompdf has no flexbox or grid), sized in px or mm, on a 178 mm content width (A4 minus the margins). Production renders at 110 dpi; check at that.
 - **Font:** ArticulatCF works here, each heavy cut under its own `@font-face` name. dompdf draws it about 20% taller, so line-height drops to 1.2–1.25. A space before a bold run gets lost: put it inside the bold run.
 - **Page numbers** ("Pagina x van y") come from dompdf's `page_script`.
-- **Surfaces:** white only. A printer leaves a white border around any coloured page, so the beige intro and tinted bands belong to the email. The logo sits white on its square green box (DESIGN.md › Logo).
+- **Surfaces:** white only. A printer leaves a white border around any coloured page, so the beige intro and tinted bands belong to the email. The logo sits white on its square green box ([design-system.md](design-system.md) › Logo).
 - **Content:** the existing templates set which fields a document shows and how they are laid out. The lowest-price-guarantee label stays: it is the main USP. Company details top right, the logo top left at a size that holds on paper.
 - **One family:** tables match the email's table style, so the email and its PDF read as one.
 
