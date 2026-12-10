@@ -10,7 +10,7 @@ Answer one reader question per element and lead to the next step.
 
 ## SEO
 
-- Unique title of about 50–60 characters, ordered search term, benefit, brand.
+- Unique title of about 50–60 characters, each keyword once: `<search term> | <benefit, or the action on a page people act on> | Tuinmaximaal`, in the store's language (`Glass sliding door lock | Configure & order | Tuinmaximaal`).
 - Meta description of about 120–155 characters with a benefit, one proof point and active CTA supported by the page.
 - Without search data, mark market keyword choices as hypotheses in the editorial note.
 
