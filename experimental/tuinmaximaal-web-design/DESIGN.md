@@ -449,10 +449,10 @@ The front matter and the regions between `design-sync` comments are generated fr
 
 Every colour is a `tmx` token from the front matter, or a `stone` role below, by class; a hex value or a near-match is an invented colour.
 
-- **Green (`tmx-primary-green`)** is structure: body text, the header, the footer, links and secondary buttons.
+- **Green (`tmx-primary-green`)** is structure: body text, the header, the footer, links and secondary buttons. At 5% (`bg-tmx-primary-green/5`) it is the light green box of hover and the open menu item.
 - **Lighter green (`tmx-primary-lighterGreen`, alias `primary`)** is the one action colour: the primary button, checked controls, selected cards, link hover and the USP checks. **Light green (`tmx-primary-lightGreen`)** is its shadow: the primary button's bottom border and its hover fill.
-- **Orange (`tmx-primary-orange`)** is an accent: the price box, heading and paragraph highlights, badges, and selected filter or step states. Actions and small text stay green. Hover and the open menu item are a light green box (`bg-tmx-primary-green/5`).
-- **Surfaces.** White, beige (`tmx-secondary-beige`), sand (`tmx-secondary-sand`) and bone (`tmx-secondary-bone`) are the page surfaces, for bands and blocks. On green, text is white; on the warm surfaces, green.
+- **Orange (`tmx-primary-orange`)** is an accent: the price box, heading and paragraph highlights, badges, and selected filter or step states. Actions and small text stay green.
+- **Surfaces** (beige, sand) are under Elevation & Depth.
 - **Neutrals** are the warm `stone` scale, one step per role. The theme's `tmx-neutral` greys in the front matter are the shop's; a prototype uses stone:
 
   | Role | Class |
@@ -471,7 +471,7 @@ Every colour is a `tmx` token from the front matter, or a `stone` role below, by
 
 ## Typography
 
-One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype loads it from the Typekit kit in the skeleton (`articulat-cf`, 400–900), licensed for Tuinmaximaal projects: keep that link in every prototype and out of shop code, which self-hosts the font. `theme.css` maps the kit's files to the shop's weights, so a weight names the cut Figma names: 500 Medium, 600 DemiBold, 700 Bold, 900 Heavy.
+One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype loads it from the Typekit kit in the skeleton (`articulat-cf`, 400–900), licensed for Tuinmaximaal projects; shop code self-hosts the font instead. `theme.css` maps the kit's files to the shop's weights, so a weight names the cut Figma names: 500 Medium, 600 DemiBold, 700 Bold, 900 Heavy.
 
 <!-- design-sync:headings -->
 | Level | Class | Size / line-height | Weight |
@@ -486,15 +486,15 @@ One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype l
 
 - **Tools and flows** (a configurator, a checkout step, a filter panel) keep headings at h4–h6; the larger levels belong to pages. `.heading-small` steps h1 down to `text-6` and h2 to `text-5`.
 - **Statement headings:** the point in green, then a second line with the proof in `stone-600`.
-- **Headings stand alone:** emphasis goes inside the heading as a highlight, never as an eyebrow or kicker label above it.
+- **Headings stand alone:** the heading opens its section, and emphasis goes inside it as a highlight.
 - **Highlights:** `.heading-highlight`, and `.paragraph-highlight` at weight 900, put white text on the tilted orange chip: at most one per section, on a short phrase or a standalone label.
 - **Form fields** type at 16px (`text-4`) or larger: below that, iOS zooms the page when the field gets focus.
 - **Small text:** `.paragraph-sm` 12px, `.paragraph-esm` 10px; `.paragraph-tiny` (10px bold uppercase) inside badges and pills only.
-- **Font sizes** are a fixed list: <!-- design-sync:font-sizes -->`text-2.5` 10px, `text-3` 12px, `text-3.5` 14px, `text-3.75` 15px, `text-4` 16px, `text-4.5` 18px, `text-4.75` 19px (line-height 1), `text-5` 20px, `text-5.5` 22px, `text-6` 24px, `text-7` 28px<!-- /design-sync:font-sizes -->. Nothing is larger: scale comes from black weight, the highlight and the ratio of image to text.
+- **Font sizes** are a fixed list: <!-- design-sync:font-sizes -->`text-2.5` 10px, `text-3` 12px, `text-3.5` 14px, `text-3.75` 15px, `text-4` 16px, `text-4.5` 18px, `text-4.75` 19px (line-height 1), `text-5` 20px, `text-5.5` 22px, `text-6` 24px, `text-7` 28px<!-- /design-sync:font-sizes -->. Scale beyond `text-7` comes from black weight, the highlight and the ratio of image to text.
 
 ## Layout
 
-- **Container:** content and images sit inside it; only shell chrome, the beige intro and bands of repeated cards on beige or sand run full width, their content contained.
+- **Container:** content and images sit inside it; only shell chrome, the beige intro and bands of repeated cards on beige or sand are full-bleed, their content contained.
 - **Multi-country:** every layout survives German and French strings, 30–40% longer than Dutch.
 - **Spacing** is a scale. Sections, bands, blocks and cards take it from this table; inside a component, whole and half steps of the 4px scale:
 
@@ -510,7 +510,7 @@ One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype l
 
   A heading gets more space above it than below. A text-on-photo tile sets its own chip and label spacing. Vary spacing and alignment between sections by deliberate steps on the scale: uniform padding and centring everything read as a template.
 - **Photography** is 16:9 (`aspect-video`), contained, with `rounded-2`.
-- **Missing values:** a prototype adds no tokens; the hand-over lists a value the scales lack.
+- **Missing values:** a prototype adds no tokens; a value the scales lack goes in the hand-over.
 - **Beige intro.** Every page type opens with a beige band, then white:
   - **Content, brand and service pages:** the H1, the intro text and an optional CTA.
   - **Category page:** the H1 and intro, with its link tiles or product-line cards.
@@ -518,14 +518,14 @@ One family, **ArticulatCF**; hierarchy comes from weight and size. A prototype l
 
 ## Elevation & Depth
 
-Separate content by whitespace first, then by a change of surface, then by a 1px border only where it does work: on the components that own one, a repeated card on white, a filter box, a hairline between rows of data, or where two white surfaces meet. Depth comes from tone, not shadows.
+Separate content by whitespace first, then by a change of surface, then by a 1px border only where it does work: on the components that own one, a repeated card on white, a filter box, a hairline between rows of data, or where two white surfaces meet. Depth comes from tone.
 
-**Surfaces.** On white: beige, then sand for a stronger step. On beige: white. On sand: white or green. Green: at most one emphasis block per page.
+**Surfaces** are white, beige (`tmx-secondary-beige`) and sand (`tmx-secondary-sand`), for bands and blocks, plus green for an emphasis block. On white: beige, then sand for a stronger step. On beige: white. On sand: white or green. On green, text is white; on the warm surfaces, green.
 
 **The box decision.** Decide per block:
 
 1. **A repeated card** (a product tile, blog tile, review, link card or content card): white, `rounded-2`. On white it has a 1px `stone-200` outline (the product tile keeps the theme's border); on a beige or sand band it has none.
-2. **One block that needs emphasis** (a quote, a content block, a promo): a beige `rounded-2` surface box. Sand is the stronger step; the one green block the strongest.
+2. **An emphasis block** (a quote, a content block, a promo): a beige `rounded-2` surface box. Sand is the stronger step; green the strongest, on one block per page at most.
 3. **Everything else** (running text, text with an image, video, a gallery, the SEO text) has no box: it sits in the container on whitespace.
 
 Nest one level only, onto a different surface (white tiles in a beige box), with no wrapper around everything. Coloured boxes carry no border; the intro link card is the one exception.
