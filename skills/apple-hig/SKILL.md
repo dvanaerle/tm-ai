@@ -1,6 +1,6 @@
 ---
 name: apple-hig
-description: Apple's Human Interface Guidelines (HIG) as the yardstick for responsive web UX: what a site or browser tool shows, where, and how it behaves. Use when deciding whether an element belongs, designing or prototyping a page, flow or tool, reviewing or simplifying an interface, or when the HIG comes up.
+description: "Apple's Human Interface Guidelines (HIG) as the yardstick for responsive web UX: what a site or browser tool shows, where, and how it behaves. Use when deciding whether an element belongs, designing or prototyping a page, flow or tool, reviewing or simplifying an interface, or when the HIG comes up."
 ---
 
 # Apple's design principles for the web
