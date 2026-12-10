@@ -534,7 +534,9 @@ Nest one level only, onto a different surface (white tiles in a beige box), with
 
 Boxes, cards and images are at most `rounded-2` (8px), the mobile filter sheet's top corners excepted; round controls stay as their sheets draw them.
 
-**The −2° tilt** (`-rotate-2`) is the signature detail, exactly on heading and paragraph highlights, price boxes and promo labels (the main banner, the promo banner, the content slider). A badge that labels data ("Deze overkapping" on a comparison column, a count) stays flat, white on orange.
+**The −2° tilt** (`-rotate-2`) is the signature detail, exactly on heading and paragraph highlights, price boxes and promo labels (the main banner, the promo banner, the content slider). A badge that labels data ("Deze overkapping" on a comparison column, a count) stays flat, white on orange. Every tilted chip has square corners and white text, and clears the neighbouring words.
+
+**Logo.** Always white. On a green surface it stands bare; on any other surface or a photo it sits on its green box: the hanging tab in the header on screens, a free-standing square box in print and on slides.
 
 ## Motion
 
