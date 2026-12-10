@@ -1,6 +1,6 @@
 ---
 name: tuinmaximaal-present
-description: Tuinmaximaal presentations: a slide deck for a design case study, a monthly or weekly report or a pitch, and a bento sheet showing what a finished project delivered.
+description: Tuinmaximaal presentations, as a slide deck for a design case study, a monthly or weekly report or a pitch, or as a bento sheet showing what a finished project delivered.
 ---
 
 # Tuinmaximaal present
