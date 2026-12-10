@@ -13,10 +13,8 @@ const fixture = (name) => readFileSync(join(import.meta.dirname, 'fixtures', nam
 const errors = (html) => lint(html).filter((f) => f.level === 'error').map((f) => f.rule);
 
 test('eval 8: every planted violation in the sloppy block is an error', () => {
-    const found = new Set(errors(fixture('sloppy-block.html')));
-    for (const rule of ['orange-action', 'side-stripe', 'gradient-text', 'nested-box', 'boxed-content', 'quote-cta', 'shadow']) {
-        assert.ok(found.has(rule), `missing ${rule}; found ${[...found].join(', ')}`);
-    }
+    assert.deepEqual([...new Set(errors(fixture('sloppy-block.html')))].sort(),
+        ['boxed-content', 'gradient', 'gradient-text', 'nested-box', 'orange-action', 'quote-cta', 'shadow', 'side-stripe']);
 });
 
 test('a block in the house style has no errors or warnings', () => {

@@ -32,7 +32,7 @@ for (const { dir, purchasePath } of skills) {
         }
     });
 
-    test(`${dir}: SKILL.md does not grow (main: 6.2 KB): the rest belongs in a reference, a script or a check`, () => {
+    test(`${dir}: SKILL.md stays under 6,300 bytes: the rest belongs in a reference, a script or a check`, () => {
         assert.ok(statSync(join(skill, 'SKILL.md')).size < 6300, `${statSync(join(skill, 'SKILL.md')).size} bytes`);
     });
 

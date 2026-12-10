@@ -36,14 +36,12 @@ async function probeBlock(block, width) {
     await page.close();
     return result;
 }
-const rules = (lines) => new Set(lines.map((line) => line.split(':')[0]));
+const rules = (lines) => [...new Set(lines.map((line) => line.split(':')[0]))].sort();
 
 test('eval 8: the rendered sloppy block fails on each planted violation', async (t) => {
     if (!browser) return t.skip('no Playwright with Chromium');
-    const found = rules((await probeBlock(fixture('sloppy-block.html'), 1440)).errors);
-    for (const rule of ['orange-action', 'side-stripe', 'gradient-text', 'shadow', 'nested-box', 'boxed-content']) {
-        assert.ok(found.has(rule), `missing ${rule}; found ${[...found].join(', ')}`);
-    }
+    assert.deepEqual(rules((await probeBlock(fixture('sloppy-block.html'), 1440)).errors),
+        ['boxed-content', 'gradient', 'gradient-text', 'nested-box', 'orange-action', 'orange-chip-text', 'shadow', 'side-stripe']);
 });
 
 test('the rendered clean block passes at 390 and 1440', async (t) => {
@@ -54,14 +52,12 @@ test('the rendered clean block passes at 390 and 1440', async (t) => {
 test('a full-bleed image, a 32px heading and a flat inline highlight are caught', async (t) => {
     if (!browser) return t.skip('no Playwright with Chromium');
     const block = '<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" style="display:block;width:100vw;height:200px"><h1 style="font-size:32px">Groot <span style="background:#FF8000;color:#fff;rotate:-2deg;display:inline">x</span></h1>';
-    const found = rules((await probeBlock(block, 1440)).errors);
-    for (const rule of ['container', 'type-size', 'tilt']) assert.ok(found.has(rule), `missing ${rule}; found ${[...found].join(', ')}`);
+    assert.deepEqual(rules((await probeBlock(block, 1440)).errors), ['container', 'tilt', 'type-size']);
 });
 
 test('an empty grey image box is caught on the rendered page', async (t) => {
     if (!browser) return t.skip('no Playwright with Chromium');
-    const found = rules((await probeBlock('<div class="aspect-video w-80 bg-stone-200"></div>', 1440)).errors);
-    assert.ok(found.has('empty-image'), `found ${[...found].join(', ')}`);
+    assert.deepEqual(rules((await probeBlock('<div class="aspect-video w-80 bg-stone-200"></div>', 1440)).errors), ['empty-image']);
 });
 
 test('shoot.mjs: a skeleton build survives the long German heading at 390', async (t) => {
