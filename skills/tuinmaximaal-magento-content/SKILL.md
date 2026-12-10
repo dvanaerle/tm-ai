@@ -54,7 +54,7 @@ Use the stage the task names; without one, `published` on staging. `scheduled` a
 ## Rules
 
 - Proceed without asking when source, blast radius, wording and recovery are known. Ask only for what blocks the next step and finish independent work meanwhile.
-- Copy and localisation follow `tuinmaximaal-copy` when it is loaded, apart from quick-route fixes.
+- Copy, page titles, meta descriptions and localisation are written with the `tuinmaximaal-copy` skill (titles and descriptions by its web reference); without it installed, ask the user for approved wording. Quick-route fixes take the wording the task gives.
 - Tuinmaximaal > Category Clean Up deletes every category: leave that page closed.
 - Writes run serially: one writer and one edit in flight per entity, all its changes in one save cycle, each entity verified before the next.
 - Preserve commercial and transactional conditions, warranty limits, technical qualifications, URL keys, identifiers, variables, directives, template placeholders and technical names. Write `Gumax®` with exactly one ®.
