@@ -469,8 +469,9 @@ Every colour is a `tmx` token from the front matter, or a `stone` role below, by
 
 ## Typography
 
-One family, **ArticulatCF**; hierarchy comes from weight and size. `theme.css` maps the kit's files to the shop's weights, so a weight names the cut Figma names: 500 Medium, 600 DemiBold, 700 Bold, 900 Heavy.
+One family, **ArticulatCF**; hierarchy comes from weight and size. A weight names the cut Figma names, which `theme.css` maps to the Typekit files: 500 Medium, 600 DemiBold, 700 Bold, 900 Heavy.
 
+<!-- The design-sync regions are generated from the theme: change the theme and run `npm run design:sync`. -->
 <!-- design-sync:headings -->
 | Level | Class | Size / line-height | Weight |
 |---|---|---|---|
@@ -508,7 +509,7 @@ One family, **ArticulatCF**; hierarchy comes from weight and size. `theme.css` m
 
   A heading gets more space above it than below. A text-on-photo tile sets its own chip and label spacing. Vary spacing and alignment between sections by deliberate steps on the scale: uniform padding and centring everything read as a template.
 - **Photography** is 16:9 (`aspect-video`), contained, with `rounded-2`.
-- **Missing values:** a prototype adds no tokens; a value the scales lack goes in the hand-over.
+- **Missing values:** a prototype uses the theme's tokens only; a value the scales lack goes in the hand-over.
 - **Beige intro.** Every page type opens with a beige band, then white:
   - **Content, brand and service pages:** the H1, the intro text and an optional CTA.
   - **Category page:** the H1 and intro, with its link tiles or product-line cards.
@@ -526,11 +527,11 @@ Separate content by whitespace first, then by a change of surface, then by a 1px
 2. **An emphasis block** (a quote, a content block, a promo): a beige `rounded-2` surface box. Sand is the stronger step; green the strongest, on one block per page at most.
 3. **Everything else** (running text, text with an image, video, a gallery, the SEO text) has no box: it sits in the container on whitespace.
 
-Nest one level only, onto a different surface (white tiles in a beige box), with no wrapper around everything. Coloured boxes carry no border; the intro link card is the one exception.
+Nest one level only, onto a different surface (white tiles in a beige box); sections sit on the page itself. A coloured box is set off by its surface alone, the intro link card's border excepted.
 
 ## Shapes
 
-Boxes, cards and images are at most `rounded-2` (8px), the mobile filter sheet's top corners excepted; round controls stay as their sheets draw them.
+Boxes, cards and images are at most `rounded-2` (8px), except the modal (`rounded-3`) and the mobile filter sheet's top corners; controls and pills keep the radius their sheets draw.
 
 **The −2° tilt** (`-rotate-2`) is the signature detail, exactly on heading and paragraph highlights, price boxes and promo labels (the main banner, the promo banner, the content slider). A badge that labels data ("Deze overkapping" on a comparison column, a count) stays flat, white on orange. Every tilted chip has square corners and white text, and clears the neighbouring words.
 
