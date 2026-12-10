@@ -7,7 +7,7 @@ description: Tuinmaximaal presentations, as a slide deck for a design case study
 
 ## Setup
 
-The scripts need Node and Playwright with Chromium, and find one already installed (claude.ai has it). Only when a script reports Playwright missing, run once in the working folder: `npm i -D playwright && npx playwright install chromium`. Paths below are relative to this skill's folder.
+The scripts find an installed Playwright with Chromium (claude.ai has it); install it only when a script reports it missing. Script and asset paths are relative to this skill's folder.
 
 Keep the material (brief, notes, images, builds) in a working folder, `<dir>`, outside version control unless the user says otherwise.
 
@@ -32,7 +32,7 @@ Done when every field is filled and the user confirms the brief.
 - **Deck:** [references/deck.md](references/deck.md).
 - **Bento:** [references/bento/bento.md](references/bento/bento.md).
 
-Every round is a new version beside the previous one; record the user's reaction in the brief's feedback table.
+Every round is a new version; record the user's reaction in the brief's feedback table.
 
 ## Delivery
 
