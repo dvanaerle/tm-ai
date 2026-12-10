@@ -443,14 +443,30 @@
 ---
 # Tuinmaximaal design system
 
+<!-- design-sync copies Brand & Style, heading to the next section, into the present and email skills' references/design-system.md. -->
+## Brand & Style
+
+The house style on every medium: screen, slide, email and print. Each colour names its web class, then its `tokens.css` variable.
+
+- **Green** (`tmx-primary-green`, `--green`) is structure: body text, the header, the footer, links and secondary buttons.
+- **Lighter green** (`tmx-primary-lighterGreen`, `--lighter-green`) is the one action colour: the primary button, checked controls, selected cards, link hover and the USP checks. **Light green** (`tmx-primary-lightGreen`, `--light-green`) is its shadow: the primary button's bottom border and its hover fill.
+- **Orange** (`tmx-primary-orange`, `--orange`) is an accent: the price box, heading and paragraph highlights, badges, and selected filter or step states. Actions and small text stay green.
+- **Surfaces** are white, beige (`tmx-secondary-beige`, `--beige`) and sand (`tmx-secondary-sand`, `--sand`), plus green for an emphasis block. On white: beige, then sand for a stronger step. On beige: white. On sand: white or green. On green, text is white; on the warm surfaces, green.
+- **Contrast.** The lighter-green primary button and the orange highlight fall below 4.5:1 by brand choice; use them at their own colours.
+- **Separation:** whitespace first, then a change of surface, then a 1px hairline only where it does work, such as between rows of data. Depth comes from tone.
+- **Type:** one family, ArticulatCF; hierarchy comes from weight and size. A weight names the cut Figma names: 500 Medium, 600 DemiBold, 700 Bold, 900 Heavy.
+- **Highlights** put white text on the tilted orange chip: at most one per section, on a short phrase or a standalone label.
+- **The −2° tilt** is the signature detail, exactly on heading and paragraph highlights, price boxes and promo labels. A badge that labels data ("Deze overkapping" on a comparison column, a count) stays flat, white on orange. Every tilted chip has square corners and white text, and clears the neighbouring words.
+- **Corners:** boxes, cards and images round 8px at most.
+- **Logo.** Always white. On a green surface it stands bare; on any other surface or a photo it sits on its green box: the hanging tab in the header on screens, a free-standing square box in print and on slides.
+- **Motion:** 100–300ms, ease-out or ease-in-out, on transform, opacity and colour.
+
 ## Colors
 
-Every colour is a `tmx` token from the front matter, or a `stone` role below, by class; a hex value or a near-match is an invented colour.
+Every colour is a `tmx` token from the front matter, or a `stone` role below, by class; a hex value or a near-match is an invented colour. Each colour's role is under Brand & Style.
 
-- **Green (`tmx-primary-green`)** is structure: body text, the header, the footer, links and secondary buttons. At 5% (`bg-tmx-primary-green/5`) it is the light green box of hover and the open menu item.
-- **Lighter green (`tmx-primary-lighterGreen`, alias `primary`)** is the one action colour: the primary button, checked controls, selected cards, link hover and the USP checks. **Light green (`tmx-primary-lightGreen`)** is its shadow: the primary button's bottom border and its hover fill.
-- **Orange (`tmx-primary-orange`)** is an accent: the price box, heading and paragraph highlights, badges, and selected filter or step states. Actions and small text stay green.
-- **Surfaces** (beige, sand) are under Elevation & Depth.
+- **Green** at 5% (`bg-tmx-primary-green/5`) is the light green box of hover and the open menu item.
+- **Lighter green** has the alias `primary`.
 - **Neutrals** are the warm `stone` scale, one step per role. The theme's `tmx-neutral` greys in the front matter are the shop's; a prototype uses stone:
 
   | Role | Class |
@@ -465,11 +481,9 @@ Every colour is a `tmx` token from the front matter, or a `stone` role below, by
 
 - **Status (`tmx-status-{info,error,success,warning}`)** colours messages and field feedback; a neutral message is stone.
 
-**Contrast.** The lime primary button and the orange highlight fall below 4.5:1 by brand choice; use them as the sheets do, at their own colours.
-
 ## Typography
 
-One family, **ArticulatCF**; hierarchy comes from weight and size. A weight names the cut Figma names, which `theme.css` maps to the Typekit files: 500 Medium, 600 DemiBold, 700 Bold, 900 Heavy.
+The family and its weights are under Brand & Style; `theme.css` maps each weight to its Typekit file.
 
 <!-- The design-sync regions are generated from the theme: change the theme and run `npm run design:sync`. -->
 <!-- design-sync:headings -->
@@ -486,7 +500,7 @@ One family, **ArticulatCF**; hierarchy comes from weight and size. A weight name
 - **Tools and flows** (a configurator, a checkout step, a filter panel) keep headings at h4–h6; the larger levels belong to pages. `.heading-small` steps h1 down to `text-6` and h2 to `text-5`.
 - **Statement headings:** the point in green, then a second line with the proof in `stone-600`.
 - **Headings stand alone:** the heading opens its section, and emphasis goes inside it as a highlight.
-- **Highlights:** `.heading-highlight`, and `.paragraph-highlight` at weight 900, put white text on the tilted orange chip: at most one per section, on a short phrase or a standalone label.
+- **Highlights:** `.heading-highlight`, and `.paragraph-highlight` at weight 900.
 - **Form fields** type at 16px (`text-4`) or larger: below that, iOS zooms the page when the field gets focus.
 - **Small text:** `.paragraph-sm` 12px, `.paragraph-esm` 10px; `.paragraph-tiny` (10px bold uppercase) inside badges and pills only.
 - **Font sizes** are a fixed list: <!-- design-sync:font-sizes -->`text-2.5` 10px, `text-3` 12px, `text-3.5` 14px, `text-3.75` 15px, `text-4` 16px, `text-4.5` 18px, `text-4.75` 19px (line-height 1), `text-5` 20px, `text-5.5` 22px, `text-6` 24px, `text-7` 28px<!-- /design-sync:font-sizes -->. Scale beyond `text-7` comes from black weight, the highlight and the ratio of image to text.
@@ -517,9 +531,7 @@ One family, **ArticulatCF**; hierarchy comes from weight and size. A weight name
 
 ## Elevation & Depth
 
-Separate content by whitespace first, then by a change of surface, then by a 1px border only where it does work: on the components that own one, a repeated card on white, a filter box, a hairline between rows of data, or where two white surfaces meet. Depth comes from tone.
-
-**Surfaces** are white, beige (`tmx-secondary-beige`) and sand (`tmx-secondary-sand`), for bands and blocks, plus green for an emphasis block. On white: beige, then sand for a stronger step. On beige: white. On sand: white or green. On green, text is white; on the warm surfaces, green.
+Separation and surfaces are under Brand & Style. A 1px border does work on the components that own one, a repeated card on white, a filter box, a hairline between rows of data, or where two white surfaces meet. Surfaces carry bands and blocks.
 
 **The box decision.** Decide per block:
 
@@ -531,12 +543,4 @@ Nest one level only, onto a different surface (white tiles in a beige box); sect
 
 ## Shapes
 
-Boxes, cards and images are at most `rounded-2` (8px), except the modal (`rounded-3`) and the mobile filter sheet's top corners; controls and pills keep the radius their sheets draw.
-
-**The −2° tilt** (`-rotate-2`) is the signature detail, exactly on heading and paragraph highlights, price boxes and promo labels (the main banner, the promo banner, the content slider). A badge that labels data ("Deze overkapping" on a comparison column, a count) stays flat, white on orange. Every tilted chip has square corners and white text, and clears the neighbouring words.
-
-**Logo.** Always white. On a green surface it stands bare; on any other surface or a photo it sits on its green box: the hanging tab in the header on screens, a free-standing square box in print and on slides.
-
-## Motion
-
-100–300ms, ease-out or ease-in-out, on transform, opacity and colour.
+Corners, the tilt and the logo are under Brand & Style. On the web the corner is `rounded-2` (8px); the modal (`rounded-3`) and the mobile filter sheet's top corners are the exceptions, and controls and pills keep the radius their sheets draw. The tilt is `-rotate-2`; the promo labels it tilts are the main banner's, the promo banner's and the content slider's.

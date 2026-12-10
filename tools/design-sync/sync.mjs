@@ -19,6 +19,7 @@ import { compile } from 'tailwindcss';
 import { lint } from '@google/design.md/linter';
 import { skillDir as defaultSkillDir, emailSkillDir, presentSkillDir } from '../design-skill.mjs';
 import { designTokensCss } from './tokens-css.mjs';
+import { syncBrandStyle } from './brand-style.mjs';
 
 const workspace = resolve(import.meta.dirname, '../..');
 const defaultThemePath = resolve(workspace, '../ecom2-m2-magento/app/design/frontend/Tuinmaximaal/base');
@@ -381,6 +382,7 @@ body = replaceRegion(body, 'headings', headingTable);
 body = replaceRegion(body, 'font-sizes', fontSizeList, { inline: true });
 const designMd = `---\n${toYaml(frontMatter)}\n---\n${body}`;
 writeFileSync(designPath, designMd);
+syncBrandStyle(designPath);
 
 // --- Prose drift -----------------------------------------------------------------
 

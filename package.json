@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "design:sync": "node tools/design-sync/sync.mjs",
+    "design:brand": "node tools/design-sync/brand-style.mjs",
     "email:sync": "node tools/email-sync/sync.mjs",
     "sheets": "node tools/sheets.mjs",
     "skills:check": "node tools/check-skills.mjs",

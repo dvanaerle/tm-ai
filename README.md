@@ -80,6 +80,8 @@ The web design skill takes its DESIGN.md tokens, stylesheet (`assets/theme.css`)
 npm run design:sync -- [themePath]   # default: ../ecom2-m2-magento/app/design/frontend/Tuinmaximaal/base
 ```
 
+DESIGN.md's Brand & Style section is the house style on every medium; the present and email skills carry a copy in their `references/design-system.md`, so each zip works alone. After editing the section, run `npm run design:brand` (no theme needed); `npm test` fails until the copies match.
+
 The email skill's Customer Insights kit (`assets/customer-insights/`: the frame and the sections) is compiled from the Dynamics marketing Header and Footer in `tm-mjml` and the sections in [`tools/email-sync/sections.mjml`](tools/email-sync/sections.mjml); the frame's images are copied from `tm-mjml/img/` by the id in their library URL ([`tools/email-sync/frame-images.json`](tools/email-sync/frame-images.json)), so the skill's preview shows them offline. After a change to any of these (a new library URL means a new id in that file), run the line below and look at `tmp/email-kit.html` at 600 and 375px:
 
 ```
