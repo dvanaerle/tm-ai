@@ -6,7 +6,7 @@ Map product terms through Marketing’s Dutch rows in the [German](glossary/nl-d
 
 ## Markets
 
-- Every market: word prices as the lowest price earned through [the chain](claims.md).
+- Every market: word prices as the lowest price earned through [the chain](claims.md), never as cheapness: *billig* (DE) and *cheap* (UK) read as poor quality.
 - Germany: Sie, ab 1.151 €. The guarantee is the *Bestpreisgarantie*.
 - France and Wallonia: vous, à partir de 1 151 €. Follow the glossary’s Gumax® placement. For an unlisted French term, put Gumax® after the full term.
 - UK: you, from £ 1,151, British spelling.
