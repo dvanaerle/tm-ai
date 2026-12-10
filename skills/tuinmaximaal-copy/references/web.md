@@ -6,13 +6,13 @@ Answer one reader question per element and lead to the next step.
 
 - One H1 with the main benefit and product search term.
 - Intro of 2–3 sentences covering benefit, proof and next step. Put specs at the end or in a tab.
-- USP bar with check marks. Lead with the [three core USP labels](brand.md#the-three-core-usps). Retire `Alles modulair`, `Hoge service` and `10 showrooms in Europa`. Add `Alles op voorraad` or `Snelle levering` only with current proof for that market.
+- USP bar with check marks. Lead with the [three core USP labels](brand.md#the-three-core-usps), replacing the site’s older `Alles modulair`, `Hoge service` and `10 showrooms in Europa`. Add `Alles op voorraad` or `Snelle levering` only with current proof for that market.
 
 ## SEO
 
 - Unique title of about 50–60 characters, ordered search term, benefit, brand.
 - Meta description of about 120–155 characters with a benefit, one proof point and active CTA supported by the page.
-- Mark market keyword choices as hypotheses without search data.
+- Without search data, mark market keyword choices as hypotheses in the editorial note.
 
 ## UX copy
 
@@ -31,6 +31,4 @@ Errors state the problem and the remedy in neutral terms. Confirmations name wha
 
 ## CRO
 
-Tie each change to the reader’s doubt. Show benefit and price on the first screen. Put trust signals beside the CTA (USPs, reviews or certification). For DIY doubts, point to the manual, assembly videos, measuring aid (*inmeethulp*) and year-round help. Give each section one primary CTA and subordinate secondary actions in wording and appearance.
-
-Ground urgency in the real end date and scarcity in actual stock.
+Tie each change to the reader’s doubt. Show benefit and price on the first screen. Put trust signals beside the CTA (USPs, reviews or certification). For DIY doubts, point to the manual, assembly videos, measuring aid (*inmeethulp*) and year-round help. Give each section one primary CTA and subordinate secondary actions in wording and appearance. Ground urgency in the real end date and scarcity in actual stock.

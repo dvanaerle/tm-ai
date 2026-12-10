@@ -14,4 +14,4 @@ Alternate inspiration, tips, products, promotions and behind-the-scenes posts on
 
 ## Webcare
 
-Return the public reply alone and move order details to DM. For a missing part, end the proposed action at checking the order. Promise a replacement or delivery date only after confirmation. No emoji. End with the responder’s first name.
+Return the public reply alone and move order details to DM. For a missing part, end the proposed action at checking the order. Promise a replacement or delivery date only after confirmation. Write the reply in words alone and sign it with the responder’s first name.

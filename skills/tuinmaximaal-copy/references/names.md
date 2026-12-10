@@ -11,4 +11,4 @@
 | Shading Panel colours | slats in five colours; take the names and RAL numbers from the glossary's colour rows, and the colours of a specific panel from the product data |
 | Roof types | opaal polycarbonaat, melkglas, helder glas |
 
-Put the RAL code in brackets after every colour. For other product terms use the [localisation glossaries](localisation.md#terms). Ask Marketing for an unlisted term.
+Write every colour with its RAL code in brackets, also when the source gives the colour alone. For other product terms use the [localisation glossaries](localisation.md#terms); an unlisted term goes to Marketing through the editorial note.

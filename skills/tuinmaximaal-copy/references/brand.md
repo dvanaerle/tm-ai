@@ -19,7 +19,7 @@ Marketing’s brand story and brandbook extension (September 2026) supersede ear
 | Assembly | user-friendly kit with all parts, step-by-step manual and assembly videos; assembly partners for those who prefer help |
 | Customers | over 200.000 households in Europe; thousands of independent reviews |
 
-Omit awards. Reserve modularity for product features such as adding sliding doors, shading or lighting.
+Company proof comes from this table, awards left out. Reserve modularity for product features such as adding sliding doors, shading or lighting.
 
 ## The three core USPs
 
