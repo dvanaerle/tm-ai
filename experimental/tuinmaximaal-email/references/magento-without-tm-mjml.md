@@ -49,8 +49,6 @@ Done when every **Content** item of the brief is in each language variant or is 
 
 ### In MJML
 
-<!-- Adapted from framix-team/skill-email-html-mjml (MIT); see ../NOTICE.md. -->
-
 Where the `mjml` compiler runs, write `<name>-v1.mjml` instead and compile it to the HTML:
 
 - Every visible element sits in an `mj-column` inside an `mj-section`, and each `mj-section` sits directly in `mj-body` or an `mj-wrapper`.
