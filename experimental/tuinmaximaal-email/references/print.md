@@ -1,6 +1,6 @@
 # Print: the PDF sent with an email
 
-Order confirmations, invoices, receipts and offertes are A4 documents that Magento renders to PDF with dompdf (2.x). The brief and rounds run as for an email; this reference replaces the build, the review page and the check.
+Order confirmations, invoices, receipts and offertes are A4 documents that Magento renders to PDF with dompdf (2.x). The brief and rounds run as for an email; this reference holds its build, review and check.
 
 ## Build
 
