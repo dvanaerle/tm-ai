@@ -37,6 +37,16 @@ VARIANTS
 FOOTER
 
 <!-- ===== Prototype switcher: tool chrome, not part of the design. Keep it as is: ←/→ or 1–9 switch, ?variant= keeps the choice. ===== -->
+<style>
+/* The switcher slides away while scrolling down and returns on any scroll up or at the top, so the page reserves no
+   space for it. The root scroller remembers the last scroll direction (Chrome, Edge 144+); other browsers keep the
+   bar in view, a detail for a prototype. Keyboard focus keeps it in view. */
+html { container-type: scroll-state; }
+#prototype-switcher { transition: translate 300ms ease-out; }
+@container scroll-state((scrolled: bottom) and (scrollable: top)) {
+    #prototype-switcher:not(:focus-within) { translate: 0 calc(100% + 2rem); }
+}
+</style>
 <div id="prototype-switcher" class="fixed inset-x-4 bottom-4 z-50 mx-auto w-fit max-w-full flex items-center gap-2 rounded-full bg-stone-900 text-white shadow-arrow p-1.5 font-body">
     <button type="button" data-step="-1" class="flex items-center justify-center size-11 shrink-0 rounded-full hover:bg-stone-700 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-stone-300" aria-label="Vorige variant">
         <svg class="size-5" data-icon="mingcute:left-line" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m10.414 12l4.95 4.95c.422.481.381 1.233-.207 1.573c-.407.235-.868.139-1.207-.159l-5.657-5.657C8.114 12.503 8 12.278 8 12s.114-.503.293-.707l5.657-5.657c.204-.179.429-.293.707-.293c.927 0 1.281 1.053.707 1.707Z"/></svg>
@@ -58,9 +68,7 @@ FOOTER
         try { return new URL(location.href).searchParams.get('variant'); } catch { return null; }
     };
     let current = Math.max(0, variants.findIndex((v) => v.key.toUpperCase() === (readParam() || '').toUpperCase()));
-    // Reserve space for the fixed switcher so the last footer links stay reachable.
     if (variants.length < 2) bar.hidden = true;
-    else document.body.style.paddingBottom = '7rem';
 
     // Works for static sections and for sections a React root renders later.
     function show(index, updateUrl) {
