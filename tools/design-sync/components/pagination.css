@@ -17,7 +17,7 @@
     :is(.pagination-page, .pagination-arrow):focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     .pagination-limiter { @apply flex items-baseline justify-end gap-4 lg:w-45; }
     .pagination-limiter-field { @apply relative w-20; }
-    .pagination-limiter-select { @apply block w-full appearance-none rounded-1 border border-stone-200 bg-white bg-none py-2.25 pr-10.25 pl-3.25 text-3.75 leading-5.5 text-tmx-primary-green focus:border-form-input-focus focus:ring-4 focus:ring-form-input/50; }
+    .pagination-limiter-select { @apply block w-full appearance-none rounded-1 border border-stone-200 bg-white bg-none py-2.25 pr-10.25 pl-3.25 text-4 pointer-fine:text-3.75 leading-5.5 text-tmx-primary-green focus:border-form-input-focus focus:ring-4 focus:ring-form-input/50; }
     /* Narrower than a phone (a sidebar or a gallery frame): tighter pages and gaps, the arrows stay 44px. */
     @container (width < 21rem) {
         .pagination-list { @apply gap-1; }
