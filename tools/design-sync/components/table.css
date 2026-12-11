@@ -10,7 +10,6 @@
     .compare-table-scroll { @apply overflow-x-auto pt-4 focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-tmx-primary-green; }
     .compare-table tr > :is(th, td):not(.compare-table-label) { @apply w-40 min-w-40 md:w-auto md:min-w-0; }
     .compare-table { @apply w-max table-fixed border-separate border-spacing-0 text-3.5 text-body md:w-full; }
-    /* Rows: a stone-200 hairline on top of each body row; values semibold, centred, tabular. */
     .compare-table tbody > tr > :is(th, td) { @apply border-t border-stone-200 px-3 py-3.5 text-center align-middle text-3.75 leading-6 font-semibold tabular-nums; }
     /* Headers: centred photo, name and tag. Every header has a transparent 2px border, so the framed one lines up. */
     .compare-table thead th { @apply relative border-2 border-b-0 border-transparent px-3 pt-5 pb-4.5 text-center align-top font-normal; }

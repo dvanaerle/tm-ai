@@ -1,5 +1,4 @@
-// The web design skill's board packing (scripts/pack-board.mjs): every refs/ image, src and data-desktop,
-// goes into the file as a data URI, so a chat's file viewer shows it; a missing image stops it.
+// The web design skill's board packing (scripts/pack-board.mjs).
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
