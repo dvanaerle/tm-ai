@@ -16,7 +16,7 @@ Decide per **finding ID + store + page occurrence**, each store on its own outpu
 | --- | --- |
 | New site correct or better, intentional difference | Dismiss, with a short Dutch reason |
 | Relevant current content matches Production | Mark corrected |
-| Needs a CMS fix | Fix and verify first ([quick-route.md](quick-route.md) or [edit.md](edit.md)), then one of the above |
+| Needs a CMS fix | Fix and verify first ([fix.md](fix.md) or [build.md](build.md)), then one of the above |
 | Fact, scope or function uncertain | Leave open with the exact missing evidence |
 | Product record, listing content or application code | Leave open as a handoff, with product SKU/ID or component |
 
@@ -24,4 +24,4 @@ Production is a comparison; what decides is whether the new site is true for its
 
 ## Execute
 
-Act on occurrences whose actual output you verified. Ambiguous result → [recovery.md](recovery.md). Report broken functionality as its own item.
+Act on occurrences whose actual output you verified. Ambiguous result → [recovery](verify.md#recovery). Each decision is one running-note line, `F-1234 · NL · /tuinhuizen · Dismiss · "Ontbrekende spatie hersteld."`; broken functionality is its own item.

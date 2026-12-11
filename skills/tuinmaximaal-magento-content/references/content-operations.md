@@ -14,19 +14,34 @@ FAQ records live under Tuinmaximaal > FAQ. The FAQ [widget](pagebuilder.md#widge
 2. **Questions.** Manage Questions > Add: Question Title, Category, Store View, Answer, Status Enabled. Write the answer as inline text, links and `<strong>`; it renders inside a `<p>`. A question in several languages is one record per store, or one on All Store Views. Done when each question is saved with its category and stores.
 3. **Order.** Manage Categories > the category > Questions tab: set the position column; the question's own Position field does not order the widget. Done when the positions follow the intended order.
 4. **Place.** In the page or block, insert the widget in a Text element with the category IDs; one FAQ widget per page, since each emits its own FAQPage structured data. Done when the element is saved and the page saves.
-5. **Check.** Run the [storefront check](quick-route.md#storefront-check) on each store in the blast radius, with every question opened. Done when every planned question shows in order, in the right stores only.
+5. **Check.** Run the [storefront check](verify.md#storefront-check) on each store in the blast radius, with every question opened. Done when every planned question shows in order, in the right stores only.
 
 ## Blog posts
 
 Blog posts are written in the Magefan Blog menu > Posts > Add New Post:
 
-- **Content** is a Page Builder field: build it per [Compose](pagebuilder.md#compose).
+- **Content** is a Page Builder field: build it with [build.md](build.md) steps 2–5; a new post's baseline is an empty `types`.
 - **Short Content** feeds the post card's excerpt as plain text (without it, the start of Content does). Fill **Meta Description** with the same summary.
 - **Featured List Image** is the card image, shown at 16:9 (640×360); without it the **Post Image** is used. Alt text: Featured List Image Alt, else Featured Image Alt, else the title.
 - **Categories:** the first category shows as the card's chip and filters the blog overview.
 - **Store View** and **Publish Date** decide where and from when the post appears: the blog overview and a post's related posts list only enabled posts of the current store view whose publish date has passed. Set **Author** and **URL Key** too.
 
 Done per store: the post shows on `/blog` with its card image, chip and excerpt, and the post page renders its title, content and meta description.
+
+## Custom variables
+
+System > Custom Variables. Create one for a value that repeats across content and changes over time (rating, phone number, shipping cost); write one-off text directly. Reuse an existing variable when its meaning and per-store values match. Converting existing content to a variable takes [build.md](build.md) step 2's backup first.
+
+- **New variable:** Variable Code in English lowercase snake_case, `<subject>_<attribute>` (`trustedshops_rating`); Variable Name its readable form (`Trusted Shops rating`). Both stay market-neutral: each store view's value is set through the Scope switcher.
+- **Values:** Plain Value always; HTML Value only when the value needs markup, since without it Magento renders the escaped Plain Value.
+- **Insert** through the editor's **(x)** Insert Variable button. Keep channels distinct: a display value may break inside `tel:` or an attribute.
+
+```html
+{{customVar code=Tel}}
+<a href="mailto:{{customVar code=email}}">Envoyez-nous un e-mail</a>
+```
+
+Changing a definition is a separate change with its own blast radius; `Adres`, `Postcode`, `Land`, `Telnrplanning`, `email`, `KvK`, `BTW` and `E003_nl_GCHRL` also fill every order PDF of their store. Done when the rendered text and link targets are right in every store of the blast radius.
 
 ## Localisation
 

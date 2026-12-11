@@ -34,7 +34,7 @@ Done when every field is filled and the user confirms the brief.
 - **Earns its place.** A word, line or tile earns its place when the audience would miss it; cut the rest.
 - **The audience's words.** Text says what the presenter would say in the room, about the subject, in the names the audience uses.
 - **Claims match the proof.** Every number is **sourced**: its source and period, and for a sample its n and caveat. Each is one the audience can judge: a share of commits or pull requests says nothing when history was lost or work is shared. "Pakt aan" for an effect nobody measured, "lost op" for a measured one. A before/after proves an effect when nothing **confounds** it: a launch, a season or a tracking change in between does.
-- **Design system.** Colours, type, shapes and the logo follow [references/design-system.md](references/design-system.md); colours are variables from `assets/tokens.css`.
+- **Design system.** Colours, type, shapes and the logo follow [references/design-system.md](references/design-system.md).
 
 ## Build
 
