@@ -20,7 +20,7 @@ FAQ records live under Tuinmaximaal > FAQ. The FAQ [widget](pagebuilder.md#widge
 
 Blog posts are written in the Magefan Blog menu > Posts > Add New Post:
 
-- **Content** is a Page Builder field: build it with [build.md](build.md) steps 2–5.
+- **Content** is a Page Builder field: build it with [build.md](build.md) steps 2–5; a new post's baseline is an empty `types`.
 - **Short Content** feeds the post card's excerpt as plain text (without it, the start of Content does). Fill **Meta Description** with the same summary.
 - **Featured List Image** is the card image, shown at 16:9 (640×360); without it the **Post Image** is used. Alt text: Featured List Image Alt, else Featured Image Alt, else the title.
 - **Categories:** the first category shows as the card's chip and filters the blog overview.
@@ -30,7 +30,7 @@ Done per store: the post shows on `/blog` with its card image, chip and excerpt,
 
 ## Custom variables
 
-System > Custom Variables. Create one for a value that repeats across content and changes over time (rating, phone number, shipping cost); write one-off text directly. Reuse an existing variable when its meaning and per-store values match.
+System > Custom Variables. Create one for a value that repeats across content and changes over time (rating, phone number, shipping cost); write one-off text directly. Reuse an existing variable when its meaning and per-store values match. Converting existing content to a variable takes [build.md](build.md) step 2's backup first.
 
 - **New variable:** Variable Code in English lowercase snake_case, `<subject>_<attribute>` (`trustedshops_rating`); Variable Name its readable form (`Trusted Shops rating`). Both stay market-neutral: each store view's value is set through the Scope switcher.
 - **Values:** Plain Value always; HTML Value only when the value needs markup, since without it Magento renders the escaped Plain Value.

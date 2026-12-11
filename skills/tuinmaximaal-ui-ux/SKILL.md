@@ -5,7 +5,7 @@ description: "Tuinmaximaal web UI and UX: prototypes of pages, sections and comp
 
 # Tuinmaximaal UI and UX
 
-[DESIGN.md](DESIGN.md) decides the look: read its prose first, from the `# Tuinmaximaal design system` heading. The generated front matter above it is the token list: look a value up there when the prose and the blocks don't name it. Build every pattern a sheet covers from its block: `scripts/block.mjs` lists the blocks and prints the ones you name. `scripts/` and `assets/` paths are in this skill's folder.
+[DESIGN.md](DESIGN.md) decides the look: read its prose first, from the `# Tuinmaximaal design system` heading. The generated front matter above it is the token list: look a value up there when the prose and the blocks don't name it. Build every pattern a component sheet (`components/*.html`, `pages/*.html`) covers from its block: `scripts/block.mjs` lists the blocks and prints the ones you name. `scripts/` and `assets/` paths are in this skill's folder.
 
 [references/ux.md](references/ux.md) decides the behaviour. Read it in full before the first interview round of a new page or section and before a review; a feedback round or a quick check opens the sections it touches.
 

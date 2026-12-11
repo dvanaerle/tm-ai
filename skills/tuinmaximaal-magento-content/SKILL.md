@@ -1,6 +1,6 @@
 ---
 name: tuinmaximaal-magento-content
-description: "Magento content for Tuinmaximaal and Gumax: CMS pages and blocks, Page Builder elements, categories, FAQ, blog posts, webforms, custom variables and email templates. Use to fix text, build a page or landing page with SEO/CRO, localise, word site search, export images with upload paths, decide parity findings, or plan a campaign and release it with Marketing Deploy. Excludes Catalog Products."
+description: "Magento content for Tuinmaximaal and Gumax: CMS pages and blocks, Page Builder elements, categories, FAQ, blog posts, webforms, custom variables and email templates. Use to fix or build content, build landing pages with SEO/CRO, localise, word site search, export images with upload paths, decide parity findings, or plan and release with Marketing Deploy. Excludes Catalog Products."
 ---
 
 Magento work runs in the user's signed-in browser. Catalog > Products (product records, galleries, assignments, listing order, pricing, stock) stays untouched.

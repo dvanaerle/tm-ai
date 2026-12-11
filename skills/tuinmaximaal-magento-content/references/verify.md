@@ -40,7 +40,7 @@ Freeze writes to the entity and keep newer edits by others in every retry and ro
 
 | Observed after reload | Action |
 | --- | --- |
-| Proposed content persisted | The save is done; continue to the [storefront check](#storefront-check) |
+| Proposed content persisted | The save is done; continue at the route's output check ([fix.md](fix.md) step 5, [build.md](build.md) step 5) |
 | Your change persisted, plus markup changes elsewhere in the edited element | Read that element's markup once; accept whitespace and entity normalisation and note it, revert anything else |
 | Old content persisted | Find why (element dialog unsaved, editor reverted); fix the cause, then retry |
 | Mixed or unexpected content | Someone else may be editing: apply only your delta to the current source |
