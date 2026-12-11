@@ -10,13 +10,13 @@
     .compare-table-scroll { @apply overflow-x-auto pt-4 focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-tmx-primary-green; }
     .compare-table tr > :is(th, td):not(.compare-table-label) { @apply w-40 min-w-40 md:w-auto md:min-w-0; }
     .compare-table { @apply w-max table-fixed border-separate border-spacing-0 text-3.5 text-body md:w-full; }
-    /* Rows: a stone-200 hairline on top of each body row; values bold, centred, tabular. */
-    .compare-table tbody > tr > :is(th, td) { @apply border-t border-stone-200 px-3 py-3.5 text-center align-middle text-3.75 leading-6 font-bold tabular-nums; }
+    /* Rows: a stone-200 hairline on top of each body row; values semibold, centred, tabular. */
+    .compare-table tbody > tr > :is(th, td) { @apply border-t border-stone-200 px-3 py-3.5 text-center align-middle text-3.75 leading-6 font-semibold tabular-nums; }
     /* Headers: centred photo, name and tag. Every header has a transparent 2px border, so the framed one lines up. */
     .compare-table thead th { @apply relative border-2 border-b-0 border-transparent px-3 pt-5 pb-4.5 text-center align-top font-normal; }
     .compare-table-head { @apply flex flex-col items-center; }
     .compare-table-head > .image-placeholder, .compare-table-head > img { @apply w-full max-w-60 rounded-1 text-3 wrap-anywhere; }
-    .compare-table-name { @apply mt-3 text-4 font-bold text-balance; }
+    .compare-table-name { @apply mt-3 text-4 font-semibold text-balance; }
     .compare-table-sub { @apply mt-0.5 text-3 text-stone-600 text-balance; }
     /* The label column: grey 14px labels, left. It stays put on phones; its fill hides the columns scrolling beneath it. */
     .compare-table .compare-table-label { @apply sticky left-0 z-10 w-32 max-w-32 bg-white pl-0 text-left text-3.5 leading-5 font-normal text-stone-600 wrap-break-word max-md:border-r md:w-1/4 md:max-w-none; }
@@ -30,8 +30,8 @@
     .compare-table .compare-table-group > :is(th, td) { @apply border-t-0 pt-7 pb-2 text-left text-4 font-bold text-body; }
     /* Values compared with the current column: equal ones step back in grey and regular weight. */
     .compare-table .compare-table-same { @apply font-normal text-stone-600; }
-    .compare-table .compare-table-diff { @apply font-bold; }
-    .compare-table .compare-table-price { @apply text-4 font-black; }
+    .compare-table .compare-table-diff { @apply font-semibold; }
+    .compare-table .compare-table-price { @apply text-4 font-bold; }
     /* The links row: a link per other product; the current column names itself. */
     .compare-table .compare-table-links > :is(th, td) { @apply pt-4 pb-5 font-normal; }
     .compare-table-link { @apply text-3.5 font-semibold text-link-text underline underline-offset-2 hover:text-link-textHover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tmx-primary-green; }
@@ -41,7 +41,7 @@
     .compare-table .compare-table-current { @apply border-x-2 border-x-tmx-primary-orange; }
     .compare-table thead .compare-table-current { @apply rounded-t-2 border-t-2 border-tmx-primary-orange; }
     .compare-table tbody:last-child tr:last-child .compare-table-current { @apply rounded-b-2 border-b-2 border-b-tmx-primary-orange; }
-    .compare-table-badge { @apply absolute -top-3.25 left-1/2 z-1 w-max -translate-x-1/2 rounded-1 bg-tmx-primary-orange px-2 py-0.5 text-3.5 font-black whitespace-nowrap text-white; }
+    .compare-table-badge { @apply absolute -top-3.25 left-1/2 z-1 w-max -translate-x-1/2 rounded-1 bg-tmx-primary-orange px-2 py-0.5 text-3.5 font-bold whitespace-nowrap text-white; }
     .compare-table-foot { @apply max-w-prose text-3.5 text-stone-600; }
 
     /* components/table.html → spec-list, spec-list-short: one column of label–value rows in groups, stone-200 hairlines
