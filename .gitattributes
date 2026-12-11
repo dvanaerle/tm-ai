@@ -2,4 +2,4 @@
 # tools/design-sync/sync.mjs writes theme.css and tokens.md; tools/pdp-example.mjs writes examples/pdp.html.
 skills/tuinmaximaal-web-design/assets/theme.css linguist-generated=true
 skills/tuinmaximaal-web-design/examples/pdp.html linguist-generated=true
-experimental/tuinmaximaal-email/references/tokens.md linguist-generated=true
+skills/tuinmaximaal-email/references/tokens.md linguist-generated=true

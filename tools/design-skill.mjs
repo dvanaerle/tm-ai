@@ -2,5 +2,5 @@
 import { resolve } from 'node:path';
 
 export const skillDir = resolve(import.meta.dirname, '../skills/tuinmaximaal-web-design');
-export const emailSkillDir = resolve(import.meta.dirname, '../experimental/tuinmaximaal-email');
+export const emailSkillDir = resolve(import.meta.dirname, '../skills/tuinmaximaal-email');
 export const presentSkillDir = resolve(import.meta.dirname, '../skills/tuinmaximaal-present');
