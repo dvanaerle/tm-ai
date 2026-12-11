@@ -1,13 +1,12 @@
 ---
 name: tuinmaximaal-magento-content
-description: "Magento content for Tuinmaximaal and Gumax: CMS pages and blocks, Page Builder elements, categories, FAQ, blog posts, webforms, custom variables and email templates. Use to fix or build content, build landing pages with SEO/CRO, localise, word site search, export images with upload paths, decide parity findings, or plan and release with Marketing Deploy. Excludes Catalog Products."
+description: "Magento content for Tuinmaximaal and Gumax: CMS pages and blocks, Page Builder elements, categories, FAQ, blog posts, webforms, custom variables and email templates. Use to fix text, build a page or landing page with SEO/CRO, localise, word site search, export images with upload paths, decide parity findings, or plan a campaign and release it with Marketing Deploy. Excludes Catalog Products."
 ---
 
 Magento work runs in the user's signed-in browser. Catalog > Products (product records, galleries, assignments, listing order, pricing, stock) stays untouched.
 
-- **Lean**: every page read returns the smallest answer that settles the question.
 - **Element**: one Page Builder content type, filled through its own form. Every section a write adds is an element, so an editor without technical knowledge can change it, and a design, screenshot or HTML in the request is rebuilt as elements beside the page's existing ones; details in [pagebuilder.md](references/pagebuilder.md).
-- **Fingerprint**: a field or file reduced to its length, short SHA-256 and hit counts for the strings in play.
+- **Fingerprint**: a field or file reduced to its length, short SHA-256 and hit counts for the strings in play; the scripts are in [verify.md](references/verify.md).
 - **Blast radius**: every store, page and rendering context a source reaches. Resolve it before the write, verify across it after; a sample names its URLs and the radius they stand for.
 - **Market**: one store view with its own facts, links, contacts, units and claims, also when it shares a language or identical HTML with another. Content is true for every market it reaches.
 - **Lead**: something to check, never evidence: a workbook value, a toast, a user's "saved". The live value and the reloaded fingerprint decide.
@@ -22,7 +21,7 @@ Magento work runs in the user's signed-in browser. Catalog > Products (product r
 
 ## Lean reads
 
-Climb this ladder only as far as the question needs:
+Every page read returns the smallest answer that settles the question, climbing this ladder only as far as needed:
 
 1. **Page script** returning a number, boolean or short snippet: field values, fingerprints, attributes. Read-only; every mutation goes through the admin or worklist UI.
 2. **Find** for one element or ref.
@@ -43,18 +42,19 @@ Use the stage the task names; without one, `published` on staging. `scheduled` a
 
 ## Routes
 
-- **Exact spelling, punctuation, approved wording/link/alt or small metadata fix in an existing CMS block/page, FAQ record or category field:** [quick-route.md](references/quick-route.md), the whole route. Read it before any Magento content write: its scripts and its persisted and output checks verify every route's writes.
-- **New pages, landing pages with SEO/CRO, page settings, structure/layout, custom variables, media and assets, unclear ownership:** [edit.md](references/edit.md), with elements per [pagebuilder.md](references/pagebuilder.md).
-- **Image exports, filenames, upload paths:** [pagebuilder-media.md](references/pagebuilder-media.md); stop at delivery unless the task also asks for a Magento change.
+Read [verify.md](references/verify.md) before the first write of any route: its checks close every write, and its recovery takes over on an uncertain save, a revert, stale output or a timeout.
+
+- **Exact spelling, punctuation, approved wording, link, alt or small metadata fix** in an existing CMS block or page, FAQ record or category field: [fix.md](references/fix.md).
+- **New page, landing page, SEO/CRO, page settings, structure or layout, or a source still unresolved:** [build.md](references/build.md).
+- **Category, FAQ, blog post, webform, email template, custom variable, localisation, search wording:** [content-operations.md](references/content-operations.md).
+- **Image export, filename, upload path, or an asset or PDF in Magento:** [media.md](references/media.md); an export stops at delivery unless the task also asks for a Magento change.
 - **Parity worklist:** [parity.md](references/parity.md).
-- **Category, FAQ, blog posts, webforms, email templates, localisation, search wording:** [content-operations.md](references/content-operations.md).
-- **Backlog, campaign, schedules, production release, retirement:** [lifecycle.md](references/lifecycle.md).
-- **Uncertain save, revert, stale output or cache, timeout:** [recovery.md](references/recovery.md).
+- **Backlog, campaign, schedule, production release, retirement:** [lifecycle.md](references/lifecycle.md).
 
 ## Rules
 
 - Proceed without asking when source, blast radius, wording and recovery are known. Ask only for what blocks the next step and finish independent work meanwhile.
-- Copy, page titles, meta descriptions and localisation are written with the `tuinmaximaal-copy` skill (titles and descriptions by its web reference); without it installed, ask the user for approved wording. Quick-route fixes take the wording the task gives.
+- Copy, page titles, meta descriptions and localisation are written with the `tuinmaximaal-copy` skill (titles and descriptions by its web reference); without it installed, ask the user for approved wording. A fix takes the wording the task gives.
 - Tuinmaximaal > Category Clean Up deletes every category: leave that page closed.
 - Writes run serially: one writer and one edit in flight per entity, all its changes in one save cycle, each entity verified before the next.
 - Preserve commercial and transactional conditions, warranty limits, technical qualifications, URL keys, identifiers, variables, directives, template placeholders and technical names. Write `Gumax®` with exactly one ®.
@@ -63,9 +63,6 @@ Use the stage the task names; without one, `published` on staging. `scheduled` a
 
 ## Report
 
-Keep a running note, one line per item:
-
-- Edit: `block 412 · NL, BE-NL · saved · NL ✓ BE-NL ✓ · undo: "gelijkvloers"→"gelijksvloers"`
-- Parity: `F-1234 · NL · /tuinhuizen · Dismiss · "Ontbrekende spatie hersteld."`
+Keep a running note, one line per item: `block 412 · NL, BE-NL · saved · NL ✓ BE-NL ✓ · undo: "gelijkvloers"→"gelijksvloers"`.
 
 End with that list, each item marked saved, verified, pending or blocked, plus the storefront URLs.

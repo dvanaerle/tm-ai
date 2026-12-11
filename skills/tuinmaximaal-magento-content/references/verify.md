@@ -1,12 +1,4 @@
-# Quick route
-
-Five steps per entity; with several entities, each runs all five.
-
-1. **Locate.** Grid-search the topic word and fingerprint each candidate by ID for the exact phrase with the [admin script](#admin-fingerprint). Done when the visible text is tied to one active entity with its ID, status and blast radius; otherwise use [edit.md](edit.md) §1.
-2. **Baseline.** Fingerprint `old` and `new`. Done when `old` hits equal the intended count and `ci` shows no unintended case variant; widen `old` with surrounding text until it is unique. Note the `new` baseline and `types`.
-3. **Edit.** Open only the Page Builder element (or field) holding the text and change it in that element's form; a Text element also has a Mobile Text editor ([Forms](pagebuilder.md#forms)). Save the element dialog, confirm the Page Builder stage shows the new text, then save the entity once. Done when Magento confirms the entity save.
-4. **Persisted check.** Reload and fingerprint `old` and `new`. Done when `old` hits are 0, `new` hits equal baseline plus count, the length changed by count × (`new` − `old` length), and `types` equals the baseline. Any other result goes to [recovery.md](recovery.md) before another write.
-5. **Output check.** Run the [storefront check](#storefront-check) on each URL in the blast radius (the preview, for a draft). Done when `new.shown` covers the count and `old.inDom` is 0 everywhere. A remaining `old` hit traced to another source is a separate item in the report.
+# Verify and recover
 
 ## Admin fingerprint
 
@@ -41,3 +33,37 @@ const q = s => ({ shown: shown.split(s).length - 1, inDom: dom.split(s).length -
 ```
 
 For a changed link, also read the rendered `href` of its anchor in each store. `inDom` above `shown` means a closed accordion or tab: open it, then check again. FAQ widget answers sit in `.faq-item`, the first one open; a script click on `.faq__title` opens the others.
+
+## Recovery
+
+Freeze writes to the entity and keep newer edits by others in every retry and rollback, then reload, run the [admin fingerprint](#admin-fingerprint) and match what you observe:
+
+| Observed after reload | Action |
+| --- | --- |
+| Proposed content persisted | The save is done; continue to the [storefront check](#storefront-check) |
+| Your change persisted, plus markup changes elsewhere in the edited element | Read that element's markup once; accept whitespace and entity normalisation and note it, revert anything else |
+| Old content persisted | Find why (element dialog unsaved, editor reverted); fix the cause, then retry |
+| Mixed or unexpected content | Someone else may be editing: apply only your delta to the current source |
+| Source unreadable | Note `save unknown`; hold dependent writes and parity closures; continue independent work |
+| Element keeps reverting | Keep your proposed text in the conversation; hand off as an editor defect or ask the user for one narrow action |
+
+An upload error with apparent success follows [Assets in Magento](media.md#assets-in-magento).
+
+After one failed retry without a new diagnosis, stop and report a reproducible blocker.
+
+A browser timeout points at the connection first: check the tab with one small read. Maintenance mode, deploy/static-file errors or repeated 429/503 stop new writes; after recovery, one read-only check before resuming.
+
+### Saved but storefront stale
+
+Confirm URL, store and source owner, then climb only as far as needed:
+
+1. Reload once.
+2. System > Cache Management: select the types marked **INVALIDATED** and Refresh.
+3. A media file overwritten at the same path: Cloudflare > Cache Management > **Clear Cloudflare Cache**. It purges the whole site's cache, so on production it waits for the user's confirmation.
+4. Still stale: the storefront check stays pending and the caching question is a handoff.
+
+Parity findings stay open while output is stale.
+
+### Rollback
+
+Restore only this task's change: the reverse replacements ([fix](fix.md)), the template backup or baseline ([build](build.md)), or disabling a new page. Verify persisted and storefront state again; report the rollback separately and leave the task open.
