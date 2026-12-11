@@ -7,7 +7,6 @@ The marketer approves the design, pastes the whole HTML into the Customer Insigh
 - Speak in plain words. Technical matters (HTML, slots, labels, sizes) are yours to decide; they appear only in the hand-over's **Voor de developer** block.
 - The brief asks about content only: the product or offer, the goal, the audience and send date, whether the greeting uses the first name, and the subject line and preheader you propose.
 - Look up product facts yourself on the live shop's product page: name, price, USPs, the page URL and the product image URL.
-- The marketer judges the preview file; the test send at the end (hand-over step 6) is the check on phone and computer.
 
 ## Build
 
@@ -23,7 +22,7 @@ A design the kit can't make, or a change to the frame around the body, is a **Vo
 
 ## Review
 
-Show `preview-vN.html` as a file: it is the whole email with every image, viewable in Claude and, downloaded, in any browser.
+Show `preview-vN.html` as a file: it is the whole email with every image, viewable in Claude and, downloaded, in any browser. The marketer judges the preview file; the test send at the end (hand-over step 6) is the check on phone and computer.
 
 ## Final email
 

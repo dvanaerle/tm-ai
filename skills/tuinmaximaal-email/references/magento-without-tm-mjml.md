@@ -15,7 +15,7 @@ Deliver one table-HTML body per language variant, marked "Preview: a developer m
   A Header or Footer change reaches every email of that language, so it ships as a language's E001, E002 and all its bodies together.
 - **Styles live in E001's head**; Template Styles stays empty. A class a body uses exists in E001's head, or the body styles inline.
 - **Repeated address, order-line and total blocks** keep one position for each part across instances.
-- **Text per language is final in the paste file**: one body per language variant, each string written out in its language in place of the original's `{{trans}}`.
+- **Text per language is final in the paste file**: each string written out in its language in place of the original's `{{trans}}`.
 
 ## Directives
 

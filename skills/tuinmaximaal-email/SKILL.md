@@ -5,7 +5,7 @@ description: Tuinmaximaal email design, built to paste-ready HTML - newsletters 
 
 # Tuinmaximaal email
 
-An email goes brief → build → review → check, then feedback rounds until the user accepts it. Settle the **platform** first; its reference holds the build, review, check and hand-over:
+Settle the **platform** first; its reference holds the build, review, check and hand-over:
 
 - **Customer Insights**: marketing emails to subscribers, usually asked for by a marketer in Claude on the web or desktop. [references/customer-insights.md](references/customer-insights.md): plain-language conversation, the section kit and the script that assembles and checks the email.
 - **Magento**: transactional emails the webshop sends, worked on by a developer. [references/magento.md](references/magento.md): where a template lives, and building it in `tm-mjml` or by hand.
