@@ -16,8 +16,8 @@
 
     /* Size */
     .button-s { @apply px-4 py-2; }
-    .button-l { @apply text-3.75 leading-5.5 font-bold; }
-    .button-xl { @apply px-6 py-3 text-3.75 leading-5.5 font-bold; }
+    .button-l { @apply text-3.75 leading-5.5 font-semibold; }
+    .button-xl { @apply px-6 py-3 text-3.75 leading-5.5 font-semibold; }
     .button-2xl { @apply px-8 py-4 text-4.5 leading-7 font-semibold; }
     .button-2xl > svg { @apply size-6; }
 

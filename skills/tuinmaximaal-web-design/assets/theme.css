@@ -1973,8 +1973,9 @@ body:has(.sidebar-main .filters-opened) {
     .btn.btn:focus-visible { outline: 2px solid var(--color-tmx-primary-green); outline-offset: 2px; }
 }
 @layer components {
-    /* Theme gap: a highlight that rotates on an inline phrase. */
-    .heading-highlight { @apply inline-block; }
+    /* Theme gap: a highlight that rotates on an inline phrase. Its height comes from the line-height, not from the theme's
+       fixed pt-2 pb-0.5, so the box keeps its proportions at every heading size. */
+    .heading-highlight { @apply inline-block py-0 leading-relaxed; }
 
     /* A text action under a block ("Toon meer", "Toon alle …"): the link colour with a chevron or arrow, no padding, so
        its text lines up with the content edge above it; focus is the 2px green outline. A real button keeps .button. */
@@ -1995,7 +1996,7 @@ body:has(.sidebar-main .filters-opened) {
     .accordion[open] { grid-template-rows: auto 1fr; }
     /* The content opens by grid rows 0fr to 1fr (Motion); browsers without ::details-content just show it. */
     .accordion::details-content { @apply min-h-0 overflow-hidden; transition: content-visibility 200ms allow-discrete; }
-    .accordion-summary { @apply flex cursor-pointer list-none items-start gap-1.5 rounded-1 px-4 py-3 text-3.75 leading-5.5 font-bold text-tmx-primary-green focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tmx-primary-green; }
+    .accordion-summary { @apply flex cursor-pointer list-none items-start gap-1.5 rounded-1 px-4 py-3 text-3.75 leading-5.5 font-semibold text-tmx-primary-green focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tmx-primary-green; }
     .accordion-summary::-webkit-details-marker { display: none; }
     .accordion-title { @apply min-w-0 flex-1 wrap-break-word; }
     /* items-start with a 1px nudge: the 20px icons sit centred on the title's first 22px line when a long title wraps. */
@@ -2107,8 +2108,8 @@ body:has(.sidebar-main .filters-opened) {
 
     /* Size */
     .button-s { @apply px-4 py-2; }
-    .button-l { @apply text-3.75 leading-5.5 font-bold; }
-    .button-xl { @apply px-6 py-3 text-3.75 leading-5.5 font-bold; }
+    .button-l { @apply text-3.75 leading-5.5 font-semibold; }
+    .button-xl { @apply px-6 py-3 text-3.75 leading-5.5 font-semibold; }
     .button-2xl { @apply px-8 py-4 text-4.5 leading-7 font-semibold; }
     .button-2xl > svg { @apply size-6; }
 
@@ -2292,12 +2293,12 @@ body:has(.sidebar-main .filters-opened) {
     .content-card:has(.content-card-link:focus-visible) { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     .content-card-text { @apply flex flex-col gap-3 self-stretch wrap-break-word; }
     /* Figma: Articulat CF Bold 24/32 from sm; 20/28 in a narrow card (the card is its own size container). */
-    .content-card-title { @apply text-5 leading-7 font-bold; }
+    .content-card-title { @apply text-5 leading-7 font-semibold; }
     /* Figma: 16/24 (IBM Plex Sans in Figma; the theme has Articulat CF only). */
     .content-card-copy { @apply text-4 leading-6; }
     /* Figma's tertiary link button: Articulat CF Bold 15/22, link olive, a 20px arrow 6px after the label. Inline, so
        the arrow follows the label's last word when the label wraps instead of floating at the right edge. */
-    .content-card-link { @apply inline rounded-1 text-3.75 leading-5.5 font-bold text-link-text after:absolute after:inset-0 focus-visible:outline-none; }
+    .content-card-link { @apply inline rounded-1 text-3.75 leading-5.5 font-semibold text-link-text after:absolute after:inset-0 focus-visible:outline-none; }
     .content-card-link > svg { @apply ml-1.5 inline-block size-5 align-middle; }
     @media (hover: hover) and (pointer: fine) {
         .content-card:hover .content-card-link { @apply text-link-textHover; }
@@ -2408,7 +2409,7 @@ body:has(.sidebar-main .filters-opened) {
     .input-field-box { @apply relative flex w-full items-center gap-1.5 rounded-1 border border-stone-200 bg-white px-3.25 py-2.25 text-left transition-shadow motion-reduce:transition-none; }
     .input-field-box:hover { @apply border-stone-500; }
     .input-field-box:focus-within { @apply border-stone-500 ring-4 ring-stone-500/40; }
-    .input-field-control { @apply h-6 min-w-0 flex-1 appearance-none rounded-none border-0 bg-transparent bg-none p-0 text-4 leading-5.5 font-normal text-tmx-primary-green/90 placeholder:text-stone-500; }
+    .input-field-control { @apply h-6 min-w-0 flex-1 appearance-none rounded-none border-0 bg-transparent bg-none p-0 text-4 pointer-fine:text-3.75 leading-5.5 font-normal text-tmx-primary-green/90 placeholder:text-stone-500; }
     .input-field-control:focus { box-shadow: none; outline: none; }
     .input-field-icon { @apply size-6 shrink-0 text-stone-600; }
     .input-field-status { @apply size-5 shrink-0 text-tmx-status-info; }
@@ -2434,7 +2435,7 @@ body:has(.sidebar-main .filters-opened) {
 
     /* Leading or trailing dropdown inside the field (country code, unit): value, then a chevron. */
     .input-field-addon { @apply relative flex shrink-0 items-center; }
-    .input-field-addon > select { @apply h-6 cursor-pointer appearance-none rounded-none border-0 bg-transparent bg-none p-0 pr-6 text-3.75 leading-5.5 text-tmx-primary-green; }
+    .input-field-addon > select { @apply h-6 cursor-pointer appearance-none rounded-none border-0 bg-transparent bg-none p-0 pr-6 text-4 pointer-fine:text-3.75 leading-5.5 text-tmx-primary-green; }
     .input-field-addon > select:focus { box-shadow: none; outline: none; }
     .input-field-addon > .input-field-chevron { @apply absolute right-0; }
 
@@ -2558,7 +2559,7 @@ body:has(.sidebar-main .filters-opened) {
     /* min-w-0 lets a long title wrap instead of pushing the photo past the card edge. */
     .intro-link-card-body { @apply flex min-w-0 grow flex-col justify-center gap-3 p-4; }
     /* The theme's size: 16px, 20px from lg. */
-    .intro-link-card-title { @apply text-4 font-bold wrap-break-word text-body lg:text-5; }
+    .intro-link-card-title { @apply text-4 font-semibold wrap-break-word text-body lg:text-5; }
     /* Green at rest; #8BA407 on hover only, it is 2.7:1 on beige. The ::after stretches the link over the card. */
     .intro-link-card-link { @apply wrap-break-word text-3.75 font-semibold text-tmx-primary-green transition-colors after:absolute after:inset-0 focus-visible:outline-none motion-reduce:transition-none; }
     .intro-link-card:hover .intro-link-card-link { @apply text-tmx-primary-lighterGreenSecond; }
@@ -2584,7 +2585,7 @@ body:has(.sidebar-main .filters-opened) {
     .upsell-link-card:has(.upsell-link-card-link:focus-visible) { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     .upsell-link-card-body { @apply flex min-w-0 flex-1 flex-col justify-center gap-1 p-4; }
     /* The title is the link: olive, bold, the underline only on hover; its ::after makes the whole card the hit area. */
-    .upsell-link-card-link { @apply wrap-break-word text-3.5 leading-5 font-bold text-link-text underline decoration-transparent underline-offset-2 after:absolute after:inset-0 focus-visible:outline-none; }
+    .upsell-link-card-link { @apply wrap-break-word text-3.5 leading-5 font-semibold text-link-text underline decoration-transparent underline-offset-2 after:absolute after:inset-0 focus-visible:outline-none; }
     @container (width >= 30rem) {
         .upsell-link-card-link { @apply text-3.75 leading-5.5; }
     }
@@ -2663,7 +2664,7 @@ body:has(.sidebar-main .filters-opened) {
     .pagination-count { @apply lg:w-45; }
     /* Figma draws the strokes inside the box: the padding gives up the border's width, so every page is 42px high
        and the arrows 44px square. */
-    .pagination-page { @apply flex items-center justify-center rounded-1 border border-stone-200 px-4.75 py-2.25 text-3.75 leading-5.5 font-bold text-stone-600; }
+    .pagination-page { @apply flex items-center justify-center rounded-1 border border-stone-200 px-4.75 py-2.25 text-3.75 leading-5.5 font-semibold text-stone-600; }
     .pagination-page[aria-current='page'] { @apply border-2 border-tmx-primary-lighterGreen bg-tmx-primary-lighterGreenSubtle px-4.5 py-2 text-tmx-primary-green; }
     .pagination-arrow { @apply flex items-center justify-center rounded-1 border border-stone-200 p-2.25 text-stone-600; }
     .pagination-arrow[aria-disabled='true'] { @apply opacity-50; }
@@ -2671,7 +2672,7 @@ body:has(.sidebar-main .filters-opened) {
     :is(.pagination-page, .pagination-arrow):focus-visible { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     .pagination-limiter { @apply flex items-baseline justify-end gap-4 lg:w-45; }
     .pagination-limiter-field { @apply relative w-20; }
-    .pagination-limiter-select { @apply block w-full appearance-none rounded-1 border border-stone-200 bg-white bg-none py-2.25 pr-10.25 pl-3.25 text-3.75 leading-5.5 text-tmx-primary-green focus:border-form-input-focus focus:ring-4 focus:ring-form-input/50; }
+    .pagination-limiter-select { @apply block w-full appearance-none rounded-1 border border-stone-200 bg-white bg-none py-2.25 pr-10.25 pl-3.25 text-4 pointer-fine:text-3.75 leading-5.5 text-tmx-primary-green focus:border-form-input-focus focus:ring-4 focus:ring-form-input/50; }
     /* Narrower than a phone (a sidebar or a gallery frame): tighter pages and gaps, the arrows stay 44px. */
     @container (width < 21rem) {
         .pagination-list { @apply gap-1; }
@@ -2741,7 +2742,7 @@ body:has(.sidebar-main .filters-opened) {
     .pdp-section-toggle-heading { @apply md:hidden; }
     .pdp-section-toggle { @apply flex w-full items-center gap-3 py-4.5 text-left focus:outline-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tmx-primary-green; }
     .pdp-section-toggle-text { @apply flex min-w-0 flex-1 flex-col gap-0.5; }
-    .pdp-section-toggle-title { @apply text-4.5 leading-snug font-black; }
+    .pdp-section-toggle-title { @apply text-4.5 leading-snug font-bold; }
     .pdp-section-summary { @apply truncate text-3.5 font-normal text-stone-600; }
     .pdp-section-toggle-icon { @apply size-6 flex-none text-stone-600; }
     .pdp-section-toggle[aria-expanded="true"] .pdp-section-toggle-bar { @apply hidden; }
@@ -2864,7 +2865,7 @@ body:has(.sidebar-main .filters-opened) {
        instead of an oval. The stars and the score stay together; the review count wraps under them. */
     .review-summary { @apply inline-flex w-fit flex-wrap items-center gap-x-2 gap-y-1 rounded-5 border border-stone-200 bg-white px-4 py-2 text-3.5 text-body; }
     .review-summary-rating { @apply inline-flex items-center gap-2 whitespace-nowrap; }
-    .review-summary-score { @apply text-4 font-bold; }
+    .review-summary-score { @apply text-4 font-semibold; }
     /* Five stars as a mask on an empty span: green up to --review-stars-fill, light grey after it.
        The size comes from the class; the score is in the label and the text beside it. */
     .review-stars {
@@ -3083,13 +3084,13 @@ body:has(.sidebar-main .filters-opened) {
     .compare-table-scroll { @apply overflow-x-auto pt-4 focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-tmx-primary-green; }
     .compare-table tr > :is(th, td):not(.compare-table-label) { @apply w-40 min-w-40 md:w-auto md:min-w-0; }
     .compare-table { @apply w-max table-fixed border-separate border-spacing-0 text-3.5 text-body md:w-full; }
-    /* Rows: a stone-200 hairline on top of each body row; values bold, centred, tabular. */
-    .compare-table tbody > tr > :is(th, td) { @apply border-t border-stone-200 px-3 py-3.5 text-center align-middle text-3.75 leading-6 font-bold tabular-nums; }
+    /* Rows: a stone-200 hairline on top of each body row; values semibold, centred, tabular. */
+    .compare-table tbody > tr > :is(th, td) { @apply border-t border-stone-200 px-3 py-3.5 text-center align-middle text-3.75 leading-6 font-semibold tabular-nums; }
     /* Headers: centred photo, name and tag. Every header has a transparent 2px border, so the framed one lines up. */
     .compare-table thead th { @apply relative border-2 border-b-0 border-transparent px-3 pt-5 pb-4.5 text-center align-top font-normal; }
     .compare-table-head { @apply flex flex-col items-center; }
     .compare-table-head > .image-placeholder, .compare-table-head > img { @apply w-full max-w-60 rounded-1 text-3 wrap-anywhere; }
-    .compare-table-name { @apply mt-3 text-4 font-bold text-balance; }
+    .compare-table-name { @apply mt-3 text-4 font-semibold text-balance; }
     .compare-table-sub { @apply mt-0.5 text-3 text-stone-600 text-balance; }
     /* The label column: grey 14px labels, left. It stays put on phones; its fill hides the columns scrolling beneath it. */
     .compare-table .compare-table-label { @apply sticky left-0 z-10 w-32 max-w-32 bg-white pl-0 text-left text-3.5 leading-5 font-normal text-stone-600 wrap-break-word max-md:border-r md:w-1/4 md:max-w-none; }
@@ -3103,8 +3104,8 @@ body:has(.sidebar-main .filters-opened) {
     .compare-table .compare-table-group > :is(th, td) { @apply border-t-0 pt-7 pb-2 text-left text-4 font-bold text-body; }
     /* Values compared with the current column: equal ones step back in grey and regular weight. */
     .compare-table .compare-table-same { @apply font-normal text-stone-600; }
-    .compare-table .compare-table-diff { @apply font-bold; }
-    .compare-table .compare-table-price { @apply text-4 font-black; }
+    .compare-table .compare-table-diff { @apply font-semibold; }
+    .compare-table .compare-table-price { @apply text-4 font-bold; }
     /* The links row: a link per other product; the current column names itself. */
     .compare-table .compare-table-links > :is(th, td) { @apply pt-4 pb-5 font-normal; }
     .compare-table-link { @apply text-3.5 font-semibold text-link-text underline underline-offset-2 hover:text-link-textHover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tmx-primary-green; }
@@ -3114,7 +3115,7 @@ body:has(.sidebar-main .filters-opened) {
     .compare-table .compare-table-current { @apply border-x-2 border-x-tmx-primary-orange; }
     .compare-table thead .compare-table-current { @apply rounded-t-2 border-t-2 border-tmx-primary-orange; }
     .compare-table tbody:last-child tr:last-child .compare-table-current { @apply rounded-b-2 border-b-2 border-b-tmx-primary-orange; }
-    .compare-table-badge { @apply absolute -top-3.25 left-1/2 z-1 w-max -translate-x-1/2 rounded-1 bg-tmx-primary-orange px-2 py-0.5 text-3.5 font-black whitespace-nowrap text-white; }
+    .compare-table-badge { @apply absolute -top-3.25 left-1/2 z-1 w-max -translate-x-1/2 rounded-1 bg-tmx-primary-orange px-2 py-0.5 text-3.5 font-bold whitespace-nowrap text-white; }
     .compare-table-foot { @apply max-w-prose text-3.5 text-stone-600; }
 
     /* components/table.html → spec-list, spec-list-short: one column of label–value rows in groups, stone-200 hairlines
@@ -3152,9 +3153,9 @@ body:has(.sidebar-main .filters-opened) {
         .video-playlist-badge > svg { @apply ml-0.5 size-3; }
         .video-playlist-item[aria-current="true"] .video-playlist-badge { @apply hidden; }
         .video-playlist-text { @apply flex min-w-0 flex-col items-start gap-1; }
-        .video-playlist-title { @apply leading-snug font-bold; }
+        .video-playlist-title { @apply leading-snug font-semibold; }
         .video-playlist-line { @apply text-3.5 text-stone-600; }
-        .video-playlist-now { @apply hidden h-5.5 items-center rounded-full border border-current bg-white px-2 text-3 leading-none font-bold; }
+        .video-playlist-now { @apply hidden h-5.5 items-center rounded-full border border-current bg-white px-2 text-3 leading-none font-semibold; }
         .video-playlist-item[aria-current="true"] .video-playlist-line { @apply hidden; }
         .video-playlist-item[aria-current="true"] .video-playlist-now { @apply inline-flex; }
 }

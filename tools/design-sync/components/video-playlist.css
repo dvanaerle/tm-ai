@@ -23,9 +23,9 @@
         .video-playlist-badge > svg { @apply ml-0.5 size-3; }
         .video-playlist-item[aria-current="true"] .video-playlist-badge { @apply hidden; }
         .video-playlist-text { @apply flex min-w-0 flex-col items-start gap-1; }
-        .video-playlist-title { @apply leading-snug font-bold; }
+        .video-playlist-title { @apply leading-snug font-semibold; }
         .video-playlist-line { @apply text-3.5 text-stone-600; }
-        .video-playlist-now { @apply hidden h-5.5 items-center rounded-full border border-current bg-white px-2 text-3 leading-none font-bold; }
+        .video-playlist-now { @apply hidden h-5.5 items-center rounded-full border border-current bg-white px-2 text-3 leading-none font-semibold; }
         .video-playlist-item[aria-current="true"] .video-playlist-line { @apply hidden; }
         .video-playlist-item[aria-current="true"] .video-playlist-now { @apply inline-flex; }
 }

@@ -16,7 +16,7 @@
     .input-field-box { @apply relative flex w-full items-center gap-1.5 rounded-1 border border-stone-200 bg-white px-3.25 py-2.25 text-left transition-shadow motion-reduce:transition-none; }
     .input-field-box:hover { @apply border-stone-500; }
     .input-field-box:focus-within { @apply border-stone-500 ring-4 ring-stone-500/40; }
-    .input-field-control { @apply h-6 min-w-0 flex-1 appearance-none rounded-none border-0 bg-transparent bg-none p-0 text-4 leading-5.5 font-normal text-tmx-primary-green/90 placeholder:text-stone-500; }
+    .input-field-control { @apply h-6 min-w-0 flex-1 appearance-none rounded-none border-0 bg-transparent bg-none p-0 text-4 pointer-fine:text-3.75 leading-5.5 font-normal text-tmx-primary-green/90 placeholder:text-stone-500; }
     .input-field-control:focus { box-shadow: none; outline: none; }
     .input-field-icon { @apply size-6 shrink-0 text-stone-600; }
     .input-field-status { @apply size-5 shrink-0 text-tmx-status-info; }
@@ -42,7 +42,7 @@
 
     /* Leading or trailing dropdown inside the field (country code, unit): value, then a chevron. */
     .input-field-addon { @apply relative flex shrink-0 items-center; }
-    .input-field-addon > select { @apply h-6 cursor-pointer appearance-none rounded-none border-0 bg-transparent bg-none p-0 pr-6 text-3.75 leading-5.5 text-tmx-primary-green; }
+    .input-field-addon > select { @apply h-6 cursor-pointer appearance-none rounded-none border-0 bg-transparent bg-none p-0 pr-6 text-4 pointer-fine:text-3.75 leading-5.5 text-tmx-primary-green; }
     .input-field-addon > select:focus { box-shadow: none; outline: none; }
     .input-field-addon > .input-field-chevron { @apply absolute right-0; }
 

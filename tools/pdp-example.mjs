@@ -198,7 +198,7 @@ replaceElement('<ul class="list-points">', (markup) => {
         ...['Glas alleen in de breedte in te korten, via de klantenservice', 'Geen montageservice: u bouwt zelf of schakelt een montagepartner in'].map((t) => minus.replace('[PLACEHOLDER: minus point]', t)),
     ].join('\n'));
 });
-page = page.replace(/\s*<h2 class="text-5 font-bold">\[PLACEHOLDER: SEO heading\]<\/h2>/, '');
+page = page.replace(/\s*<h2 class="text-5 font-semibold">\[PLACEHOLDER: SEO heading\]<\/h2>/, '');
 fill('running text, first paragraph of the sourced SEO or description text, three to five sentences', 'Met deze mat antraciet Gumax® Glass Line van 6,06 × 4 meter zit u het hele jaar droog buiten, zonder dat uw huiskamer donker wordt. Het dak is van gehard en gelaagd glas: helder, veilig en 8,76 mm dik.');
 fill('running text, second paragraph', 'U krijgt een compleet bouwpakket: 3 staanders, liggers, een goot met sierlijst en muurprofiel, 6 glazen dakplaten van 98 cm breed, en schroeven, kit, een kitpistool en een gatenboor. De handleiding laat precies zien wat waar hoort.');
 fill('running text, third paragraph', 'Monteert u volgens de montagevoorschriften, dan houdt u 10 jaar Tuinmaximaal garantie. Later uitbreiden kan altijd: met glazen schuifwanden maakt u er een tuinkamer van, LED-spots geven ’s avonds sfeer en zonwering houdt de warmte buiten.');

@@ -4,6 +4,8 @@ The moodboard finds a page's structure with the user: whole pages first, for the
 
 **Depth follows the scope:** a whole page runs every step; one section skips steps 1 and 3, its job is the brief's and its slot list that one slot. A moodboard's check is a look at its own screenshot; `shoot.mjs` and `check-prototype.mjs` are for prototypes.
 
+**Open** a board in the user's browser. In a chat (claude.ai, ChatGPT), whose file viewer shows the file without its `refs/`, **pack** it first with `scripts/pack-board.mjs <board>`, after your last edit.
+
 ## 1. Jobs
 
 For a whole page, one interview round settles its **jobs**: what the page must get done for the visitor. Bring the live page's contents with your triage of each, and three to five jobs it could take on, drawn from the brief and from pages in other sectors; ask which job leads. Done when the user has ranked the jobs.
@@ -18,7 +20,7 @@ Every board keeps the **mix**: at least three sectors; at most one page from gar
 
 ## 3. Page board (v0)
 
-Copy `assets/moodboard.html` as `<slug>-v0-pages.html`, keep its pages stage and fill 6–9 pages: the phone capture, the desktop capture (`data-desktop`), the source, the sequence from the index, and the page's idea in one line as its caption. Open it in the user's browser. An idea and an order ("P1's order, P2's line-up after the hero") is a **pick**, and so is only what appeals. Done when the user has picked; when nothing appeals, build a new page board with other ideas.
+Copy `assets/moodboard.html` as `<slug>-v0-pages.html`, keep its pages stage and fill 6–9 pages: the phone capture, the desktop capture (`data-desktop`), the source, the sequence from the index, and the page's idea in one line as its caption. Open it. An idea and an order ("P1's order, P2's line-up after the hero") is a **pick**, and so is only what appeals. Done when the user has picked; when nothing appeals, build a new page board with other ideas.
 
 ## 4. Slot list and section boards (v0b), in the same turn
 
