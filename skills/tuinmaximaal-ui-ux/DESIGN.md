@@ -463,7 +463,7 @@ The house style on every medium: screen, slide, email and print. Each colour nam
 
 ## Colors
 
-Every colour is a `tmx` token from the front matter, or a `stone` role below, by class; a hex value or a near-match is an invented colour. Each colour's role is under Brand & Style.
+Every colour is a `tmx` token from the front matter, or a `stone` role below, by class; a hex value or a near-match is an invented colour.
 
 - **Green** at 5% (`bg-tmx-primary-green/5`) is the light green box of hover and the open menu item.
 - **Lighter green** has the alias `primary`.
@@ -482,8 +482,6 @@ Every colour is a `tmx` token from the front matter, or a `stone` role below, by
 - **Status (`tmx-status-{info,error,success,warning}`)** colours messages and field feedback; a neutral message is stone.
 
 ## Typography
-
-The family and its weights are under Brand & Style; `theme.css` maps each weight to its Typekit file.
 
 <!-- The design-sync regions are generated from the theme: change the theme and run `npm run design:sync`. -->
 <!-- design-sync:headings -->
@@ -532,7 +530,7 @@ The family and its weights are under Brand & Style; `theme.css` maps each weight
 
 ## Elevation & Depth
 
-Separation and surfaces are under Brand & Style. A 1px border does work on the components that own one, a repeated card on white, a filter box, a hairline between rows of data, or where two white surfaces meet. Surfaces carry bands and blocks.
+A 1px border does work on the components that own one, a repeated card on white, a filter box, a hairline between rows of data, or where two white surfaces meet.
 
 **The box decision.** Decide per block:
 
@@ -544,4 +542,4 @@ Nest one level only, onto a different surface (white tiles in a beige box); sect
 
 ## Shapes
 
-Corners, the tilt and the logo are under Brand & Style. On the web the corner is `rounded-2` (8px); the modal (`rounded-3`) and the mobile filter sheet's top corners are the exceptions, and controls and pills keep the radius their sheets draw. The tilt is `-rotate-2`; the promo labels it tilts are the main banner's, the promo banner's and the content slider's.
+On the web the corner is `rounded-2` (8px); the modal (`rounded-3`) and the mobile filter sheet's top corners are the exceptions, and controls and pills keep the radius their sheets draw. The tilt is `-rotate-2`; the promo labels it tilts are the main banner's, the promo banner's and the content slider's.

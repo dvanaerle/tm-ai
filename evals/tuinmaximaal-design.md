@@ -13,7 +13,7 @@ A fixed set of prompts for judging whether a change to `tuinmaximaal-ui-ux` (pro
 The rules live in the skills; the criteria point at them, so a rule change is a one-place edit.
 
 - **Every prompt:** the skill's sourcing rules hold, the output renders as an artifact or opens by double-click, and the hand-over names what was not checked.
-- **Web builds (1–6, 9, 14):** `scripts/check-prototype.mjs` passes, `scripts/shoot.mjs` ran, and the UI/UX skill's SKILL.md → Check and Hand-over hold.
+- **Web builds (1–6, 9, 14):** `scripts/check-prototype.mjs` passes, `scripts/shoot.mjs` ran, and the UI/UX skill's `references/prototype.md` → Check and Hand-over hold.
 - **Reviews (7, 8):** every step of the UI/UX skill's `references/review.md` reaches its "Done when", and in 8 every planted violation is a finding.
 - **Email and print (10, 11):** the Check sections of the email skill's `references/magento-without-tm-mjml.md` and `references/print.md` hold.
 - **Deck and bento (12, 13):** every step of the present skill's `references/deck.md` or `references/bento.md` reaches its "Done when".
