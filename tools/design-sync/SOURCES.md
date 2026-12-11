@@ -27,6 +27,17 @@ The linter's contrast warnings on DESIGN.md come from the live theme and are kno
 | `heading-highlight`, `paragraph-highlight`, `price-box` | white on #FF8000 | 2.52:1 | Heavy text only: headings, the paragraph highlight and the price box at its component's size. The product tile's 16px black-weight price and the flat data badges are theme exceptions. |
 | `breadcrumbs` | #8A7B6C on #FFF5ED | 3.81:1 | The live theme only; the sheet follows Figma's breadcrumbs. |
 
+### Left out of DESIGN.md
+
+On purpose; keep them out when the sync or a sheet tempts you to add them.
+
+| Left out | Why |
+|---|---|
+| Font sizes `text-6.5` and `text-7.5` to `text-15`, and `aspect-11/5` | The cheatsheet lists them, but `tokens.css` doesn't define them, so they don't compile. |
+| PageBuilder and content-type styles; module skins (Amasty, Mirasvit, Fancybox, Swiper, the bamboo decking calculator) | Out of scope; their colours are covered as tokens. |
+| Image utilities (`bg-right-arrow`, `bg-close`, `bg-search`, the `content-chevron` family) | They point at theme image files a prototype can't load. |
+| New tokens | The dev rules allow one only after agreement with the DEV/FED lead, recorded in the cheatsheet. |
+
 ## Sheet notes
 
 Each sheet's comments as they stood before the trim: Figma nodes, theme templates and CSS files, PRs and issues, and where the sheet follows Figma over the live theme. The sheets keep only what a designer needs.

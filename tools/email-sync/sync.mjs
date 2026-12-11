@@ -8,6 +8,9 @@
  *   assets/customer-insights/images/        the frame's images as files (frame-images.json maps their URLs), for the preview
  * and tmp/email-kit.html, every section between the Header and Footer, to look at.
  *
+ * Run it after a change to tm-mjml's Header or Footer, sections.mjml or frame-images.json; done when
+ * tmp/email-kit.html looks right at 600 and 375px.
+ *
  * Usage: npm run email:sync -- [tmMjmlPath]   (default ../tm-mjml; read-only towards it)
  */
 import { createRequire } from 'node:module';
