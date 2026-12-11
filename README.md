@@ -59,24 +59,9 @@ npm run skills:install            # link skills/ and experimental/ into Claude C
 
 Claude Code loads the organization's copies next to your links; to keep only the links, set `"syncClaudeAiSkills": false` in `~/.claude/settings.json`. Before a PR, run `npm run skills:check` and `npm test`, as CI does.
 
-A skill lives **on trial** in `experimental/` (checked and linked, never released) until a `git mv` moves it to `skills/`:
+A skill **on trial** goes in `experimental/`: checked and linked, never released. Releasing it is a `git mv` to `skills/`, a row in the table above, and its paths in [`tools/design-skill.mjs`](tools/design-skill.mjs) and the tests if the tools use it.
 
-```mermaid
-flowchart LR
-  exp["experimental/<br>on trial"] -- "git mv, a row in the table above<br>(+ its paths in tools/design-skill.mjs and the tests, if the tools use it)" --> skills["skills/"]
-  skills -- "push to main" --> rel["release<br>one zip per skill"] --> up["upload"]
-```
-
-Each skill copies its facts from a source; after the source changes, one step brings it back **in step**:
-
-```mermaid
-flowchart LR
-  theme["ecom2-m2-magento<br>base theme"] -- "design:sync" --> web["web-design<br>DESIGN.md · theme.css · logo"]
-  theme -- "design:sync" --> pe["present: tokens.css · logo<br>email: tokens.css"]
-  web -- "Brand & Style<br>design:brand" --> pe
-  mjml["tm-mjml"] -- "email:sync" --> email["email<br>Customer Insights kit"]
-  xlsx["glossary/ xlsx<br>+ aanvullingen.md"] -- "glossary:build" --> copy["copy<br>glossary"]
-```
+Each skill copies its facts from a source; when one changes, its row brings the skill back **in step**:
 
 | When this changes | Do | Details |
 | --- | --- | --- |
