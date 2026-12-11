@@ -2,7 +2,7 @@
 
 Colours are variables from `assets/tokens.css`; the type scale, radii and stone steps are there too.
 
-<!-- brand-style: copied from tuinmaximaal-web-design/DESIGN.md by npm run design:brand; edit it there -->
+<!-- brand-style: copied from tuinmaximaal-ui-ux/DESIGN.md by npm run design:brand; edit it there -->
 ## Brand & Style
 
 The house style on every medium: screen, slide, email and print. Each colour names its web class, then its `tokens.css` variable.

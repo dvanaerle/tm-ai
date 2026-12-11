@@ -7,7 +7,7 @@ import { test } from 'node:test';
 
 const root = join(import.meta.dirname, '../..');
 // The design skills wherever they live, released (skills/) or on trial (experimental/), so a release moves no test
-const design = ['tuinmaximaal-web-design', 'tuinmaximaal-email', 'tuinmaximaal-present'];
+const design = ['tuinmaximaal-ui-ux', 'tuinmaximaal-email', 'tuinmaximaal-present'];
 const skills = ['skills', 'experimental']
     .flatMap((folder) => design.map((name) => `${folder}/${name}`))
     .filter((dir) => existsSync(join(root, dir)));

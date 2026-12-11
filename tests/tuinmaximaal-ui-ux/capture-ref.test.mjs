@@ -1,4 +1,4 @@
-// The web design skill's reference capture (scripts/capture-ref.mjs) on local pages: a consent banner goes,
+// The UI/UX skill's reference capture (scripts/capture-ref.mjs) on local pages: a consent banner goes,
 // a page wrapper splits into its sections, an unstyled page counts as a bot wall. Skips without Playwright.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';

@@ -1,4 +1,4 @@
-// The web design skill's static house-style lint (scripts/rules.mjs) and check-prototype.mjs.
+// The UI/UX skill's static house-style lint (scripts/rules.mjs) and check-prototype.mjs.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';

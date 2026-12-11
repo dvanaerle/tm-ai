@@ -1,4 +1,4 @@
-// The web design skill's board packing (scripts/pack-board.mjs).
+// The UI/UX skill's board packing (scripts/pack-board.mjs).
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds one viewable gallery of the web design skill's component sheets (components/*.html and
+ * Builds one viewable gallery of the UI/UX skill's component sheets (components/*.html and
  * pages/*.html) into tmp/components/index.html (one named sheet: tmp/components/<sheet>.html): the prototype skeleton's head (pinned Tailwind
  * browser build, assets/theme.css, the base layer), a logo bar, a nav of the sheets, and per sheet
  * its Use line and each COMPONENT block on white under its marker name. Repo-only; not shipped.

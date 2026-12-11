@@ -1,4 +1,4 @@
-// The web design skill's rendered-page lint (scripts/probe.js), through shoot.mjs's own Playwright resolution.
+// The UI/UX skill's rendered-page lint (scripts/probe.js), through shoot.mjs's own Playwright resolution.
 // Skips when Playwright or Chromium is missing.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
