@@ -7,6 +7,7 @@ Agent skills for Tuinmaximaal and Gumax®, the tools that keep them in step with
 | Skill | For | Download |
 | --- | --- | --- |
 | [tuinmaximaal-web-design](skills/tuinmaximaal-web-design/SKILL.md) | Web pages, sections and components in the design system: an interview, a moodboard, then prototypes built from the component sheets, and feedback rounds | [zip](https://github.com/dvanaerle/tm-ai/releases/latest/download/tuinmaximaal-web-design.zip) |
+| [tuinmaximaal-email](skills/tuinmaximaal-email/SKILL.md) | Marketing emails for Dynamics 365 Customer Insights and transactional templates for Magento, from a brief to a review page and paste-ready HTML; works without Node | [zip](https://github.com/dvanaerle/tm-ai/releases/latest/download/tuinmaximaal-email.zip) |
 | [tuinmaximaal-present](skills/tuinmaximaal-present/SKILL.md) | Presentations in the house style: slide decks (case studies, reports, pitches) and bento sheets of what a finished project delivered | [zip](https://github.com/dvanaerle/tm-ai/releases/latest/download/tuinmaximaal-present.zip) |
 | [tuinmaximaal-copy](skills/tuinmaximaal-copy/SKILL.md) | Copy in the brand voice: writing, localisation (DE, FR, EN, PL terms) and review; web, SEO, UX copy, social and webcare | [zip](https://github.com/dvanaerle/tm-ai/releases/latest/download/tuinmaximaal-copy.zip) |
 | [tuinmaximaal-magento-content](skills/tuinmaximaal-magento-content/SKILL.md) | CMS and category pages, localisation, PageBuilder images and upload paths, email templates, campaigns, SEO/CRO and parity reviews | [zip](https://github.com/dvanaerle/tm-ai/releases/latest/download/tuinmaximaal-magento-content.zip) |
@@ -69,11 +70,7 @@ The organization's copies load next to your links. To keep only the links, set `
 
 ## Experimental
 
-Skills on trial live in `experimental/`: held to the same checks, linked by `skills:install`, not released.
-
-- `tuinmaximaal-email`: marketing emails for Dynamics 365 Customer Insights and transactional templates for Magento, from a brief to a review page and paste-ready HTML; works without Node.
-
-The sync, sheet and component tools find the design skills through [`tools/design-skill.mjs`](tools/design-skill.mjs): releasing the email skill is a `git mv` of its folder to `skills/` and its line there.
+Skills on trial live in `experimental/`: held to the same checks, linked by `skills:install`, not released. Releasing one is a `git mv` of its folder to `skills/`, plus its paths in [`tools/design-skill.mjs`](tools/design-skill.mjs) and the tests if the tools use it.
 
 ## Design system sync
 

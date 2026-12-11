@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { emailSkillDir, presentSkillDir } from '../../tools/design-skill.mjs';
-import { buildEmail, localImages } from '../../experimental/tuinmaximaal-email/scripts/marketing-email.mjs';
+import { buildEmail, localImages } from '../../skills/tuinmaximaal-email/scripts/marketing-email.mjs';
 
 const kit = join(emailSkillDir, 'assets/customer-insights');
 const script = join(emailSkillDir, 'scripts/marketing-email.mjs');
