@@ -2015,7 +2015,7 @@ body:has(.sidebar-main .filters-opened) {
     .accordion[open] { grid-template-rows: auto 1fr; }
     /* The content opens by grid rows 0fr to 1fr (Motion); browsers without ::details-content just show it. */
     .accordion::details-content { @apply min-h-0 overflow-hidden; transition: content-visibility 200ms allow-discrete; }
-    .accordion-summary { @apply flex cursor-pointer list-none items-start gap-1.5 rounded-1 px-4 py-3 text-3.75 leading-5.5 font-bold text-tmx-primary-green focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tmx-primary-green; }
+    .accordion-summary { @apply flex cursor-pointer list-none items-start gap-1.5 rounded-1 px-4 py-3 text-3.75 leading-5.5 font-semibold text-tmx-primary-green focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tmx-primary-green; }
     .accordion-summary::-webkit-details-marker { display: none; }
     .accordion-title { @apply min-w-0 flex-1 wrap-break-word; }
     /* items-start with a 1px nudge: the 20px icons sit centred on the title's first 22px line when a long title wraps. */
@@ -2127,8 +2127,8 @@ body:has(.sidebar-main .filters-opened) {
 
     /* Size */
     .button-s { @apply px-4 py-2; }
-    .button-l { @apply text-3.75 leading-5.5 font-bold; }
-    .button-xl { @apply px-6 py-3 text-3.75 leading-5.5 font-bold; }
+    .button-l { @apply text-3.75 leading-5.5 font-semibold; }
+    .button-xl { @apply px-6 py-3 text-3.75 leading-5.5 font-semibold; }
     .button-2xl { @apply px-8 py-4 text-4.5 leading-7 font-semibold; }
     .button-2xl > svg { @apply size-6; }
 
@@ -2312,12 +2312,12 @@ body:has(.sidebar-main .filters-opened) {
     .content-card:has(.content-card-link:focus-visible) { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     .content-card-text { @apply flex flex-col gap-3 self-stretch wrap-break-word; }
     /* Figma: Articulat CF Bold 24/32 from sm; 20/28 in a narrow card (the card is its own size container). */
-    .content-card-title { @apply text-5 leading-7 font-bold; }
+    .content-card-title { @apply text-5 leading-7 font-semibold; }
     /* Figma: 16/24 (IBM Plex Sans in Figma; the theme has Articulat CF only). */
     .content-card-copy { @apply text-4 leading-6; }
     /* Figma's tertiary link button: Articulat CF Bold 15/22, link olive, a 20px arrow 6px after the label. Inline, so
        the arrow follows the label's last word when the label wraps instead of floating at the right edge. */
-    .content-card-link { @apply inline rounded-1 text-3.75 leading-5.5 font-bold text-link-text after:absolute after:inset-0 focus-visible:outline-none; }
+    .content-card-link { @apply inline rounded-1 text-3.75 leading-5.5 font-semibold text-link-text after:absolute after:inset-0 focus-visible:outline-none; }
     .content-card-link > svg { @apply ml-1.5 inline-block size-5 align-middle; }
     @media (hover: hover) and (pointer: fine) {
         .content-card:hover .content-card-link { @apply text-link-textHover; }
@@ -2578,7 +2578,7 @@ body:has(.sidebar-main .filters-opened) {
     /* min-w-0 lets a long title wrap instead of pushing the photo past the card edge. */
     .intro-link-card-body { @apply flex min-w-0 grow flex-col justify-center gap-3 p-4; }
     /* The theme's size: 16px, 20px from lg. */
-    .intro-link-card-title { @apply text-4 font-bold wrap-break-word text-body lg:text-5; }
+    .intro-link-card-title { @apply text-4 font-semibold wrap-break-word text-body lg:text-5; }
     /* Green at rest; #8BA407 on hover only, it is 2.7:1 on beige. The ::after stretches the link over the card. */
     .intro-link-card-link { @apply wrap-break-word text-3.75 font-semibold text-tmx-primary-green transition-colors after:absolute after:inset-0 focus-visible:outline-none motion-reduce:transition-none; }
     .intro-link-card:hover .intro-link-card-link { @apply text-tmx-primary-lighterGreenSecond; }
@@ -2604,7 +2604,7 @@ body:has(.sidebar-main .filters-opened) {
     .upsell-link-card:has(.upsell-link-card-link:focus-visible) { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     .upsell-link-card-body { @apply flex min-w-0 flex-1 flex-col justify-center gap-1 p-4; }
     /* The title is the link: olive, bold, the underline only on hover; its ::after makes the whole card the hit area. */
-    .upsell-link-card-link { @apply wrap-break-word text-3.5 leading-5 font-bold text-link-text underline decoration-transparent underline-offset-2 after:absolute after:inset-0 focus-visible:outline-none; }
+    .upsell-link-card-link { @apply wrap-break-word text-3.5 leading-5 font-semibold text-link-text underline decoration-transparent underline-offset-2 after:absolute after:inset-0 focus-visible:outline-none; }
     @container (width >= 30rem) {
         .upsell-link-card-link { @apply text-3.75 leading-5.5; }
     }
@@ -2683,7 +2683,7 @@ body:has(.sidebar-main .filters-opened) {
     .pagination-count { @apply lg:w-45; }
     /* Figma draws the strokes inside the box: the padding gives up the border's width, so every page is 42px high
        and the arrows 44px square. */
-    .pagination-page { @apply flex items-center justify-center rounded-1 border border-stone-200 px-4.75 py-2.25 text-3.75 leading-5.5 font-bold text-stone-600; }
+    .pagination-page { @apply flex items-center justify-center rounded-1 border border-stone-200 px-4.75 py-2.25 text-3.75 leading-5.5 font-semibold text-stone-600; }
     .pagination-page[aria-current='page'] { @apply border-2 border-tmx-primary-lighterGreen bg-tmx-primary-lighterGreenSubtle px-4.5 py-2 text-tmx-primary-green; }
     .pagination-arrow { @apply flex items-center justify-center rounded-1 border border-stone-200 p-2.25 text-stone-600; }
     .pagination-arrow[aria-disabled='true'] { @apply opacity-50; }
@@ -2761,7 +2761,7 @@ body:has(.sidebar-main .filters-opened) {
     .pdp-section-toggle-heading { @apply md:hidden; }
     .pdp-section-toggle { @apply flex w-full items-center gap-3 py-4.5 text-left focus:outline-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tmx-primary-green; }
     .pdp-section-toggle-text { @apply flex min-w-0 flex-1 flex-col gap-0.5; }
-    .pdp-section-toggle-title { @apply text-4.5 leading-snug font-black; }
+    .pdp-section-toggle-title { @apply text-4.5 leading-snug font-bold; }
     .pdp-section-summary { @apply truncate text-3.5 font-normal text-stone-600; }
     .pdp-section-toggle-icon { @apply size-6 flex-none text-stone-600; }
     .pdp-section-toggle[aria-expanded="true"] .pdp-section-toggle-bar { @apply hidden; }
@@ -2884,7 +2884,7 @@ body:has(.sidebar-main .filters-opened) {
        instead of an oval. The stars and the score stay together; the review count wraps under them. */
     .review-summary { @apply inline-flex w-fit flex-wrap items-center gap-x-2 gap-y-1 rounded-5 border border-stone-200 bg-white px-4 py-2 text-3.5 text-body; }
     .review-summary-rating { @apply inline-flex items-center gap-2 whitespace-nowrap; }
-    .review-summary-score { @apply text-4 font-bold; }
+    .review-summary-score { @apply text-4 font-semibold; }
     /* Five stars as a mask on an empty span: green up to --review-stars-fill, light grey after it.
        The size comes from the class; the score is in the label and the text beside it. */
     .review-stars {
@@ -3172,9 +3172,9 @@ body:has(.sidebar-main .filters-opened) {
         .video-playlist-badge > svg { @apply ml-0.5 size-3; }
         .video-playlist-item[aria-current="true"] .video-playlist-badge { @apply hidden; }
         .video-playlist-text { @apply flex min-w-0 flex-col items-start gap-1; }
-        .video-playlist-title { @apply leading-snug font-bold; }
+        .video-playlist-title { @apply leading-snug font-semibold; }
         .video-playlist-line { @apply text-3.5 text-stone-600; }
-        .video-playlist-now { @apply hidden h-5.5 items-center rounded-full border border-current bg-white px-2 text-3 leading-none font-bold; }
+        .video-playlist-now { @apply hidden h-5.5 items-center rounded-full border border-current bg-white px-2 text-3 leading-none font-semibold; }
         .video-playlist-item[aria-current="true"] .video-playlist-line { @apply hidden; }
         .video-playlist-item[aria-current="true"] .video-playlist-now { @apply inline-flex; }
 }
@@ -4172,12 +4172,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         <img class="absolute top-2 left-1/2 ml-0.5 w-25 max-w-none -translate-x-1/2 lg:top-4 lg:ml-1 lg:w-40" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22208.13%22%20fill%3D%22none%22%20overflow%3D%22visible%22%20preserveAspectRatio%3D%22none%22%20style%3D%22display%3Ablock%22%20viewBox%3D%220%200%20160%20208.13%22%3E%3Cg%20clip-path%3D%22url(%23a)%22%3E%3Cpath%20fill%3D%22%23fff%22%20fill-rule%3D%22evenodd%22%20d%3D%22m157.87%20168.098-5.951-30.179c-2.569-12.992-13.155-22.895-26.293-24.553l-6.406-.813%2014.178%2051.967z%22%20clip-rule%3D%22evenodd%22%2F%3E%3Cpath%20fill%3D%22%23003017%22%20fill-rule%3D%22evenodd%22%20d%3D%22M157.122%20146.797c-6.748-31.887-16.585-54.358-27.675-58.293s-33.886-9.61-39.805-9.61-2.406.033-4.211-.813c-1.236-.569-1.317.18-1.317.18-3.187-2.716-4.52-6.229-7.838-5.952L64.683%2075.69s-1.333.146-3.17.846c-10.05%203.87-31.627%207.365-46.066%2016.325C.894%20101.886.715%20148.748.081%20155.496l25.399-36.244c-1.561%2018.163-2.082%2023.024-5.155%2063.284%2043.48.244%2072.716-9.528%20117.464-9.203-.765-9.707-5.952-3.447-10.732-23.187l30.049-3.349z%22%20clip-rule%3D%22evenodd%22%2F%3E%3Cpath%20stroke%3D%22%23fff%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.301%22%20d%3D%22M115.951%20109.301%20126%20149.886%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22m8.472%20131.48-5.903%2050.829%2035.317-7.659-7.512-50.813z%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M104.585%20169.724s-69.902%2039.268-82%2037.626c-9.902-1.35-16.65-9.919-18.7-15.464-3.983-10.829%201.35-20.39%206.538-25.935%207.837-8.374%2086.552-21.544%2086.552-21.544l7.594%2025.317z%22%2F%3E%3Cpath%20stroke%3D%22%23003017%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.301%22%20d%3D%22M5.854%20155.593%203.3%20178.374c-.342%201.284-1.138%208.455.585%2013.561%202.049%205.545%208.797%2014.114%2018.7%2015.463%2012.113%201.659%2066.39-29.431%2066.39-29.431%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M94.846%20129.886c-3.822%203.073-17.041%2018.521-16.846%2031.399%200%200%2011.724%2014.471%2024.211%209.447%204.846-1.951%2010.374-11.138%2014.033-13.496%203.675-2.358%206.211-4.114%204.894-5.984s-4.488-2.114-4.488-2.114%206.342-3.983%204.911-7.983-5.886-2.943-5.886-2.943%203.967-3.269%202.536-7.318c-1.431-4.065-8.634-.146-8.634-.146s4.537-4.032%201.073-6.65-11.983%202.731-15.805%205.805z%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22M41.707%20131.431c4.65-1.837%2023.285-.764%2034.212%205.724%200%200%206.227%2017.317-4.683%2025.756-4.244%203.284-15.008%203.593-18.976%205.642-3.951%202.049-7.805%202.39-8.715.309s1.56-3.919%201.56-3.919-6.747%203.594-9.43.374c-2.683-3.203.585-6.585.585-6.585s-4.894%201.87-7.61-1.366c-2.715-3.236%204.423-7.61%204.423-7.61s-5.837%201.984-6.26-2.325%2010.26-14.146%2014.894-15.984z%22%2F%3E%3Cpath%20d%3D%22M33.73%20147.586c1.676-1.08%202.41-2.922%201.642-4.115s-2.75-1.284-4.426-.204c-1.675%201.08-2.41%202.922-1.642%204.115.768%201.192%202.75%201.284%204.426.204%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M89.675%20177.886s34.179%2025.301%2053.626%2025.057c5.463-.748%209.691-2.699%2012.488-8%205.463-10.342%204.422-28.081-1.675-34.293-9.22-9.382-85.106-25.138-85.106-25.138l-11.3%2023.268%2031.95%2019.09z%22%2F%3E%3Cpath%20fill%3D%22%23003017%22%20d%3D%22M16.179%20103.317S4.618%20124.52.08%20155.48l42.13-3.822%202.553-46.748-28.585-1.609z%22%2F%3E%3Cpath%20stroke%3D%22%23003017%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.301%22%20d%3D%22m14.667%20164%2034.341-9.675m104.764-7.057s3.301%2016.732%204.7%2023.707c1.398%206.976%202.959%2029.122-14.163%2031.724s-53.09-23.919-53.09-23.919l-44.406-25.983-4.016-2.098%22%2F%3E%3Cpath%20stroke%3D%22%23003017%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.22%22%20d%3D%22M40.423%20152.471v4.277%22%2F%3E%3Cpath%20stroke%3D%22%23fff%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.301%22%20d%3D%22m43.772%20116.423-.991%2013.918%22%2F%3E%3Cpath%20stroke%3D%22%23003017%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.301%22%20d%3D%22m84.748%20138.293%2056.91%2015.561m-26.829-15.464c-3.674%203.643-7.431%206.033-7.431%206.033m-9.951-5.382c.764-.911%205.398-5.545%2012.163-8.586%22%2F%3E%3Cpath%20fill%3D%22%23FF8000%22%20fill-rule%3D%22evenodd%22%20d%3D%22M87.17%2015.951c-.373-.504-3.902-16.585-20.585-13.707-9.82%201.626-19.333%2010.114-17.154%2018.975%200%200-10.293%209.074%201.252%2024.114l4.114%207.87c1.414%202.7%205.22%202.846%206.845.277L76.31%2030.098l10.862-14.13z%22%20clip-rule%3D%22evenodd%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M53.87%2078.976c1.203-.472%202.569-2.813%203.74-7.691.797-3.317%201.772-7.447%202.081-12.082.146-2.195.228-8.471.228-8.471l-2.943-12.26s5.122-18.602%205.935-19.854S85.724%209.61%2085.724%209.61l6.13%206.488%204.683%2017.626s10.552%2021.268%205.333%2027.69c-3.154%203.87-11.854%204.944-11.854%204.944l-.081%2012.309%201.87.862S95.642%2093.122%2078.34%2095.69c-15.25%202.261-24.485-14.275-24.47-16.73z%22%20clip-rule%3D%22evenodd%22%2F%3E%3Cpath%20fill%3D%22%23FFE6CC%22%20fill-rule%3D%22evenodd%22%20d%3D%22M89.593%2045.333c6.716.732%207.366-2.341%209.561-4.276.293.081%202.635%205.918%203.057%208.406.26%201.512%201.545%207.87.293%2011.415-.813%202.309-3.903%202.325-6.894%204.097-7.594%204.472-18.748.358-21.236-1.317-2.212-1.496-6.748-5.512-6.504-14.731.341-11.984-8.293-11.984-8.293-11.984l4.813-5.675c-.276%201.675.634%201.285%201.642%203.3%202.033%204.115%208.228%2010.066%2010.813%2010.765%203.87%201.057%205.74-.764%2012.732%200z%22%20clip-rule%3D%22evenodd%22%2F%3E%3Cpath%20stroke%3D%22%23003017%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.301%22%20d%3D%22M88.049%2026.033s-1.09%203.658%203.057%209.642c1.35%201.951%202.585%203.285%203.317%204.39.748%201.122.536%204.277-4.342%205.269%22%2F%3E%3Cpath%20fill%3D%22%23003017%22%20d%3D%22M83.212%2038.782c.819-.24%201.217-1.337.89-2.448-.327-1.112-1.256-1.817-2.074-1.576-.819.24-1.217%201.337-.89%202.448s1.256%201.817%202.074%201.576%22%2F%3E%3Cpath%20fill%3D%22%23003017%22%20fill-rule%3D%22evenodd%22%20d%3D%22M95.154%2033.968c.293.975%200%201.902-.601%202.08-.618.18-1.35-.455-1.626-1.43-.293-.976%200-1.903.601-2.081.618-.18%201.35.455%201.626%201.43%22%20clip-rule%3D%22evenodd%22%2F%3E%3Cpath%20stroke%3D%22%23003017%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.22%22%20d%3D%22M85.724%2050.114c.715%201.512%202.634%201.821%204.374%201.284%22%2F%3E%3Cpath%20fill%3D%22%23FF8000%22%20fill-rule%3D%22evenodd%22%20d%3D%22M81.821%2028.78c-1.268-.943-3.951-1.756-6.081.667-.488.57-.146%201.431.488%201.252l5.252-.894c.471-.033.699-.748.341-1.024M51.48%2022.098s7.804%206.52%2041.105-3.431c6.325-1.886%204.943-13.74-.715-16.878-6.13-3.382-19.594-2.212-20.293%206.829-11.724-.13-20.114%2013.496-20.114%2013.496z%22%20clip-rule%3D%22evenodd%22%2F%3E%3Cpath%20fill%3D%22%23FF8000%22%20fill-rule%3D%22evenodd%22%20d%3D%22M61.106%2036.927s1.87-2.39%203.3-5.675c1.432-3.3%202.407-7.512.554-11.09-3.691-7.137-9.383%201.806-9.952%202.7-.553.894-1.138%2017.415-1.138%2017.415z%22%20clip-rule%3D%22evenodd%22%2F%3E%3Cpath%20stroke%3D%22%23003017%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.301%22%20d%3D%22m93.675%2079.838-3.74-1.155m-35.219-.26s4.357-6.082%205.22-22.683%22%2F%3E%3Cpath%20stroke%3D%22%23003017%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.22%22%20d%3D%22M92.618%2019.366c.943%201.642%203.675%2013.935%204.862%2017.594.829%202.569%207.105%2012.91%205.105%2022.861-.309%201.545-1.723%203.122-3.122%203.838-8.08%203.837-15.74%203.187-20.65%202.016a12.62%2012.62%200%200%201-8.374-6.683c-.797-1.626-1.593-3.561-2.081-5.61%22%2F%3E%3Cpath%20stroke%3D%22%23003017%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.301%22%20d%3D%22M89.935%2082.667s-1.04-10.163.52-15.903%22%2F%3E%3Cpath%20fill%3D%22%23FF8000%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65.317%2028.716c-.472%202.016-.228%203.935.715%205.837.846%201.707.407%203.772-1.105%204.927l-8.114.325%205.902-8.96s3.301-5.089%202.602-2.13m29.122-3.268c-.91-.569-2.667-.992-3.593.797-.212.406.13%201.008.487.83l3.057-.912c.277-.048.31-.552.049-.715M51.22%2047.463l1.56%202-2.21%201.561-1.123-2.325z%22%20clip-rule%3D%22evenodd%22%2F%3E%3Cg%20stroke%3D%22%23003017%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.301%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M67.48%2036.179%2051.415%2051.285a1.424%201.424%200%200%201-2.033-.066%201.424%201.424%200%200%201%20.065-2.032L65.512%2034.08c.147-.13.326-.244.52-.309%201.188-.406%202.293.764%201.806%201.919a1.5%201.5%200%200%201-.342.488z%22%2F%3E%3Cpath%20d%3D%22m50.667%2048.033%201.967%202.097%22%2F%3E%3Cpath%20fill%3D%22%23003017%22%20d%3D%22m65.74%2033.854%201.968%202.114%201.382-3.285z%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%23fff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M58.602%2037.854c-5.366%201.658-2.18%209.56-.667%2011.138%201.512%201.577%204.065%203.09%207.48%202.537l1.333-9.204c-.764-1.593-2.764-6.113-8.146-4.455z%22%20clip-rule%3D%22evenodd%22%2F%3E%3Cpath%20stroke%3D%22%23003017%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.301%22%20d%3D%22M60.927%2042.147c-1.333.552-2.553%204.292%201.464%205.203%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22M55.61%20116.439v4.537h1.089v-1.968c0-.309-.016-.748-.065-1.301h.032l.927%203.269h1.171l.91-3.269h.033c-.032.488-.032.797-.049.927v2.325h1.122v-4.536h-1.642l-.927%203.219h-.032l-.943-3.219H55.61zm6.862%203.691h1.48l.227.846h2.358l.878-1.415.878%201.415h1.414l-1.544-2.228%201.43-2.309h-1.398l-.78%201.398-.813-1.398h-1.366l1.414%202.211-1.268%201.952L64%20116.423h-1.642l-1.48%204.553h1.35l.227-.846zm.617-2.439c.05-.244.098-.423.114-.52.016.114.065.309.13.569s.114.471.163.634l.195.748h-.96c.196-.716.31-1.187.358-1.431%22%2F%3E%3Cpath%20d%3D%22M50.162%20116.374h2.992v4.602h1.09v-5.448l4.016-2.016-.471-.959zm16.944-3.821-.472.959%204.017%202.017v5.447h1.089v-4.602h3.008z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cdefs%3E%3CclipPath%20id%3D%22a%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%200h160v208.13H0z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3C%2Fsvg%3E" alt="" width="160" height="208">
                     </span>
                     <div class="grid gap-1">
-                        <p class="text-4.5 leading-7 font-bold text-tmx-primary-lighterGreen">Heeft u vragen?</p>
-                        <p class="text-3.5 leading-5 font-medium">Onze <a href="#" class="underline">klantenservice</a> staat 365<br> dagen per jaar voor u klaar!</p>
+                        <p class="text-4.5 leading-7 font-semibold text-tmx-primary-lighterGreen">Heeft u vragen?</p>
+                        <p class="text-3.5 leading-5">Onze <a href="#" class="underline">klantenservice</a> staat 365<br> dagen per jaar voor u klaar!</p>
                     </div>
                 </div>
                 <div class="grid justify-items-center gap-0.5 border-t border-white/15 pt-6 sm:justify-items-start lg:col-span-2 lg:self-center lg:border-0 lg:pt-0">
-                    <p class="text-4.5 leading-7 font-bold text-tmx-primary-lighterGreen sm:px-2 lg:px-0">Volg Tuinmaximaal</p>
+                    <p class="text-4.5 leading-7 font-semibold text-tmx-primary-lighterGreen sm:px-2 lg:px-0">Volg Tuinmaximaal</p>
                     <ul class="flex lg:-ml-1.5">
                         <li><a href="#" class="block p-1.5" aria-label="Facebook"><svg data-icon="mingcute:facebook-fill" class="size-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21.887V15c.566 0 1.235.101 1.757-.205c1.084-.634.944-2.264-.234-2.701c-.458-.17-1.085-.094-1.523-.094v-2a.5.5 0 0 1 .096-.295c.213-.29.601-.191.904-.205c.624-.028 1.183-.376 1.406-.977a1.5 1.5 0 0 0 0-1.046C15.58 6.6 14.829 6.474 14 6.5c-1.005.031-1.941.416-2.617 1.176c-.579.651-.856 1.461-.883 2.324v2c-.438 0-1.065-.076-1.523.094c-1.178.437-1.318 2.067-.234 2.701c.522.306 1.191.205 1.757.205v6.887c-1.953-.367-3.558-1.03-5.07-2.349C.21 14.986 1.103 6.606 7.156 3.249a10.02 10.02 0 0 1 9.688 0c6.053 3.357 6.946 11.737 1.726 16.289c-1.512 1.319-3.117 1.982-5.07 2.349"/></svg></a></li>
                         <li><a href="#" class="block p-1.5" aria-label="YouTube"><svg data-icon="mingcute:youtube-fill" class="size-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12.835 4.257c1.095.017 2.19.064 3.283.129l1.471.1c.97.072 1.774.174 2.568.788c1.317 1.019 1.358 2.255 1.472 3.79c.145 1.96.145 3.912 0 5.871c-.053.714-.058 1.473-.295 2.157a3.54 3.54 0 0 1-1.177 1.634c-.435.337-.947.57-1.487.678c-.32.064-.776.088-1.081.11l-1.471.1c-1.929.115-3.86.166-5.793.11a83 83 0 0 1-3.201-.159c-1.017-.069-2.047-.065-2.946-.609a3.56 3.56 0 0 1-1.512-1.864c-.237-.684-.242-1.443-.295-2.157a40 40 0 0 1 0-5.871c.114-1.535.155-2.771 1.472-3.79c.794-.614 1.598-.716 2.568-.788l2.263-.143a62 62 0 0 1 4.161-.086m-2.395 4.74c-.271.078-.422.306-.44.578v4.85c.022.323.251.594.591.601a.6.6 0 0 0 .309-.082l4.2-2.424c.205-.141.33-.35.293-.606c-.027-.194-.137-.326-.293-.434l-4.2-2.424a.62.62 0 0 0-.46-.059"/></svg></a></li>
@@ -4193,28 +4193,28 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="grid content-start gap-6 lg:contents">
                 <div class="grid content-start gap-6 lg:order-1">
                     <nav class="grid gap-2" aria-labelledby="ft-service">
-                        <h2 id="ft-service" class="text-4.5 leading-7 font-bold text-tmx-primary-lighterGreen">Service</h2>
-                        <ul class="grid gap-1 text-3.5 leading-5 font-medium">
+                        <h2 id="ft-service" class="text-4.5 leading-7 font-semibold text-tmx-primary-lighterGreen">Service</h2>
+                        <ul class="grid gap-1 text-3.5 leading-5">
                             <li><a href="#">Klantenservice</a></li><li><a href="#">Showrooms</a></li><li><a href="#">Veelgestelde vragen</a></li><li><a href="#">Actuele levertijd</a></li><li><a href="#">Herroepen en retourneren</a></li><li><a href="#">Garantie</a></li><li><a href="#">Tuinmaximaal voordelen</a></li><li><a href="#">Overkapping informatie</a></li><li><a href="#">Glazen schuifwand informatie</a></li><li><a href="#">Steel Look schuifwand informatie</a></li><li><a href="#">Verlichting informatie</a></li><li><a href="#">Zonwering informatie</a></li><li><a href="#">Shading Panel informatie</a></li><li><a href="#">Carport informatie</a></li>
                         </ul>
                     </nav>
                     <nav class="grid gap-2" aria-labelledby="ft-inspiratie">
-                        <h2 id="ft-inspiratie" class="text-4.5 leading-7 font-bold text-tmx-primary-lighterGreen">Laat je inspireren</h2>
-                        <ul class="grid gap-1 text-3.5 leading-5 font-medium">
+                        <h2 id="ft-inspiratie" class="text-4.5 leading-7 font-semibold text-tmx-primary-lighterGreen">Laat je inspireren</h2>
+                        <ul class="grid gap-1 text-3.5 leading-5">
                             <li><a href="#">Fotogalerij</a></li><li><a href="#">Blogs</a></li><li><a href="#">Tuininspiratie</a></li><li><a href="#">Onze brochure</a></li>
                         </ul>
                     </nav>
                 </div>
                 <div class="grid content-start gap-6 lg:order-3">
                     <nav class="grid gap-2" aria-labelledby="ft-over">
-                        <h2 id="ft-over" class="text-4.5 leading-7 font-bold text-tmx-primary-lighterGreen">Over Tuinmaximaal</h2>
-                        <ul class="grid gap-1 text-3.5 leading-5 font-medium">
+                        <h2 id="ft-over" class="text-4.5 leading-7 font-semibold text-tmx-primary-lighterGreen">Over Tuinmaximaal</h2>
+                        <ul class="grid gap-1 text-3.5 leading-5">
                             <li><a href="#">Showrooms</a></li><li><a href="#">Pick-up point</a></li><li><a href="#">Levergebied</a></li><li><a href="#">Leveringsvoorwaarden</a></li><li><a href="#">Betaalmethoden</a></li><li><a href="#">Privacy instellingen</a></li><li><a href="#">Werken bij Tuinmaximaal</a></li>
                         </ul>
                     </nav>
                     <nav class="grid gap-2" aria-labelledby="ft-montage">
-                        <h2 id="ft-montage" class="text-4.5 leading-7 font-bold text-tmx-primary-lighterGreen">Hulp bij montage</h2>
-                        <ul class="grid gap-1 text-3.5 leading-5 font-medium">
+                        <h2 id="ft-montage" class="text-4.5 leading-7 font-semibold text-tmx-primary-lighterGreen">Hulp bij montage</h2>
+                        <ul class="grid gap-1 text-3.5 leading-5">
                             <li><a href="#">Inmeethulp</a></li><li><a href="#">Montage terrasoverkapping</a></li><li><a href="#">Montage glazen schuifwand</a></li><li><a href="#">Inmeten glazen schuifwand</a></li><li><a href="#">Montage verlichting</a></li><li><a href="#">Montage zonwering</a></li><li><a href="#">Montage Shading Panel</a></li><li><a href="#">Download handleidingen &amp; montagevideo’s</a></li>
                         </ul>
                     </nav>
@@ -4222,19 +4222,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <div class="grid content-start gap-6 lg:contents">
                 <nav class="grid content-start gap-2 lg:order-2" aria-labelledby="ft-producten">
-                    <h2 id="ft-producten" class="text-4.5 leading-7 font-bold text-tmx-primary-lighterGreen">Producten</h2>
-                    <ul class="grid gap-1 text-3.5 leading-5 font-medium">
+                    <h2 id="ft-producten" class="text-4.5 leading-7 font-semibold text-tmx-primary-lighterGreen">Producten</h2>
+                    <ul class="grid gap-1 text-3.5 leading-5">
                         <li><a href="#">Terrasoverkapping</a></li><li><a href="#">Glazen schuifwand</a></li><li><a href="#">Steel Look glazen schuifwand</a></li><li><a href="#">Shading Panel</a></li><li><a href="#">Losse onderdelen &amp; accessoires</a></li><li><a href="#">Vrijstaande overkapping</a></li><li><a href="#">Carport</a></li><li><a href="#">Dak upgrade/vernieuwpakket</a></li><li><a href="#">Zonwering</a></li><li><a href="#">Verlichting</a></li><li><a href="#">Veranda</a></li><li><a href="#">Serre</a></li><li><a href="#">Tuinkamer</a></li><li><a href="#">Overkapping</a></li><li><a href="#">Schuifpui</a></li><li><a href="#">Glazen schuifdeur</a></li><li><a href="#">Tuinoverkapping</a></li><li><a href="#">Gratis samplepakket</a></li>
                     </ul>
                 </nav>
                 <div class="grid content-start gap-6 lg:order-4">
                     <div class="grid gap-2">
-                        <h2 class="text-4.5 leading-7 font-bold text-tmx-primary-lighterGreen">Klantenreviews</h2>
-                        <p class="text-3.5 leading-5 font-medium">Tuinmaximaal verkoopt al jarenlang terrasoverkappingen, glazen schuifwanden en automatische zonwering aan een groeiend aantal klanten in vele landen. Onze klantenservice staat elke dag voor u klaar met persoonlijk én deskundig advies. Daarom beoordelen onze klanten ons met een ‘Zeer goed’!</p>
+                        <h2 class="text-4.5 leading-7 font-semibold text-tmx-primary-lighterGreen">Klantenreviews</h2>
+                        <p class="text-3.5 leading-5">Tuinmaximaal verkoopt al jarenlang terrasoverkappingen, glazen schuifwanden en automatische zonwering aan een groeiend aantal klanten in vele landen. Onze klantenservice staat elke dag voor u klaar met persoonlijk én deskundig advies. Daarom beoordelen onze klanten ons met een ‘Zeer goed’!</p>
                     </div>
                     <iframe class="block h-30 w-62.5 max-w-full border-0" src="https://www.klantenvertellen.nl/retrieve-widget.html?color=dark&amp;allowTransparency=true&amp;button=false&amp;lang=nl&amp;tenantId=99&amp;locationId=1038051" width="250" height="120" title="Klantenvertellen: beoordeling van Tuinmaximaal" loading="lazy"></iframe>
                     <form class="grid justify-items-start gap-2" action="#" aria-labelledby="ft-nieuwsbrief">
-                        <h2 id="ft-nieuwsbrief" class="text-4.5 leading-7 font-bold text-tmx-primary-lighterGreen">Nieuwsbrief</h2>
+                        <h2 id="ft-nieuwsbrief" class="text-4.5 leading-7 font-semibold text-tmx-primary-lighterGreen">Nieuwsbrief</h2>
                         <div class="input-field">
                             <label class="sr-only" for="ft-email">E-mailadres</label>
                             <div class="input-field-box">
@@ -4271,7 +4271,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
     </div>
 
-    <div class="grid justify-items-center gap-2 bg-white px-6 py-6 text-center text-3.5 leading-5 font-medium text-stone-600">
+    <div class="grid justify-items-center gap-2 bg-white px-6 py-6 text-center text-3.5 leading-5 text-stone-600">
         <ul class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <li><a href="#">Gebruik cookies</a></li><li class="hidden h-3.5 w-px bg-stone-200 lg:block" aria-hidden="true"></li><li><a href="#">Privacy policy</a></li><li class="hidden h-3.5 w-px bg-stone-200 lg:block" aria-hidden="true"></li><li><a href="#">Review policy</a></li><li class="hidden h-3.5 w-px bg-stone-200 lg:block" aria-hidden="true"></li><li><a href="#">Disclaimer</a></li><li class="hidden h-3.5 w-px bg-stone-200 lg:block" aria-hidden="true"></li><li><a href="#">Algemene voorwaarden</a></li><li class="hidden h-3.5 w-px bg-stone-200 lg:block" aria-hidden="true"></li><li><a href="#">Digitale toegankelijkheid</a></li>
         </ul>

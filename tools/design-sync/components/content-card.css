@@ -5,12 +5,12 @@
     .content-card:has(.content-card-link:focus-visible) { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
     .content-card-text { @apply flex flex-col gap-3 self-stretch wrap-break-word; }
     /* Figma: Articulat CF Bold 24/32 from sm; 20/28 in a narrow card (the card is its own size container). */
-    .content-card-title { @apply text-5 leading-7 font-bold; }
+    .content-card-title { @apply text-5 leading-7 font-semibold; }
     /* Figma: 16/24 (IBM Plex Sans in Figma; the theme has Articulat CF only). */
     .content-card-copy { @apply text-4 leading-6; }
     /* Figma's tertiary link button: Articulat CF Bold 15/22, link olive, a 20px arrow 6px after the label. Inline, so
        the arrow follows the label's last word when the label wraps instead of floating at the right edge. */
-    .content-card-link { @apply inline rounded-1 text-3.75 leading-5.5 font-bold text-link-text after:absolute after:inset-0 focus-visible:outline-none; }
+    .content-card-link { @apply inline rounded-1 text-3.75 leading-5.5 font-semibold text-link-text after:absolute after:inset-0 focus-visible:outline-none; }
     .content-card-link > svg { @apply ml-1.5 inline-block size-5 align-middle; }
     @media (hover: hover) and (pointer: fine) {
         .content-card:hover .content-card-link { @apply text-link-textHover; }

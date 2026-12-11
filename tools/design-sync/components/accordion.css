@@ -5,7 +5,7 @@
     .accordion[open] { grid-template-rows: auto 1fr; }
     /* The content opens by grid rows 0fr to 1fr (Motion); browsers without ::details-content just show it. */
     .accordion::details-content { @apply min-h-0 overflow-hidden; transition: content-visibility 200ms allow-discrete; }
-    .accordion-summary { @apply flex cursor-pointer list-none items-start gap-1.5 rounded-1 px-4 py-3 text-3.75 leading-5.5 font-bold text-tmx-primary-green focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tmx-primary-green; }
+    .accordion-summary { @apply flex cursor-pointer list-none items-start gap-1.5 rounded-1 px-4 py-3 text-3.75 leading-5.5 font-semibold text-tmx-primary-green focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tmx-primary-green; }
     .accordion-summary::-webkit-details-marker { display: none; }
     .accordion-title { @apply min-w-0 flex-1 wrap-break-word; }
     /* items-start with a 1px nudge: the 20px icons sit centred on the title's first 22px line when a long title wraps. */

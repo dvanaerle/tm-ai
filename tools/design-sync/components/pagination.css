@@ -9,7 +9,7 @@
     .pagination-count { @apply lg:w-45; }
     /* Figma draws the strokes inside the box: the padding gives up the border's width, so every page is 42px high
        and the arrows 44px square. */
-    .pagination-page { @apply flex items-center justify-center rounded-1 border border-stone-200 px-4.75 py-2.25 text-3.75 leading-5.5 font-bold text-stone-600; }
+    .pagination-page { @apply flex items-center justify-center rounded-1 border border-stone-200 px-4.75 py-2.25 text-3.75 leading-5.5 font-semibold text-stone-600; }
     .pagination-page[aria-current='page'] { @apply border-2 border-tmx-primary-lighterGreen bg-tmx-primary-lighterGreenSubtle px-4.5 py-2 text-tmx-primary-green; }
     .pagination-arrow { @apply flex items-center justify-center rounded-1 border border-stone-200 p-2.25 text-stone-600; }
     .pagination-arrow[aria-disabled='true'] { @apply opacity-50; }

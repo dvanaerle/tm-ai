@@ -4,7 +4,7 @@
        instead of an oval. The stars and the score stay together; the review count wraps under them. */
     .review-summary { @apply inline-flex w-fit flex-wrap items-center gap-x-2 gap-y-1 rounded-5 border border-stone-200 bg-white px-4 py-2 text-3.5 text-body; }
     .review-summary-rating { @apply inline-flex items-center gap-2 whitespace-nowrap; }
-    .review-summary-score { @apply text-4 font-bold; }
+    .review-summary-score { @apply text-4 font-semibold; }
     /* Five stars as a mask on an empty span: green up to --review-stars-fill, light grey after it.
        The size comes from the class; the score is in the label and the text beside it. */
     .review-stars {
