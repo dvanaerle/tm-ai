@@ -5,6 +5,7 @@ Agent skills for Tuinmaximaal and Gumax®. Download a zip, upload it, and Claude
 | Skill | For | In ChatGPT | Download |
 | --- | --- | --- | --- |
 | [tuinmaximaal-web-design](skills/tuinmaximaal-web-design/SKILL.md) | Prototypes of pages, sections and components from the design system, after an interview and a moodboard | Check every prototype yourself, at desktop and phone width | [zip](https://github.com/dvanaerle/tm-ai/releases/latest/download/tuinmaximaal-web-design.zip) |
+| [tuinmaximaal-email](skills/tuinmaximaal-email/SKILL.md) | Paste-ready HTML for Customer Insights newsletters and Magento transactional templates, and the PDFs sent with them | Check every email yourself, at desktop and phone width | [zip](https://github.com/dvanaerle/tm-ai/releases/latest/download/tuinmaximaal-email.zip) |
 | [tuinmaximaal-present](skills/tuinmaximaal-present/SKILL.md) | Slide decks (case studies, reports, pitches) and bento sheets of a finished project | Check every deck yourself, at desktop and phone width | [zip](https://github.com/dvanaerle/tm-ai/releases/latest/download/tuinmaximaal-present.zip) |
 | [tuinmaximaal-copy](skills/tuinmaximaal-copy/SKILL.md) | Copy in the brand voice: writing, localisation (DE, FR, EN, PL) and review | Works | [zip](https://github.com/dvanaerle/tm-ai/releases/latest/download/tuinmaximaal-copy.zip) |
 | [tuinmaximaal-magento-content](skills/tuinmaximaal-magento-content/SKILL.md) | CMS and category pages, PageBuilder images, email templates, campaigns, parity reviews | Works | [zip](https://github.com/dvanaerle/tm-ai/releases/latest/download/tuinmaximaal-magento-content.zip) |
@@ -62,7 +63,7 @@ A skill lives **on trial** in `experimental/` (checked and linked, never release
 
 ```mermaid
 flowchart LR
-  exp["experimental/<br>on trial"] -- "git mv, a row in the table above<br>(email: its line in tools/design-skill.mjs)" --> skills["skills/"]
+  exp["experimental/<br>on trial"] -- "git mv, a row in the table above<br>(+ its paths in tools/design-skill.mjs and the tests, if the tools use it)" --> skills["skills/"]
   skills -- "push to main" --> rel["release<br>one zip per skill"] --> up["upload"]
 ```
 
