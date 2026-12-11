@@ -501,7 +501,8 @@ The family and its weights are under Brand & Style; `theme.css` maps each weight
 - **Statement headings:** the point in green, then a second line with the proof in `stone-600`.
 - **Headings stand alone:** the heading opens its section, and emphasis goes inside it as a highlight.
 - **Highlights:** `.heading-highlight`, and `.paragraph-highlight` at weight 900.
-- **Form fields** type at 16px on touch and 15px with a mouse or trackpad (`text-4 pointer-fine:text-3.75`, as `.input-field-control` does): below 16px, iOS zooms the page when the field gets focus.
+- **Weight** has a light touch: text and link lists 400; titles, labels, links and buttons 600; prices, badges and group headings 700; 900 only for h1, h2, the highlights and the promo price.
+- **Form fields** type at `text-4 pointer-fine:text-3.75`, as `.input-field-control` does: below 16px iOS zooms on focus, and a mouse never does.
 - **Small text:** `.paragraph-sm` 12px, `.paragraph-esm` 10px; `.paragraph-tiny` (10px bold uppercase) inside badges and pills only.
 - **Font sizes** are a fixed list: <!-- design-sync:font-sizes -->`text-2.5` 10px, `text-3` 12px, `text-3.5` 14px, `text-3.75` 15px, `text-4` 16px, `text-4.5` 18px, `text-4.75` 19px (line-height 1), `text-5` 20px, `text-5.5` 22px, `text-6` 24px, `text-7` 28px<!-- /design-sync:font-sizes -->. Scale beyond `text-7` comes from black weight, the highlight and the ratio of image to text.
 
