@@ -1,12 +1,5 @@
 #!/usr/bin/env node
-/**
- * Packs a moodboard for a chat's file viewer (claude.ai, ChatGPT), which shows the HTML file alone: every image
- * the board reads from refs/ (src and data-desktop) goes into the file as a data URI. With Playwright each image
- * is re-encoded as WebP, a desktop capture scaled to 1024px wide, a fraction of the PNG's size; without it the PNG
- * goes in as it is.
- *
- * Usage: node pack-board.mjs <board.html> [--out <packed.html>]   (default: the board itself, in place)
- */
+// A chat's file viewer (claude.ai, ChatGPT) shows the HTML file alone, without refs/: every image goes in as a data URI.
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -14,7 +7,7 @@ import { playwright } from './lib.mjs';
 
 const { values, positionals } = parseArgs({ allowPositionals: true, options: { out: { type: 'string' } } });
 if (positionals.length !== 1) {
-    console.error('Usage: node pack-board.mjs <board.html> [--out <packed.html>]');
+    console.error('Usage: node pack-board.mjs <board.html> [--out <packed.html>]   (default: the board itself, in place)');
     process.exit(1);
 }
 const board = resolve(positionals[0]);

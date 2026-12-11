@@ -1992,8 +1992,7 @@ body:has(.sidebar-main .filters-opened) {
     .btn.btn:focus-visible { outline: 2px solid var(--color-tmx-primary-green); outline-offset: 2px; }
 }
 @layer components {
-    /* Theme gap: a highlight that rotates on an inline phrase. Its height comes from the line-height, not from the theme's
-       fixed pt-2 pb-0.5, so the box keeps its proportions at every heading size. */
+    /* Theme gap: the theme's rotate needs inline-block; py-0 leading-relaxed replace its fixed pt-2 pb-0.5 so the box scales with the heading. */
     .heading-highlight { @apply inline-block py-0 leading-relaxed; }
 
     /* A text action under a block ("Toon meer", "Toon alle …"): the link colour with a chevron or arrow, no padding, so
@@ -3103,7 +3102,6 @@ body:has(.sidebar-main .filters-opened) {
     .compare-table-scroll { @apply overflow-x-auto pt-4 focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-tmx-primary-green; }
     .compare-table tr > :is(th, td):not(.compare-table-label) { @apply w-40 min-w-40 md:w-auto md:min-w-0; }
     .compare-table { @apply w-max table-fixed border-separate border-spacing-0 text-3.5 text-body md:w-full; }
-    /* Rows: a stone-200 hairline on top of each body row; values semibold, centred, tabular. */
     .compare-table tbody > tr > :is(th, td) { @apply border-t border-stone-200 px-3 py-3.5 text-center align-middle text-3.75 leading-6 font-semibold tabular-nums; }
     /* Headers: centred photo, name and tag. Every header has a transparent 2px border, so the framed one lines up. */
     .compare-table thead th { @apply relative border-2 border-b-0 border-transparent px-3 pt-5 pb-4.5 text-center align-top font-normal; }
