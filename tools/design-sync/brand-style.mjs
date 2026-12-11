@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Copies the web design skill's DESIGN.md › Brand & Style section into the present and email skills'
+ * Copies the UI/UX skill's DESIGN.md › Brand & Style section into the present and email skills'
  * references/design-system.md, so each skill carries the house style in its own zip.
  * Needs no theme: run it after editing the section (npm run design:brand); design:sync runs it too.
  */
@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { emailSkillDir, presentSkillDir, skillDir } from '../design-skill.mjs';
 
-const open = '<!-- brand-style: copied from tuinmaximaal-web-design/DESIGN.md by npm run design:brand; edit it there -->';
+const open = '<!-- brand-style: copied from tuinmaximaal-ui-ux/DESIGN.md by npm run design:brand; edit it there -->';
 const close = '<!-- /brand-style -->';
 
 /** The Brand & Style section of a DESIGN.md, from its heading to the next section. */

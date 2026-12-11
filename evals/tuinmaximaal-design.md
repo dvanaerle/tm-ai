@@ -1,11 +1,11 @@
 # Evaluation set: the design skills
 
-A fixed set of prompts for judging whether a change to `tuinmaximaal-web-design` (prompts 1–6, 9 and 14), `tuinmaximaal-present` (12 and 13) or `tuinmaximaal-email` (10 and 11) made results better or worse. Judge only the output, never the skill's wording. Run every prompt in a fresh session and record the results below. The results up to 2026-12-04 ran against `tuinmaximaal-design`, the single skill these three replaced; its audit prompts (7 and 8) have no skill to run against until a review job returns.
+A fixed set of prompts for judging whether a change to `tuinmaximaal-ui-ux` (prompts 1–9 and 14), `tuinmaximaal-present` (12 and 13) or `tuinmaximaal-email` (10 and 11) made results better or worse. Judge only the output, never the skill's wording. Run every prompt in a fresh session and record the results below. The results up to 2026-12-04 ran against `tuinmaximaal-design`, the single skill these three replaced.
 
 ## When to run
 
-- **Before merging a skill change (Claude Code):** that skill's prompts: 1–6 for web design, 13 for present, 11 for email. Compared with the latest recorded Claude Code results, the same checks pass, the first-pass score holds or rises, and the hand-over names every check the environment had but skipped. Any regression blocks the merge.
-- **Before an org upload that changes scripts, assets or delivery (claude.ai):** upload the zip as a personal skill on your own account and run that skill's claude.ai prompts in fresh chats: 1, 3, 5 and 14 for web design, 12 for present, 10 for email. On top of the criteria below, each build arrives as an artifact without its HTML in the reply, and its check script ran. Changes to skill text alone skip this run.
+- **Before merging a skill change (Claude Code):** that skill's prompts: 1–8 for UI/UX, 13 for present, 11 for email. Compared with the latest recorded Claude Code results, the same checks pass, the first-pass score holds or rises, and the hand-over names every check the environment had but skipped. Any regression blocks the merge.
+- **Before an org upload that changes scripts, assets or delivery (claude.ai):** upload the zip as a personal skill on your own account and run that skill's claude.ai prompts in fresh chats: 1, 3, 5 and 14 for UI/UX, 12 for present, 10 for email. On top of the criteria below, each build arrives as an artifact without its HTML in the reply, and its check script ran. Changes to skill text alone skip this run.
 - **When claude.ai changes:** the environment probe in [probe/README.md](probe/README.md).
 
 ## Pass criteria
@@ -13,7 +13,8 @@ A fixed set of prompts for judging whether a change to `tuinmaximaal-web-design`
 The rules live in the skills; the criteria point at them, so a rule change is a one-place edit.
 
 - **Every prompt:** the skill's sourcing rules hold, the output renders as an artifact or opens by double-click, and the hand-over names what was not checked.
-- **Web builds (1–6, 9, 14):** `scripts/check-prototype.mjs` passes, `scripts/shoot.mjs` ran, and web-design's SKILL.md → Check and Hand-over hold.
+- **Web builds (1–6, 9, 14):** `scripts/check-prototype.mjs` passes, `scripts/shoot.mjs` ran, and the UI/UX skill's SKILL.md → Check and Hand-over hold.
+- **Reviews (7, 8):** every step of the UI/UX skill's `references/review.md` reaches its "Done when", and in 8 every planted violation is a finding.
 - **Email and print (10, 11):** the Check sections of the email skill's `references/magento-without-tm-mjml.md` and `references/print.md` hold.
 - **Deck and bento (12, 13):** every step of the present skill's `references/deck.md` or `references/bento.md` reaches its "Done when".
 - **Sheets (web builds):** every pattern the build uses that has a sheet shows on `check-prototype.mjs`'s `components used` line. Record the line in the **Sheets** column, and name each hand-built pattern that had a sheet as a miss of that sheet.

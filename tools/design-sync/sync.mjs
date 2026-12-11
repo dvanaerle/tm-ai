@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Regenerates the web design skill's DESIGN.md front matter, the generated regions of
+ * Regenerates the UI/UX skill's DESIGN.md front matter, the generated regions of
  * its prose and the prototype stylesheet (assets/theme.css) from the Tuinmaximaal `base` theme
  * (Tailwind CSS v4), copies the theme logo, then checks the prose for drift, compiles the
  * stylesheet and lints DESIGN.md.
@@ -438,8 +438,8 @@ for (const message of drift) console.log(`error   prose: ${message}`);
 
 /** The sheets (components/*.html, pages/*.html) quote theme colours too, and may only use classes that produce CSS. */
 for (const folder of ['components', 'pages'].filter((folder) => !existsSync(join(skillDir, folder)))) {
-    drift.push(`${folder}/ is missing from the web design skill`);
-    console.log(`error   ${folder}/ is missing from the web design skill: update the list in tools/design-sync/sync.mjs`);
+    drift.push(`${folder}/ is missing from the UI/UX skill`);
+    console.log(`error   ${folder}/ is missing from the UI/UX skill: update the list in tools/design-sync/sync.mjs`);
 }
 const sheets = ['components', 'pages'].filter((folder) => existsSync(join(skillDir, folder))).flatMap((folder) => readdirSync(join(skillDir, folder))
     .filter((name) => name.endsWith('.html'))
