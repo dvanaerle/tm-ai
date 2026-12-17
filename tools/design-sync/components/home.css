@@ -1,0 +1,49 @@
+@layer components {
+    /* pages/home.html: the homepage sections, from the accepted home-open v37 (2026-12-09). */
+
+    /* A card is one link: its title's link stretches over the card; the card draws the focus ring. */
+    .home-card-link::after { content: ''; @apply absolute inset-0; }
+    .home-card-link:focus-visible { @apply outline-hidden; }
+    li:has(.home-card-link:focus-visible), article:has(.home-card-link:focus-visible) { @apply outline-2 outline-offset-2 outline-tmx-primary-green; }
+
+    /* The arrow tile at a card's foot: the tint the card lacks, green on hover. */
+    .home-chev { @apply grid size-10 shrink-0 place-items-center rounded-1 text-tmx-primary-green transition-colors duration-200 ease-out; }
+    li:hover .home-chev, article:hover .home-chev { @apply bg-tmx-primary-green text-white; }
+    li.bg-tmx-primary-green .home-chev { @apply bg-white; }
+    li.bg-tmx-primary-green:hover .home-chev { @apply bg-tmx-primary-lighterGreen text-white; }
+
+    /* Intro tiles (image-tile): the theme's even scrim plus a radial behind the title (top left) and one behind the
+       action (bottom left, Figma 5584:18431); the button's link covers the tile. */
+    .home-tile .image-tile-body { @apply gap-1.5; }
+    .home-tile .promo-price { @apply py-1; }
+    .home-tile .image-tile-media::before, .home-tile .image-tile-media::after { z-index: 1; }
+    .home-tile .image-tile-media::before { background: radial-gradient(100% 75% at 0% 0%, color-mix(in srgb, var(--color-black) 75%, transparent), transparent); }
+    .home-tile .image-tile-media::after { background: radial-gradient(36% 62% at 12.5% 103%, color-mix(in srgb, var(--color-black) 50%, transparent), transparent); }
+    .home-tile .image-tile-media img { @apply transition-transform duration-300 ease-out; }
+    .home-tile:hover .image-tile-media img { @apply scale-104; }
+    .home-tile-link { @apply static; }
+    .home-tile-link::after { content: ''; @apply absolute inset-0 z-10; }
+    /* The campaign label: above the title on a narrow tile, top right once the tile is wide. */
+    .home-tile-label { @apply rounded-1 bg-tmx-primary-orange px-2.5 py-1 text-3.5 font-bold text-white; }
+    @container (width >= 34rem) { .home-tile-label { @apply absolute top-6 right-6 z-10; } }
+    @container (width >= 48rem) { .home-tile-label { @apply top-8 right-8; } }
+    .home-tile-old { @apply text-3.5 font-medium; }
+
+    /* A row's progress line under carousel-arrows-row: the visible share and where it is (the script sets both). */
+    .home-progress { @apply mt-5 h-0.5 rounded-full bg-stone-300; }
+    .home-progress > span { @apply block h-full rounded-full bg-stone-800 transition-transform duration-100 ease-out; }
+    /* With a progress line the arrows centre on the row above it; a swipe at either end stays in the row. */
+    .carousel:has(> .home-progress) > .carousel-arrow { top: calc(50% - 0.75rem); }
+    .carousel:has(> .home-progress) > .carousel-track { overscroll-behavior-x: contain; @apply touch-manipulation; }
+    @media (width < 64rem) { .carousel:has(> .home-progress) > .carousel-arrow { @apply size-11; } }
+
+    /* Gallery hotspots: a "+" on the photo opens a product card; one open at a time. */
+    details.home-hotspot > summary::-webkit-details-marker { @apply hidden; }
+    details.home-hotspot[open] > summary > span:first-child { @apply bg-tmx-primary-green text-white; }
+    details.home-hotspot:not([open]) .home-hotspot-close, details.home-hotspot[open] .home-hotspot-plus { @apply hidden; }
+
+    /* Entry cards: text left, photo right on beige; the photo zooms on hover. */
+    .home-entry-card img { @apply transition-transform duration-300 ease-out; }
+    .home-entry-card:hover img { @apply scale-104; }
+    .home-entry-card:hover .home-card-link { @apply text-tmx-primary-lighterGreen; }
+}
