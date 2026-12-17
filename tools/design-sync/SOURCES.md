@@ -982,3 +982,23 @@ Origin: pdp-cro-prototype-v14.html (VideoBlock, PlItem), 2026-12-07.
 ### components/download-card.html: download-cards
 
 Origin: pdp-cro-prototype-v14.html (Downloads, DownloadTile), 2026-12-07.
+
+### pages/home.html: home-intro, home-gallery, home-steps, home-entry-cards, home-service-row, home-blog-row, home-about, home-usps
+
+Origin: prototypes/home-open/home-open-v37.variants.html, the accepted homepage, 2026-12-09. Two green surfaces (the blog card and the USP block) against the one-green-block rule, at the user's request.
+
+### pages/plp.html: plp-intro-lines, plp-intro-lines-side, plp-intro-line-large, plp-results
+
+Origin: prototypes/gumax-plp/gumax-plp-v23.variants.html, the accepted Gumax® category page, 2026-12-09.
+
+### examples/home.html, examples/plp.html
+
+Built from [examples/home.variants.html](examples/home.variants.html) and [examples/plp.variants.html](examples/plp.variants.html), the accepted prototypes on the sheets' classes; edit the variants file, never the output:
+
+```sh
+S=skills/tuinmaximaal-ui-ux
+node $S/scripts/new-prototype.mjs tools/design-sync/examples/home.variants.html $S/examples/home.html --notification "Tot 10% korting op geselecteerde overkappingen en carports"
+node $S/scripts/new-prototype.mjs tools/design-sync/examples/plp.variants.html $S/examples/plp.html
+```
+
+Rebuild both after a theme or block change, then screenshot them with `scripts/shoot.mjs`.

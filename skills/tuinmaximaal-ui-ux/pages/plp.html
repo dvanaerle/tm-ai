@@ -1,0 +1,145 @@
+<!-- SHEET: plp
+     Use: a category page that leads with its product lines: the lines as cards on the beige intro, the services beside or under them, then the filter column and the product grid.
+     Theme classes: container, heading-1, list-usps, list-text, price-box, price-container, price.
+     Prototype-only classes (tools/design-sync/components/plp.css): plp-band, plp-lineup, plp-lineup-side, plp-cards, plp-cards-n2, plp-cards-n3,
+     plp-line-card, plp-line-img, plp-line-head, plp-line-name, plp-line-label, plp-line-usps, plp-line-info, plp-line-more,
+     plp-line-foot, plp-line-action, plp-price-stack, plp-price-from, plp-price-cols, plp-price-link, plp-svc-tiles, plp-svc-tile, plp-svc-title,
+     plp-svc-link, plp-svc-side, plp-svc-photo, plp-svc-photo-media, plp-svc-photo-title, plp-large-card, plp-large-split, plp-large-media,
+     plp-large-body, plp-large-foot, plp-large-buy, plp-nudge, plp-nudge-title, plp-nudge-copy, plp-results; from
+     tools/design-sync/components/button.css: button, button-secondary, button-transparent; pdp-slot (pdp.css) for a part with its own sheet; image-placeholder (shared).
+     How many lines the page has picks the intro: four, plp-intro-lines; two or three, plp-intro-lines-side; one, plp-intro-line-large.
+     A line card: a 16:9 front view of the same small size for every line, the name with at most one label, three USPs, a "Meer informatie" link, the price and one action. -->
+
+<!-- COMPONENT: plp-intro-lines
+     Four product lines on the beige intro: breadcrumbs, the H1 with the configurator as the secondary action, the line cards (a swipe row below xl), then five small service tiles. -->
+<div class="plp-band">
+    <p class="pdp-slot">[PLACEHOLDER: breadcrumbs, shell-breadcrumbs]</p>
+    <div class="container flex flex-col gap-4 pt-0 pb-6 md:pb-8 lg:pb-10">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <h1 class="heading-1">[PLACEHOLDER: category name, plural]</h1>
+            <a href="#" class="button button-secondary">[PLACEHOLDER: configurator action, e.g. Stel uw overkapping samen]</a>
+        </div>
+        <div class="plp-lineup">
+            <div class="plp-cards">
+                <article class="plp-line-card" aria-labelledby="plp-line-1">
+                    <div><div class="image-placeholder plp-line-img">[PLACEHOLDER: image, line 1 front view, 16:9]</div></div>
+                    <div class="plp-line-head"><h2 id="plp-line-1" class="plp-line-name">[PLACEHOLDER: line name]</h2><span class="plp-line-label">[PLACEHOLDER: label, e.g. Meest gekozen; one line at most]</span></div>
+                    <div class="plp-line-usps">
+                        <!-- The USPs: `@components/list.html#list-usps` -->
+                        <ul class="list-usps">
+                            <li><span class="list-text">[PLACEHOLDER: USP 1]</span></li>
+                            <li><span class="list-text">[PLACEHOLDER: USP 2]</span></li>
+                            <li><span class="list-text">[PLACEHOLDER: USP 3]</span></li>
+                        </ul>
+                    </div>
+                    <div class="plp-line-info"><a href="#" class="plp-line-more">Meer informatie<span class="sr-only"> over [PLACEHOLDER: line name]</span></a></div>
+                    <div class="plp-line-foot">
+                        <div class="plp-price-cols">
+                            <a href="#" class="plp-price-link"><div class="plp-price-stack"><span class="plp-price-from">[PLACEHOLDER: roof one] vanaf</span><div class="price-box"><span class="price-container"><span class="price">[PLACEHOLDER: price]</span></span></div></div></a>
+                            <a href="#" class="plp-price-link"><div class="plp-price-stack"><span class="plp-price-from">[PLACEHOLDER: roof two] vanaf</span><div class="price-box"><span class="price-container"><span class="price">[PLACEHOLDER: price]</span></span></div></div></a>
+                        </div>
+                    </div>
+                    <div class="plp-line-action"><a href="#" class="button button-transparent"><span>Bekijk producten</span><svg data-icon="mingcute:arrow-right-line" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M17.242 13H4c-.543-.036-1-.428-1-1s.457-.964 1-1h13.243l-3.95-3.95c-.423-.481-.381-1.233.207-1.573c.407-.235.867-.139 1.207.159l5.657 5.657c.238.271.355.607.259.966c-.053.194-.128.299-.259.448l-5.657 5.657c-.34.298-.8.394-1.207.159c-.588-.34-.63-1.092-.207-1.573Z"/></svg></a></div>
+                </article>
+                <article class="plp-line-card" aria-labelledby="plp-line-2">
+                    <div><div class="image-placeholder plp-line-img">[PLACEHOLDER: image, line 2 front view, 16:9; four cards in all]</div></div>
+                    <div class="plp-line-head"><h2 id="plp-line-2" class="plp-line-name">[PLACEHOLDER: line name]</h2></div>
+                    <div class="plp-line-usps">
+                        <ul class="list-usps">
+                            <li><span class="list-text">[PLACEHOLDER: USP 1]</span></li>
+                            <li><span class="list-text">[PLACEHOLDER: USP 2]</span></li>
+                            <li><span class="list-text">[PLACEHOLDER: USP 3]</span></li>
+                        </ul>
+                    </div>
+                    <div class="plp-line-info"><a href="#" class="plp-line-more">Meer informatie<span class="sr-only"> over [PLACEHOLDER: line name]</span></a></div>
+                    <div class="plp-line-foot"><div class="plp-price-stack"><span class="plp-price-from">Vanaf</span><div class="price-box"><span class="price-container"><span class="price">[PLACEHOLDER: price]</span></span></div></div></div>
+                    <div class="plp-line-action"><a href="#" class="button button-transparent"><span>Bekijk producten</span><svg data-icon="mingcute:arrow-right-line" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M17.242 13H4c-.543-.036-1-.428-1-1s.457-.964 1-1h13.243l-3.95-3.95c-.423-.481-.381-1.233.207-1.573c.407-.235.867-.139 1.207.159l5.657 5.657c.238.271.355.607.259.966c-.053.194-.128.299-.259.448l-5.657 5.657c-.34.298-.8.394-1.207.159c-.588-.34-.63-1.092-.207-1.573Z"/></svg></a></div>
+                </article>
+            </div>
+            <nav aria-label="Service" class="plp-svc-tiles">
+                <a href="#" class="plp-svc-tile"><span class="plp-svc-title">[PLACEHOLDER: service, e.g. Hulp bij inmeten]</span><span class="plp-svc-link">[PLACEHOLDER: what it does, e.g. Bepaal snel uw afmeting]<svg data-icon="mingcute:arrow-right-line" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M17.242 13H4c-.543-.036-1-.428-1-1s.457-.964 1-1h13.243l-3.95-3.95c-.423-.481-.381-1.233.207-1.573c.407-.235.867-.139 1.207.159l5.657 5.657c.238.271.355.607.259.966c-.053.194-.128.299-.259.448l-5.657 5.657c-.34.298-.8.394-1.207.159c-.588-.34-.63-1.092-.207-1.573Z"/></svg></span></a>
+                <a href="#" class="plp-svc-tile"><span class="plp-svc-title">[PLACEHOLDER: service; five in all]</span><span class="plp-svc-link">[PLACEHOLDER: what it does]<svg data-icon="mingcute:arrow-right-line" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M17.242 13H4c-.543-.036-1-.428-1-1s.457-.964 1-1h13.243l-3.95-3.95c-.423-.481-.381-1.233.207-1.573c.407-.235.867-.139 1.207.159l5.657 5.657c.238.271.355.607.259.966c-.053.194-.128.299-.259.448l-5.657 5.657c-.34.298-.8.394-1.207.159c-.588-.34-.63-1.092-.207-1.573Z"/></svg></span></a>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- COMPONENT: plp-intro-lines-side
+     Two or three lines: the cards keep the four-column width and the services stack beside them as photo cards, the title only. Below xl the services fall under the cards as a swipe row. -->
+<div class="plp-band">
+    <p class="pdp-slot">[PLACEHOLDER: breadcrumbs, shell-breadcrumbs]</p>
+    <div class="container flex flex-col gap-4 pt-0 pb-6 md:pb-8 lg:pb-10">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <h1 class="heading-1">[PLACEHOLDER: category name, plural]</h1>
+            <a href="#" class="button button-secondary">[PLACEHOLDER: configurator action]</a>
+        </div>
+        <div class="plp-lineup plp-lineup-side">
+            <div class="plp-cards plp-cards-n3">
+                <p class="pdp-slot">[PLACEHOLDER: two or three line cards as in plp-intro-lines; plp-cards-n2 for two]</p>
+            </div>
+            <nav aria-label="Service" class="plp-svc-tiles plp-svc-side">
+                <a href="#" class="plp-svc-photo">
+                    <span class="plp-svc-photo-media"><span class="image-placeholder size-full">[PLACEHOLDER: image, the service]</span></span>
+                    <span class="plp-svc-photo-title">[PLACEHOLDER: service; five in all]</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- COMPONENT: plp-intro-line-large
+     One line: a large card, photo left and the copy right from md, with a step to the sibling line (glass instead of polycarbonate) as a beige nudge; the services beside it. -->
+<div class="plp-band">
+    <p class="pdp-slot">[PLACEHOLDER: breadcrumbs, shell-breadcrumbs]</p>
+    <div class="container flex flex-col gap-4 pt-0 pb-6 md:pb-8 lg:pb-10">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <h1 class="heading-1">[PLACEHOLDER: category name with the sub-page]</h1>
+            <a href="#" class="button button-secondary">[PLACEHOLDER: configurator action]</a>
+        </div>
+        <div class="plp-lineup plp-lineup-side">
+            <article class="plp-large-card plp-large-split" aria-labelledby="plp-large-name">
+                <div class="plp-large-media"><div class="image-placeholder plp-line-img">[PLACEHOLDER: image, the line's front view, 16:9]</div></div>
+                <div class="plp-large-body">
+                    <div class="plp-line-head"><h2 id="plp-large-name" class="plp-line-name text-6 leading-8">[PLACEHOLDER: line name]</h2></div>
+                    <div class="plp-line-usps">
+                        <ul class="list-usps">
+                            <li><span class="list-text">[PLACEHOLDER: USP 1]</span></li>
+                            <li><span class="list-text">[PLACEHOLDER: USP 2]</span></li>
+                            <li><span class="list-text">[PLACEHOLDER: USP 3]</span></li>
+                        </ul>
+                    </div>
+                    <div class="plp-line-info"><a href="#" class="plp-line-more">Meer informatie<span class="sr-only"> over [PLACEHOLDER: line name]</span></a></div>
+                    <div class="plp-large-foot">
+                        <div class="plp-large-buy">
+                            <div class="plp-price-stack"><span class="plp-price-from">Vanaf</span><div class="price-box"><span class="price-container"><span class="price">[PLACEHOLDER: price]</span></span></div></div>
+                            <a href="#" class="button button-transparent"><span>Bekijk producten</span><svg data-icon="mingcute:arrow-right-line" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M17.242 13H4c-.543-.036-1-.428-1-1s.457-.964 1-1h13.243l-3.95-3.95c-.423-.481-.381-1.233.207-1.573c.407-.235.867-.139 1.207.159l5.657 5.657c.238.271.355.607.259.966c-.053.194-.128.299-.259.448l-5.657 5.657c-.34.298-.8.394-1.207.159c-.588-.34-.63-1.092-.207-1.573Z"/></svg></a>
+                        </div>
+                        <a href="#" class="plp-nudge"><span><span class="plp-nudge-title">[PLACEHOLDER: the sibling as a question, e.g. Liever een glazen dak?]</span><span class="plp-nudge-copy">[PLACEHOLDER: the sibling and its price]</span></span><svg data-icon="mingcute:arrow-right-line" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M17.242 13H4c-.543-.036-1-.428-1-1s.457-.964 1-1h13.243l-3.95-3.95c-.423-.481-.381-1.233.207-1.573c.407-.235.867-.139 1.207.159l5.657 5.657c.238.271.355.607.259.966c-.053.194-.128.299-.259.448l-5.657 5.657c-.34.298-.8.394-1.207.159c-.588-.34-.63-1.092-.207-1.573Z"/></svg></a>
+                    </div>
+                </div>
+            </article>
+            <nav aria-label="Service" class="plp-svc-tiles plp-svc-side">
+                <p class="pdp-slot">[PLACEHOLDER: five service photo cards, as in plp-intro-lines-side]</p>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- COMPONENT: plp-results
+     The products on white: the filter column (the drawer and its bar on a phone), the count and sort, the product grid three across beside the filters. -->
+<section class="plp-results container grid gap-6 py-6 md:grid-cols-4 md:gap-8 md:py-8 lg:py-10" aria-labelledby="plp-results-title">
+    <h2 id="plp-results-title" class="sr-only">[PLACEHOLDER: category name]</h2>
+    <div class="hidden flex-col gap-4 md:flex">
+        <p class="pdp-slot">[PLACEHOLDER: filter groups, the first open, filter-drawer-group and filter-drawer-group-closed]</p>
+    </div>
+    <div class="flex flex-col gap-4 md:col-span-3">
+        <p class="pdp-slot">[PLACEHOLDER: the phone's filter bar, filter-drawer-bar]</p>
+        <div class="hidden items-center justify-between gap-4 md:flex">
+            <p>[PLACEHOLDER: count] resultaten</p>
+            <label class="flex items-center gap-2">Sorteer op
+                <select class="rounded-1 border border-stone-200 bg-white px-3 py-2"><option>Positie</option><option>Prijs laag-hoog</option><option>Prijs hoog-laag</option></select>
+            </label>
+        </div>
+        <p class="pdp-slot">[PLACEHOLDER: product tiles, product-tile-grid]</p>
+    </div>
+</section>
