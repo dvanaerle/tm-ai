@@ -59,6 +59,14 @@ for (const variant of variants) {
         await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; }));
         await page.waitForFunction(() => [...document.images].every((img) => img.complete), null, { timeout: 15000 }).catch(() => {});
         await page.evaluate(() => document.fonts.ready);
+        // A full-page shot paints photos far below the fold blank until they have been scrolled into view once
+        await page.evaluate(async () => {
+            for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight) {
+                window.scrollTo(0, y);
+                await new Promise((resolve) => setTimeout(resolve, 150));
+            }
+            window.scrollTo(0, 0);
+        });
         await tailwindReady(page).catch(() => report.push(`  warn  tailwind: the browser build wrote no CSS at ${width}; offline, or the script did not load`));
         if (!live && !(await page.evaluate(() => [...document.fonts].some((face) => /articulat/i.test(face.family) && face.status === 'loaded')))) report.push(`  warn  font: the Typekit kit (articulat-cf) did not load at ${width}; offline, or the skeleton's link is missing`);
         const shot = join(out, `${name}${variant ? `-${variant}` : ''}-${width}.png`);
