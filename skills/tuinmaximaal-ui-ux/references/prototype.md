@@ -4,7 +4,7 @@
 
 ## Interview
 
-Before anything new, numbered rounds, each question with your recommended answer (the brief itself needs none). Ask for screenshots or URLs the user likes and what they like in each: a reference lends structure, hierarchy and interaction; DESIGN.md gives the look. **Triage** the live page: each of its contents gets its fate, and you settle what a phone shows first.
+Before anything new, numbered rounds, each question with your recommended answer (the brief itself needs none). Ask for screenshots or URLs the user likes and what they like in each: a reference lends structure, hierarchy and interaction; DESIGN.md gives the look. **Triage** the live page: each of its contents gets its fate, and you settle what a phone shows first. With an AskUserQuestion tool, ask a round's closed questions through it; open ones, such as references or screenshots, follow in prose.
 
 - A new page or section gets a **moodboard**, reference boards the user picks from until the **plan** is settled: read [moodboard.md](moodboard.md) before the first round.
 - An accepted prototype the user hands you is a **base**: read [Base](#base) before the first round.
