@@ -17,7 +17,7 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; font-family: articulat-cf, system-ui, sans-serif; color: var(--green); background: #fff; }
-  body > section, body > header { padding: clamp(24px, 4vw, 56px); scroll-margin-top: 0; }
+  body > section, body > header { padding: clamp(24px, 4vw, 56px); }
   .cover h1 { font-size: clamp(28px, 4vw, 48px); font-weight: 900; line-height: 1.1; margin: 0; max-width: 24ch; }
   .board { display: grid; gap: clamp(24px, 3vw, 48px); grid-template-columns: minmax(220px, 1fr) 3fr; align-items: start; }
   .board:nth-of-type(odd) { background: var(--beige); }
@@ -46,9 +46,6 @@
   .masonry figure { align-self: start; padding-bottom: 12px; }
   .masonry img { max-height: 640px; object-fit: cover; object-position: top; }
 
-  nav { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 999px; z-index: 2; }
-  nav a { font: 700 14px/1 articulat-cf, system-ui, sans-serif; color: var(--green); text-decoration: none; padding: 10px 14px; border-radius: 999px; }
-  nav a[aria-current] { background: var(--green); color: #fff; }
   dialog { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 92vh; overflow: auto; }
   dialog::backdrop { background: rgb(0 0 0 / .88); }
   dialog img { display: block; max-width: 94vw; border-radius: 8px; }
@@ -59,7 +56,7 @@
 </head>
 <body>
 
-<header class="cover" id="cover">
+<header class="cover">
   <h1>TITLE: the page and the question it answers</h1>
 </header>
 
@@ -88,13 +85,11 @@
   </div>
 </section>
 
-<nav aria-label="Boards"></nav>
 <dialog><p></p><img alt=""></dialog>
 
 <script>
   const boards = [...document.querySelectorAll('.board')];
   boards.forEach((board) => {
-    board.id = `board-${board.dataset.key}`;
     board.querySelectorAll('figure').forEach((tile, i) => {
       tile.dataset.n = `${board.dataset.key}${i + 1}`;
       tile.tabIndex = 0;
@@ -111,18 +106,6 @@
   addEventListener('resize', layout);
 
   const sections = [document.querySelector('.cover'), ...boards];
-  const nav = document.querySelector('nav');
-  sections.forEach((section) => {
-    const link = document.createElement('a');
-    link.href = `#${section.id}`;
-    link.textContent = section.classList.contains('cover') ? 'Start' : section.querySelector('h2 b')?.textContent ?? section.dataset.key;
-    nav.append(link);
-  });
-  const links = [...nav.children];
-  const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-    if (entry.isIntersecting) links.forEach((link, i) => link.toggleAttribute('aria-current', sections[i] === entry.target));
-  }), { rootMargin: '-45% 0px -45% 0px' });
-  sections.forEach((section) => observer.observe(section));
 
   // Arrow keys and Page keys move a whole board
   // (counted from the last target, so a second press during the smooth scroll goes one further)
